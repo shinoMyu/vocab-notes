@@ -11,6 +11,8 @@ public record VocabularyRequest(
     String frequencyLevel,
     String etymology,
     String usageNotes,
+    String katakana,
+    List<InflectionRequest> inflections,
     List<CollocationRequest> collocations,
     List<ExampleRequest> examples
 ) {

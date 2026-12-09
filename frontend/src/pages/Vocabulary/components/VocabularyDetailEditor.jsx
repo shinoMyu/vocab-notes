@@ -27,6 +27,7 @@ function VocabularyDetailEditor({ entry, onSave, onCancel }) {
     addExample,
     updateExample,
     removeExample,
+    updateInflection,
     moveItem,
   } = useVocabularyForm(() => createFormFromEntry(entry));
 
@@ -384,12 +385,51 @@ function VocabularyDetailEditor({ entry, onSave, onCancel }) {
           id="notes"
           jaLabel="自由記述"
         >
+          {(form.inflections.length > 0 || entry.language === "en") && (
+            <div className="detail-edit-inflections">
+              <span className="detail-edit-group-label">
+                詞形變化
+                <small>選填，空白欄位不會顯示</small>
+              </span>
+
+              <div className="detail-edit-inflection-grid">
+                {form.inflections.map((item) => (
+                  <label className="detail-edit-inflection" key={item.label}>
+                    <span>{item.label}</span>
+                    <input
+                      className="detail-edit-input"
+                      value={item.value}
+                      onChange={(event) =>
+                        updateInflection(item.label, event.target.value)
+                      }
+                      aria-label={`詞形變化：${item.label}`}
+                    />
+                  </label>
+                ))}
+
+                {entry.language === "en" && (
+                  <label className="detail-edit-inflection">
+                    <span>片假名</span>
+                    <input
+                      className="detail-edit-input"
+                      name="katakana"
+                      value={form.katakana}
+                      onChange={handleChange}
+                      placeholder="例如：チャンピオン"
+                      aria-label="片假名"
+                    />
+                  </label>
+                )}
+              </div>
+            </div>
+          )}
+
           <textarea
             className="detail-edit-textarea"
             name="usageNotes"
             value={form.usageNotes}
             onChange={handleChange}
-            rows={3}
+            rows={5}
             placeholder="使用時的注意事項、相似表達或其他補充內容（選填）"
             aria-label="其他重要事項"
           />

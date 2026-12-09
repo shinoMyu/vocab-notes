@@ -29,4 +29,7 @@ public class Tag {
 
     @Column(nullable = false, length = 30)
     private String category;
+
+    @Column(nullable = false, length = 20)
+    private String color;
 }

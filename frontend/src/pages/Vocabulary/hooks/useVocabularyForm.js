@@ -1,10 +1,25 @@
 import { useCallback, useState } from "react";
 
+import { inflectionLabels } from "../vocabularyMeta";
+
 function createId() {
   return crypto.randomUUID();
 }
 
+function createInflectionRows(language, existing = []) {
+  const labels = inflectionLabels[language] ?? [];
+  const existingByLabel = new Map(
+    (existing ?? []).map((item) => [item.label, item.value ?? ""])
+  );
+
+  return labels.map((label) => ({
+    label,
+    value: existingByLabel.get(label) ?? "",
+  }));
+}
+
 function createEmptyForm({
+  language = "en",
   collocationSeed = [],
   exampleSeed = [{ sentence: "", translation: "" }],
 } = {}) {
@@ -26,6 +41,8 @@ function createEmptyForm({
       translation: item.translation ?? "",
     })),
     usageNotes: "",
+    katakana: "",
+    inflections: createInflectionRows(language),
     relatedTerm: "",
   };
 }
@@ -49,6 +66,8 @@ function createFormFromEntry(entry) {
       translation: item.translation ?? "",
     })),
     usageNotes: entry.usageNotes ?? "",
+    katakana: entry.katakana ?? "",
+    inflections: createInflectionRows(entry.language, entry.inflections),
     relatedTerm: entry.relatedTerm ?? "",
   };
 }
@@ -95,6 +114,12 @@ function buildCleanPayload(form, options = {}) {
       ];
     }),
     usageNotes: form.usageNotes.trim(),
+    katakana: form.katakana.trim() || null,
+    inflections: form.inflections.flatMap((item) => {
+      const value = (item.value ?? "").trim();
+
+      return value ? [{ label: item.label, value }] : [];
+    }),
     relatedTerm: form.relatedTerm.trim() || null,
   };
 }
@@ -164,6 +189,15 @@ function useVocabularyForm(initialForm) {
     []
   );
 
+  const updateInflection = useCallback((label, value) => {
+    setForm((previous) => ({
+      ...previous,
+      inflections: previous.inflections.map((item) =>
+        item.label === label ? { ...item, value } : item
+      ),
+    }));
+  }, []);
+
   const updateExample = useCallback((id, field, value) => {
     setForm((previous) => ({
       ...previous,
@@ -209,6 +243,7 @@ function useVocabularyForm(initialForm) {
     addExample,
     updateExample,
     removeExample,
+    updateInflection,
     moveItem,
   };
 }

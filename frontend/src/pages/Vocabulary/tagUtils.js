@@ -1,7 +1,8 @@
 // 頻率派生的預設標籤（前端自動產生，不存資料庫）
 export function getDerivedTag(frequencyLevel) {
-  if (frequencyLevel === "非常によく使う") return "超使える";
-  if (frequencyLevel === "よく使う") return "使える";
+  if (frequencyLevel === "非常によく使う") return "必須";
+  if (frequencyLevel === "よく使う") return "超使える";
+  if (frequencyLevel === "そこそこ使う") return "使える";
   return null;
 }
 
@@ -83,9 +84,10 @@ const TAG_COLOR_MAP = Object.fromEntries(
   TAG_COLORS.map((color) => [color.id, color])
 );
 
-export const TAG_COLOR_TAGS = ["超使える", "使える", "未標籤"];
+export const TAG_COLOR_TAGS = ["必須", "超使える", "使える", "未標籤"];
 
 export const DEFAULT_TAG_COLORS = {
+  必須: "orange",
   超使える: "green",
   使える: "blue",
   未標籤: "gray",
@@ -126,11 +128,16 @@ export function persistTagColors(tagColors) {
   }
 }
 
-export function getTagColorStyle(tagColors, tagName) {
-  const color = TAG_COLOR_MAP[tagColors?.[tagName]] ?? TAG_COLOR_MAP.default;
+// 自訂標籤的顏色來自後端 tag.color，直接依色票 id 取樣式
+export function getColorStyle(colorId) {
+  const color = TAG_COLOR_MAP[colorId] ?? TAG_COLOR_MAP.default;
 
   return {
     background: color.background,
     color: color.text,
   };
+}
+
+export function getTagColorStyle(tagColors, tagName) {
+  return getColorStyle(tagColors?.[tagName]);
 }

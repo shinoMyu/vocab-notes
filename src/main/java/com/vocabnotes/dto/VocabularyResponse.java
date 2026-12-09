@@ -12,7 +12,10 @@ public record VocabularyResponse(
     String frequencyLevel,
     String etymology,
     String usageNotes,
+    String katakana,
+    List<InflectionResponse> inflections,
     List<CollocationResponse> collocations,
-    List<ExampleResponse> examples
+    List<ExampleResponse> examples,
+    List<TagResponse> tags
 ) {
 }

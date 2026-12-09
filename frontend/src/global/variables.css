@@ -19,6 +19,20 @@
   --color-accent: #A5BAC7;
   --color-accent-soft: #DCE8EF;
   --color-text-active: #405969;
+  --color-text-soft: #7D8994;
+
+  /* Chips & list items */
+  --color-chip-bg: #EEF1F4;
+  --color-chip-text: #5A6672;
+  --color-surface-tint: #F2F7FB;
+  --color-row-hover-bg: #F6F9FB;
+  --color-row-selected-bg: #EDF3F8;
+  --color-selection: #6D96B2;
+
+  /* Form fields */
+  --color-field-border: #DFE6EB;
+  --color-field-bg: #FBFCFD;
+  --color-dashed-border: #C8D4DD;
 
   /* Border */
   --color-border: #D8E0E5;
@@ -37,6 +51,10 @@
   /* Semantic colors */
   --color-danger: #A64D48;
   --color-danger-bg: #FFF0EF;
+  --color-danger-bg-hover: #FCE0DE;
+  --color-danger-border: #E6B4AE;
+  --color-danger-border-soft: #F0CFCB;
+  --color-overlay: rgba(28, 38, 46, 0.4);
 
 
   /* =================================
@@ -55,6 +73,7 @@
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
+  --font-weight-heavy: 650;
   --font-weight-bold: 700;
 
   --line-height-normal: 1.5;
@@ -106,4 +125,12 @@
 
   --transition-fast: 0.15s ease;
   --transition-normal: 0.2s ease;
+
+
+  /* =================================
+     7. Shadows
+  ================================= */
+
+  --shadow-popover: 0 12px 32px rgba(20, 30, 40, 0.18);
+  --shadow-modal: 0 18px 50px rgba(20, 30, 40, 0.25);
 }

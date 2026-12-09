@@ -16,11 +16,8 @@
   min-width: 0;
 }
 
+/* 篩選列自己就是 flex 容器，這裡只保留與下方內容的間距 */
 .vocab-panel-controls {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--spacing-2);
   margin-bottom: var(--spacing-3);
 }
 
@@ -123,7 +120,7 @@
 }
 
 .vocab-group-header:hover {
-  background: #f2f7fb;
+  background: var(--color-surface-tint);
 }
 
 .vocab-group-caret {
@@ -139,9 +136,9 @@
 .vocab-group-chip {
   padding: 2px 8px;
   border: none;
-  border-radius: 4px;
-  background: #eef1f4;
-  color: #5a6672;
+  border-radius: var(--radius-sm);
+  background: var(--color-chip-bg);
+  color: var(--color-chip-text);
   font-size: 10px;
   font-weight: var(--font-weight-medium);
   white-space: nowrap;
@@ -155,17 +152,18 @@
 }
 
 .vocab-group-body {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 2px;
   padding: 0 8px 8px;
 }
 
 .vocab-group-row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
   width: 100%;
+  min-width: 0;
   padding: 7px 10px;
   border: none;
   border-radius: 7px;
@@ -173,25 +171,26 @@
   font-family: inherit;
   text-align: left;
   cursor: pointer;
-  transition:
-    border-color 0.12s ease,
-    background 0.12s ease;
+  transition: background 0.12s ease;
 }
 
 .vocab-group-row:hover {
-  background: #f6f9fb;
+  background: var(--color-row-hover-bg);
 }
 
 .vocab-group-row.selected {
-  background: #edf3f8;
-  box-shadow: inset 0 0 0 1px #6d96b2;
+  background: var(--color-row-selected-bg);
+  box-shadow: inset 0 0 0 1px var(--color-selection);
 }
 
 .vocab-group-row-term {
+  min-width: 0;
+  overflow: hidden;
   color: var(--color-text-primary);
   font-size: var(--font-size-sm);
-  font-weight: 650;
+  font-weight: var(--font-weight-heavy);
   white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .vocab-group-row-meta {
@@ -200,7 +199,70 @@
 }
 
 .vocab-group-row .vocab-card-freq {
+  margin-left: 0;
+}
+
+/* 拖曳把手：平常隱藏，hover／focus 才出現 */
+.vocab-drag-handle {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  cursor: grab;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.vocab-drag-handle:active {
+  cursor: grabbing;
+}
+
+.vocab-group-row:hover .vocab-drag-handle,
+.vocab-group-row:focus-within .vocab-drag-handle,
+.vocab-card:hover .vocab-drag-handle,
+.vocab-card:focus-within .vocab-drag-handle {
+  opacity: 1;
+}
+
+/* 設定標籤按鈕 */
+.vocab-tag-button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
   margin-left: auto;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity var(--transition-fast),
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.vocab-tag-button:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.vocab-group-row:hover .vocab-tag-button,
+.vocab-group-row:focus-within .vocab-tag-button,
+.vocab-card:hover .vocab-tag-button,
+.vocab-card:focus-within .vocab-tag-button {
+  opacity: 1;
+}
+
+/* 觸控裝置沒有 hover，直接把操作按鈕顯示出來 */
+@media (hover: none) {
+  .vocab-drag-handle,
+  .vocab-tag-button {
+    opacity: 1;
+  }
 }
 
 /* 標籤篩選列 */
@@ -211,27 +273,314 @@
   gap: 6px;
 }
 
-.vocab-filter-chip {
-  padding: 3px 9px;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  background: #eef1f4;
-  color: #5a6672;
+/* 篩選 chip 與新增標籤按鈕共用外觀 */
+.vocab-filter-chip,
+.vocab-tag-add {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
   font-family: inherit;
-  font-size: 10px;
+  font-size: 11px;
+  line-height: 1.5;
   cursor: pointer;
+}
+
+.vocab-filter-chip {
+  gap: 4px;
+  border: 1px solid transparent;
+  background: var(--color-chip-bg);
+  color: var(--color-chip-text);
+  user-select: none;
   transition:
     filter var(--transition-fast),
-    box-shadow var(--transition-fast);
+    box-shadow var(--transition-fast),
+    padding-right 0.12s ease;
 }
 
 .vocab-filter-chip:hover {
   filter: brightness(0.97);
 }
 
+.vocab-filter-chip:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.vocab-filter-divider {
+  width: 2px;
+  height: 20px;
+  margin: 0 3px;
+  background: var(--color-border);
+}
+
 .vocab-filter-chip.is-active {
-  box-shadow: inset 0 0 0 1px currentColor;
+  box-shadow: 0 0 0 2px rgba(90, 102, 114, 0.14);
+  filter: saturate(1.08) brightness(0.98);
   font-weight: var(--font-weight-semibold);
+}
+
+.vocab-filter-count {
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+/* 拖曳單字到自訂標籤上時的高亮：平常不提示，拖曳開始才出現虛線框 */
+.vocab-custom-chip {
+  border-style: dashed;
+}
+
+.vocab-filter-bar.is-drag-active .vocab-custom-chip {
+  border-color: currentColor;
+}
+
+.vocab-custom-chip.is-drop-over {
+  box-shadow:
+    inset 0 0 0 2px currentColor,
+    0 0 0 3px rgba(109, 150, 178, 0.25);
+  transform: translateY(-1px);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+/* 自訂標籤：平常與其他 chip 同寬，hover 時才變寬並顯示刪除鈕 */
+.vocab-custom-chip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.vocab-custom-chip-wrap:hover .vocab-custom-chip,
+.vocab-custom-chip-wrap:focus-within .vocab-custom-chip {
+  padding-right: 19px;
+}
+
+.vocab-chip-delete {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  transform: translateY(-50%);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.vocab-custom-chip-wrap:hover .vocab-chip-delete,
+.vocab-custom-chip-wrap:focus-within .vocab-chip-delete {
+  opacity: 0.62;
+  pointer-events: auto;
+}
+
+.vocab-chip-delete:hover,
+.vocab-chip-delete:focus-visible {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.09);
+  outline: none;
+}
+
+/* 拖曳單字時先隱藏，避免誤觸 */
+.vocab-filter-bar.is-drag-active .vocab-chip-delete {
+  display: none;
+}
+
+/* 篩選列上的行內刪除確認 */
+.vocab-chip-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 4px 2px 8px;
+  border: 1px solid var(--color-danger-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.vocab-chip-confirm > span {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vocab-chip-confirm button {
+  padding: 1px 5px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  background: var(--color-bg-card);
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.vocab-chip-confirm button:hover {
+  background: var(--color-bg-hover);
+}
+
+.vocab-chip-confirm .vocab-chip-confirm-delete {
+  border-color: var(--color-danger-border);
+  color: var(--color-danger);
+}
+
+.vocab-chip-confirm .vocab-chip-confirm-delete:hover {
+  background: var(--color-danger-bg);
+}
+
+/* 新增標籤 */
+.vocab-tag-add-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.vocab-tag-add {
+  gap: 3px;
+  border: 1px dashed var(--color-dashed-border);
+  background: transparent;
+  color: var(--color-text-muted);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.vocab-tag-add:hover {
+  border-color: #9fb2c1;
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.vocab-tag-add:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.vocab-tag-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  width: 216px;
+  padding: 10px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 9px;
+  background: var(--color-bg-card);
+  box-shadow: var(--shadow-popover);
+}
+
+.vocab-tag-popover-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.05em;
+}
+
+.vocab-tag-popover-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--color-field-border);
+  border-radius: 6px;
+  outline: none;
+  background: var(--color-field-bg);
+  color: var(--color-content-text);
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+}
+
+.vocab-tag-popover-input:focus {
+  border-color: var(--color-accent);
+  background: var(--color-bg-card);
+}
+
+.vocab-tag-colors {
+  display: flex;
+  gap: 5px;
+  margin: 8px 0;
+}
+
+.vocab-tag-color {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.vocab-tag-color:hover {
+  transform: scale(1.12);
+}
+
+.vocab-tag-color.is-selected {
+  box-shadow:
+    0 0 0 2px var(--color-bg-card),
+    0 0 0 3px var(--color-selection);
+}
+
+.vocab-tag-error {
+  margin: 0 0 6px;
+  color: var(--color-danger);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.vocab-tag-popover-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.vocab-tag-cancel,
+.vocab-tag-submit {
+  padding: 4px 9px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.vocab-tag-cancel {
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.vocab-tag-cancel:hover {
+  background: var(--color-bg-hover);
+}
+
+.vocab-tag-submit {
+  background: var(--color-button-primary);
+  color: #fff;
+}
+
+.vocab-tag-submit:hover:not(:disabled) {
+  background: var(--color-button-primary-hover);
+}
+
+.vocab-tag-submit:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 /* 批次匯入視窗 */
@@ -243,7 +592,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--spacing-4);
-  background: rgba(28, 38, 46, 0.4);
+  background: var(--color-overlay);
 }
 
 .vocab-import-dialog {
@@ -253,7 +602,7 @@
   padding: var(--spacing-5);
   border-radius: var(--radius-lg);
   background: var(--color-bg-card);
-  box-shadow: 0 18px 50px rgba(20, 30, 40, 0.25);
+  box-shadow: var(--shadow-modal);
 }
 
 .vocab-import-dialog h3 {
@@ -274,10 +623,10 @@
   width: 100%;
   min-height: 220px;
   padding: 10px var(--spacing-3);
-  border: 1px solid #dfe6eb;
+  border: 1px solid var(--color-field-border);
   border-radius: 7px;
   outline: none;
-  background: #fbfcfd;
+  background: var(--color-field-bg);
   color: var(--color-content-text);
   font-family: ui-monospace, Consolas, monospace;
   font-size: 12px;
@@ -312,19 +661,19 @@
 }
 
 .vocab-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: var(--spacing-2);
 }
 
 .vocab-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  flex-shrink: 0;
+  justify-content: space-between;
   gap: 6px;
-  min-width: 130px;
-  max-width: 100%;
+  min-width: 0;
   padding: 10px 11px;
   border: 1px solid var(--color-border-light);
   border-radius: 9px;
@@ -336,13 +685,13 @@
 
 .vocab-card:hover {
   border-color: #b9cbd8;
-  background: #f6f9fb;
+  background: var(--color-row-hover-bg);
 }
 
 .vocab-card.selected {
-  border-color: #6d96b2;
-  background: #edf3f8;
-  box-shadow: inset 0 0 0 1px #6d96b2;
+  border-color: var(--color-selection);
+  background: var(--color-row-selected-bg);
+  box-shadow: inset 0 0 0 1px var(--color-selection);
 }
 
 .vocab-card:focus-visible {
@@ -350,12 +699,37 @@
   outline-offset: 1px;
 }
 
+.vocab-card-drag {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+}
+
 .vocab-card-term {
+  width: 100%;
+  padding-right: 18px;
+  overflow: hidden;
   color: var(--color-text-primary);
   font-size: var(--font-size-sm);
-  font-weight: 650;
+  font-weight: var(--font-weight-heavy);
   line-height: 1.4;
   white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 日文方塊字在同樣字重下比拉丁字母厚重，降一級並放寬字距 */
+.vocab-card[data-language="ja"] .vocab-card-term {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  font-feature-settings: "palt" 1;
+}
+
+.vocab-card-reading {
+  margin-left: 6px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
 }
 
 .vocab-card-meta {
@@ -368,6 +742,40 @@
 .vocab-card-pos {
   color: var(--color-text-muted);
   font-size: 11px;
+}
+
+.vocab-card-meta .vocab-tag-button {
+  margin-left: auto;
+}
+
+/* 卡片與群組列上的自訂標籤 */
+.vocab-card-tags,
+.vocab-group-row-tags {
+  display: flex;
+  gap: 3px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.vocab-card-tags {
+  flex-wrap: wrap;
+}
+
+.vocab-group-row-tags {
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.vocab-card-tag {
+  max-width: 100%;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* 搜尋無結果 */

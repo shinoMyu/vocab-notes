@@ -37,7 +37,7 @@ export const LANGUAGES = {
     counterpartPlaceholder: "例如：maintain",
     examplePlaceholder: "輸入日文例句",
     hasEtymology: false,
-    hasCollocations: false,
+    hasCollocations: true,
   },
 };
 
@@ -58,9 +58,11 @@ export const partOfSpeechOptions = {
   ],
   ja: [
     { label: "名詞", value: "名詞" },
-    { label: "動詞", value: "動詞" },
-    { label: "形容詞", value: "形容詞" },
-    { label: "形容動詞", value: "形容動詞" },
+    { label: "五段動詞", value: "五段動詞" },
+    { label: "一段動詞", value: "一段動詞" },
+    { label: "不規則動詞", value: "不規則動詞" },
+    { label: "い形容詞", value: "い形容詞" },
+    { label: "な形容詞", value: "な形容詞" },
     { label: "副詞", value: "副詞" },
     { label: "助詞", value: "助詞" },
     { label: "助動詞", value: "助動詞" },
@@ -75,6 +77,17 @@ export function getPartOfSpeechLabel(language, value) {
 
   return options.find((option) => option.value === value)?.label ?? value;
 }
+
+// 日文用「・」分隔詞性，英文的值本身帶句點，用空白即可
+export function formatPartOfSpeech(language, values) {
+  return (values ?? []).join(language === "ja" ? "・" : " ");
+}
+
+// 自由記述頂端的固定詞形變化欄位；日文之後再另外定義
+export const inflectionLabels = {
+  en: ["名詞複數", "過去式", "過去分詞", "現在分詞", "第三人稱單數"],
+  ja: [],
+};
 
 export const frequencyOptions = [
   {

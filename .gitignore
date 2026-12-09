@@ -34,3 +34,9 @@ build/
 
 ### Local secrets ###
 .env
+
+### Local FYP materials ###
+docs/
+refs/
+backend_code.txt
+frontend_code.txt

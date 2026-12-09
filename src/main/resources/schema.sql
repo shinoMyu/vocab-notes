@@ -9,6 +9,8 @@ CREATE TABLE vocabulary_entry (
     frequency_rating TINYINT,
     etymology TEXT,
     usage_notes TEXT,
+    katakana VARCHAR(100),
+    inflections TEXT,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 		ON UPDATE CURRENT_TIMESTAMP,
@@ -98,6 +100,7 @@ CREATE TABLE tag (
 	id BIGINT NOT NULL AUTO_INCREMENT,
     name VARCHAR(100) NOT NULL,
     category VARCHAR(30) NOT NULL,
+    color VARCHAR(20) NOT NULL DEFAULT 'gray',
 
     PRIMARY KEY (id),
     CONSTRAINT uk_tag_name_category

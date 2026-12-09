@@ -7,24 +7,42 @@ import com.vocabnotes.repository.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
+
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Service
 public class VocabularyEntryService {
 
+    private static final ObjectMapper JSON = JsonMapper.builder().build();
+
     private final VocabularyEntryRepository vocabularyRepository;
     private final VocabularyCollocationRepository collocationRepository;
     private final VocabularyExampleRepository exampleRepository;
+    private final TagRepository tagRepository;
+    private final NoteTagRepository noteTagRepository;
 
     public VocabularyEntryService(
             VocabularyEntryRepository vocabularyRepository,
             VocabularyCollocationRepository collocationRepository,
-            VocabularyExampleRepository exampleRepository) {
+            VocabularyExampleRepository exampleRepository,
+            TagRepository tagRepository,
+            NoteTagRepository noteTagRepository) {
 
         this.vocabularyRepository = vocabularyRepository;
         this.collocationRepository = collocationRepository;
         this.exampleRepository = exampleRepository;
+        this.tagRepository = tagRepository;
+        this.noteTagRepository = noteTagRepository;
     }
 
     // 查詢單字，可依語言篩選
@@ -36,8 +54,15 @@ public class VocabularyEntryService {
                         ? vocabularyRepository.findAll()
                         : vocabularyRepository.findByLanguage(language);
 
+        Map<Long, List<TagResponse>> tagsByEntry = loadTags(
+                entries.stream().map(VocabularyEntry::getId).toList()
+        );
+
         return entries.stream()
-                .map(this::toResponse)
+                .map(entry -> toResponse(
+                        entry,
+                        tagsByEntry.getOrDefault(entry.getId(), List.of())
+                ))
                 .toList();
     }
 
@@ -47,7 +72,7 @@ public class VocabularyEntryService {
         VocabularyEntry entry = vocabularyRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("找不到這筆單字資料"));
 
-        return toResponse(entry);
+        return toResponse(entry, loadTags(id));
     }
 
     // 新增單字
@@ -62,7 +87,7 @@ public class VocabularyEntryService {
 
         saveChildren(savedEntry.getId(), request);
 
-        return toResponse(savedEntry);
+        return toResponse(savedEntry, List.of());
     }
 
     // 修改單字
@@ -83,7 +108,7 @@ public class VocabularyEntryService {
         // 再儲存修改後的資料
         saveChildren(id, request);
 
-        return toResponse(savedEntry);
+        return toResponse(savedEntry, loadTags(id));
     }
 
     // 批次新增：重複的單字跳過，單筆失敗不影響其他資料
@@ -152,6 +177,49 @@ public class VocabularyEntryService {
 
         entry.setEtymology(request.etymology());
         entry.setUsageNotes(request.usageNotes());
+        entry.setKatakana(
+                request.katakana() == null || request.katakana().isBlank()
+                        ? null
+                        : request.katakana().trim()
+        );
+        entry.setInflections(toInflectionsJson(request.inflections()));
+    }
+
+    // 空白欄位不儲存，讓詳情只顯示有值的詞形
+    private String toInflectionsJson(List<InflectionRequest> inflections) {
+
+        if (inflections == null) {
+            return null;
+        }
+
+        List<InflectionRequest> cleaned = inflections.stream()
+                .filter(item ->
+                        item.label() != null && !item.label().isBlank() &&
+                        item.value() != null && !item.value().isBlank()
+                )
+                .map(item -> new InflectionRequest(
+                        item.label().trim(),
+                        item.value().trim()
+                ))
+                .toList();
+
+        if (cleaned.isEmpty()) {
+            return null;
+        }
+
+        return JSON.writeValueAsString(cleaned);
+    }
+
+    private List<InflectionResponse> parseInflections(String json) {
+
+        if (json == null || json.isBlank()) {
+            return List.of();
+        }
+
+        return JSON.readValue(
+                json,
+                new TypeReference<List<InflectionResponse>>() {}
+        );
     }
 
     // 儲存常見搭配與例句
@@ -193,7 +261,9 @@ public class VocabularyEntryService {
     }
 
     // Entity 轉換成前端需要的 Response
-    private VocabularyResponse toResponse(VocabularyEntry entry) {
+    private VocabularyResponse toResponse(
+            VocabularyEntry entry,
+            List<TagResponse> tags) {
 
         List<String> partOfSpeech =
                 entry.getPartOfSpeech() == null ||
@@ -233,9 +303,59 @@ public class VocabularyEntryService {
                 convertFrequencyToLabel(entry.getFrequencyRating()),
                 entry.getEtymology(),
                 entry.getUsageNotes(),
+                entry.getKatakana(),
+                parseInflections(entry.getInflections()),
                 collocations,
-                examples
+                examples,
+                tags
         );
+    }
+
+    private List<TagResponse> loadTags(Long entryId) {
+        return loadTags(List.of(entryId))
+                .getOrDefault(entryId, List.of());
+    }
+
+    // 一次查詢多個單字的標籤，避免列表頁逐筆查詢
+    private Map<Long, List<TagResponse>> loadTags(
+            Collection<Long> entryIds) {
+
+        if (entryIds.isEmpty()) {
+            return Map.of();
+        }
+
+        List<NoteTag> links =
+                noteTagRepository.findByVocabularyEntryIdIn(entryIds);
+
+        if (links.isEmpty()) {
+            return Map.of();
+        }
+
+        Map<Long, Tag> tagsById = tagRepository
+                .findAllById(links.stream()
+                        .map(NoteTag::getTagId)
+                        .distinct()
+                        .toList())
+                .stream()
+                .collect(Collectors.toMap(
+                        Tag::getId, Function.identity()
+                ));
+
+        return links.stream()
+                .filter(link -> tagsById.containsKey(link.getTagId()))
+                .sorted(Comparator.comparing(
+                        link -> tagsById.get(link.getTagId()).getName()
+                ))
+                .collect(Collectors.groupingBy(
+                        NoteTag::getVocabularyEntryId,
+                        LinkedHashMap::new,
+                        Collectors.mapping(
+                                link -> TagResponse.from(
+                                        tagsById.get(link.getTagId())
+                                ),
+                                Collectors.toList()
+                        )
+                ));
     }
 
     // 日文頻率分類轉換成資料庫數字

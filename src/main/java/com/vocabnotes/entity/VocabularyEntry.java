@@ -50,6 +50,13 @@ public class VocabularyEntry {
     @Column(columnDefinition = "TEXT")
     private String usageNotes;
 
+    @Column(length = 100)
+    private String katakana;
+
+    // 詞形變化以 JSON 陣列儲存：[{"label":"過去式","value":"championed"}]
+    @Column(columnDefinition = "TEXT")
+    private String inflections;
+
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
 

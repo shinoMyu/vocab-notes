@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import VocabularyList from "./components/VocabularyList";
@@ -12,6 +12,7 @@ import {
   importVocabulary,
   updateVocabulary,
 } from "../../api/vocabulary";
+import { attachTag, createTag, deleteTag, detachTag, getTags } from "../../api/tags";
 import { loadTagColors } from "./tagUtils";
 import { getLanguageMeta } from "./vocabularyMeta";
 
@@ -27,6 +28,8 @@ function toRequest(formData, language) {
     frequencyLevel: formData.frequencyLevel,
     etymology: formData.etymology,
     usageNotes: formData.usageNotes,
+    katakana: formData.katakana,
+    inflections: formData.inflections,
     collocations: formData.collocations,
     examples: formData.examples,
   };
@@ -38,6 +41,7 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
   const hasResolvedInitialTerm = useRef(false);
 
   const [entries, setEntries] = useState([]);
+  const [tags, setTags] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [actionError, setActionError] = useState("");
@@ -48,6 +52,7 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
   const [selectedId, setSelectedId] = useState(initialEntryId);
   const [isSaving, setIsSaving] = useState(false);
   const [tagColors] = useState(loadTagColors);
+  const detailPanelRef = useRef(null);
 
   async function handleImport(items) {
     setActionError("");
@@ -116,8 +121,191 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
     initialEntryTerm,
   ]);
 
+  async function handleCreateTag(name, color) {
+    const created = await createTag({ name, color });
+
+    setTags((previous) =>
+      [...previous, created].sort((a, b) => a.name.localeCompare(b.name))
+    );
+
+    return created;
+  }
+
+  // 拖到標籤上時先更新畫面，API 失敗再回滾
+  async function handleAttachTag(entryId, tag) {
+    const entry = entries.find((item) => item.id === entryId);
+
+    if (!entry || (entry.tags ?? []).some((item) => item.id === tag.id)) {
+      return;
+    }
+
+    setActionError("");
+    setEntries((previous) =>
+      previous.map((item) =>
+        item.id === entryId
+          ? { ...item, tags: [...(item.tags ?? []), tag] }
+          : item
+      )
+    );
+
+    try {
+      await attachTag(entryId, tag.id);
+    } catch (requestError) {
+      setEntries((previous) =>
+        previous.map((item) =>
+          item.id === entryId
+            ? {
+                ...item,
+                tags: (item.tags ?? []).filter(
+                  (current) => current.id !== tag.id
+                ),
+              }
+            : item
+        )
+      );
+      setActionError(requestError.message);
+    }
+  }
+
+  // 移除標籤：先更新畫面，API 失敗再補回
+  async function handleDetachTag(entryId, tag) {
+    const entry = entries.find((item) => item.id === entryId);
+
+    if (!entry || !(entry.tags ?? []).some((item) => item.id === tag.id)) {
+      return;
+    }
+
+    setActionError("");
+    setEntries((previous) =>
+      previous.map((item) =>
+        item.id === entryId
+          ? {
+              ...item,
+              tags: (item.tags ?? []).filter(
+                (current) => current.id !== tag.id
+              ),
+            }
+          : item
+      )
+    );
+
+    try {
+      await detachTag(entryId, tag.id);
+    } catch (requestError) {
+      setEntries((previous) =>
+        previous.map((item) =>
+          item.id === entryId
+            ? { ...item, tags: [...(item.tags ?? []), tag] }
+            : item
+        )
+      );
+      setActionError(requestError.message);
+    }
+  }
+
+  // 刪除整個標籤，同時清掉所有單字上的關聯
+  async function handleDeleteTag(tag) {
+    setActionError("");
+
+    try {
+      await deleteTag(tag.id);
+
+      setTags((previous) =>
+        previous.filter((item) => item.id !== tag.id)
+      );
+
+      setEntries((previous) =>
+        previous.map((item) => ({
+          ...item,
+          tags: (item.tags ?? []).filter(
+            (current) => current.id !== tag.id
+          ),
+        }))
+      );
+    } catch (requestError) {
+      setActionError(requestError.message);
+      throw requestError;
+    }
+  }
+
+  useEffect(() => {
+    let cancelled = false;
+
+    getTags()
+      .then((data) => {
+        if (!cancelled) setTags(data);
+      })
+      .catch(() => {
+        // 標籤載入失敗不影響單字列表，新增時會再顯示錯誤
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const selectedEntry =
     entries.find((entry) => entry.id === selectedId) || null;
+
+  const selectedIndex = selectedEntry
+    ? entries.findIndex((entry) => entry.id === selectedEntry.id)
+    : -1;
+
+  const prevEntry = selectedIndex > 0 ? entries[selectedIndex - 1] : null;
+  const nextEntry =
+    selectedIndex >= 0 && selectedIndex < entries.length - 1
+      ? entries[selectedIndex + 1]
+      : null;
+
+  const goToEntry = useCallback((entry) => {
+    if (!entry) return;
+
+    setActionError("");
+    setSelectedId(entry.id);
+
+    // 換到下一個單字時，若詳情頂端已捲出畫面就拉回來，避免停在上一個單字的段落
+    const panel = detailPanelRef.current;
+
+    if (panel) {
+      const panelTop = panel.getBoundingClientRect().top + window.scrollY - 16;
+
+      if (window.scrollY > panelTop) {
+        window.scrollTo({ top: panelTop });
+      }
+    }
+  }, []);
+
+  // 詳情模式下用左右方向鍵切換上一個／下一個單字
+  useEffect(() => {
+    if (pageMode !== "detail" || !selectedEntry) return;
+
+    function handleKeyDown(event) {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+        return;
+      }
+
+      const target = event.target;
+
+      if (
+        target instanceof HTMLElement &&
+        target.closest("input, textarea, select, [contenteditable='true']")
+      ) {
+        return;
+      }
+
+      if (event.key === "ArrowLeft" && prevEntry) {
+        event.preventDefault();
+        goToEntry(prevEntry);
+      } else if (event.key === "ArrowRight" && nextEntry) {
+        event.preventDefault();
+        goToEntry(nextEntry);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [pageMode, selectedEntry, prevEntry, nextEntry, goToEntry]);
 
   function handleRetry() {
     setIsLoading(true);
@@ -318,23 +506,43 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
                   entries={entries}
                   selectedId={selectedEntry?.id}
                   tagColors={tagColors}
+                  tags={tags}
                   onSelect={handleSelect}
                   onImport={handleImport}
+                  onCreateTag={handleCreateTag}
+                  onAttachTag={handleAttachTag}
+                  onDetachTag={handleDetachTag}
+                  onDeleteTag={handleDeleteTag}
                 />
               </section>
 
               {selectedEntry && (
-                <section className="vocabulary-browser-content">
+                <section
+                  className="vocabulary-browser-content"
+                  ref={detailPanelRef}
+                >
                   <VocabularyDetail
+                    key={selectedEntry.id}
                     entry={selectedEntry}
                     tagColors={tagColors}
+                    tags={tags}
                     isEditing={pageMode === "edit"}
+                    hasPrev={Boolean(prevEntry)}
+                    hasNext={Boolean(nextEntry)}
+                    positionIndex={selectedIndex + 1}
+                    positionTotal={entries.length}
+                    onPrev={() => goToEntry(prevEntry)}
+                    onNext={() => goToEntry(nextEntry)}
                     onSave={handleSave}
                     onCancel={handleCancel}
                     onEdit={handleEdit}
                     onOpenRelated={handleOpenRelated}
                     onDelete={handleDelete}
                     onClose={handleCloseDetail}
+                    onCreateTag={handleCreateTag}
+                    onAttachTag={handleAttachTag}
+                    onDetachTag={handleDetachTag}
+                    onDeleteTag={handleDeleteTag}
                   />
                 </section>
               )}

@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
 
 import VocabularyDetailEditor from "./VocabularyDetailEditor";
 import DetailSection from "./DetailSection";
+import TagPicker from "./TagPicker";
 import {
   FREQUENCY_META,
   getLanguageMeta,
   getPartOfSpeechLabel,
 } from "../vocabularyMeta";
-import { getDerivedTag, getTagColorStyle } from "../tagUtils";
+import { getColorStyle, getDerivedTag, getTagColorStyle } from "../tagUtils";
 import "./VocabularyDetail.css";
 
 // 在例句中把目標單字標示出來
@@ -33,16 +34,30 @@ function highlightTerm(sentence, term) {
 function VocabularyDetail({
   entry,
   tagColors,
+  tags = [],
   isEditing,
+  hasPrev,
+  hasNext,
+  positionIndex,
+  positionTotal,
+  onPrev,
+  onNext,
   onSave,
   onCancel,
   onEdit,
   onOpenRelated,
   onDelete,
   onClose,
+  onCreateTag,
+  onAttachTag,
+  onDetachTag,
+  onDeleteTag,
 }) {
   const [confirmingId, setConfirmingId] = useState(null);
   const isConfirmingDelete = confirmingId === entry.id;
+
+  const [isTagPickerOpen, setIsTagPickerOpen] = useState(false);
+  const [tagPickerRect, setTagPickerRect] = useState(null);
 
   const collocationListRef = useRef(null);
 
@@ -79,6 +94,30 @@ function VocabularyDetail({
     return () => observer.disconnect();
   }, [entry.id, isEditing]);
 
+  function closeTagPicker() {
+    setIsTagPickerOpen(false);
+    setTagPickerRect(null);
+  }
+
+  function openTagPicker(event) {
+    if (isTagPickerOpen) {
+      closeTagPicker();
+      return;
+    }
+
+    setTagPickerRect(event.currentTarget.getBoundingClientRect());
+    setIsTagPickerOpen(true);
+  }
+
+  function handleToggleTag(tag, isAttached) {
+    if (isAttached) {
+      onDetachTag(entry.id, tag);
+      return;
+    }
+
+    onAttachTag(entry.id, tag);
+  }
+
   if (isEditing) {
     return (
       <VocabularyDetailEditor
@@ -97,6 +136,10 @@ function VocabularyDetail({
     : null;
 
   const derivedTag = getDerivedTag(entry.frequencyLevel);
+
+  const inflectionRows = (entry.inflections ?? []).filter(
+    (item) => item.label && (item.value ?? "").trim()
+  );
 
   const sections = [
     {
@@ -166,16 +209,78 @@ function VocabularyDetail({
     {
       id: "notes",
       jaLabel: "自由記述",
-      content: entry.usageNotes ? (
-        <p className="detail-body">{entry.usageNotes}</p>
-      ) : null,
+      content:
+        inflectionRows.length > 0 || entry.usageNotes || entry.katakana ? (
+          <>
+            {inflectionRows.length > 0 && (
+              <dl className="inflection-list">
+                {inflectionRows.map((item) => (
+                  <div className="inflection-item" key={item.label}>
+                    <dt>{item.label}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+
+            {entry.usageNotes && (
+              <p className="detail-body">{entry.usageNotes}</p>
+            )}
+
+            {entry.katakana && (
+              <dl className="inflection-list">
+                <div className="inflection-item">
+                  <dt>片假名</dt>
+                  <dd>{entry.katakana}</dd>
+                </div>
+              </dl>
+            )}
+          </>
+        ) : null,
     },
   ];
 
   return (
     <article className="vocabulary-detail">
       <div className="detail-actions">
-        <span className="language-badge">{meta.badge}</span>
+        <div className="detail-actions-left">
+          <span className="language-badge">{meta.badge}</span>
+
+          {positionTotal > 1 && (
+            <div className="detail-pager" role="group" aria-label="切換單字">
+              <button
+                type="button"
+                className="pager-button"
+                onClick={onPrev}
+                disabled={!hasPrev}
+                aria-label="上一個單字"
+                aria-keyshortcuts="ArrowLeft"
+                title="上一個單字（←）"
+              >
+                <ChevronLeft size={18} strokeWidth={2} aria-hidden="true" />
+              </button>
+
+              <span
+                className="pager-count"
+                aria-label={`第 ${positionIndex} 個，共 ${positionTotal} 個`}
+              >
+                {positionIndex} / {positionTotal}
+              </span>
+
+              <button
+                type="button"
+                className="pager-button"
+                onClick={onNext}
+                disabled={!hasNext}
+                aria-label="下一個單字"
+                aria-keyshortcuts="ArrowRight"
+                title="下一個單字（→）"
+              >
+                <ChevronRight size={18} strokeWidth={2} aria-hidden="true" />
+              </button>
+            </div>
+          )}
+        </div>
 
         <div className="detail-action-buttons">
           {isConfirmingDelete ? (
@@ -257,7 +362,6 @@ function VocabularyDetail({
             >
               <i />
               {entry.frequencyLevel}
-              <em className="freq-range">{frequency.range}</em>
             </span>
           )}
 
@@ -280,6 +384,48 @@ function VocabularyDetail({
             >
               {derivedTag}
             </span>
+          )}
+
+          {(entry.tags ?? []).map((tag) => (
+            <span
+              key={tag.id}
+              className="detail-tag-chip is-editable"
+              style={getColorStyle(tag.color)}
+            >
+              {tag.name}
+
+              <button
+                type="button"
+                className="detail-tag-remove"
+                aria-label={`移除標籤 ${tag.name}`}
+                title="移除標籤"
+                onClick={() => onDetachTag(entry.id, tag)}
+              >
+                <X size={11} strokeWidth={2.2} />
+              </button>
+            </span>
+          ))}
+
+          <button
+            type="button"
+            className="detail-tag-add"
+            aria-label="新增標籤"
+            title="新增標籤"
+            onClick={openTagPicker}
+          >
+            <Plus size={12} strokeWidth={2.2} />
+          </button>
+
+          {isTagPickerOpen && tagPickerRect && (
+            <TagPicker
+              anchorRect={tagPickerRect}
+              tags={tags}
+              attachedIds={(entry.tags ?? []).map((tag) => tag.id)}
+              onToggle={handleToggleTag}
+              onCreate={(name, color) => onCreateTag(name, color)}
+              onDelete={onDeleteTag}
+              onClose={closeTagPicker}
+            />
           )}
         </div>
       </header>

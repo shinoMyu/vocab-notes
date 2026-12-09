@@ -25,8 +25,10 @@ function VocabularyForm({ language, onSave, onCancel }) {
     addExample,
     updateExample,
     removeExample,
+    updateInflection,
   } = useVocabularyForm(() =>
     createEmptyForm({
+      language,
       collocationSeed: meta.hasCollocations
         ? [{ phrase: "", explanation: "" }]
         : [],
@@ -360,6 +362,43 @@ function VocabularyForm({ language, onSave, onCancel }) {
               <p>使用時的注意事項、相似表達或其他補充內容</p>
             </div>
           </div>
+
+          {(form.inflections.length > 0 || language === "en") && (
+            <div className="vocab-form-field vocab-form-inflections-field">
+              <span>
+                詞形變化
+                <small>選填，空白欄位不會顯示</small>
+              </span>
+
+              <div className="vocab-form-inflections">
+                {form.inflections.map((item) => (
+                  <label className="vocab-form-inflection" key={item.label}>
+                    <span>{item.label}</span>
+                    <input
+                      value={item.value}
+                      onChange={(event) =>
+                        updateInflection(item.label, event.target.value)
+                      }
+                      aria-label={`詞形變化：${item.label}`}
+                    />
+                  </label>
+                ))}
+
+                {language === "en" && (
+                  <label className="vocab-form-inflection">
+                    <span>片假名</span>
+                    <input
+                      name="katakana"
+                      value={form.katakana}
+                      onChange={handleChange}
+                      placeholder="例如：チャンピオン"
+                      aria-label="片假名"
+                    />
+                  </label>
+                )}
+              </div>
+            </div>
+          )}
 
           <label className="vocab-form-field">
             <textarea
