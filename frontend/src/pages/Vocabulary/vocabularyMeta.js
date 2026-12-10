@@ -83,11 +83,45 @@ export function formatPartOfSpeech(language, values) {
   return (values ?? []).join(language === "ja" ? "・" : " ");
 }
 
-// 自由記述頂端的固定詞形變化欄位；日文之後再另外定義
+// 自由記述頂端的詞形變化欄位；日文之後再另外定義
 export const inflectionLabels = {
-  en: ["名詞複數", "過去式", "過去分詞", "現在分詞", "第三人稱單數"],
+  en: [
+    "名詞複數",
+    "過去式",
+    "過去分詞",
+    "現在分詞",
+    "第三人稱單數",
+    "比較級",
+    "最高級",
+  ],
   ja: [],
 };
+
+// 依詞性決定要顯示哪些詞形變化
+export const inflectionLabelsByPartOfSpeech = {
+  en: {
+    "n.": ["名詞複數"],
+    "v.": ["第三人稱單數", "過去式", "過去分詞", "現在分詞"],
+    "adj.": ["比較級", "最高級"],
+    "adv.": ["比較級", "最高級"],
+  },
+  ja: {},
+};
+
+// 尚未選詞性時顯示全部，選了之後只留對應詞性的欄位
+export function getInflectionLabels(language, partOfSpeech) {
+  const all = inflectionLabels[language] ?? [];
+
+  if (!partOfSpeech || partOfSpeech.length === 0) return all;
+
+  const allowed = new Set(
+    partOfSpeech.flatMap(
+      (pos) => inflectionLabelsByPartOfSpeech[language]?.[pos] ?? []
+    )
+  );
+
+  return all.filter((label) => allowed.has(label));
+}
 
 export const frequencyOptions = [
   {

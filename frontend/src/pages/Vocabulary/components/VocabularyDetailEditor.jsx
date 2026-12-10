@@ -1,15 +1,18 @@
 import { useState } from "react";
 import {
   frequencyOptions,
+  getInflectionLabels,
   getLanguageMeta,
   partOfSpeechOptions,
 } from "../vocabularyMeta";
 import useVocabularyForm, {
-  buildCleanPayload,
+  buildPayloadForMeta,
   createFormFromEntry,
+  isFormSubmittable,
 } from "../hooks/useVocabularyForm";
 
 import DetailSection from "./DetailSection";
+import InflectionFields from "./InflectionFields";
 import "./VocabularyDetail.css";
 
 function VocabularyDetailEditor({ entry, onSave, onCancel }) {
@@ -112,15 +115,19 @@ function VocabularyDetailEditor({ entry, onSave, onCancel }) {
   function handleSubmit(event) {
     event.preventDefault();
 
-    if (!form.term.trim() || !form.chineseExplanation.trim()) return;
+    if (!isFormSubmittable(form)) return;
 
-    onSave(
-      buildCleanPayload(form, {
-        skipCollocations: !meta.hasCollocations,
-        skipEtymology: !meta.hasEtymology,
-      })
-    );
+    onSave(buildPayloadForMeta(form, meta));
   }
+
+  // 簡單版：只顯示目前詞性會用到的詞形；未選詞性時顯示全部
+  const visibleInflectionLabels = getInflectionLabels(
+    entry.language,
+    form.partOfSpeech
+  );
+  const visibleInflections = form.inflections.filter((item) =>
+    visibleInflectionLabels.includes(item.label)
+  );
 
   return (
     <form
@@ -385,43 +392,15 @@ function VocabularyDetailEditor({ entry, onSave, onCancel }) {
           id="notes"
           jaLabel="自由記述"
         >
-          {(form.inflections.length > 0 || entry.language === "en") && (
-            <div className="detail-edit-inflections">
-              <span className="detail-edit-group-label">
-                詞形變化
-                <small>選填，空白欄位不會顯示</small>
-              </span>
-
-              <div className="detail-edit-inflection-grid">
-                {form.inflections.map((item) => (
-                  <label className="detail-edit-inflection" key={item.label}>
-                    <span>{item.label}</span>
-                    <input
-                      className="detail-edit-input"
-                      value={item.value}
-                      onChange={(event) =>
-                        updateInflection(item.label, event.target.value)
-                      }
-                      aria-label={`詞形變化：${item.label}`}
-                    />
-                  </label>
-                ))}
-
-                {entry.language === "en" && (
-                  <label className="detail-edit-inflection">
-                    <span>片假名</span>
-                    <input
-                      className="detail-edit-input"
-                      name="katakana"
-                      value={form.katakana}
-                      onChange={handleChange}
-                      placeholder="例如：チャンピオン"
-                      aria-label="片假名"
-                    />
-                  </label>
-                )}
-              </div>
-            </div>
+          {(visibleInflections.length > 0 || entry.language === "en") && (
+            <InflectionFields
+              variant="detail"
+              inflections={visibleInflections}
+              onInflectionChange={updateInflection}
+              showKatakana={entry.language === "en"}
+              katakana={form.katakana}
+              onKatakanaChange={handleChange}
+            />
           )}
 
           <textarea

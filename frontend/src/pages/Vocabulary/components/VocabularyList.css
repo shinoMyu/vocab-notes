@@ -198,6 +198,28 @@
   font-size: 11px;
 }
 
+/* 列的主要點擊區用真正的 button，標籤按鈕才是它的兄弟節點 */
+.vocab-group-row-select {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.vocab-group-row-select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
 .vocab-group-row .vocab-card-freq {
   margin-left: 0;
 }
@@ -218,9 +240,9 @@
 }
 
 .vocab-group-row:hover .vocab-drag-handle,
-.vocab-group-row:focus-within .vocab-drag-handle,
+.vocab-group-row:has(.vocab-group-row-select:focus-visible) .vocab-drag-handle,
 .vocab-card:hover .vocab-drag-handle,
-.vocab-card:focus-within .vocab-drag-handle {
+.vocab-card:has(.vocab-card-select:focus-visible) .vocab-drag-handle {
   opacity: 1;
 }
 
@@ -251,9 +273,9 @@
 }
 
 .vocab-group-row:hover .vocab-tag-button,
-.vocab-group-row:focus-within .vocab-tag-button,
+.vocab-group-row:has(.vocab-group-row-select:focus-visible) .vocab-tag-button,
 .vocab-card:hover .vocab-tag-button,
-.vocab-card:focus-within .vocab-tag-button {
+.vocab-card:has(.vocab-card-select:focus-visible) .vocab-tag-button {
   opacity: 1;
 }
 
@@ -670,17 +692,35 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 6px;
   min-width: 0;
-  padding: 10px 11px;
   border: 1px solid var(--color-border-light);
   border-radius: 9px;
   background: var(--color-bg-card);
   text-align: left;
   cursor: pointer;
   transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.vocab-card-select {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 11px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.vocab-card-select:focus-visible {
+  outline: none;
 }
 
 .vocab-card:hover {
@@ -694,7 +734,7 @@
   box-shadow: inset 0 0 0 1px var(--color-selection);
 }
 
-.vocab-card:focus-visible {
+.vocab-card:has(.vocab-card-select:focus-visible) {
   outline: 2px solid var(--color-accent);
   outline-offset: 1px;
 }
@@ -736,7 +776,10 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  width: 100%;
   min-width: 0;
+  /* 右側留給絕對定位的標籤按鈕 */
+  padding-right: 24px;
 }
 
 .vocab-card-pos {
@@ -744,8 +787,25 @@
   font-size: 11px;
 }
 
-.vocab-card-meta .vocab-tag-button {
+.vocab-card-meta-end {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
   margin-left: auto;
+}
+
+.vocab-card-meta-end .vocab-card-tags {
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.vocab-card-tag-button {
+  position: absolute;
+  right: 11px;
+  bottom: 10px;
+  margin-left: 0;
 }
 
 /* 卡片與群組列上的自訂標籤 */
@@ -768,6 +828,7 @@
 }
 
 .vocab-card-tag {
+  min-width: 0;
   max-width: 100%;
   padding: 1px 6px;
   border-radius: var(--radius-sm);

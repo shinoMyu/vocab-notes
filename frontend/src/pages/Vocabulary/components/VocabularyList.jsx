@@ -120,8 +120,10 @@ function VocabularyList({
       return text.toLowerCase().includes(keyword.trim().toLowerCase());
     });
 
-  // 分組檢視：依頻度標籤歸組，沒有標籤的單字收進「未標籤」
+  // 分組檢視：先依頻度標籤歸組；沒有頻度標籤的單字再依自訂標籤歸組，
+  // 連自訂標籤都沒有的才收進「未標籤」
   const groupMap = new Map(DERIVED_TAGS.map((tag) => [tag, []]));
+  const customGroups = new Map();
   const untaggedEntries = [];
 
   for (const entry of filteredEntries) {
@@ -129,17 +131,40 @@ function VocabularyList({
 
     if (tag) {
       groupMap.get(tag).push(entry);
-    } else {
+      continue;
+    }
+
+    const entryTags = entry.tags ?? [];
+
+    if (entryTags.length === 0) {
       untaggedEntries.push(entry);
+      continue;
+    }
+
+    for (const entryTag of entryTags) {
+      if (!customGroups.has(entryTag.id)) {
+        customGroups.set(entryTag.id, { tag: entryTag, list: [] });
+      }
+
+      customGroups.get(entryTag.id).list.push(entry);
     }
   }
 
   const groups = [...groupMap.entries()]
     .filter(([, list]) => list.length > 0)
-    .map(([tag, list]) => ({ tag, list }));
+    .map(([tag, list]) => ({ key: tag, label: tag, list }));
+
+  for (const { tag, list } of customGroups.values()) {
+    groups.push({
+      key: `tag-${tag.id}`,
+      label: tag.name,
+      tag,
+      list,
+    });
+  }
 
   if (untaggedEntries.length > 0) {
-    groups.push({ tag: "未標籤", list: untaggedEntries });
+    groups.push({ key: "untagged", label: "未標籤", list: untaggedEntries });
   }
 
   function toggleGroup(tag) {
@@ -147,13 +172,6 @@ function VocabularyList({
       ...previous,
       [tag]: !previous[tag],
     }));
-  }
-
-  function handleCardKeyDown(event, entry) {
-    if (event.key !== "Enter" && event.key !== " ") return;
-
-    event.preventDefault();
-    onSelect(entry);
   }
 
   function isDerivedActive(tag) {
@@ -582,15 +600,15 @@ function VocabularyList({
       {filteredEntries.length > 0 && viewMode === "groups" && (
         <div className="vocab-groups">
           {groups.map((group) => {
-            const isCollapsed = Boolean(collapsedGroups[group.tag]);
+            const isCollapsed = Boolean(collapsedGroups[group.key]);
 
             return (
-              <section key={group.tag} className="vocab-group">
+              <section key={group.key} className="vocab-group">
                 <button
                   type="button"
                   className="vocab-group-header"
                   aria-expanded={!isCollapsed}
-                  onClick={() => toggleGroup(group.tag)}
+                  onClick={() => toggleGroup(group.key)}
                 >
                   <ChevronDown
                     size={16}
@@ -600,9 +618,13 @@ function VocabularyList({
 
                   <span
                     className="vocab-group-chip"
-                    style={getTagColorStyle(tagColors, group.tag)}
+                    style={
+                      group.tag
+                        ? getColorStyle(group.tag.color)
+                        : getTagColorStyle(tagColors, group.label)
+                    }
                   >
-                    {group.tag}
+                    {group.label}
                   </span>
 
                   <span className="vocab-group-count">
@@ -620,20 +642,14 @@ function VocabularyList({
                       return (
                         <div
                           key={entry.id}
-                          role="button"
-                          tabIndex={0}
                           className={`vocab-group-row ${selectedId === entry.id ? "selected" : ""
                             }`}
-                          onClick={() => onSelect(entry)}
-                          onKeyDown={(event) =>
-                            handleCardKeyDown(event, entry)
-                          }
                         >
                           <span
                             className="vocab-drag-handle"
                             draggable
                             title="拖曳到標籤"
-                            onClick={(event) => event.stopPropagation()}
+                            aria-hidden="true"
                             onDragStart={(event) =>
                               handleEntryDragStart(event, entry)
                             }
@@ -642,25 +658,33 @@ function VocabularyList({
                             <GripVertical size={13} strokeWidth={2} />
                           </span>
 
-                          <span className="vocab-group-row-term">
-                            {entry.term}
-                          </span>
+                          <button
+                            type="button"
+                            className="vocab-group-row-select"
+                            aria-current={
+                              selectedId === entry.id ? "true" : undefined
+                            }
+                            onClick={() => onSelect(entry)}
+                          >
+                            <span className="vocab-group-row-term">
+                              {entry.term}
+                            </span>
 
-                          <span className="vocab-group-row-meta">
-                            {formatPartOfSpeech(
-                              entry.language,
-                              entry.partOfSpeech
-                            )}
-                          </span>
+                            <span className="vocab-group-row-meta">
+                              {formatPartOfSpeech(
+                                entry.language,
+                                entry.partOfSpeech
+                              )}
+                            </span>
 
-                          {renderEntryTags(entry, "vocab-group-row-tags")}
+                            {renderEntryTags(entry, "vocab-group-row-tags")}
+                          </button>
 
                           <button
                             type="button"
                             className="vocab-tag-button"
                             aria-label={`設定 ${entry.term} 的標籤`}
                             title="設定標籤"
-                            onKeyDown={(event) => event.stopPropagation()}
                             onClick={(event) => openTagPicker(event, entry)}
                           >
                             <Tag size={13} strokeWidth={1.8} />
@@ -697,18 +721,15 @@ function VocabularyList({
               <div
                 key={entry.id}
                 role="listitem"
-                tabIndex={0}
                 data-language={entry.language}
                 className={`vocab-card ${selectedId === entry.id ? "selected" : ""
                   }`}
-                onClick={() => onSelect(entry)}
-                onKeyDown={(event) => handleCardKeyDown(event, entry)}
               >
                 <span
                   className="vocab-drag-handle vocab-card-drag"
                   draggable
                   title="拖曳到標籤"
-                  onClick={(event) => event.stopPropagation()}
+                  aria-hidden="true"
                   onDragStart={(event) =>
                     handleEntryDragStart(event, entry)
                   }
@@ -717,51 +738,59 @@ function VocabularyList({
                   <GripVertical size={13} strokeWidth={2} />
                 </span>
 
-                <span className="vocab-card-term">
-                  {entry.term}
+                <button
+                  type="button"
+                  className="vocab-card-select"
+                  aria-current={selectedId === entry.id ? "true" : undefined}
+                  onClick={() => onSelect(entry)}
+                >
+                  <span className="vocab-card-term">
+                    {entry.term}
 
-                  {entry.language === "ja" &&
-                    entry.pronunciation &&
-                    entry.pronunciation !== entry.term && (
-                      <span className="vocab-card-reading">
-                        {entry.pronunciation}
+                    {entry.language === "ja" &&
+                      entry.pronunciation &&
+                      entry.pronunciation !== entry.term && (
+                        <span className="vocab-card-reading">
+                          {entry.pronunciation}
+                        </span>
+                      )}
+                  </span>
+
+                  <span className="vocab-card-meta">
+                    {(entry.partOfSpeech ?? []).length > 0 && (
+                      <span className="vocab-card-pos">
+                        {formatPartOfSpeech(
+                          entry.language,
+                          entry.partOfSpeech
+                        )}
                       </span>
                     )}
-                </span>
 
-                {renderEntryTags(entry, "vocab-card-tags")}
+                    {frequency && (
+                      <span
+                        className={`vocab-card-freq ${frequency.className}`}
+                        title={`${entry.frequencyLevel}（頻度 ${frequency.range}）`}
+                      >
+                        <i />
+                        {frequency.score}
+                      </span>
+                    )}
 
-                <span className="vocab-card-meta">
-                  {(entry.partOfSpeech ?? []).length > 0 && (
-                    <span className="vocab-card-pos">
-                      {formatPartOfSpeech(
-                        entry.language,
-                        entry.partOfSpeech
-                      )}
+                    <span className="vocab-card-meta-end">
+                      {renderEntryTags(entry, "vocab-card-tags")}
                     </span>
-                  )}
+                  </span>
+                </button>
 
-                  {frequency && (
-                    <span
-                      className={`vocab-card-freq ${frequency.className}`}
-                      title={`${entry.frequencyLevel}（頻度 ${frequency.range}）`}
-                    >
-                      <i />
-                      {frequency.score}
-                    </span>
-                  )}
-
-                  <button
-                    type="button"
-                    className="vocab-tag-button"
-                    aria-label={`設定 ${entry.term} 的標籤`}
-                    title="設定標籤"
-                    onKeyDown={(event) => event.stopPropagation()}
-                    onClick={(event) => openTagPicker(event, entry)}
-                  >
-                    <Tag size={13} strokeWidth={1.8} />
-                  </button>
-                </span>
+                <button
+                  type="button"
+                  className="vocab-tag-button vocab-card-tag-button"
+                  aria-label={`設定 ${entry.term} 的標籤`}
+                  title="設定標籤"
+                  onClick={(event) => openTagPicker(event, entry)}
+                >
+                  <Tag size={13} strokeWidth={1.8} />
+                </button>
               </div>
             );
           })}

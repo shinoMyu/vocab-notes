@@ -1,6 +1,9 @@
 import { useCallback, useState } from "react";
 
-import { inflectionLabels } from "../vocabularyMeta";
+import {
+  getInflectionLabels,
+  inflectionLabels,
+} from "../vocabularyMeta";
 
 function createId() {
   return crypto.randomUUID();
@@ -73,7 +76,11 @@ function createFormFromEntry(entry) {
 }
 
 function buildCleanPayload(form, options = {}) {
-  const { skipCollocations = false, skipEtymology = false } = options;
+  const {
+    skipCollocations = false,
+    skipEtymology = false,
+    allowedInflectionLabels = null,
+  } = options;
 
   const seenPhrases = new Set();
 
@@ -118,10 +125,32 @@ function buildCleanPayload(form, options = {}) {
     inflections: form.inflections.flatMap((item) => {
       const value = (item.value ?? "").trim();
 
-      return value ? [{ label: item.label, value }] : [];
+      if (!value) return [];
+
+      // 簡單版：只儲存目前詞性對應的詞形，切換詞性後隱藏的欄位不寫入
+      if (
+        allowedInflectionLabels &&
+        !allowedInflectionLabels.includes(item.label)
+      ) {
+        return [];
+      }
+
+      return [{ label: item.label, value }];
     }),
     relatedTerm: form.relatedTerm.trim() || null,
   };
+}
+
+function isFormSubmittable(form) {
+  return Boolean(form.term.trim() && form.chineseExplanation.trim());
+}
+
+function buildPayloadForMeta(form, meta) {
+  return buildCleanPayload(form, {
+    skipCollocations: !meta.hasCollocations,
+    skipEtymology: !meta.hasEtymology,
+    allowedInflectionLabels: getInflectionLabels(meta.code, form.partOfSpeech),
+  });
 }
 
 function useVocabularyForm(initialForm) {
@@ -252,6 +281,8 @@ export {
   createEmptyForm,
   createFormFromEntry,
   buildCleanPayload,
+  buildPayloadForMeta,
+  isFormSubmittable,
 };
 
 export default useVocabularyForm;

@@ -1,13 +1,16 @@
 import {
   frequencyOptions,
+  getInflectionLabels,
   getLanguageMeta,
   partOfSpeechOptions,
 } from "../vocabularyMeta";
 import useVocabularyForm, {
-  buildCleanPayload,
+  buildPayloadForMeta,
   createEmptyForm,
+  isFormSubmittable,
 } from "../hooks/useVocabularyForm";
 
+import InflectionFields from "./InflectionFields";
 import "./VocabularyForm.css";
 
 function VocabularyForm({ language, onSave, onCancel }) {
@@ -39,16 +42,22 @@ function VocabularyForm({ language, onSave, onCancel }) {
   function handleSubmit(event) {
     event.preventDefault();
 
-    if (!form.term.trim() || !form.chineseExplanation.trim()) return;
+    if (!isFormSubmittable(form)) return;
 
     onSave({
-      ...buildCleanPayload(form, {
-        skipCollocations: !meta.hasCollocations,
-        skipEtymology: !meta.hasEtymology,
-      }),
+      ...buildPayloadForMeta(form, meta),
       language,
     });
   }
+
+  // 簡單版：只顯示目前詞性會用到的詞形；未選詞性時顯示全部
+  const visibleInflectionLabels = getInflectionLabels(
+    language,
+    form.partOfSpeech
+  );
+  const visibleInflections = form.inflections.filter((item) =>
+    visibleInflectionLabels.includes(item.label)
+  );
 
   let sectionNumber = 4;
   const etymologySectionNumber = meta.hasEtymology
@@ -363,41 +372,15 @@ function VocabularyForm({ language, onSave, onCancel }) {
             </div>
           </div>
 
-          {(form.inflections.length > 0 || language === "en") && (
-            <div className="vocab-form-field vocab-form-inflections-field">
-              <span>
-                詞形變化
-                <small>選填，空白欄位不會顯示</small>
-              </span>
-
-              <div className="vocab-form-inflections">
-                {form.inflections.map((item) => (
-                  <label className="vocab-form-inflection" key={item.label}>
-                    <span>{item.label}</span>
-                    <input
-                      value={item.value}
-                      onChange={(event) =>
-                        updateInflection(item.label, event.target.value)
-                      }
-                      aria-label={`詞形變化：${item.label}`}
-                    />
-                  </label>
-                ))}
-
-                {language === "en" && (
-                  <label className="vocab-form-inflection">
-                    <span>片假名</span>
-                    <input
-                      name="katakana"
-                      value={form.katakana}
-                      onChange={handleChange}
-                      placeholder="例如：チャンピオン"
-                      aria-label="片假名"
-                    />
-                  </label>
-                )}
-              </div>
-            </div>
+          {(visibleInflections.length > 0 || language === "en") && (
+            <InflectionFields
+              variant="form"
+              inflections={visibleInflections}
+              onInflectionChange={updateInflection}
+              showKatakana={language === "en"}
+              katakana={form.katakana}
+              onKatakanaChange={handleChange}
+            />
           )}
 
           <label className="vocab-form-field">
