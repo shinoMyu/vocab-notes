@@ -3,15 +3,18 @@ import { createPortal } from "react-dom";
 import { Check, Plus, Trash2 } from "lucide-react";
 
 import { TAG_COLORS, getColorStyle } from "../tagUtils";
+import TagLanguageField from "./TagLanguageField";
 import "./TagPicker.css";
 
 const PICKER_WIDTH = 240;
+const PICKER_MAX_HEIGHT = 380;
 const CREATABLE_COLORS = TAG_COLORS.filter(
   (color) => color.id !== "default"
 );
 
 function TagPicker({
   anchorRect,
+  language,
   tags,
   attachedIds,
   onToggle,
@@ -22,6 +25,8 @@ function TagPicker({
   const pickerRef = useRef(null);
   const [newName, setNewName] = useState("");
   const [newColor, setNewColor] = useState("gray");
+  const [appliesEn, setAppliesEn] = useState(true);
+  const [appliesJa, setAppliesJa] = useState(true);
   const [isCreating, setIsCreating] = useState(false);
   const [confirmDeleteId, setConfirmDeleteId] = useState(null);
   const [error, setError] = useState("");
@@ -53,7 +58,10 @@ function TagPicker({
 
   const top = Math.max(
     8,
-    Math.min(anchorRect.bottom + 6, window.innerHeight - 320)
+    Math.min(
+      anchorRect.bottom + 6,
+      window.innerHeight - PICKER_MAX_HEIGHT
+    )
   );
   const left = Math.max(
     8,
@@ -71,7 +79,10 @@ function TagPicker({
     setError("");
 
     try {
-      const created = await onCreate(name, newColor);
+      const created = await onCreate(name, newColor, {
+        appliesEn,
+        appliesJa,
+      });
 
       if (created) {
         await onToggle(created, false);
@@ -205,6 +216,16 @@ function TagPicker({
             />
           ))}
         </div>
+
+        <TagLanguageField
+          language={language}
+          appliesEn={appliesEn}
+          appliesJa={appliesJa}
+          onChange={({ appliesEn: nextEn, appliesJa: nextJa }) => {
+            setAppliesEn(nextEn);
+            setAppliesJa(nextJa);
+          }}
+        />
       </form>
 
       {error && (

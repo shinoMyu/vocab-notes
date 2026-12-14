@@ -20,10 +20,11 @@ public class TagController {
         this.tagService = tagService;
     }
 
-    // 列出所有自訂標籤
+    // 列出自訂標籤；指定 language 時只回傳適用的語言
     @GetMapping("/tags")
-    public List<TagResponse> getAll() {
-        return tagService.getAll();
+    public List<TagResponse> getAll(
+            @RequestParam(required = false) String language) {
+        return tagService.getAll(language);
     }
 
     // 新增標籤（可指定顏色）

@@ -172,7 +172,7 @@ public class VocabularyEntryService {
         }
 
         entry.setFrequencyRating(
-                convertFrequency(request.frequencyLevel())
+                toFrequencyRating(request.frequencyRating())
         );
 
         entry.setEtymology(request.etymology());
@@ -181,6 +181,11 @@ public class VocabularyEntryService {
                 request.katakana() == null || request.katakana().isBlank()
                         ? null
                         : request.katakana().trim()
+        );
+        entry.setRelatedTerm(
+                request.relatedTerm() == null || request.relatedTerm().isBlank()
+                        ? null
+                        : request.relatedTerm().trim()
         );
         entry.setInflections(toInflectionsJson(request.inflections()));
     }
@@ -300,10 +305,13 @@ public class VocabularyEntryService {
                 entry.getChineseExplanation(),
                 entry.getPronunciation(),
                 partOfSpeech,
-                convertFrequencyToLabel(entry.getFrequencyRating()),
+                entry.getFrequencyRating() == null
+                        ? null
+                        : entry.getFrequencyRating().intValue(),
                 entry.getEtymology(),
                 entry.getUsageNotes(),
                 entry.getKatakana(),
+                entry.getRelatedTerm(),
                 parseInflections(entry.getInflections()),
                 collocations,
                 examples,
@@ -358,32 +366,17 @@ public class VocabularyEntryService {
                 ));
     }
 
-    // 日文頻率分類轉換成資料庫數字
-    private Byte convertFrequency(String level) {
-
-        if (level == null || level.isBlank()) {
-            return null;
-        }
-
-        return switch (level) {
-            case "あまり使わない" -> (byte) 2;
-            case "そこそこ使う" -> (byte) 4;
-            case "よく使う" -> (byte) 7;
-            case "非常によく使う" -> (byte) 9;
-            default -> throw new IllegalArgumentException("不正確的頻率分類");
-        };
-    }
-
-    // 資料庫數字轉換成日文頻率分類
-    private String convertFrequencyToLabel(Byte rating) {
+    // 頻度直接存 1–10，範圍由資料庫 CHECK 與這裡一起把關
+    private Byte toFrequencyRating(Integer rating) {
 
         if (rating == null) {
             return null;
         }
 
-        if (rating <= 2) return "あまり使わない";
-        if (rating <= 5) return "そこそこ使う";
-        if (rating <= 8) return "よく使う";
-        return "非常によく使う";
+        if (rating < 1 || rating > 10) {
+            throw new IllegalArgumentException("頻度必須介於 1 到 10");
+        }
+
+        return rating.byteValue();
     }
 }

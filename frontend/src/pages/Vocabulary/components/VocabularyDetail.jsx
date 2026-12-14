@@ -4,7 +4,7 @@ import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import VocabularyDetailEditor from "./VocabularyDetailEditor";
 import DetailSection from "./DetailSection";
 import {
-  FREQUENCY_META,
+  getFrequencyBucket,
   getLanguageMeta,
   getPartOfSpeechLabel,
 } from "../vocabularyMeta";
@@ -98,11 +98,9 @@ function VocabularyDetail({
 
   const meta = getLanguageMeta(entry.language);
 
-  const frequency = entry.frequencyLevel
-    ? FREQUENCY_META[entry.frequencyLevel]
-    : null;
+  const frequency = getFrequencyBucket(entry.frequencyRating);
 
-  const derivedTag = getDerivedTag(entry.frequencyLevel);
+  const derivedTag = getDerivedTag(entry.frequencyRating);
 
   const inflectionRows = (entry.inflections ?? []).filter(
     (item) => item.label && (item.value ?? "").trim()
@@ -325,11 +323,11 @@ function VocabularyDetail({
           {frequency && (
             <span
               className={`detail-freq ${frequency.className}`}
-              title={`頻度 ${frequency.range}`}
+              title={`${frequency.label}（頻度 ${entry.frequencyRating}）`}
             >
               <i />
-              {entry.frequencyLevel}
-              <em className="freq-range">{frequency.range}</em>
+              {frequency.label}
+              <em className="freq-range">頻度 {entry.frequencyRating}</em>
             </span>
           )}
 

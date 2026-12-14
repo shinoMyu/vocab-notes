@@ -6,14 +6,18 @@ public record TagResponse(
     Long id,
     String name,
     String category,
-    String color
+    String color,
+    boolean appliesEn,
+    boolean appliesJa
 ) {
     public static TagResponse from(Tag tag) {
         return new TagResponse(
                 tag.getId(),
                 tag.getName(),
                 tag.getCategory(),
-                tag.getColor()
+                tag.getColor(),
+                tag.isAppliesEn(),
+                tag.isAppliesJa()
         );
     }
 }

@@ -10,6 +10,10 @@ public interface TagRepository extends JpaRepository<Tag, Long> {
 
     List<Tag> findByCategoryOrderByNameAsc(String category);
 
+    List<Tag> findByCategoryAndAppliesEnTrueOrderByNameAsc(String category);
+
+    List<Tag> findByCategoryAndAppliesJaTrueOrderByNameAsc(String category);
+
     boolean existsByNameAndCategory(String name, String category);
 
     boolean existsByNameAndCategoryAndIdNot(

@@ -194,30 +194,63 @@ function VocabularyForm({ language, onSave, onCancel }) {
             </div>
           </div>
 
-          <div className="vocab-frequency-list">
-            {frequencyOptions.map((option) => (
-              <label
-                key={option.value}
-                className={`vocab-frequency-option ${form.frequencyLevel === option.value ? "selected" : ""
-                  }`}
-              >
-                <input
-                  type="radio"
-                  name="frequencyLevel"
-                  value={option.value}
-                  checked={form.frequencyLevel === option.value}
-                  onChange={() =>
-                    updateField("frequencyLevel", option.value)
-                  }
-                />
-                <span className="vocab-frequency-label">
-                  {option.label}
-                </span>
-                <span className="vocab-frequency-range">
-                  頻度 {option.range}
-                </span>
-              </label>
-            ))}
+          <div
+            className="vocab-frequency-list"
+            role="group"
+            aria-label="ネイティブが会話で使用する頻度"
+          >
+            {frequencyOptions.map((option) => {
+              const isSelected =
+                form.frequencyRating != null &&
+                form.frequencyRating >= option.min &&
+                form.frequencyRating <= option.max;
+              const values = Array.from(
+                { length: option.max - option.min + 1 },
+                (_, index) => option.min + index
+              );
+
+              return (
+                <div
+                  key={option.label}
+                  className={`vocab-frequency-option ${isSelected ? "selected" : ""
+                    }`}
+                >
+                  <button
+                    type="button"
+                    className="vocab-frequency-preset"
+                    title={`快速設定為 ${option.midpoint}`}
+                    onClick={() =>
+                      updateField("frequencyRating", option.midpoint)
+                    }
+                  >
+                    <span className="vocab-frequency-label">
+                      {option.label}
+                    </span>
+                    <span className="vocab-frequency-range">
+                      頻度 {option.range}
+                    </span>
+                  </button>
+
+                  <div className="vocab-frequency-ticks">
+                    {values.map((value) => (
+                      <label key={value} className="vocab-frequency-tick">
+                        <input
+                          type="radio"
+                          name="frequencyRating"
+                          value={value}
+                          checked={form.frequencyRating === value}
+                          aria-label={`頻度 ${value}（${option.label}）`}
+                          onChange={() =>
+                            updateField("frequencyRating", value)
+                          }
+                        />
+                        <span>{value}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
 

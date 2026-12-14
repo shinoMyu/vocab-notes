@@ -3,6 +3,44 @@
   padding: 14px;
 }
 
+/* 詳情開啟時：自訂標籤固定在側欄底部，中間清單自己捲動 */
+.vocab-panel.has-split {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.vocab-panel.has-split .vocab-panel-toolbar,
+.vocab-panel.has-split .vocab-panel-controls,
+.vocab-tag-footer {
+  flex-shrink: 0;
+}
+
+.vocab-panel.has-split .vocab-groups,
+.vocab-panel.has-split .vocab-grid,
+.vocab-panel.has-split .list-empty {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.vocab-tag-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--spacing-2);
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.vocab-tag-footer .vocab-tag-popover {
+  top: auto;
+  right: 0;
+  bottom: calc(100% + 6px);
+  left: auto;
+}
+
 .vocab-panel-toolbar {
   display: flex;
   align-items: center;
@@ -14,6 +52,26 @@
 .vocab-panel-toolbar .search-bar {
   flex: 1;
   min-width: 0;
+  min-height: 34px;
+  padding: 0 10px;
+  gap: var(--spacing-2);
+  border-radius: var(--radius-sm);
+}
+
+.vocab-panel-toolbar .search-bar svg {
+  width: 16px;
+  height: 16px;
+}
+
+.vocab-panel-toolbar .search-bar-clear {
+  flex-basis: 22px;
+  width: 22px;
+  height: 22px;
+}
+
+.vocab-panel-toolbar .search-bar-clear svg {
+  width: 13px;
+  height: 13px;
 }
 
 /* 篩選列自己就是 flex 容器，這裡只保留與下方內容的間距 */

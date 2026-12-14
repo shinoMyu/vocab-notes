@@ -53,6 +53,9 @@ public class VocabularyEntry {
     @Column(length = 100)
     private String katakana;
 
+    @Column(name = "related_term", length = 200)
+    private String relatedTerm;
+
     // 詞形變化以 JSON 陣列儲存：[{"label":"過去式","value":"championed"}]
     @Column(columnDefinition = "TEXT")
     private String inflections;

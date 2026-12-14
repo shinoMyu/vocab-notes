@@ -7,14 +7,14 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Entity 
+@Entity
 @Table(name = "knowledge_note")
-@Getter 
-@Setter 
-@NoArgsConstructor 
+@Getter
+@Setter
+@NoArgsConstructor
 public class KnowledgeNote {
-    
-    @Id 
+
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
@@ -23,13 +23,30 @@ public class KnowledgeNote {
 
     @Column(nullable = false, columnDefinition = "LONGTEXT")
     private String content;
-    
+
     @Column(name = "note_type", nullable = false, length = 30)
     private String noteType;
-    
-    @Column(name = "created_at", insertable = false, updatable = false)
+
+    @Column(length = 10)
+    private String language;
+
+    @Column(columnDefinition = "TEXT")
+    private String categories;
+
+    @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    @Column(name = "updated_at", insertable = false, updatable = false)
+    @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
+
+    @PrePersist
+    void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = createdAt;
+    }
+
+    @PreUpdate
+    void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
 }

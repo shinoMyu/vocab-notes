@@ -14,6 +14,19 @@
   margin-bottom: var(--spacing-4);
 }
 
+.vocabulary-heading-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--spacing-2);
+}
+
+.vocabulary-list-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .vocabulary-heading-info h1 {
   margin: 0;
   color: var(--color-text-primary);
@@ -112,7 +125,15 @@
 }
 
 .vocabulary-browser.has-selection {
-  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  grid-template-columns: minmax(280px, 300px) minmax(0, 1fr);
+}
+
+.vocabulary-browser.has-selection.list-hidden {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.vocabulary-browser.has-selection.list-hidden .vocabulary-browser-sidebar {
+  display: none;
 }
 
 .vocabulary-browser-sidebar {
@@ -127,8 +148,7 @@
   top: var(--spacing-4);
   height: calc(100vh - 120px);
   min-height: 420px;
-  overflow-y: auto;
-  overflow-x: hidden;
+  overflow: hidden;
 }
 
 .vocabulary-browser-content {
@@ -278,13 +298,21 @@
     gap: var(--spacing-3);
   }
 
+  .vocabulary-list-toggle {
+    padding: 9px;
+  }
+
+  .vocabulary-list-toggle-label {
+    display: none;
+  }
+
   .vocabulary-browser.has-selection {
     grid-template-columns: 1fr;
   }
 
   .vocabulary-browser.has-selection .vocabulary-browser-sidebar {
     position: static;
-    height: auto;
+    height: 320px;
     min-height: 0;
     max-height: 320px;
   }

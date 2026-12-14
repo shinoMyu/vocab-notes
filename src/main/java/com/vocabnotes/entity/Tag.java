@@ -32,4 +32,10 @@ public class Tag {
 
     @Column(nullable = false, length = 20)
     private String color;
+
+    @Column(nullable = false)
+    private boolean appliesEn = true;
+
+    @Column(nullable = false)
+    private boolean appliesJa = true;
 }

@@ -10,8 +10,9 @@ import {
 } from "lucide-react";
 
 import SearchBar from "../../../components/SearchBar";
+import TagLanguageField from "./TagLanguageField";
 import TagPicker from "./TagPicker";
-import { FREQUENCY_META, formatPartOfSpeech } from "../vocabularyMeta";
+import { getFrequencyBucket, formatPartOfSpeech } from "../vocabularyMeta";
 import {
   TAG_COLORS,
   getColorStyle,
@@ -25,6 +26,7 @@ const CREATABLE_COLORS = TAG_COLORS.filter((color) => color.id !== "default");
 
 function VocabularyList({
   entries,
+  language,
   selectedId,
   tagColors,
   tags,
@@ -51,6 +53,8 @@ function VocabularyList({
   const [isTagPopoverOpen, setIsTagPopoverOpen] = useState(false);
   const [newTagName, setNewTagName] = useState("");
   const [newTagColor, setNewTagColor] = useState("gray");
+  const [newTagAppliesEn, setNewTagAppliesEn] = useState(true);
+  const [newTagAppliesJa, setNewTagAppliesJa] = useState(true);
   const [tagError, setTagError] = useState("");
   const [isCreatingTag, setIsCreatingTag] = useState(false);
   const [dragOverTagId, setDragOverTagId] = useState(null);
@@ -107,7 +111,7 @@ function VocabularyList({
       if (!visibleFilter) return true;
 
       if (visibleFilter.kind === "derived") {
-        return getDerivedTag(entry.frequencyLevel) === visibleFilter.value;
+        return getDerivedTag(entry.frequencyRating) === visibleFilter.value;
       }
 
       return (entry.tags ?? []).some(
@@ -127,7 +131,7 @@ function VocabularyList({
   const untaggedEntries = [];
 
   for (const entry of filteredEntries) {
-    const tag = getDerivedTag(entry.frequencyLevel);
+    const tag = getDerivedTag(entry.frequencyRating);
 
     if (tag) {
       groupMap.get(tag).push(entry);
@@ -290,6 +294,8 @@ function VocabularyList({
   function openTagPopover() {
     setNewTagName("");
     setNewTagColor("gray");
+    setNewTagAppliesEn(true);
+    setNewTagAppliesJa(true);
     setTagError("");
     setIsTagPopoverOpen(true);
   }
@@ -305,7 +311,10 @@ function VocabularyList({
     setTagError("");
 
     try {
-      await onCreateTag(name, newTagColor);
+      await onCreateTag(name, newTagColor, {
+        appliesEn: newTagAppliesEn,
+        appliesJa: newTagAppliesJa,
+      });
       setIsTagPopoverOpen(false);
     } catch (requestError) {
       setTagError(requestError.message);
@@ -371,8 +380,176 @@ function VocabularyList({
     );
   }
 
+  const isDetailOpen = selectedId != null;
+
+  function renderCustomTagChips() {
+    return tags.map((tag) => {
+      if (confirmDeleteTagId === tag.id) {
+        return (
+          <span key={tag.id} className="vocab-chip-confirm" role="alert">
+            <span>刪除「{tag.name}」？</span>
+
+            <button
+              type="button"
+              className="vocab-chip-confirm-delete"
+              onClick={() => handleConfirmDeleteTag(tag)}
+            >
+              刪除
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setConfirmDeleteTagId(null)}
+            >
+              取消
+            </button>
+          </span>
+        );
+      }
+
+      return (
+        <span
+          key={tag.id}
+          className="vocab-custom-chip-wrap"
+          style={{ color: getColorStyle(tag.color).color }}
+        >
+          <button
+            type="button"
+            className={`vocab-filter-chip vocab-custom-chip ${isCustomActive(tag.id) ? "is-active" : ""} ${dragOverTagId === tag.id ? "is-drop-over" : ""}`}
+            style={getColorStyle(tag.color)}
+            title="點擊篩選，或把單字拖曳到這裡"
+            onClick={() => handleToggleCustom(tag.id)}
+            onDragOver={(event) => handleTagDragOver(event, tag.id)}
+            onDragLeave={(event) => handleTagDragLeave(event, tag.id)}
+            onDrop={(event) => handleTagDrop(event, tag)}
+          >
+            {tag.name}
+
+            {(customTagCounts.get(tag.id) ?? 0) > 0 && (
+              <span className="vocab-filter-count">
+                {customTagCounts.get(tag.id)}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            className="vocab-chip-delete"
+            aria-label={`刪除標籤 ${tag.name}`}
+            title="刪除標籤"
+            onClick={() => setConfirmDeleteTagId(tag.id)}
+          >
+            <X size={10} strokeWidth={2.6} />
+          </button>
+        </span>
+      );
+    });
+  }
+
+  function renderTagAdder() {
+    return (
+      <div className="vocab-tag-add-wrap">
+        <button
+          ref={tagButtonRef}
+          type="button"
+          className="vocab-tag-add"
+          aria-label="新增標籤"
+          title="新增標籤"
+          onClick={() =>
+            isTagPopoverOpen ? setIsTagPopoverOpen(false) : openTagPopover()
+          }
+        >
+          <Plus size={13} strokeWidth={2.2} />
+          標籤
+        </button>
+
+        {isTagPopoverOpen && (
+          <div
+            className="vocab-tag-popover"
+            ref={tagPopoverRef}
+            role="dialog"
+            aria-label="新增標籤"
+          >
+            <form onSubmit={handleCreateTagSubmit}>
+              <label className="vocab-tag-popover-label" htmlFor="new-tag-name">
+                新標籤
+              </label>
+
+              <input
+                id="new-tag-name"
+                ref={tagInputRef}
+                className="vocab-tag-popover-input"
+                value={newTagName}
+                placeholder="輸入標籤名稱"
+                maxLength={100}
+                onChange={(event) => setNewTagName(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") {
+                    setIsTagPopoverOpen(false);
+                    setTagError("");
+                  }
+                }}
+              />
+
+              <div className="vocab-tag-colors" role="group" aria-label="標籤顏色">
+                {CREATABLE_COLORS.map((color) => (
+                  <button
+                    key={color.id}
+                    type="button"
+                    className={`vocab-tag-color ${newTagColor === color.id ? "is-selected" : ""}`}
+                    style={{
+                      background: color.background,
+                      borderColor: color.border,
+                    }}
+                    aria-label={color.label}
+                    title={color.label}
+                    onClick={() => setNewTagColor(color.id)}
+                  />
+                ))}
+              </div>
+
+              <TagLanguageField
+                language={language}
+                appliesEn={newTagAppliesEn}
+                appliesJa={newTagAppliesJa}
+                onChange={({ appliesEn, appliesJa }) => {
+                  setNewTagAppliesEn(appliesEn);
+                  setNewTagAppliesJa(appliesJa);
+                }}
+              />
+
+              {tagError && (
+                <p className="vocab-tag-error" role="alert">
+                  {tagError}
+                </p>
+              )}
+
+              <div className="vocab-tag-popover-actions">
+                <button
+                  type="button"
+                  className="vocab-tag-cancel"
+                  onClick={() => setIsTagPopoverOpen(false)}
+                >
+                  取消
+                </button>
+
+                <button
+                  type="submit"
+                  className="vocab-tag-submit"
+                  disabled={isCreatingTag || !newTagName.trim()}
+                >
+                  {isCreatingTag ? "建立中…" : "建立"}
+                </button>
+              </div>
+            </form>
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
-    <div className="vocab-panel">
+    <div className={`vocab-panel ${isDetailOpen ? "has-split" : ""}`}>
       <div className="vocab-panel-toolbar">
         <SearchBar
           value={keyword}
@@ -441,159 +618,13 @@ function VocabularyList({
             </button>
           ))}
 
-          {tags.length > 0 && (
+          {!isDetailOpen && tags.length > 0 && (
             <span className="vocab-filter-divider" aria-hidden="true" />
           )}
 
-          {tags.map((tag) => {
-            if (confirmDeleteTagId === tag.id) {
-              return (
-                <span key={tag.id} className="vocab-chip-confirm" role="alert">
-                  <span>刪除「{tag.name}」？</span>
+          {!isDetailOpen && renderCustomTagChips()}
 
-                  <button
-                    type="button"
-                    className="vocab-chip-confirm-delete"
-                    onClick={() => handleConfirmDeleteTag(tag)}
-                  >
-                    刪除
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setConfirmDeleteTagId(null)}
-                  >
-                    取消
-                  </button>
-                </span>
-              );
-            }
-
-            return (
-              <span
-                key={tag.id}
-                className="vocab-custom-chip-wrap"
-                style={{ color: getColorStyle(tag.color).color }}
-              >
-                <button
-                  type="button"
-                  className={`vocab-filter-chip vocab-custom-chip ${isCustomActive(tag.id) ? "is-active" : ""} ${dragOverTagId === tag.id ? "is-drop-over" : ""}`}
-                  style={getColorStyle(tag.color)}
-                  title="點擊篩選，或把單字拖曳到這裡"
-                  onClick={() => handleToggleCustom(tag.id)}
-                  onDragOver={(event) => handleTagDragOver(event, tag.id)}
-                  onDragLeave={(event) => handleTagDragLeave(event, tag.id)}
-                  onDrop={(event) => handleTagDrop(event, tag)}
-                >
-                  {tag.name}
-
-                  {(customTagCounts.get(tag.id) ?? 0) > 0 && (
-                    <span className="vocab-filter-count">
-                      {customTagCounts.get(tag.id)}
-                    </span>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  className="vocab-chip-delete"
-                  aria-label={`刪除標籤 ${tag.name}`}
-                  title="刪除標籤"
-                  onClick={() => setConfirmDeleteTagId(tag.id)}
-                >
-                  <X size={10} strokeWidth={2.6} />
-                </button>
-              </span>
-            );
-          })}
-
-          <div className="vocab-tag-add-wrap">
-            <button
-              ref={tagButtonRef}
-              type="button"
-              className="vocab-tag-add"
-              aria-label="新增標籤"
-              title="新增標籤"
-              onClick={() =>
-                isTagPopoverOpen ? setIsTagPopoverOpen(false) : openTagPopover()
-              }
-            >
-              <Plus size={13} strokeWidth={2.2} />
-              標籤
-            </button>
-
-            {isTagPopoverOpen && (
-              <div
-                className="vocab-tag-popover"
-                ref={tagPopoverRef}
-                role="dialog"
-                aria-label="新增標籤"
-              >
-                <form onSubmit={handleCreateTagSubmit}>
-                  <label className="vocab-tag-popover-label" htmlFor="new-tag-name">
-                    新標籤
-                  </label>
-
-                  <input
-                    id="new-tag-name"
-                    ref={tagInputRef}
-                    className="vocab-tag-popover-input"
-                    value={newTagName}
-                    placeholder="輸入標籤名稱"
-                    maxLength={100}
-                    onChange={(event) => setNewTagName(event.target.value)}
-                    onKeyDown={(event) => {
-                      if (event.key === "Escape") {
-                        setIsTagPopoverOpen(false);
-                        setTagError("");
-                      }
-                    }}
-                  />
-
-                  <div className="vocab-tag-colors" role="group" aria-label="標籤顏色">
-                    {CREATABLE_COLORS.map((color) => (
-                      <button
-                        key={color.id}
-                        type="button"
-                        className={`vocab-tag-color ${newTagColor === color.id ? "is-selected" : ""}`}
-                        style={{
-                          background: color.background,
-                          borderColor: color.border,
-                        }}
-                        aria-label={color.label}
-                        title={color.label}
-                        onClick={() => setNewTagColor(color.id)}
-                      />
-                    ))}
-                  </div>
-
-                  {tagError && (
-                    <p className="vocab-tag-error" role="alert">
-                      {tagError}
-                    </p>
-                  )}
-
-                  <div className="vocab-tag-popover-actions">
-                    <button
-                      type="button"
-                      className="vocab-tag-cancel"
-                      onClick={() => setIsTagPopoverOpen(false)}
-                    >
-                      取消
-                    </button>
-
-                    <button
-                      type="submit"
-                      className="vocab-tag-submit"
-                      disabled={isCreatingTag || !newTagName.trim()}
-                    >
-                      {isCreatingTag ? "建立中…" : "建立"}
-                    </button>
-                  </div>
-                </form>
-              </div>
-            )}
-          </div>
+          {!isDetailOpen && renderTagAdder()}
         </div>
       </div>
 
@@ -635,9 +666,9 @@ function VocabularyList({
                 {!isCollapsed && (
                   <div className="vocab-group-body">
                     {group.list.map((entry) => {
-                      const frequency = entry.frequencyLevel
-                        ? FREQUENCY_META[entry.frequencyLevel]
-                        : null;
+                      const frequency = getFrequencyBucket(
+                        entry.frequencyRating
+                      );
 
                       return (
                         <div
@@ -693,10 +724,10 @@ function VocabularyList({
                           {frequency && (
                             <span
                               className={`vocab-card-freq ${frequency.className}`}
-                              title={`${entry.frequencyLevel}（頻度 ${frequency.range}）`}
+                              title={`${frequency.label}（頻度 ${entry.frequencyRating}）`}
                             >
                               <i />
-                              {frequency.score}
+                              {entry.frequencyRating}
                             </span>
                           )}
                         </div>
@@ -713,9 +744,7 @@ function VocabularyList({
       {filteredEntries.length > 0 && viewMode === "list" && (
         <div className="vocab-grid" role="list">
           {filteredEntries.map((entry) => {
-            const frequency = entry.frequencyLevel
-              ? FREQUENCY_META[entry.frequencyLevel]
-              : null;
+            const frequency = getFrequencyBucket(entry.frequencyRating);
 
             return (
               <div
@@ -769,10 +798,10 @@ function VocabularyList({
                     {frequency && (
                       <span
                         className={`vocab-card-freq ${frequency.className}`}
-                        title={`${entry.frequencyLevel}（頻度 ${frequency.range}）`}
+                        title={`${frequency.label}（頻度 ${entry.frequencyRating}）`}
                       >
                         <i />
-                        {frequency.score}
+                        {entry.frequencyRating}
                       </span>
                     )}
 
@@ -803,13 +832,23 @@ function VocabularyList({
         </div>
       )}
 
+      {isDetailOpen && (
+        <div className="vocab-tag-footer">
+          {renderCustomTagChips()}
+          {renderTagAdder()}
+        </div>
+      )}
+
       {pickerEntry && pickerRect && (
         <TagPicker
           anchorRect={pickerRect}
+          language={pickerEntry.language}
           tags={tags}
           attachedIds={(pickerEntry.tags ?? []).map((tag) => tag.id)}
           onToggle={handleToggleEntryTag}
-          onCreate={(name, color) => onCreateTag(name, color)}
+          onCreate={(name, color, applies) =>
+            onCreateTag(name, color, applies)
+          }
           onDelete={handleDeleteTagFromPicker}
           onClose={closeTagPicker}
         />
@@ -835,7 +874,7 @@ function VocabularyList({
               className="vocab-import-textarea"
               value={importText}
               onChange={(event) => setImportText(event.target.value)}
-              placeholder='[{"term":"persuade","pronunciation":"/pərˈsweɪd/","partOfSpeech":["v."],"chineseExplanation":"說服；勸說。","frequencyLevel":"そこそこ使う","etymology":"源自拉丁語 persuadere……","collocations":[{"phrase":"persuade someone to do something","explanation":"說服某人做某事"}],"examples":[{"sentence":"I finally persuaded him to come with us.","translation":"我終於說服他跟我們一起來了。"}],"usageNotes":"……"}]'
+              placeholder='[{"term":"persuade","pronunciation":"/pərˈsweɪd/","partOfSpeech":["v."],"chineseExplanation":"說服；勸說。","frequencyRating":4,"etymology":"源自拉丁語 persuadere……","collocations":[{"phrase":"persuade someone to do something","explanation":"說服某人做某事"}],"examples":[{"sentence":"I finally persuaded him to come with us.","translation":"我終於說服他跟我們一起來了。"}],"usageNotes":"……"}]'
             />
 
             {importError && (

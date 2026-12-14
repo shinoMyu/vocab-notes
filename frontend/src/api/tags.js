@@ -3,9 +3,9 @@ import { request } from "./client";
 const TAGS_PATH = "/api/tags";
 const VOCABULARY_PATH = "/api/vocabulary";
 
-// 列出所有自訂標籤
-export function getTags() {
-  return request(TAGS_PATH);
+// 列出指定語言適用的自訂標籤
+export function getTags(language) {
+  return request(`${TAGS_PATH}?language=${encodeURIComponent(language)}`);
 }
 
 // 新增標籤（name 必填，color 可省略）

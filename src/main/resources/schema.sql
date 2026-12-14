@@ -10,6 +10,7 @@ CREATE TABLE vocabulary_entry (
     etymology TEXT,
     usage_notes TEXT,
     katakana VARCHAR(100),
+    related_term VARCHAR(200),
     inflections TEXT,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -72,12 +73,14 @@ CREATE TABLE vocabulary_example (
   DEFAULT CHARSET=utf8mb4
   COLLATE=utf8mb4_unicode_ci;
 
--- 4. 知識筆記：文法、程式、技術共用
+-- 4. 知識筆記：文法、程式、一般共用
 CREATE TABLE knowledge_note (
 	id BIGINT NOT NULL AUTO_INCREMENT,
     title VARCHAR(255) NOT NULL,
     content LONGTEXT NOT NULL,
     note_type VARCHAR(30) NOT NULL,
+    language VARCHAR(10) NULL,
+    categories TEXT NULL,
 	created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP,
@@ -88,7 +91,7 @@ CREATE TABLE knowledge_note (
             note_type IN (
                 'GRAMMAR',
                 'PROGRAMMING',
-                'TECHNOLOGY'
+                'GENERAL'
             )
         )
 ) ENGINE=InnoDB
@@ -101,10 +104,14 @@ CREATE TABLE tag (
     name VARCHAR(100) NOT NULL,
     category VARCHAR(30) NOT NULL,
     color VARCHAR(20) NOT NULL DEFAULT 'gray',
+    applies_en TINYINT(1) NOT NULL DEFAULT 1,
+    applies_ja TINYINT(1) NOT NULL DEFAULT 1,
 
     PRIMARY KEY (id),
     CONSTRAINT uk_tag_name_category
-        UNIQUE (name, category)
+        UNIQUE (name, category),
+    CONSTRAINT chk_tag_language
+        CHECK (applies_en = 1 OR applies_ja = 1)
 ) ENGINE=InnoDB
   DEFAULT CHARSET=utf8mb4
   COLLATE=utf8mb4_unicode_ci;

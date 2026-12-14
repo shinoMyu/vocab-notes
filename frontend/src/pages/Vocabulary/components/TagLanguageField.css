@@ -1,0 +1,31 @@
+.tag-language-field {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 0 2px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.tag-language-label {
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.tag-language-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.tag-language-option input {
+  margin: 0;
+  accent-color: var(--color-button-primary);
+  cursor: pointer;
+}
+
+.tag-language-option input:disabled {
+  cursor: default;
+}

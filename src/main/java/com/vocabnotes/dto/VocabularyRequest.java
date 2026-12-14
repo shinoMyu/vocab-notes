@@ -8,10 +8,11 @@ public record VocabularyRequest(
     String chineseExplanation,
     String pronunciation,
     List<String> partOfSpeech,
-    String frequencyLevel,
+    Integer frequencyRating,
     String etymology,
     String usageNotes,
     String katakana,
+    String relatedTerm,
     List<InflectionRequest> inflections,
     List<CollocationRequest> collocations,
     List<ExampleRequest> examples

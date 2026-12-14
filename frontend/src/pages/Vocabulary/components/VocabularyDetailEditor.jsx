@@ -208,27 +208,58 @@ function VocabularyDetailEditor({ entry, onSave, onCancel }) {
           </span>
 
           <div className="detail-edit-frequency">
-            {frequencyOptions.map((option) => (
-              <label
-                key={option.value}
-                className={`detail-edit-freq-option ${form.frequencyLevel === option.value
-                  ? "is-selected"
-                  : ""
-                  }`}
-              >
-                <input
-                  type="radio"
-                  name="frequencyLevel"
-                  value={option.value}
-                  checked={form.frequencyLevel === option.value}
-                  onChange={() =>
-                    updateField("frequencyLevel", option.value)
-                  }
-                />
-                {option.label}
-                <span>{option.range}</span>
-              </label>
-            ))}
+            {frequencyOptions.map((option) => {
+              const isSelected =
+                form.frequencyRating != null &&
+                form.frequencyRating >= option.min &&
+                form.frequencyRating <= option.max;
+              const values = Array.from(
+                { length: option.max - option.min + 1 },
+                (_, index) => option.min + index
+              );
+
+              return (
+                <div
+                  key={option.label}
+                  className={`detail-edit-freq-option ${isSelected ? "is-selected" : ""
+                    }`}
+                >
+                  <button
+                    type="button"
+                    className="detail-edit-freq-preset"
+                    title={`快速設定為 ${option.midpoint}`}
+                    onClick={() =>
+                      updateField("frequencyRating", option.midpoint)
+                    }
+                  >
+                    <span className="detail-edit-freq-label">
+                      {option.label}
+                    </span>
+                    <span className="detail-edit-freq-range">
+                      頻度 {option.range}
+                    </span>
+                  </button>
+
+                  <div className="detail-edit-freq-ticks">
+                    {values.map((value) => (
+                      <label key={value} className="detail-edit-freq-tick">
+                        <input
+                          type="radio"
+                          name="frequencyRating"
+                          value={value}
+                          checked={form.frequencyRating === value}
+                          aria-label={`頻度 ${value}（${option.label}）`}
+                          onChange={() =>
+                            updateField("frequencyRating", value)
+                          }
+                        />
+                        <span>{value}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 

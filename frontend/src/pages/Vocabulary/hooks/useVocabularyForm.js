@@ -31,7 +31,7 @@ function createEmptyForm({
     chineseExplanation: "",
     partOfSpeech: [],
     pronunciation: "",
-    frequencyLevel: "",
+    frequencyRating: null,
     etymology: "",
     collocations: collocationSeed.map((item) => ({
       id: createId(),
@@ -56,7 +56,7 @@ function createFormFromEntry(entry) {
     chineseExplanation: entry.chineseExplanation ?? "",
     partOfSpeech: [...(entry.partOfSpeech ?? [])],
     pronunciation: entry.pronunciation ?? "",
-    frequencyLevel: entry.frequencyLevel ?? "",
+    frequencyRating: entry.frequencyRating ?? null,
     etymology: entry.etymology ?? "",
     collocations: (entry.collocations ?? []).map((item) => ({
       id: item.id ?? createId(),
@@ -89,7 +89,7 @@ function buildCleanPayload(form, options = {}) {
     chineseExplanation: form.chineseExplanation.trim(),
     partOfSpeech: [...form.partOfSpeech],
     pronunciation: form.pronunciation.trim(),
-    frequencyLevel: form.frequencyLevel,
+    frequencyRating: form.frequencyRating,
     etymology: skipEtymology ? "" : form.etymology.trim(),
     collocations: skipCollocations
       ? []

@@ -126,34 +126,44 @@ export function getInflectionLabels(language, partOfSpeech) {
 export const frequencyOptions = [
   {
     label: "あまり使わない",
-    value: "あまり使わない",
     range: "1–2",
-    score: 2,
+    min: 1,
+    max: 2,
+    midpoint: 2,
     className: "freq-low",
   },
   {
     label: "そこそこ使う",
-    value: "そこそこ使う",
     range: "3–5",
-    score: 4,
+    min: 3,
+    max: 5,
+    midpoint: 4,
     className: "freq-mid",
   },
   {
     label: "よく使う",
-    value: "よく使う",
     range: "6–8",
-    score: 7,
+    min: 6,
+    max: 8,
+    midpoint: 7,
     className: "freq-high",
   },
   {
     label: "非常によく使う",
-    value: "非常によく使う",
     range: "9–10",
-    score: 9,
+    min: 9,
+    max: 10,
+    midpoint: 9,
     className: "freq-top",
   },
 ];
 
-export const FREQUENCY_META = Object.fromEntries(
-  frequencyOptions.map(({ value, ...meta }) => [value, meta])
-);
+export function getFrequencyBucket(rating) {
+  if (rating == null) return null;
+
+  return (
+    frequencyOptions.find(
+      (option) => rating >= option.min && rating <= option.max
+    ) ?? null
+  );
+}

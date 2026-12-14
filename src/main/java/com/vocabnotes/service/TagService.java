@@ -21,6 +21,9 @@ public class TagService {
 
     public static final String CATEGORY_CUSTOM = "CUSTOM";
 
+    private static final String LANGUAGE_EN = "en";
+    private static final String LANGUAGE_JA = "ja";
+
     private static final String DEFAULT_COLOR = "gray";
 
     private static final Set<String> COLORS = Set.of(
@@ -43,10 +46,24 @@ public class TagService {
     }
 
     @Transactional(readOnly = true)
-    public List<TagResponse> getAll() {
-        return tagRepository
-                .findByCategoryOrderByNameAsc(CATEGORY_CUSTOM)
-                .stream()
+    public List<TagResponse> getAll(String language) {
+        List<Tag> tags;
+
+        if (language == null || language.isBlank()) {
+            tags = tagRepository.findByCategoryOrderByNameAsc(CATEGORY_CUSTOM);
+        } else if (LANGUAGE_EN.equals(language)) {
+            tags = tagRepository
+                    .findByCategoryAndAppliesEnTrueOrderByNameAsc(CATEGORY_CUSTOM);
+        } else if (LANGUAGE_JA.equals(language)) {
+            tags = tagRepository
+                    .findByCategoryAndAppliesJaTrueOrderByNameAsc(CATEGORY_CUSTOM);
+        } else {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "不支援的語言"
+            );
+        }
+
+        return tags.stream()
                 .map(TagResponse::from)
                 .toList();
     }
@@ -65,6 +82,13 @@ public class TagService {
         tag.setName(name);
         tag.setCategory(CATEGORY_CUSTOM);
         tag.setColor(normalizeColor(request.color()));
+
+        boolean appliesEn = request.appliesEn() == null || request.appliesEn();
+        boolean appliesJa = request.appliesJa() == null || request.appliesJa();
+        requireLanguageScope(appliesEn, appliesJa);
+
+        tag.setAppliesEn(appliesEn);
+        tag.setAppliesJa(appliesJa);
 
         return TagResponse.from(tagRepository.save(tag));
     }
@@ -89,6 +113,17 @@ public class TagService {
         if (request.color() != null) {
             tag.setColor(normalizeColor(request.color()));
         }
+
+        boolean appliesEn = request.appliesEn() != null
+                ? request.appliesEn()
+                : tag.isAppliesEn();
+        boolean appliesJa = request.appliesJa() != null
+                ? request.appliesJa()
+                : tag.isAppliesJa();
+        requireLanguageScope(appliesEn, appliesJa);
+
+        tag.setAppliesEn(appliesEn);
+        tag.setAppliesJa(appliesJa);
 
         return TagResponse.from(tagRepository.save(tag));
     }
@@ -134,6 +169,14 @@ public class TagService {
         if (!vocabularyRepository.existsById(entryId)) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND, "找不到這筆單字資料"
+            );
+        }
+    }
+
+    private void requireLanguageScope(boolean appliesEn, boolean appliesJa) {
+        if (!appliesEn && !appliesJa) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "標籤至少要適用一種語言"
             );
         }
     }

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
 import VocabularyList from "./components/VocabularyList";
 import VocabularyDetail from "./components/VocabularyDetail";
@@ -25,10 +26,11 @@ function toRequest(formData, language) {
     chineseExplanation: formData.chineseExplanation,
     pronunciation: formData.pronunciation,
     partOfSpeech: formData.partOfSpeech,
-    frequencyLevel: formData.frequencyLevel,
+    frequencyRating: formData.frequencyRating,
     etymology: formData.etymology,
     usageNotes: formData.usageNotes,
     katakana: formData.katakana,
+    relatedTerm: formData.relatedTerm,
     inflections: formData.inflections,
     collocations: formData.collocations,
     examples: formData.examples,
@@ -50,6 +52,7 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
     initialEntryId ? "detail" : "list"
   );
   const [selectedId, setSelectedId] = useState(initialEntryId);
+  const [isListHidden, setIsListHidden] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [tagColors] = useState(loadTagColors);
   const detailPanelRef = useRef(null);
@@ -121,8 +124,8 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
     initialEntryTerm,
   ]);
 
-  async function handleCreateTag(name, color) {
-    const created = await createTag({ name, color });
+  async function handleCreateTag(name, color, applies) {
+    const created = await createTag({ name, color, ...applies });
 
     setTags((previous) =>
       [...previous, created].sort((a, b) => a.name.localeCompare(b.name))
@@ -231,7 +234,7 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
   useEffect(() => {
     let cancelled = false;
 
-    getTags()
+    getTags(language)
       .then((data) => {
         if (!cancelled) setTags(data);
       })
@@ -242,7 +245,7 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [language]);
 
   const selectedEntry =
     entries.find((entry) => entry.id === selectedId) || null;
@@ -326,6 +329,7 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
     if (selectedId === entry.id) {
       setSelectedId(null);
       setPageMode("list");
+      setIsListHidden(false);
       return;
     }
 
@@ -336,6 +340,7 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
   function handleCloseDetail() {
     setSelectedId(null);
     setPageMode("list");
+    setIsListHidden(false);
   }
 
   function handleEdit() {
@@ -346,16 +351,23 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
   }
 
   function handleOpenRelated() {
-    if (!selectedEntry?.relatedEntryId) return;
+    const relatedTerm = selectedEntry?.relatedTerm?.trim();
+
+    if (!relatedTerm) return;
 
     navigate(
       language === "en" ? "/vocabulary/japanese" : "/vocabulary/english",
-      { state: { entryId: selectedEntry.relatedEntryId } }
+      { state: { entryTerm: relatedTerm } }
     );
   }
 
   function handleCancel() {
-    setPageMode(pageMode === "edit" ? "detail" : "list");
+    if (pageMode === "edit") {
+      setPageMode("detail");
+    } else {
+      setPageMode("list");
+      setIsListHidden(false);
+    }
   }
 
   async function handleSave(formData) {
@@ -406,6 +418,7 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
 
       setSelectedId(null);
       setPageMode("list");
+      setIsListHidden(false);
     } catch (requestError) {
       setActionError(requestError.message);
     }
@@ -444,13 +457,43 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
               )}
             </div>
 
-            <button
-              className="primary-button"
-              type="button"
-              onClick={handleAdd}
-            >
-              新增單字
-            </button>
+            <div className="vocabulary-heading-actions">
+              {selectedEntry && (
+                <button
+                  type="button"
+                  className="secondary-button vocabulary-list-toggle"
+                  onClick={() => setIsListHidden((value) => !value)}
+                  aria-controls="vocabulary-browser-sidebar"
+                  aria-expanded={!isListHidden}
+                  title={isListHidden ? "顯示列表" : "隱藏列表"}
+                >
+                  {isListHidden ? (
+                    <PanelLeftOpen
+                      size={16}
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <PanelLeftClose
+                      size={16}
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="vocabulary-list-toggle-label">
+                    {isListHidden ? "顯示列表" : "隱藏列表"}
+                  </span>
+                </button>
+              )}
+
+              <button
+                className="primary-button"
+                type="button"
+                onClick={handleAdd}
+              >
+                新增單字
+              </button>
+            </div>
           </header>
 
           {/* Content */}
@@ -499,11 +542,15 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
           ) : (
             <div
               className={`vocabulary-browser ${selectedEntry ? "has-selection" : ""
-                }`}
+                } ${selectedEntry && isListHidden ? "list-hidden" : ""}`}
             >
-              <section className="vocabulary-browser-sidebar">
+              <section
+                className="vocabulary-browser-sidebar"
+                id="vocabulary-browser-sidebar"
+              >
                 <VocabularyList
                   entries={entries}
+                  language={language}
                   selectedId={selectedEntry?.id}
                   tagColors={tagColors}
                   tags={tags}

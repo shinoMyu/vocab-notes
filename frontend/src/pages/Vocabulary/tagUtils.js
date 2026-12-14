@@ -1,8 +1,9 @@
 // 頻率派生的預設標籤（前端自動產生，不存資料庫）
-export function getDerivedTag(frequencyLevel) {
-  if (frequencyLevel === "非常によく使う") return "必須";
-  if (frequencyLevel === "よく使う") return "超使える";
-  if (frequencyLevel === "そこそこ使う") return "使える";
+export function getDerivedTag(rating) {
+  if (rating == null) return null;
+  if (rating >= 9) return "必須";
+  if (rating >= 6) return "超使える";
+  if (rating >= 3) return "使える";
   return null;
 }
 
