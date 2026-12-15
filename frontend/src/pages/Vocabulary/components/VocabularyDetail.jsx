@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
+import { getNotesByVocabulary } from "../../../api/notes";
 import VocabularyDetailEditor from "./VocabularyDetailEditor";
 import DetailSection from "./DetailSection";
 import {
@@ -50,7 +52,39 @@ function VocabularyDetail({
   const [confirmingId, setConfirmingId] = useState(null);
   const isConfirmingDelete = confirmingId === entry.id;
 
+  const [relatedNotesState, setRelatedNotesState] = useState({
+    entryId: null,
+    notes: [],
+  });
+
   const collocationListRef = useRef(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    getNotesByVocabulary(entry.id)
+      .then((data) => {
+        if (cancelled) return;
+
+        setRelatedNotesState({ entryId: entry.id, notes: data });
+      })
+      .catch(() => {
+        if (cancelled) return;
+
+        setRelatedNotesState({ entryId: entry.id, notes: [] });
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [entry.id]);
+
+  const relatedNotes =
+    relatedNotesState.entryId === entry.id
+      ? relatedNotesState.notes.filter(
+          (note) => note.noteType === "GRAMMAR"
+        )
+      : [];
 
   useEffect(() => {
     const list = collocationListRef.current;
@@ -203,6 +237,33 @@ function VocabularyDetail({
           </>
         ) : null,
     },
+    {
+      id: "related-notes",
+      jaLabel: "関連文法",
+      zhLabel: "相關文法筆記",
+      content:
+        relatedNotes.length > 0 ? (
+          <ul className="related-note-list">
+            {relatedNotes.map((note) => {
+              const noteLanguage = getLanguageMeta(note.language);
+
+              return (
+                <li key={note.id}>
+                  <Link
+                    to={`/grammar/${note.id}`}
+                    className="related-note-link"
+                  >
+                    <span className="related-note-lang">
+                      {noteLanguage.name}
+                    </span>
+                    <span className="related-note-title">{note.title}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        ) : null,
+    },
   ];
 
   return (
@@ -320,47 +381,49 @@ function VocabularyDetail({
             </span>
           )}
 
-          {frequency && (
-            <span
-              className={`detail-freq ${frequency.className}`}
-              title={`${frequency.label}（頻度 ${entry.frequencyRating}）`}
-            >
-              <i />
-              {frequency.label}
-              <em className="freq-range">頻度 {entry.frequencyRating}</em>
-            </span>
-          )}
+          <div className="detail-usage-meta">
+            {frequency && (
+              <span
+                className={`detail-freq ${frequency.className}`}
+                title={`${frequency.label}（頻度 ${entry.frequencyRating}）`}
+              >
+                <i />
+                {frequency.label}
+                <em className="freq-range">頻度 {entry.frequencyRating}</em>
+              </span>
+            )}
 
-          {entry.relatedTerm && (
-            <button
-              type="button"
-              className="related-chip"
-              onClick={onOpenRelated}
-              title={`前往 ${entry.relatedTerm}`}
-            >
-              {meta.counterpartShortBadge}｜{entry.relatedTerm} ↗
-            </button>
-          )}
+            {entry.relatedTerm && (
+              <button
+                type="button"
+                className="related-chip"
+                onClick={onOpenRelated}
+                title={`前往 ${entry.relatedTerm}`}
+              >
+                {meta.counterpartShortBadge}｜{entry.relatedTerm} ↗
+              </button>
+            )}
 
-          {derivedTag && (
-            <span
-              className="detail-tag-chip"
-              style={getTagColorStyle(tagColors, derivedTag)}
-              title="依使用頻度自動分類"
-            >
-              {derivedTag}
-            </span>
-          )}
+            {derivedTag && (
+              <span
+                className="detail-tag-chip"
+                style={getTagColorStyle(tagColors, derivedTag)}
+                title="依使用頻度自動分類"
+              >
+                {derivedTag}
+              </span>
+            )}
 
-          {(entry.tags ?? []).map((tag) => (
-            <span
-              key={tag.id}
-              className="detail-tag-chip"
-              style={getColorStyle(tag.color)}
-            >
-              {tag.name}
-            </span>
-          ))}
+            {(entry.tags ?? []).map((tag) => (
+              <span
+                key={tag.id}
+                className="detail-tag-chip"
+                style={getColorStyle(tag.color)}
+              >
+                {tag.name}
+              </span>
+            ))}
+          </div>
         </div>
       </header>
 

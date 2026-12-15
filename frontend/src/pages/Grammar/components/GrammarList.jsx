@@ -3,28 +3,28 @@ import { Link } from "react-router-dom";
 import { ChevronDown, FileText, Plus } from "lucide-react";
 
 import SearchBar from "../../../components/SearchBar";
+import { formatUpdatedAt, sortByUpdatedAt } from "../../../utils/noteUtils";
 import {
-  GRAMMAR_CATEGORIES,
   LANGUAGE_OPTIONS,
-  formatUpdatedAt,
+  getCategoriesForLanguage,
   getCategoryTone,
-  sortGrammarNotes,
 } from "../grammarData";
 
-function buildCategoryGroups(notes) {
+function buildCategoryGroups(notes, language) {
   const categories = [
     ...new Set([
-      ...GRAMMAR_CATEGORIES,
+      ...getCategoriesForLanguage(language),
       ...notes.flatMap((note) => note.categories),
     ]),
   ];
 
+  // 每篇只歸在主分類（categories[0]）底下，其餘分類顯示在列上
   return [
     ...categories.map((category) => ({
       key: category,
       label: category,
       tone: getCategoryTone(category),
-      notes: notes.filter((note) => note.categories.includes(category)),
+      notes: notes.filter((note) => note.categories[0] === category),
     })),
     {
       key: "uncategorized",
@@ -44,7 +44,7 @@ function GrammarList({ notes }) {
   const [collapsedKeys, setCollapsedKeys] = useState([]);
 
   const normalizedKeyword = keyword.trim().toLowerCase();
-  const sortedNotes = sortGrammarNotes(notes);
+  const sortedNotes = sortByUpdatedAt(notes);
 
   const visibleNotes = sortedNotes.filter((note) => {
     if (!normalizedKeyword) return true;
@@ -68,7 +68,7 @@ function GrammarList({ notes }) {
     return {
       ...option,
       notes: sectionNotes,
-      groups: buildCategoryGroups(sectionNotes),
+      groups: buildCategoryGroups(sectionNotes, option.value),
     };
   });
 
@@ -237,7 +237,22 @@ function GrammarList({ notes }) {
                                   <span className="grammar-index-row-main">
                                     <span className="grammar-index-row-title">
                                       {note.title || "未命名筆記"}
-                                    </span>                       
+                                    </span>
+
+                                    {note.categories.length > 1 && (
+                                      <span className="grammar-index-row-categories">
+                                        {note.categories
+                                          .slice(1)
+                                          .map((category) => (
+                                            <span
+                                              key={category}
+                                              className={`grammar-index-row-chip grammar-tone-${getCategoryTone(category)}`}
+                                            >
+                                              {category}
+                                            </span>
+                                          ))}
+                                      </span>
+                                    )}
                                   </span>
 
                                   <span className="grammar-index-row-date">

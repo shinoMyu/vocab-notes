@@ -64,7 +64,13 @@ function VocabularyDetailEditor({ entry, onSave, onCancel }) {
 
         event.preventDefault();
         event.dataTransfer.dropEffect = "move";
-        setDropTarget({ field, id });
+
+        // dragover 每秒會觸發數十次，目標沒變時回傳同一個狀態避免整張表單重繪
+        setDropTarget((current) =>
+          current && current.field === field && current.id === id
+            ? current
+            : { field, id }
+        );
       },
       onDragLeave: () => {
         setDropTarget((current) =>

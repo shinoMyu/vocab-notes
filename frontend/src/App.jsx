@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
@@ -8,6 +8,17 @@ import GrammarNoteRoute from "./pages/Grammar/NotePage";
 import Programming from "./pages/Programming";
 import ProgrammingNoteRoute from "./pages/Programming/NotePage";
 import GeneralNotes from "./pages/GeneralNotes";
+
+function SearchRedirect() {
+  const location = useLocation();
+
+  return (
+    <Navigate
+      to={{ pathname: "/", search: location.search }}
+      replace
+    />
+  );
+}
 
 function App() {
   return (
@@ -22,6 +33,7 @@ function App() {
         <Route path="programming" element={<Programming />} />
         <Route path="programming/:noteId" element={<ProgrammingNoteRoute />} />
         <Route path="notes" element={<GeneralNotes />} />
+        <Route path="search" element={<SearchRedirect />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

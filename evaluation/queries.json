@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "k": 5,
+  "corpus": "corpus.json",
+  "grading": {
+    "2": "直接對應：查詢詞與該詞條的詞形或釋義為同義／對譯關係",
+    "1": "部分相關：同一語意場或近義、詞性不同但概念相近",
+    "0": "未標註視為不相關"
+  },
+  "note": "首批 20 條查詢：6 條英文詞形、6 條日文詞形、8 條中文語意（中文查詢同時涵蓋英日兩語，用於觀察跨語言檢索表現）。相關性判定以 corpus.json 內 100 筆為範圍。",
+  "queries": [
+    {
+      "id": "Q01",
+      "query": "persuade",
+      "type": "en_term",
+      "note": "英文詞形，單一正解",
+      "relevant": [{ "id": 3, "grade": 2 }]
+    },
+    {
+      "id": "Q02",
+      "query": "investor",
+      "type": "en_term",
+      "note": "英文詞形，單一正解",
+      "relevant": [{ "id": 84, "grade": 2 }]
+    },
+    {
+      "id": "Q03",
+      "query": "promotion",
+      "type": "en_term",
+      "note": "英文詞形，單一正解",
+      "relevant": [{ "id": 102, "grade": 2 }]
+    },
+    {
+      "id": "Q04",
+      "query": "back up",
+      "type": "en_term",
+      "note": "英文片語，測試多詞項查詢",
+      "relevant": [{ "id": 103, "grade": 2 }]
+    },
+    {
+      "id": "Q05",
+      "query": "crack",
+      "type": "en_term",
+      "note": "英文詞形，單一正解",
+      "relevant": [{ "id": 87, "grade": 2 }]
+    },
+    {
+      "id": "Q06",
+      "query": "summarize",
+      "type": "en_term",
+      "note": "英文詞形，單一正解",
+      "relevant": [{ "id": 2, "grade": 2 }]
+    },
+    {
+      "id": "Q07",
+      "query": "修理する",
+      "type": "ja_term",
+      "note": "日文漢字+送假名，測試 kuromoji 分解",
+      "relevant": [{ "id": 134, "grade": 2 }]
+    },
+    {
+      "id": "Q08",
+      "query": "ぶつかる",
+      "type": "ja_term",
+      "note": "日文平假名動詞",
+      "relevant": [{ "id": 113, "grade": 2 }]
+    },
+    {
+      "id": "Q09",
+      "query": "スキャンダル",
+      "type": "ja_term",
+      "note": "日文片假名外來詞",
+      "relevant": [{ "id": 58, "grade": 2 }]
+    },
+    {
+      "id": "Q10",
+      "query": "てっきり",
+      "type": "ja_term",
+      "note": "日文副詞，平假名",
+      "relevant": [{ "id": 20, "grade": 2 }]
+    },
+    {
+      "id": "Q11",
+      "query": "あくびをする",
+      "type": "ja_term",
+      "note": "日文連語（詞性欄為空）",
+      "relevant": [{ "id": 155, "grade": 2 }]
+    },
+    {
+      "id": "Q12",
+      "query": "元に戻す",
+      "type": "ja_term",
+      "note": "日文連語，含助詞",
+      "relevant": [{ "id": 144, "grade": 2 }]
+    },
+    {
+      "id": "Q13",
+      "query": "說服",
+      "type": "zh_semantic",
+      "note": "中文語意，英日各一筆對譯",
+      "relevant": [
+        { "id": 3, "grade": 2 },
+        { "id": 140, "grade": 2 }
+      ]
+    },
+    {
+      "id": "Q14",
+      "query": "憂鬱症",
+      "type": "zh_semantic",
+      "note": "中文語意，英日各一筆對譯",
+      "relevant": [
+        { "id": 122, "grade": 2 },
+        { "id": 15, "grade": 2 }
+      ]
+    },
+    {
+      "id": "Q15",
+      "query": "投資者",
+      "type": "zh_semantic",
+      "note": "中文語意，英日各一筆對譯",
+      "relevant": [
+        { "id": 84, "grade": 2 },
+        { "id": 130, "grade": 2 }
+      ]
+    },
+    {
+      "id": "Q16",
+      "query": "大提琴",
+      "type": "zh_semantic",
+      "note": "中文語意，英日各一筆對譯",
+      "relevant": [
+        { "id": 66, "grade": 2 },
+        { "id": 115, "grade": 2 }
+      ]
+    },
+    {
+      "id": "Q17",
+      "query": "打哈欠",
+      "type": "zh_semantic",
+      "note": "中文語意，英日各一筆對譯",
+      "relevant": [
+        { "id": 72, "grade": 2 },
+        { "id": 155, "grade": 2 }
+      ]
+    },
+    {
+      "id": "Q18",
+      "query": "猶太人",
+      "type": "zh_semantic",
+      "note": "中文語意，含形容詞詞條（部分相關）",
+      "relevant": [
+        { "id": 68, "grade": 2 },
+        { "id": 131, "grade": 2 },
+        { "id": 156, "grade": 1 }
+      ]
+    },
+    {
+      "id": "Q19",
+      "query": "傳聞",
+      "type": "zh_semantic",
+      "note": "中文語意，英日各一筆對譯",
+      "relevant": [
+        { "id": 79, "grade": 2 },
+        { "id": 145, "grade": 2 }
+      ]
+    },
+    {
+      "id": "Q20",
+      "query": "修理",
+      "type": "zh_semantic",
+      "note": "中文語意，含近義詞（restore 為部分相關）",
+      "relevant": [
+        { "id": 71, "grade": 2 },
+        { "id": 134, "grade": 2 },
+        { "id": 5, "grade": 1 }
+      ]
+    }
+  ]
+}

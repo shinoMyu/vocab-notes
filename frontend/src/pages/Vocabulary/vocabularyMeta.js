@@ -58,6 +58,7 @@ export const partOfSpeechOptions = {
   ],
   ja: [
     { label: "名詞", value: "名詞" },
+    { label: "代名詞", value: "代名詞" },
     { label: "五段動詞", value: "五段動詞" },
     { label: "一段動詞", value: "一段動詞" },
     { label: "不規則動詞", value: "不規則動詞" },
@@ -69,6 +70,7 @@ export const partOfSpeechOptions = {
     { label: "接続詞", value: "接続詞" },
     { label: "連体詞", value: "連体詞" },
     { label: "感動詞", value: "感動詞" },
+    { label: "連語・慣用表現", value: "連語・慣用表現" },
   ],
 };
 
@@ -166,4 +168,32 @@ export function getFrequencyBucket(rating) {
       (option) => rating >= option.min && rating <= option.max
     ) ?? null
   );
+}
+
+const KATAKANA_PATTERN = /[\u30a1-\u30f6]/g;
+
+function toHiragana(value) {
+  return value.replace(KATAKANA_PATTERN, (char) =>
+    String.fromCharCode(char.charCodeAt(0) - 0x60)
+  );
+}
+
+// 日文按讀音（五十音）排序，片假名視同平假名；英文按字面排序
+function getSortKey(entry) {
+  const source =
+    entry.language === "ja" ? entry.pronunciation || entry.term : entry.term;
+
+  return toHiragana(source ?? "");
+}
+
+export function sortEntries(entries) {
+  return [...entries].sort((a, b) => {
+    const compared = getSortKey(a).localeCompare(getSortKey(b), "ja", {
+      sensitivity: "base",
+    });
+
+    if (compared !== 0) return compared;
+
+    return (a.term ?? "").localeCompare(b.term ?? "", "ja");
+  });
 }

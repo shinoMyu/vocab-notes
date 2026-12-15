@@ -46,6 +46,13 @@
   line-height: 1.8;
 }
 
+.grammar-note-missing-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-3);
+}
+
 @media (max-width: 560px) {
   .grammar-note-missing {
     margin-top: var(--spacing-4);

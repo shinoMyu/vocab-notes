@@ -10,6 +10,7 @@ public record KnowledgeNoteResponse(
     String title,
     List<String> categories,
     String content,
+    List<RelatedVocabularyResponse> relatedVocabulary,
     LocalDateTime createdAt,
     LocalDateTime updatedAt
 ) {

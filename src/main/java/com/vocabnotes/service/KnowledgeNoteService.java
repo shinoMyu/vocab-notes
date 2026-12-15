@@ -1,20 +1,36 @@
 package com.vocabnotes.service;
 
+import com.vocabnotes.constant.NoteCategories;
 import com.vocabnotes.dto.KnowledgeNoteRequest;
 import com.vocabnotes.dto.KnowledgeNoteResponse;
+import com.vocabnotes.dto.NoteReferenceResponse;
+import com.vocabnotes.dto.RelatedVocabularyResponse;
 import com.vocabnotes.entity.KnowledgeNote;
+import com.vocabnotes.entity.KnowledgeRelation;
+import com.vocabnotes.entity.VocabularyEntry;
 import com.vocabnotes.repository.KnowledgeNoteRepository;
+import com.vocabnotes.repository.KnowledgeRelationRepository;
+import com.vocabnotes.repository.VocabularyEntryRepository;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Service
 public class KnowledgeNoteService {
@@ -24,11 +40,22 @@ public class KnowledgeNoteService {
     private static final Set<String> NOTE_TYPES =
             Set.of("GRAMMAR", "PROGRAMMING", "GENERAL");
 
+    private static final String RELATION_SOURCE_NOTE = "NOTE";
+    private static final String RELATION_TARGET_VOCABULARY = "VOCABULARY";
+    private static final String RELATION_REFERENCES = "REFERENCES";
+
     private final KnowledgeNoteRepository noteRepository;
+    private final KnowledgeRelationRepository relationRepository;
+    private final VocabularyEntryRepository vocabularyRepository;
 
     public KnowledgeNoteService(
-            KnowledgeNoteRepository noteRepository) {
+            KnowledgeNoteRepository noteRepository,
+            KnowledgeRelationRepository relationRepository,
+            VocabularyEntryRepository vocabularyRepository) {
+
         this.noteRepository = noteRepository;
+        this.relationRepository = relationRepository;
+        this.vocabularyRepository = vocabularyRepository;
     }
 
     // 查詢筆記，可依類型與語言篩選，預設依更新時間新到舊
@@ -56,13 +83,73 @@ public class KnowledgeNoteService {
                             type, lang);
         }
 
-        return notes.stream().map(this::toResponse).toList();
+        Map<Long, List<RelatedVocabularyResponse>> relatedByNote =
+                loadRelatedVocabulary(
+                        notes.stream().map(KnowledgeNote::getId).toList());
+
+        return notes.stream()
+                .map(note -> toResponse(
+                        note,
+                        relatedByNote.getOrDefault(note.getId(), List.of())
+                ))
+                .toList();
     }
 
     // 查詢單一筆記
     @Transactional(readOnly = true)
     public KnowledgeNoteResponse getById(Long id) {
         return toResponse(findById(id));
+    }
+
+    // 查詢引用了某個單字的筆記（由 vocabulary 端反向查）
+    @Transactional(readOnly = true)
+    public List<NoteReferenceResponse> getByVocabulary(Long vocabularyId) {
+
+        if (!vocabularyRepository.existsById(vocabularyId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "找不到這筆單字資料");
+        }
+
+        List<KnowledgeRelation> relations = relationRepository
+                .findByTargetTypeAndTargetIdAndSourceTypeAndRelationTypeOrderByIdDesc(
+                        RELATION_TARGET_VOCABULARY,
+                        vocabularyId,
+                        RELATION_SOURCE_NOTE,
+                        RELATION_REFERENCES);
+
+        if (relations.isEmpty()) {
+            return List.of();
+        }
+
+        List<Long> noteIds = relations.stream()
+                .map(KnowledgeRelation::getSourceId)
+                .toList();
+
+        Map<Long, KnowledgeNote> notesById = noteRepository
+                .findAllById(noteIds)
+                .stream()
+                .collect(Collectors.toMap(KnowledgeNote::getId,
+                        Function.identity()));
+
+        List<NoteReferenceResponse> result = new ArrayList<>();
+
+        for (Long noteId : noteIds) {
+            KnowledgeNote note = notesById.get(noteId);
+
+            if (note == null) {
+                continue;
+            }
+
+            result.add(new NoteReferenceResponse(
+                    note.getId(),
+                    note.getNoteType(),
+                    note.getLanguage(),
+                    note.getTitle(),
+                    parseCategories(note.getCategories())
+            ));
+        }
+
+        return result;
     }
 
     // 新增筆記，內容直接存 Tiptap 產生的 HTML
@@ -73,7 +160,11 @@ public class KnowledgeNoteService {
 
         apply(note, request);
 
-        return toResponse(noteRepository.save(note));
+        KnowledgeNote saved = noteRepository.save(note);
+
+        replaceRelations(saved.getId(), request.relatedVocabularyIds());
+
+        return toResponse(saved);
     }
 
     // 修改筆記
@@ -86,36 +177,97 @@ public class KnowledgeNoteService {
 
         apply(note, request);
 
-        return toResponse(noteRepository.save(note));
+        KnowledgeNote saved = noteRepository.save(note);
+
+        replaceRelations(saved.getId(), request.relatedVocabularyIds());
+
+        return toResponse(saved);
     }
 
-    // 刪除筆記
+    // 刪除筆記，順便清掉它在知識關聯裡的紀錄
     @Transactional
     public void delete(Long id) {
 
         if (!noteRepository.existsById(id)) {
-            throw new RuntimeException("找不到這筆筆記資料");
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "找不到這筆筆記資料");
         }
 
+        relationRepository.deleteBySource(RELATION_SOURCE_NOTE, id);
+        relationRepository.deleteByTarget(RELATION_SOURCE_NOTE, id);
         noteRepository.deleteById(id);
     }
 
     private KnowledgeNote findById(Long id) {
         return noteRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("找不到這筆筆記資料"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "找不到這筆筆記資料"));
     }
 
     private void apply(KnowledgeNote note, KnowledgeNoteRequest request) {
 
-        note.setNoteType(requireNoteType(request.noteType()));
+        String noteType = requireNoteType(request.noteType());
+
+        note.setNoteType(noteType);
         note.setLanguage(trimToNull(request.language()));
         note.setTitle(requireText(request.title(), "標題"));
-        note.setContent(requireText(request.content(), "內容"));
-        note.setCategories(toCategoriesJson(request.categories()));
+        // 一般筆記允許先留空內容，等其他類型有需要再收緊
+        note.setContent(trimToEmpty(request.content()));
+        note.setCategories(toCategoriesJson(noteType, request.categories()));
+    }
+
+    // relatedVocabularyIds 為 null 表示不更動既有的關聯；空陣列則清空
+    private void replaceRelations(Long noteId, List<Long> vocabularyIds) {
+
+        if (vocabularyIds == null) {
+            return;
+        }
+
+        relationRepository.deleteBySourceAndTarget(
+                RELATION_SOURCE_NOTE,
+                noteId,
+                RELATION_TARGET_VOCABULARY,
+                RELATION_REFERENCES);
+
+        List<Long> uniqueIds = new ArrayList<>(
+                new LinkedHashSet<>(vocabularyIds));
+
+        uniqueIds.removeIf(id -> id == null);
+
+        Set<Long> existingIds = vocabularyRepository
+                .findAllById(uniqueIds)
+                .stream()
+                .map(VocabularyEntry::getId)
+                .collect(Collectors.toSet());
+
+        for (Long vocabularyId : uniqueIds) {
+            if (!existingIds.contains(vocabularyId)) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "找不到要連結的單字資料：" + vocabularyId);
+            }
+        }
+
+        List<KnowledgeRelation> relations = uniqueIds.stream()
+                .map(vocabularyId -> {
+                    KnowledgeRelation relation = new KnowledgeRelation();
+
+                    relation.setSourceType(RELATION_SOURCE_NOTE);
+                    relation.setSourceId(noteId);
+                    relation.setTargetType(RELATION_TARGET_VOCABULARY);
+                    relation.setTargetId(vocabularyId);
+                    relation.setRelationType(RELATION_REFERENCES);
+                    relation.setConfirmed(true);
+
+                    return relation;
+                })
+                .toList();
+
+        relationRepository.saveAll(relations);
     }
 
     // 分類以 JSON 陣列字串儲存，例如 ["前端","後端"]
-    private String toCategoriesJson(List<String> categories) {
+    private String toCategoriesJson(String noteType, List<String> categories) {
 
         if (categories == null) {
             return null;
@@ -125,6 +277,16 @@ public class KnowledgeNoteService {
                 .filter(item -> item != null && !item.isBlank())
                 .map(String::trim)
                 .toList();
+
+        Set<String> allowed = NoteCategories.allowedFor(noteType);
+
+        for (String category : cleaned) {
+            if (!allowed.contains(category)) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "不支援的筆記分類：" + category);
+            }
+        }
 
         if (cleaned.isEmpty()) {
             return null;
@@ -146,6 +308,16 @@ public class KnowledgeNoteService {
     }
 
     private KnowledgeNoteResponse toResponse(KnowledgeNote note) {
+        return toResponse(
+                note,
+                loadRelatedVocabulary(List.of(note.getId()))
+                        .getOrDefault(note.getId(), List.of())
+        );
+    }
+
+    private KnowledgeNoteResponse toResponse(
+            KnowledgeNote note,
+            List<RelatedVocabularyResponse> relatedVocabulary) {
         return new KnowledgeNoteResponse(
                 note.getId(),
                 note.getNoteType(),
@@ -153,9 +325,63 @@ public class KnowledgeNoteService {
                 note.getTitle(),
                 parseCategories(note.getCategories()),
                 note.getContent(),
+                relatedVocabulary,
                 note.getCreatedAt(),
                 note.getUpdatedAt()
         );
+    }
+
+    // 一次查詢多篇筆記的關聯單字，避免列表頁逐篇查詢
+    private Map<Long, List<RelatedVocabularyResponse>> loadRelatedVocabulary(
+            Collection<Long> noteIds) {
+
+        if (noteIds.isEmpty()) {
+            return Map.of();
+        }
+
+        List<KnowledgeRelation> relations = relationRepository
+                .findBySourceTypeAndSourceIdInAndTargetTypeAndRelationTypeOrderByIdAsc(
+                        RELATION_SOURCE_NOTE,
+                        noteIds,
+                        RELATION_TARGET_VOCABULARY,
+                        RELATION_REFERENCES);
+
+        if (relations.isEmpty()) {
+            return Map.of();
+        }
+
+        List<Long> vocabularyIds = relations.stream()
+                .map(KnowledgeRelation::getTargetId)
+                .distinct()
+                .toList();
+
+        Map<Long, VocabularyEntry> entriesById = vocabularyRepository
+                .findAllById(vocabularyIds)
+                .stream()
+                .collect(Collectors.toMap(VocabularyEntry::getId,
+                        Function.identity()));
+
+        Map<Long, List<RelatedVocabularyResponse>> result =
+                new LinkedHashMap<>();
+
+        for (KnowledgeRelation relation : relations) {
+            VocabularyEntry entry = entriesById.get(relation.getTargetId());
+
+            if (entry == null) {
+                continue;
+            }
+
+            result.computeIfAbsent(
+                    relation.getSourceId(),
+                    key -> new ArrayList<>()
+            ).add(new RelatedVocabularyResponse(
+                    entry.getId(),
+                    entry.getTerm(),
+                    entry.getLanguage()
+            ));
+        }
+
+        return result;
     }
 
     private String requireNoteType(String value) {
@@ -165,7 +391,8 @@ public class KnowledgeNoteService {
                 : value.trim().toUpperCase(Locale.ROOT);
 
         if (type == null || !NOTE_TYPES.contains(type)) {
-            throw new IllegalArgumentException(
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
                     "筆記類型必須是 GRAMMAR、PROGRAMMING 或 GENERAL");
         }
 
@@ -185,7 +412,8 @@ public class KnowledgeNoteService {
     private String requireText(String value, String label) {
 
         if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException(label + "不能是空白");
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, label + "不能是空白");
         }
 
         return value.trim();
@@ -193,5 +421,9 @@ public class KnowledgeNoteService {
 
     private String trimToNull(String value) {
         return value == null || value.isBlank() ? null : value.trim();
+    }
+
+    private String trimToEmpty(String value) {
+        return value == null ? "" : value.trim();
     }
 }

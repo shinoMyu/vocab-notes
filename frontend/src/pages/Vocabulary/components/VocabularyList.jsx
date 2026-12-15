@@ -66,6 +66,22 @@ function VocabularyList({
   const tagPopoverRef = useRef(null);
   const tagButtonRef = useRef(null);
   const tagInputRef = useRef(null);
+  const groupsRef = useRef(null);
+  const gridRef = useRef(null);
+
+  // 用左右方向鍵切換單字時，左側清單跟著捲動到目前選取的那一筆
+  useEffect(() => {
+    if (selectedId == null) return;
+
+    for (const container of [groupsRef.current, gridRef.current]) {
+      const node = container?.querySelector(`[data-entry-id="${selectedId}"]`);
+
+      if (node) {
+        node.scrollIntoView({ block: "nearest" });
+        return;
+      }
+    }
+  }, [selectedId]);
 
   useEffect(() => {
     if (!isTagPopoverOpen) return;
@@ -106,6 +122,12 @@ function VocabularyList({
       ? null
       : activeFilter;
 
+  const queryTokens = keyword
+    .trim()
+    .toLowerCase()
+    .split(/[\s\u3000()（）/／・,，]+/)
+    .filter(Boolean);
+
   const filteredEntries = entries
     .filter((entry) => {
       if (!visibleFilter) return true;
@@ -119,9 +141,19 @@ function VocabularyList({
       );
     })
     .filter((entry) => {
-      const text = `${entry.term} ${entry.chineseExplanation}`;
+      if (queryTokens.length === 0) return true;
 
-      return text.toLowerCase().includes(keyword.trim().toLowerCase());
+      const text = [
+        entry.term,
+        entry.pronunciation,
+        entry.katakana,
+        entry.chineseExplanation,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+
+      return queryTokens.every((token) => text.includes(token));
     });
 
   // 分組檢視：先依頻度標籤歸組；沒有頻度標籤的單字再依自訂標籤歸組，
@@ -554,7 +586,7 @@ function VocabularyList({
         <SearchBar
           value={keyword}
           onChange={setKeyword}
-          placeholder="搜尋單字或解釋…"
+          placeholder="搜尋單字、讀音或解釋…"
           ariaLabel="搜尋單字"
         />
 
@@ -629,7 +661,7 @@ function VocabularyList({
       </div>
 
       {filteredEntries.length > 0 && viewMode === "groups" && (
-        <div className="vocab-groups">
+        <div className="vocab-groups" ref={groupsRef}>
           {groups.map((group) => {
             const isCollapsed = Boolean(collapsedGroups[group.key]);
 
@@ -673,6 +705,7 @@ function VocabularyList({
                       return (
                         <div
                           key={entry.id}
+                          data-entry-id={entry.id}
                           className={`vocab-group-row ${selectedId === entry.id ? "selected" : ""
                             }`}
                         >
@@ -742,7 +775,7 @@ function VocabularyList({
       )}
 
       {filteredEntries.length > 0 && viewMode === "list" && (
-        <div className="vocab-grid" role="list">
+        <div className="vocab-grid" role="list" ref={gridRef}>
           {filteredEntries.map((entry) => {
             const frequency = getFrequencyBucket(entry.frequencyRating);
 
@@ -750,6 +783,7 @@ function VocabularyList({
               <div
                 key={entry.id}
                 role="listitem"
+                data-entry-id={entry.id}
                 data-language={entry.language}
                 className={`vocab-card ${selectedId === entry.id ? "selected" : ""
                   }`}

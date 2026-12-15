@@ -4,7 +4,6 @@ import {
   BookOpen,
   Code2,
   NotebookPen,
-  Search,
   Settings,
 } from "lucide-react";
 
@@ -58,13 +57,6 @@ export const navigationItems = [
     description: "記錄靈感與其他想法。",
   },
   {
-    key: "search",
-    label: "搜尋",
-    subtitle: "Search",
-    path: "/search",
-    icon: Search,
-  },
-  {
     key: "settings",
     label: "設定",
     subtitle: "Settings",
@@ -92,7 +84,7 @@ export const sidebarGroups = [
   },
   {
     title: "系統",
-    keys: ["search", "settings"],
+    keys: ["settings"],
   },
 ];
 

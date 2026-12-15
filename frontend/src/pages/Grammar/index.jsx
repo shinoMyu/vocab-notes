@@ -1,13 +1,50 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
+import { getNotes } from "../../api/notes";
 import GrammarList from "./components/GrammarList";
-import { loadGrammarNotes } from "./grammarData";
+import { normalizeGrammarNote } from "./grammarData";
 
 import "./shared.css";
 import "./index.css";
 
 function Grammar() {
-  const [notes] = useState(loadGrammarNotes);
+  const [notes, setNotes] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [reloadToken, setReloadToken] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    getNotes({ type: "GRAMMAR" })
+      .then((data) => {
+        if (cancelled) return;
+
+        const normalized = data.map(normalizeGrammarNote);
+
+        setNotes(normalized);
+        setLoadError("");
+      })
+      .catch((requestError) => {
+        if (cancelled) return;
+
+        setNotes([]);
+        setLoadError(requestError.message);
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadToken]);
+
+  function handleReload() {
+    setIsLoading(true);
+    setLoadError("");
+    setReloadToken((token) => token + 1);
+  }
 
   return (
     <div className="grammar-index">
@@ -17,13 +54,37 @@ function Grammar() {
 
           <h1>文法筆記</h1>
 
-          {notes.length > 0 && (
+          {!isLoading && !loadError && notes.length > 0 && (
             <span className="grammar-count">共 {notes.length} 篇筆記</span>
           )}
         </div>
       </header>
 
-      <GrammarList notes={notes} />
+      {isLoading ? (
+        <div className="grammar-state">
+          <span className="grammar-eyebrow">LOADING</span>
+
+          <p>正在載入文法筆記…</p>
+        </div>
+      ) : loadError ? (
+        <div className="grammar-state" role="alert">
+          <span className="grammar-eyebrow">CONNECTION ERROR</span>
+
+          <h2>無法載入文法筆記</h2>
+
+          <p>{loadError}</p>
+
+          <button
+            type="button"
+            className="grammar-button-secondary"
+            onClick={handleReload}
+          >
+            重新載入
+          </button>
+        </div>
+      ) : (
+        <GrammarList notes={notes} />
+      )}
     </div>
   );
 }

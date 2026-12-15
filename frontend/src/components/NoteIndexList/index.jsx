@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown, FileText, Plus } from "lucide-react";
 
-import { formatUpdatedAt } from "../../utils/noteStorage";
+import { formatUpdatedAt } from "../../utils/noteUtils";
 
 import "./note-index.css";
 

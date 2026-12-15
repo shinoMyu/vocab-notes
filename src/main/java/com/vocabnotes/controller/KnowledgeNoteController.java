@@ -2,6 +2,7 @@ package com.vocabnotes.controller;
 
 import com.vocabnotes.dto.KnowledgeNoteRequest;
 import com.vocabnotes.dto.KnowledgeNoteResponse;
+import com.vocabnotes.dto.NoteReferenceResponse;
 import com.vocabnotes.service.KnowledgeNoteService;
 
 import org.springframework.http.HttpStatus;
@@ -11,7 +12,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/notes")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(originPatterns = "http://localhost:*")
 public class KnowledgeNoteController {
 
     private final KnowledgeNoteService noteService;
@@ -32,6 +33,13 @@ public class KnowledgeNoteController {
     @GetMapping("/{id}")
     public KnowledgeNoteResponse getById(@PathVariable Long id) {
         return noteService.getById(id);
+    }
+
+    // 反向查詢：有哪些筆記引用了這個單字
+    @GetMapping("/by-vocabulary/{vocabularyId}")
+    public List<NoteReferenceResponse> getByVocabulary(
+            @PathVariable Long vocabularyId) {
+        return noteService.getByVocabulary(vocabularyId);
     }
 
     // 新增筆記

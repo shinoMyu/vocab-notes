@@ -4,8 +4,12 @@ import com.vocabnotes.dto.*;
 import com.vocabnotes.entity.*;
 import com.vocabnotes.repository.*;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
+import org.springframework.web.server.ResponseStatusException;
 
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
@@ -30,19 +34,25 @@ public class VocabularyEntryService {
     private final VocabularyExampleRepository exampleRepository;
     private final TagRepository tagRepository;
     private final NoteTagRepository noteTagRepository;
+    private final KnowledgeRelationRepository relationRepository;
+    private final VocabularySearchService searchService;
 
     public VocabularyEntryService(
             VocabularyEntryRepository vocabularyRepository,
             VocabularyCollocationRepository collocationRepository,
             VocabularyExampleRepository exampleRepository,
             TagRepository tagRepository,
-            NoteTagRepository noteTagRepository) {
+            NoteTagRepository noteTagRepository,
+            KnowledgeRelationRepository relationRepository,
+            VocabularySearchService searchService) {
 
         this.vocabularyRepository = vocabularyRepository;
         this.collocationRepository = collocationRepository;
         this.exampleRepository = exampleRepository;
         this.tagRepository = tagRepository;
         this.noteTagRepository = noteTagRepository;
+        this.relationRepository = relationRepository;
+        this.searchService = searchService;
     }
 
     // 查詢單字，可依語言篩選
@@ -79,6 +89,15 @@ public class VocabularyEntryService {
     @Transactional
     public VocabularyResponse create(VocabularyRequest request) {
 
+        VocabularyResponse response = createInternal(request);
+
+        rebuildSearchIndexAfterCommit();
+
+        return response;
+    }
+
+    private VocabularyResponse createInternal(VocabularyRequest request) {
+
         VocabularyEntry entry = new VocabularyEntry();
 
         updateEntry(entry, request);
@@ -108,7 +127,11 @@ public class VocabularyEntryService {
         // 再儲存修改後的資料
         saveChildren(id, request);
 
-        return toResponse(savedEntry, loadTags(id));
+        VocabularyResponse response = toResponse(savedEntry, loadTags(id));
+
+        rebuildSearchIndexAfterCommit();
+
+        return response;
     }
 
     // 批次新增：重複的單字跳過，單筆失敗不影響其他資料
@@ -132,12 +155,16 @@ public class VocabularyEntryService {
                     continue;
                 }
 
-                create(request);
+                createInternal(request);
                 created++;
 
             } catch (Exception exception) {
                 failed.add(request.term() + "：" + exception.getMessage());
             }
+        }
+
+        if (created > 0) {
+            searchService.rebuild();
         }
 
         return new VocabularyBatchResponse(created, skipped, failed);
@@ -148,10 +175,32 @@ public class VocabularyEntryService {
     public void delete(Long id) {
 
         if (!vocabularyRepository.existsById(id)) {
-            throw new RuntimeException("找不到這筆單字資料");
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "找不到這筆單字資料");
         }
 
+        relationRepository.deleteBySource("VOCABULARY", id);
+        relationRepository.deleteByTarget("VOCABULARY", id);
         vocabularyRepository.deleteById(id);
+
+        rebuildSearchIndexAfterCommit();
+    }
+
+    // 交易提交後才重建索引，避免 rollback 時索引與資料庫不一致
+    private void rebuildSearchIndexAfterCommit() {
+
+        if (!TransactionSynchronizationManager.isSynchronizationActive()) {
+            searchService.rebuild();
+            return;
+        }
+
+        TransactionSynchronizationManager.registerSynchronization(
+                new TransactionSynchronization() {
+                    @Override
+                    public void afterCommit() {
+                        searchService.rebuild();
+                    }
+                });
     }
 
     // 更新單字基本資料
@@ -374,7 +423,8 @@ public class VocabularyEntryService {
         }
 
         if (rating < 1 || rating > 10) {
-            throw new IllegalArgumentException("頻度必須介於 1 到 10");
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "頻度必須介於 1 到 10");
         }
 
         return rating.byteValue();

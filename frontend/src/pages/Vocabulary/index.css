@@ -280,6 +280,13 @@
 
 /* ===== 響應式 ===== */
 
+/* 大螢幕：內容區原本固定 1280px，左右留白過多會顯得整體偏小，放寬到上層容器上限 */
+@media (min-width: 1600px) {
+  .vocabulary-workspace {
+    max-width: 1420px;
+  }
+}
+
 @media (max-width: 900px) {
   .vocabulary-browser.has-selection {
     grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.4fr);

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
@@ -15,7 +15,7 @@ import {
 } from "../../api/vocabulary";
 import { attachTag, createTag, deleteTag, detachTag, getTags } from "../../api/tags";
 import { loadTagColors } from "./tagUtils";
-import { getLanguageMeta } from "./vocabularyMeta";
+import { getLanguageMeta, sortEntries } from "./vocabularyMeta";
 
 import "./index.css";
 
@@ -101,6 +101,10 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
           if (match) {
             setSelectedId(match.id);
             setPageMode("detail");
+          } else {
+            setActionError(
+              `單字庫找不到「${initialEntryTerm}」，可能尚未新增或拼字不同。`
+            );
           }
         }
       })
@@ -247,17 +251,20 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
     };
   }, [language]);
 
+  // 列表與鍵盤切換共用同一份排序結果，避免兩邊順序不一致
+  const sortedEntries = useMemo(() => sortEntries(entries), [entries]);
+
   const selectedEntry =
-    entries.find((entry) => entry.id === selectedId) || null;
+    sortedEntries.find((entry) => entry.id === selectedId) || null;
 
   const selectedIndex = selectedEntry
-    ? entries.findIndex((entry) => entry.id === selectedEntry.id)
+    ? sortedEntries.findIndex((entry) => entry.id === selectedEntry.id)
     : -1;
 
-  const prevEntry = selectedIndex > 0 ? entries[selectedIndex - 1] : null;
+  const prevEntry = selectedIndex > 0 ? sortedEntries[selectedIndex - 1] : null;
   const nextEntry =
-    selectedIndex >= 0 && selectedIndex < entries.length - 1
-      ? entries[selectedIndex + 1]
+    selectedIndex >= 0 && selectedIndex < sortedEntries.length - 1
+      ? sortedEntries[selectedIndex + 1]
       : null;
 
   const goToEntry = useCallback((entry) => {
@@ -549,7 +556,7 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
                 id="vocabulary-browser-sidebar"
               >
                 <VocabularyList
-                  entries={entries}
+                  entries={sortedEntries}
                   language={language}
                   selectedId={selectedEntry?.id}
                   tagColors={tagColors}

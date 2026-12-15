@@ -743,6 +743,8 @@
 .vocab-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  /* 單字少時不要讓 grid 把剩餘高度分給列，卡片才會貼著內容高 */
+  align-content: start;
   gap: var(--spacing-2);
 }
 
@@ -895,6 +897,38 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* 大螢幕：內容區寬度固定，欄數一多卡片就相對變小，改用更寬的最小欄寬 */
+@media (min-width: 1600px) {
+  .vocab-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+
+  .vocab-card-select {
+    padding: 11px 13px;
+  }
+
+  .vocab-card-term,
+  .vocab-group-row-term {
+    font-size: 15px;
+  }
+
+  .vocab-card-pos,
+  .vocab-card-reading,
+  .vocab-group-row-meta {
+    font-size: 12px;
+  }
+
+  .vocab-card-tag {
+    font-size: 11px;
+  }
+}
+
+@media (min-width: 1900px) {
+  .vocab-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
 }
 
 /* 搜尋無結果 */

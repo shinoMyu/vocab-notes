@@ -1,25 +1,3 @@
-export function loadNotes(storageKey, seedNotes) {
-  try {
-    const raw = window.localStorage.getItem(storageKey);
-
-    if (!raw) return seedNotes;
-
-    const parsed = JSON.parse(raw);
-
-    return Array.isArray(parsed) ? parsed : seedNotes;
-  } catch {
-    return seedNotes;
-  }
-}
-
-export function persistNotes(storageKey, notes) {
-  try {
-    window.localStorage.setItem(storageKey, JSON.stringify(notes));
-  } catch {
-    // 無法寫入 localStorage 時，內容仍保留在目前工作階段。
-  }
-}
-
 export function sortByUpdatedAt(notes) {
   return [...notes].sort(
     (a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)
@@ -50,4 +28,29 @@ export function toPlainText(html) {
     .replace(/&nbsp;/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+export function isNumericNoteId(value) {
+  return /^\d+$/.test(value);
+}
+
+export function normalizeNoteBase(note) {
+  return {
+    id: note.id,
+    title: note.title ?? "",
+    categories: note.categories ?? [],
+    content: note.content ?? "",
+    createdAt: note.createdAt ?? null,
+    updatedAt: note.updatedAt ?? null,
+  };
+}
+
+export function createNoteDraft(note) {
+  return {
+    id: note?.id ?? null,
+    title: note?.title ?? "",
+    categories: [...(note?.categories ?? [])],
+    content: note?.content ?? "",
+    updatedAt: note?.updatedAt ?? null,
+  };
 }

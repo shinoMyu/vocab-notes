@@ -134,10 +134,51 @@
 
 .detail-heading-meta {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.detail-usage-meta {
+  display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--spacing-2);
-  margin-top: 14px;
+}
+
+.detail-heading-meta .detail-freq {
+  padding: 3px 9px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 999px;
+  background: var(--color-bg-card);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.detail-heading-meta .detail-freq.freq-low {
+  border-color: #e3cdc0;
+  background: #f8eee8;
+}
+
+.detail-heading-meta .detail-freq.freq-mid {
+  border-color: #ccdcea;
+  background: #edf3f9;
+}
+
+.detail-heading-meta .detail-freq.freq-high {
+  border-color: #c4ddd6;
+  background: #ebf4f1;
+}
+
+.detail-heading-meta .detail-freq.freq-top {
+  border-color: #c5d3e8;
+  background: #ecf1f9;
+}
+
+.detail-heading-meta .detail-freq .freq-range {
+  color: #64727e;
+  font-weight: 500;
 }
 
 .detail-tags {
@@ -167,13 +208,27 @@
   font-size: 10px;
 }
 
+/* 詞性、頻度、關聯詞與標籤同屬一列，統一 12px，避免大小不一 */
+.detail-heading-meta .detail-tag,
+.detail-heading-meta .detail-tag-label,
+.detail-heading-meta .detail-tag-chip,
+.detail-heading-meta .detail-freq,
+.detail-heading-meta .freq-range,
+.detail-heading-meta .related-chip {
+  font-size: 12px;
+}
+
 .related-chip {
-  padding: 5px var(--spacing-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 8px;
   border: 1px solid #c9d8e4;
   border-radius: 999px;
   background: var(--color-surface-tint);
   color: #456d99;
-  font-size: var(--font-size-xs);
+  font-size: 11px;
+  line-height: 1.5;
   cursor: pointer;
   transition: background 0.12s ease;
 }
@@ -305,12 +360,67 @@
 .section-collocation { --section-accent: #568a83; }
 .section-example { --section-accent: #7b91a5; }
 .section-notes { --section-accent: #a58bb5; }
+.section-related-notes { --section-accent: #6b8f71; }
 
 .section-meaning .section-label-ja { color: #4a6fa0; }
 .section-etymology .section-label-ja { color: #8a6d63; }
 .section-collocation .section-label-ja { color: #4c7a74; }
 .section-example .section-label-ja { color: #5d7490; }
 .section-notes .section-label-ja { color: #826a90; }
+.section-related-notes .section-label-ja { color: #4e7355; }
+
+/* 相關文法筆記 */
+
+.related-note-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.related-note-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.related-note-link:hover {
+  border-color: var(--color-border);
+  background: var(--color-bg-hover);
+}
+
+.related-note-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.related-note-lang {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--color-bg-hover);
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.related-note-title {
+  min-width: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
 
 /* 可摺疊區塊（語源）：預設收合，點標題展開 */
 .detail-section.is-collapsible summary {

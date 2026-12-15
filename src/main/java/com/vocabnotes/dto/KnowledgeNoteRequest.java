@@ -7,6 +7,7 @@ public record KnowledgeNoteRequest(
     String language,
     String title,
     List<String> categories,
-    String content
+    String content,
+    List<Long> relatedVocabularyIds
 ) {
 }

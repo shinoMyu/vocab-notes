@@ -1,0 +1,1178 @@
+{
+  "base": "http://localhost:8081",
+  "k": 5,
+  "limit": 100,
+  "modes": [
+    "bm25",
+    "keyword"
+  ],
+  "generatedAt": "2026-12-15T09:12:18.064Z",
+  "bm25": {
+    "overall": {
+      "queries": 20,
+      "precision": 0.29,
+      "recall": 0.9833333333333334,
+      "mrr": 1
+    },
+    "byType": {
+      "en_term": {
+        "queries": 6,
+        "precision": 0.19999999999999998,
+        "recall": 1,
+        "mrr": 1
+      },
+      "ja_term": {
+        "queries": 6,
+        "precision": 0.19999999999999998,
+        "recall": 1,
+        "mrr": 1
+      },
+      "zh_semantic": {
+        "queries": 8,
+        "precision": 0.425,
+        "recall": 0.9583333333333334,
+        "mrr": 1
+      }
+    },
+    "perQuery": [
+      {
+        "id": "Q01",
+        "query": "persuade",
+        "type": "en_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          3
+        ],
+        "topK": [
+          3
+        ],
+        "ranks": [
+          {
+            "id": 3,
+            "term": "persuade",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q02",
+        "query": "investor",
+        "type": "en_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          84
+        ],
+        "topK": [
+          84
+        ],
+        "ranks": [
+          {
+            "id": 84,
+            "term": "investor",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q03",
+        "query": "promotion",
+        "type": "en_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          102
+        ],
+        "topK": [
+          102
+        ],
+        "ranks": [
+          {
+            "id": 102,
+            "term": "promotion",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q04",
+        "query": "back up",
+        "type": "en_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          103
+        ],
+        "topK": [
+          103
+        ],
+        "ranks": [
+          {
+            "id": 103,
+            "term": "back up",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q05",
+        "query": "crack",
+        "type": "en_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          87
+        ],
+        "topK": [
+          87
+        ],
+        "ranks": [
+          {
+            "id": 87,
+            "term": "crack",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q06",
+        "query": "summarize",
+        "type": "en_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          2
+        ],
+        "topK": [
+          2
+        ],
+        "ranks": [
+          {
+            "id": 2,
+            "term": "summarize",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q07",
+        "query": "修理する",
+        "type": "ja_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          134
+        ],
+        "topK": [
+          134,
+          99,
+          8,
+          10,
+          71
+        ],
+        "ranks": [
+          {
+            "id": 134,
+            "term": "修理する",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q08",
+        "query": "ぶつかる",
+        "type": "ja_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          113
+        ],
+        "topK": [
+          113,
+          8,
+          99,
+          10,
+          5
+        ],
+        "ranks": [
+          {
+            "id": 113,
+            "term": "ぶつかる",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q09",
+        "query": "スキャンダル",
+        "type": "ja_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          58
+        ],
+        "topK": [
+          58,
+          156,
+          4
+        ],
+        "ranks": [
+          {
+            "id": 58,
+            "term": "スキャンダル",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q10",
+        "query": "てっきり",
+        "type": "ja_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          20
+        ],
+        "topK": [
+          20,
+          97,
+          14,
+          10,
+          6
+        ],
+        "ranks": [
+          {
+            "id": 20,
+            "term": "てっきり",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q11",
+        "query": "あくびをする",
+        "type": "ja_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          155
+        ],
+        "topK": [
+          155,
+          99,
+          8,
+          4,
+          10
+        ],
+        "ranks": [
+          {
+            "id": 155,
+            "term": "あくびをする",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q12",
+        "query": "元に戻す",
+        "type": "ja_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          144
+        ],
+        "topK": [
+          144,
+          101,
+          99,
+          8,
+          93
+        ],
+        "ranks": [
+          {
+            "id": 144,
+            "term": "元に戻す",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q13",
+        "query": "說服",
+        "type": "zh_semantic",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          140,
+          3
+        ],
+        "topK": [
+          140,
+          3,
+          77,
+          4
+        ],
+        "ranks": [
+          {
+            "id": 3,
+            "term": "persuade",
+            "grade": 2,
+            "rank": 2
+          },
+          {
+            "id": 140,
+            "term": "説得する",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q14",
+        "query": "憂鬱症",
+        "type": "zh_semantic",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          122,
+          15
+        ],
+        "topK": [
+          122,
+          15
+        ],
+        "ranks": [
+          {
+            "id": 122,
+            "term": "うつ病",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 15,
+            "term": "depression",
+            "grade": 2,
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "id": "Q15",
+        "query": "投資者",
+        "type": "zh_semantic",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          130,
+          84
+        ],
+        "topK": [
+          130,
+          84,
+          118,
+          106,
+          78
+        ],
+        "ranks": [
+          {
+            "id": 84,
+            "term": "investor",
+            "grade": 2,
+            "rank": 2
+          },
+          {
+            "id": 130,
+            "term": "投資家",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q16",
+        "query": "大提琴",
+        "type": "zh_semantic",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          66,
+          115
+        ],
+        "topK": [
+          66,
+          115
+        ],
+        "ranks": [
+          {
+            "id": 66,
+            "term": "cello",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 115,
+            "term": "チェロ",
+            "grade": 2,
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "id": "Q17",
+        "query": "打哈欠",
+        "type": "zh_semantic",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          155,
+          72
+        ],
+        "topK": [
+          155,
+          72
+        ],
+        "ranks": [
+          {
+            "id": 72,
+            "term": "yawn",
+            "grade": 2,
+            "rank": 2
+          },
+          {
+            "id": 155,
+            "term": "あくびをする",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q18",
+        "query": "猶太人",
+        "type": "zh_semantic",
+        "relevant": 3,
+        "precision": 0.6,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          131,
+          68,
+          156
+        ],
+        "topK": [
+          131,
+          68,
+          156,
+          151,
+          29
+        ],
+        "ranks": [
+          {
+            "id": 68,
+            "term": "Jew",
+            "grade": 2,
+            "rank": 2
+          },
+          {
+            "id": 131,
+            "term": "ユダヤ人",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 156,
+            "term": "Jewish",
+            "grade": 1,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "id": "Q19",
+        "query": "傳聞",
+        "type": "zh_semantic",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          79,
+          145
+        ],
+        "topK": [
+          79,
+          145,
+          57,
+          58,
+          74
+        ],
+        "ranks": [
+          {
+            "id": 79,
+            "term": "rumor",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 145,
+            "term": "噂",
+            "grade": 2,
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "id": "Q20",
+        "query": "修理",
+        "type": "zh_semantic",
+        "relevant": 3,
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "reciprocalRank": 1,
+        "hits": [
+          134,
+          71
+        ],
+        "topK": [
+          134,
+          71
+        ],
+        "ranks": [
+          {
+            "id": 71,
+            "term": "mend",
+            "grade": 2,
+            "rank": 2
+          },
+          {
+            "id": 134,
+            "term": "修理する",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 5,
+            "term": "restore",
+            "grade": 1,
+            "rank": null
+          }
+        ]
+      }
+    ]
+  },
+  "keyword": {
+    "overall": {
+      "queries": 20,
+      "precision": 0.29,
+      "recall": 0.9833333333333334,
+      "mrr": 1
+    },
+    "byType": {
+      "en_term": {
+        "queries": 6,
+        "precision": 0.19999999999999998,
+        "recall": 1,
+        "mrr": 1
+      },
+      "ja_term": {
+        "queries": 6,
+        "precision": 0.19999999999999998,
+        "recall": 1,
+        "mrr": 1
+      },
+      "zh_semantic": {
+        "queries": 8,
+        "precision": 0.425,
+        "recall": 0.9583333333333334,
+        "mrr": 1
+      }
+    },
+    "perQuery": [
+      {
+        "id": "Q01",
+        "query": "persuade",
+        "type": "en_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          3
+        ],
+        "topK": [
+          3
+        ],
+        "ranks": [
+          {
+            "id": 3,
+            "term": "persuade",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q02",
+        "query": "investor",
+        "type": "en_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          84
+        ],
+        "topK": [
+          84
+        ],
+        "ranks": [
+          {
+            "id": 84,
+            "term": "investor",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q03",
+        "query": "promotion",
+        "type": "en_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          102
+        ],
+        "topK": [
+          102
+        ],
+        "ranks": [
+          {
+            "id": 102,
+            "term": "promotion",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q04",
+        "query": "back up",
+        "type": "en_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          103
+        ],
+        "topK": [
+          103
+        ],
+        "ranks": [
+          {
+            "id": 103,
+            "term": "back up",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q05",
+        "query": "crack",
+        "type": "en_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          87
+        ],
+        "topK": [
+          87
+        ],
+        "ranks": [
+          {
+            "id": 87,
+            "term": "crack",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q06",
+        "query": "summarize",
+        "type": "en_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          2
+        ],
+        "topK": [
+          2
+        ],
+        "ranks": [
+          {
+            "id": 2,
+            "term": "summarize",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q07",
+        "query": "修理する",
+        "type": "ja_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          134
+        ],
+        "topK": [
+          134
+        ],
+        "ranks": [
+          {
+            "id": 134,
+            "term": "修理する",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q08",
+        "query": "ぶつかる",
+        "type": "ja_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          113
+        ],
+        "topK": [
+          113
+        ],
+        "ranks": [
+          {
+            "id": 113,
+            "term": "ぶつかる",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q09",
+        "query": "スキャンダル",
+        "type": "ja_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          58
+        ],
+        "topK": [
+          58
+        ],
+        "ranks": [
+          {
+            "id": 58,
+            "term": "スキャンダル",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q10",
+        "query": "てっきり",
+        "type": "ja_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          20
+        ],
+        "topK": [
+          20
+        ],
+        "ranks": [
+          {
+            "id": 20,
+            "term": "てっきり",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q11",
+        "query": "あくびをする",
+        "type": "ja_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          155
+        ],
+        "topK": [
+          155
+        ],
+        "ranks": [
+          {
+            "id": 155,
+            "term": "あくびをする",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q12",
+        "query": "元に戻す",
+        "type": "ja_term",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          144
+        ],
+        "topK": [
+          144
+        ],
+        "ranks": [
+          {
+            "id": 144,
+            "term": "元に戻す",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q13",
+        "query": "說服",
+        "type": "zh_semantic",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          3,
+          140
+        ],
+        "topK": [
+          3,
+          140
+        ],
+        "ranks": [
+          {
+            "id": 3,
+            "term": "persuade",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 140,
+            "term": "説得する",
+            "grade": 2,
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "id": "Q14",
+        "query": "憂鬱症",
+        "type": "zh_semantic",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          15,
+          122
+        ],
+        "topK": [
+          15,
+          122
+        ],
+        "ranks": [
+          {
+            "id": 122,
+            "term": "うつ病",
+            "grade": 2,
+            "rank": 2
+          },
+          {
+            "id": 15,
+            "term": "depression",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q15",
+        "query": "投資者",
+        "type": "zh_semantic",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          84,
+          130
+        ],
+        "topK": [
+          84,
+          130
+        ],
+        "ranks": [
+          {
+            "id": 84,
+            "term": "investor",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 130,
+            "term": "投資家",
+            "grade": 2,
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "id": "Q16",
+        "query": "大提琴",
+        "type": "zh_semantic",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          66,
+          115
+        ],
+        "topK": [
+          66,
+          115
+        ],
+        "ranks": [
+          {
+            "id": 66,
+            "term": "cello",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 115,
+            "term": "チェロ",
+            "grade": 2,
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "id": "Q17",
+        "query": "打哈欠",
+        "type": "zh_semantic",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          72,
+          155
+        ],
+        "topK": [
+          72,
+          155
+        ],
+        "ranks": [
+          {
+            "id": 72,
+            "term": "yawn",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 155,
+            "term": "あくびをする",
+            "grade": 2,
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "id": "Q18",
+        "query": "猶太人",
+        "type": "zh_semantic",
+        "relevant": 3,
+        "precision": 0.6,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          68,
+          131,
+          156
+        ],
+        "topK": [
+          68,
+          131,
+          156
+        ],
+        "ranks": [
+          {
+            "id": 68,
+            "term": "Jew",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 131,
+            "term": "ユダヤ人",
+            "grade": 2,
+            "rank": 2
+          },
+          {
+            "id": 156,
+            "term": "Jewish",
+            "grade": 1,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "id": "Q19",
+        "query": "傳聞",
+        "type": "zh_semantic",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          79,
+          145
+        ],
+        "topK": [
+          79,
+          145
+        ],
+        "ranks": [
+          {
+            "id": 79,
+            "term": "rumor",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 145,
+            "term": "噂",
+            "grade": 2,
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "id": "Q20",
+        "query": "修理",
+        "type": "zh_semantic",
+        "relevant": 3,
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "reciprocalRank": 1,
+        "hits": [
+          71,
+          134
+        ],
+        "topK": [
+          71,
+          134
+        ],
+        "ranks": [
+          {
+            "id": 71,
+            "term": "mend",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 134,
+            "term": "修理する",
+            "grade": 2,
+            "rank": 2
+          },
+          {
+            "id": 5,
+            "term": "restore",
+            "grade": 1,
+            "rank": null
+          }
+        ]
+      }
+    ]
+  }
+}

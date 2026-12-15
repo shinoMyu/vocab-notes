@@ -9,6 +9,8 @@ function SearchBar({
   ariaLabel = "搜尋",
   onSubmit,
   submitLabel = "搜尋",
+  onCompositionStart,
+  onCompositionEnd,
 }) {
   const canSubmit = value.trim().length > 0;
 
@@ -20,6 +22,8 @@ function SearchBar({
         type="text"
         value={value}
         onChange={(event) => onChange(event.target.value)}
+        onCompositionStart={onCompositionStart}
+        onCompositionEnd={onCompositionEnd}
         placeholder={placeholder}
         aria-label={ariaLabel}
       />

@@ -1,21 +1,26 @@
-import { useState } from "react";
-import { EditorContent, useEditor } from "@tiptap/react";
+import { useEffect, useState } from "react";
+import { Color } from "@tiptap/extension-color";
 import Placeholder from "@tiptap/extension-placeholder";
+import { TextStyle } from "@tiptap/extension-text-style";
+import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { ArrowLeft, Trash2 } from "lucide-react";
 
 import EditorToolbar from "./EditorToolbar";
-import { formatUpdatedAt } from "../../utils/noteStorage";
+import { formatUpdatedAt } from "../../utils/noteUtils";
 
 import "./note-editor.css";
 
 function NoteEditor({
   draft,
   mode,
+  isEditing = true,
   isDirty,
   onChange,
   onSave,
   onDelete,
+  onEdit,
+  onCancel,
   onBack,
   backLabel,
   titleLabel,
@@ -29,22 +34,32 @@ function NoteEditor({
   const editor = useEditor({
     extensions: [
       StarterKit,
+      TextStyle,
+      Color,
       Placeholder.configure({
         placeholder: contentPlaceholder,
       }),
     ],
     content: draft.content,
+    editable: isEditing,
     shouldRerenderOnTransaction: true,
     editorProps: {
       attributes: {
         class: "note-prose",
         "aria-label": proseLabel,
+        spellcheck: "false",
       },
     },
     onUpdate: ({ editor: instance }) => {
       onChange({ content: instance.getHTML() });
     },
   });
+
+  useEffect(() => {
+    if (editor && editor.isEditable !== isEditing) {
+      editor.setEditable(isEditing, false);
+    }
+  }, [editor, isEditing]);
 
   return (
     <div className="note-editor">
@@ -67,28 +82,49 @@ function NoteEditor({
         </div>
 
         <div className="note-editor-actions">
-          {mode === "note" &&
-            (isDeleteConfirmOpen ? (
-              <div className="note-delete-confirm">
-                <span>確定刪除？</span>
-
-                <button
-                  type="button"
-                  className="note-button-danger"
-                  onClick={onDelete}
-                >
-                  刪除
-                </button>
-
+          {isEditing ? (
+            <>
+              {mode === "note" && (
                 <button
                   type="button"
                   className="note-button-secondary"
-                  onClick={() => setIsDeleteConfirmOpen(false)}
+                  onClick={onCancel}
                 >
                   取消
                 </button>
-              </div>
-            ) : (
+              )}
+
+              <button
+                type="button"
+                className="note-button-primary"
+                disabled={!isDirty}
+                onClick={onSave}
+              >
+                {mode === "create" ? "建立筆記" : "儲存"}
+              </button>
+            </>
+          ) : isDeleteConfirmOpen ? (
+            <div className="note-delete-confirm">
+              <span>確定刪除？</span>
+
+              <button
+                type="button"
+                className="note-button-danger"
+                onClick={onDelete}
+              >
+                刪除
+              </button>
+
+              <button
+                type="button"
+                className="note-button-secondary"
+                onClick={() => setIsDeleteConfirmOpen(false)}
+              >
+                取消
+              </button>
+            </div>
+          ) : (
+            <>
               <button
                 type="button"
                 className="note-icon-text-button"
@@ -97,32 +133,37 @@ function NoteEditor({
                 <Trash2 size={15} strokeWidth={1.8} />
                 刪除
               </button>
-            ))}
 
-          <button
-            type="button"
-            className="note-button-primary"
-            disabled={!isDirty}
-            onClick={onSave}
-          >
-            {mode === "create" ? "建立筆記" : "儲存"}
-          </button>
+              <button
+                type="button"
+                className="note-button-primary"
+                onClick={onEdit}
+              >
+                編輯
+              </button>
+            </>
+          )}
         </div>
       </div>
 
-      <input
-        className="note-title-input"
-        type="text"
-        value={draft.title}
-        placeholder={titlePlaceholder}
-        aria-label={titleLabel}
-        autoFocus={mode === "create"}
-        onChange={(event) => onChange({ title: event.target.value })}
-      />
+      {isEditing ? (
+        <input
+          className="note-title-input"
+          type="text"
+          value={draft.title}
+          placeholder={titlePlaceholder}
+          aria-label={titleLabel}
+          autoFocus={mode === "create"}
+          spellCheck={false}
+          onChange={(event) => onChange({ title: event.target.value })}
+        />
+      ) : (
+        <h1 className="note-title-view">{draft.title}</h1>
+      )}
 
       {meta}
 
-      <EditorToolbar editor={editor} />
+      {isEditing && <EditorToolbar editor={editor} />}
 
       <EditorContent editor={editor} />
     </div>

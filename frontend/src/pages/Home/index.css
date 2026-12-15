@@ -34,6 +34,105 @@
   line-height: var(--line-height-normal);
 }
 
+.home-search-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+}
+
+.home-mode {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+.home-mode button,
+.home-search-state button {
+  padding: 6px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-card);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.home-mode button.is-active {
+  background: var(--color-button-primary);
+  border-color: var(--color-button-primary);
+  color: #fff;
+}
+
+.home-result-count,
+.home-search-state {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.home-search-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-3);
+}
+
+.home-search-state p {
+  margin: 0;
+}
+
+.home-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  width: 100%;
+  padding: var(--spacing-4) var(--spacing-5);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-card);
+  text-align: left;
+  cursor: pointer;
+}
+
+.home-result:hover {
+  background: var(--color-bg-hover);
+  border-color: var(--color-border);
+}
+
+.home-result-main {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.home-result-term {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.home-result-language,
+.home-result-score {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.home-result-explanation {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
 /* Knowledge Categories */
 
 .home-section {
@@ -161,6 +260,11 @@
 @media (max-width: 480px) {
   .home-page {
     gap: var(--spacing-6);
+  }
+
+  .home-search-tools {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .category-card {

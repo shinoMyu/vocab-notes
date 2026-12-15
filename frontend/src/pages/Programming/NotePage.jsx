@@ -1,52 +1,243 @@
-import { Link, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 
+import { createNote, deleteNote, getNote, updateNote } from "../../api/notes";
+import NotePageStatus from "../../components/NotePageStatus";
 import NoteEditor from "../../components/NoteEditor";
 import LeaveConfirmDialog from "../../components/NoteEditor/LeaveConfirmDialog";
-import useNoteSession from "../../hooks/useNoteSession";
+import { isNumericNoteId } from "../../utils/noteUtils";
 import {
   PROGRAMMING_CATEGORIES,
   createProgrammingDraft,
   createProgrammingDraftFromState,
   getCategoryTone,
-  loadProgrammingNotes,
-  persistProgrammingNotes,
+  normalizeProgrammingNote,
+  toProgrammingNotePayload,
 } from "./noteData";
 
 function ProgrammingNotePage({ noteId }) {
-  const session = useNoteSession({
-    noteId,
-    indexPath: "/programming",
-    loadNotes: loadProgrammingNotes,
-    persistNotes: persistProgrammingNotes,
-    createDraft: createProgrammingDraft,
-    createDraftFromState: createProgrammingDraftFromState,
-    titleRequiredMessage: "請先輸入筆記標題，再儲存筆記。",
-  });
+  const navigate = useNavigate();
+  const location = useLocation();
+  const isNew = noteId === "new";
+  // 舊版網址使用字串 id，直接視為找不到，不送出必定失敗的請求
+  const isInvalidId = !isNew && !isNumericNoteId(noteId);
 
-  if (!session.draft) {
+  const [savedNote, setSavedNote] = useState(null);
+  const [draft, setDraft] = useState(() =>
+    isNew ? createProgrammingDraftFromState(location.state) : null
+  );
+  const [isLoading, setIsLoading] = useState(!isNew && !isInvalidId);
+  const [loadError, setLoadError] = useState("");
+  const [isNotFound, setIsNotFound] = useState(false);
+  const [reloadToken, setReloadToken] = useState(0);
+
+  const [isDirty, setIsDirty] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [error, setError] = useState("");
+  const [isEditing, setIsEditing] = useState(isNew);
+  const [editorKey, setEditorKey] = useState(0);
+  const [isLeaveConfirmOpen, setIsLeaveConfirmOpen] = useState(false);
+  const [confirmMode, setConfirmMode] = useState("leave");
+
+  useEffect(() => {
+    if (isNew || isInvalidId) return undefined;
+
+    let cancelled = false;
+
+    getNote(noteId)
+      .then((data) => {
+        if (cancelled) return;
+
+        const note = normalizeProgrammingNote(data);
+
+        setSavedNote(note);
+        setDraft(createProgrammingDraft(note));
+        setLoadError("");
+        setIsNotFound(false);
+      })
+      .catch((requestError) => {
+        if (cancelled) return;
+
+        if (requestError.status === 404) {
+          setIsNotFound(true);
+        } else {
+          setLoadError(requestError.message);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isInvalidId, isNew, noteId, reloadToken]);
+
+  function handleReload() {
+    setIsLoading(true);
+    setLoadError("");
+    setIsNotFound(false);
+    setReloadToken((token) => token + 1);
+  }
+
+  function updateDraft(patch) {
+    setDraft((previous) => (previous ? { ...previous, ...patch } : previous));
+    setIsDirty(true);
+    setError("");
+  }
+
+  async function commitDraft() {
+    if (!draft) return null;
+
+    if (!draft.title.trim()) {
+      setError("請先輸入筆記標題，再儲存筆記。");
+      return null;
+    }
+
+    try {
+      const payload = toProgrammingNotePayload(draft);
+      const response = isNew
+        ? await createNote(payload)
+        : await updateNote(draft.id, payload);
+      const saved = normalizeProgrammingNote(response);
+
+      setSavedNote(saved);
+      setDraft(createProgrammingDraft(saved));
+      setIsDirty(false);
+      setError("");
+
+      return saved;
+    } catch (requestError) {
+      setError(requestError.message);
+
+      return null;
+    }
+  }
+
+  async function handleSave() {
+    if (isSaving) return false;
+
+    setIsSaving(true);
+
+    try {
+      const saved = await commitDraft();
+
+      if (!saved) return false;
+
+      if (isNew) {
+        navigate(`/programming/${saved.id}`, { replace: true });
+      } else {
+        setIsEditing(false);
+      }
+
+      return true;
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
+  function exitEditMode() {
+    if (savedNote) {
+      setDraft(createProgrammingDraft(savedNote));
+    }
+
+    setIsDirty(false);
+    setIsEditing(false);
+    setIsLeaveConfirmOpen(false);
+    setConfirmMode("leave");
+    setEditorKey((previous) => previous + 1);
+  }
+
+  function handleCancelEdit() {
+    if (isDirty) {
+      setConfirmMode("discard-edit");
+      setIsLeaveConfirmOpen(true);
+      return;
+    }
+
+    exitEditMode();
+  }
+
+  function handleBack() {
+    if (isDirty) {
+      setConfirmMode("leave");
+      setIsLeaveConfirmOpen(true);
+      return;
+    }
+
+    navigate("/programming");
+  }
+
+  async function handleSaveAndLeave() {
+    if (isSaving) return;
+
+    setIsSaving(true);
+
+    try {
+      const saved = await commitDraft();
+
+      if (!saved) {
+        setIsLeaveConfirmOpen(false);
+        return;
+      }
+
+      setIsLeaveConfirmOpen(false);
+      navigate("/programming");
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
+  function handleDiscardAndLeave() {
+    setIsLeaveConfirmOpen(false);
+    navigate("/programming");
+  }
+
+  function handleDiscardEdit() {
+    exitEditMode();
+  }
+
+  async function handleDelete() {
+    if (!draft?.id || isSaving) return;
+
+    setIsSaving(true);
+
+    try {
+      await deleteNote(draft.id);
+      navigate("/programming", { replace: true });
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
+  if (isLoading) {
+    return <NotePageStatus variant="note" status="loading" />;
+  }
+
+  if (loadError) {
     return (
-      <div className="note-page">
-        <div className="note-missing">
-          <span className="note-eyebrow">NOTE NOT FOUND</span>
-
-          <h1>找不到這篇筆記</h1>
-
-          <p>它可能已經被刪除，或這個連結有誤。</p>
-
-          <Link to="/programming" className="note-button-secondary">
-            回到程式筆記
-          </Link>
-        </div>
-      </div>
+      <NotePageStatus
+        variant="note"
+        status="error"
+        errorMessage={loadError}
+        backTo="/programming"
+        backLabel="回到程式筆記"
+        onReload={handleReload}
+      />
     );
   }
 
-  function toggleCategory(category) {
-    const categories = session.draft.categories.includes(category)
-      ? session.draft.categories.filter((item) => item !== category)
-      : [...session.draft.categories, category];
-
-    session.updateDraft({ categories });
+  if (isNotFound || !draft) {
+    return (
+      <NotePageStatus
+        variant="note"
+        status="not-found"
+        backTo="/programming"
+        backLabel="回到程式筆記"
+      />
+    );
   }
 
   const meta = (
@@ -56,7 +247,20 @@ function ProgrammingNotePage({ noteId }) {
 
         <div className="note-category-options">
           {PROGRAMMING_CATEGORIES.map((category) => {
-            const isActive = session.draft.categories.includes(category);
+            const isActive = draft.categories.includes(category);
+
+            if (!isEditing) {
+              if (!isActive) return null;
+
+              return (
+                <span
+                  key={category}
+                  className={`note-category-chip note-category-chip-view note-tone-${getCategoryTone(category)} is-active`}
+                >
+                  {category}
+                </span>
+              );
+            }
 
             return (
               <button
@@ -64,12 +268,22 @@ function ProgrammingNotePage({ noteId }) {
                 type="button"
                 className={`note-category-chip note-tone-${getCategoryTone(category)} ${isActive ? "is-active" : ""}`}
                 aria-pressed={isActive}
-                onClick={() => toggleCategory(category)}
+                onClick={() => {
+                  const categories = isActive
+                    ? draft.categories.filter((item) => item !== category)
+                    : [...draft.categories, category];
+
+                  updateDraft({ categories });
+                }}
               >
                 {category}
               </button>
             );
           })}
+
+          {!isEditing && draft.categories.length === 0 && (
+            <span className="note-category-empty">未分類</span>
+          )}
         </div>
       </div>
     </div>
@@ -77,13 +291,13 @@ function ProgrammingNotePage({ noteId }) {
 
   return (
     <div className="note-page">
-      {session.error && (
+      {error && (
         <div className="note-error" role="alert">
-          <span>{session.error}</span>
+          <span>{error}</span>
 
           <button
             type="button"
-            onClick={() => session.setError("")}
+            onClick={() => setError("")}
             aria-label="關閉錯誤訊息"
           >
             ×
@@ -93,13 +307,17 @@ function ProgrammingNotePage({ noteId }) {
 
       <div className="note-page-surface">
         <NoteEditor
-          draft={session.draft}
-          mode={session.isNew ? "create" : "note"}
-          isDirty={session.isDirty}
-          onChange={session.updateDraft}
-          onSave={session.handleSave}
-          onDelete={session.handleDelete}
-          onBack={session.handleBack}
+          key={editorKey}
+          draft={draft}
+          mode={isNew ? "create" : "note"}
+          isEditing={isEditing}
+          isDirty={isDirty}
+          onChange={updateDraft}
+          onSave={handleSave}
+          onDelete={handleDelete}
+          onEdit={() => setIsEditing(true)}
+          onCancel={handleCancelEdit}
+          onBack={handleBack}
           backLabel="程式筆記"
           titleLabel="筆記標題"
           titlePlaceholder="輸入技術主題，例如「React useEffect」"
@@ -109,11 +327,13 @@ function ProgrammingNotePage({ noteId }) {
         />
       </div>
 
-      {session.isLeaveConfirmOpen && (
+      {isLeaveConfirmOpen && (
         <LeaveConfirmDialog
-          onCancel={() => session.setIsLeaveConfirmOpen(false)}
-          onDiscard={session.handleDiscardAndLeave}
-          onSaveAndLeave={session.handleSaveAndLeave}
+          mode={confirmMode}
+          onCancel={() => setIsLeaveConfirmOpen(false)}
+          onDiscard={handleDiscardAndLeave}
+          onSaveAndLeave={handleSaveAndLeave}
+          onDiscardEdit={handleDiscardEdit}
         />
       )}
     </div>

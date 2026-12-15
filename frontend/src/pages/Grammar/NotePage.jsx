@@ -1,46 +1,96 @@
-import { useState } from "react";
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 
+import { createNote, deleteNote, getNote, updateNote } from "../../api/notes";
+import NotePageStatus from "../../components/NotePageStatus";
+import { isNumericNoteId } from "../../utils/noteUtils";
 import GrammarEditor from "./components/GrammarEditor";
 import {
   createGrammarDraft,
-  loadGrammarNotes,
-  persistGrammarNotes,
+  normalizeGrammarNote,
 } from "./grammarData";
 
 import "./shared.css";
 import "./NotePage.css";
 
+function buildNewDraft(locationState) {
+  const draft = createGrammarDraft(null);
+
+  if (locationState?.language) {
+    draft.language = locationState.language;
+  }
+
+  if (locationState?.category) {
+    draft.categories = [locationState.category];
+  }
+
+  return draft;
+}
+
 function GrammarNotePage({ noteId }) {
   const navigate = useNavigate();
   const location = useLocation();
   const isNew = noteId === "new";
+  // 舊版網址使用字串 id，直接視為找不到，不送出必定失敗的請求
+  const isInvalidId = !isNew && !isNumericNoteId(noteId);
 
-  const [notes, setNotes] = useState(loadGrammarNotes);
-  const [draft, setDraft] = useState(() => {
-    const note = notes.find((item) => item.id === noteId);
-
-    if (note) return createGrammarDraft(note);
-
-    if (!isNew) return null;
-
-    const nextDraft = createGrammarDraft(null);
-    const groupState = location.state;
-
-    if (groupState?.language) {
-      nextDraft.language = groupState.language;
-    }
-
-    if (groupState?.category) {
-      nextDraft.categories = [groupState.category];
-    }
-
-    return nextDraft;
-  });
+  const [savedNote, setSavedNote] = useState(null);
+  const [draft, setDraft] = useState(() =>
+    isNew ? buildNewDraft(location.state) : null
+  );
+  const [isLoading, setIsLoading] = useState(!isNew && !isInvalidId);
+  const [loadError, setLoadError] = useState("");
+  const [isNotFound, setIsNotFound] = useState(false);
+  const [reloadToken, setReloadToken] = useState(0);
 
   const [isDirty, setIsDirty] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
+  const [isEditing, setIsEditing] = useState(isNew);
+  const [editorKey, setEditorKey] = useState(0);
   const [isLeaveConfirmOpen, setIsLeaveConfirmOpen] = useState(false);
+  const [confirmMode, setConfirmMode] = useState("leave");
+
+  useEffect(() => {
+    if (isNew || isInvalidId) return undefined;
+
+    let cancelled = false;
+
+    getNote(noteId)
+      .then((data) => {
+        if (cancelled) return;
+
+        const note = normalizeGrammarNote(data);
+
+        setSavedNote(note);
+        setDraft(createGrammarDraft(note));
+        setLoadError("");
+        setIsNotFound(false);
+      })
+      .catch((requestError) => {
+        if (cancelled) return;
+
+        if (requestError.status === 404) {
+          setIsNotFound(true);
+        } else {
+          setLoadError(requestError.message);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isInvalidId, isNew, noteId, reloadToken]);
+
+  function handleReload() {
+    setIsLoading(true);
+    setLoadError("");
+    setIsNotFound(false);
+    setReloadToken((token) => token + 1);
+  }
 
   function updateDraft(patch) {
     setDraft((previous) => (previous ? { ...previous, ...patch } : previous));
@@ -48,7 +98,7 @@ function GrammarNotePage({ noteId }) {
     setError("");
   }
 
-  function commitDraft() {
+  async function commitDraft() {
     if (!draft) return null;
 
     const title = draft.title.trim();
@@ -58,52 +108,81 @@ function GrammarNotePage({ noteId }) {
       return null;
     }
 
-    const updatedAt = new Date().toISOString();
+    const payload = {
+      noteType: "GRAMMAR",
+      language: draft.language,
+      title,
+      categories: draft.categories,
+      content: draft.content,
+      relatedVocabularyIds: draft.relatedVocab.map((item) => item.id),
+    };
 
-    if (isNew) {
-      const savedNote = {
-        ...draft,
-        id: crypto.randomUUID(),
-        title,
-        updatedAt,
-      };
-      const nextNotes = [savedNote, ...notes];
+    try {
+      const response = isNew
+        ? await createNote(payload)
+        : await updateNote(draft.id, payload);
+      const saved = normalizeGrammarNote(response);
 
-      persistGrammarNotes(nextNotes);
-      setNotes(nextNotes);
-      setDraft(createGrammarDraft(savedNote));
+      setSavedNote(saved);
+      setDraft(createGrammarDraft(saved));
       setIsDirty(false);
       setError("");
 
-      return savedNote;
+      return saved;
+    } catch (requestError) {
+      setError(requestError.message);
+
+      return null;
     }
-
-    const savedNote = { ...draft, title, updatedAt };
-    const nextNotes = notes.map((note) =>
-      note.id === savedNote.id ? savedNote : note
-    );
-
-    persistGrammarNotes(nextNotes);
-    setNotes(nextNotes);
-    setDraft(createGrammarDraft(savedNote));
-    setIsDirty(false);
-    setError("");
-
-    return savedNote;
   }
 
-  function handleSave() {
-    const savedNote = commitDraft();
+  async function handleSave() {
+    if (isSaving) return false;
 
-    if (savedNote && isNew) {
-      navigate(`/grammar/${savedNote.id}`, { replace: true });
+    setIsSaving(true);
+
+    try {
+      const saved = await commitDraft();
+
+      if (!saved) return false;
+
+      if (isNew) {
+        navigate(`/grammar/${saved.id}`, { replace: true });
+      } else {
+        setIsEditing(false);
+      }
+
+      return true;
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
+  function exitEditMode() {
+    if (savedNote) {
+      setDraft(createGrammarDraft(savedNote));
     }
 
-    return Boolean(savedNote);
+    setIsDirty(false);
+    setIsEditing(false);
+    setIsLeaveConfirmOpen(false);
+    setConfirmMode("leave");
+    setEditorKey((previous) => previous + 1);
+  }
+
+  function handleCancelEdit() {
+    if (isDirty) {
+      setConfirmMode("discard-edit");
+      setIsLeaveConfirmOpen(true);
+      return;
+    }
+
+    exitEditMode();
   }
 
   function handleBack() {
     if (isDirty) {
+      setConfirmMode("leave");
       setIsLeaveConfirmOpen(true);
       return;
     }
@@ -111,11 +190,24 @@ function GrammarNotePage({ noteId }) {
     navigate("/grammar");
   }
 
-  function handleSaveAndLeave() {
-    if (!commitDraft()) return;
+  async function handleSaveAndLeave() {
+    if (isSaving) return;
 
-    setIsLeaveConfirmOpen(false);
-    navigate("/grammar");
+    setIsSaving(true);
+
+    try {
+      const saved = await commitDraft();
+
+      if (!saved) {
+        setIsLeaveConfirmOpen(false);
+        return;
+      }
+
+      setIsLeaveConfirmOpen(false);
+      navigate("/grammar");
+    } finally {
+      setIsSaving(false);
+    }
   }
 
   function handleDiscardAndLeave() {
@@ -123,30 +215,50 @@ function GrammarNotePage({ noteId }) {
     navigate("/grammar");
   }
 
-  function handleDelete() {
-    if (!draft?.id) return;
-
-    const remaining = notes.filter((note) => note.id !== draft.id);
-
-    persistGrammarNotes(remaining);
-    navigate("/grammar", { replace: true });
+  function handleDiscardEdit() {
+    exitEditMode();
   }
 
-  if (!draft) {
+  async function handleDelete() {
+    if (!draft?.id || isSaving) return;
+
+    setIsSaving(true);
+
+    try {
+      await deleteNote(draft.id);
+      navigate("/grammar", { replace: true });
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
+  if (isLoading) {
+    return <NotePageStatus variant="grammar" status="loading" />;
+  }
+
+  if (loadError) {
     return (
-      <div className="grammar-note-page">
-        <div className="grammar-note-missing">
-          <span className="grammar-eyebrow">NOTE NOT FOUND</span>
+      <NotePageStatus
+        variant="grammar"
+        status="error"
+        errorMessage={loadError}
+        backTo="/grammar"
+        backLabel="回到文法筆記"
+        onReload={handleReload}
+      />
+    );
+  }
 
-          <h1>找不到這篇筆記</h1>
-
-          <p>它可能已經被刪除，或這個連結有誤。</p>
-
-          <Link to="/grammar" className="grammar-button-secondary">
-            回到文法筆記
-          </Link>
-        </div>
-      </div>
+  if (isNotFound || !draft) {
+    return (
+      <NotePageStatus
+        variant="grammar"
+        status="not-found"
+        backTo="/grammar"
+        backLabel="回到文法筆記"
+      />
     );
   }
 
@@ -168,12 +280,17 @@ function GrammarNotePage({ noteId }) {
 
       <div className="grammar-note-surface">
         <GrammarEditor
+          key={editorKey}
           draft={draft}
           mode={isNew ? "create" : "note"}
+          isEditing={isEditing}
           isDirty={isDirty}
+          isSaving={isSaving}
           onChange={updateDraft}
           onSave={handleSave}
           onDelete={handleDelete}
+          onEdit={() => setIsEditing(true)}
+          onCancel={handleCancelEdit}
           onBack={handleBack}
         />
       </div>
@@ -190,35 +307,64 @@ function GrammarNotePage({ noteId }) {
             aria-labelledby="grammar-leave-title"
             onClick={(event) => event.stopPropagation()}
           >
-            <h3 id="grammar-leave-title">尚有未儲存的變更</h3>
+            {confirmMode === "discard-edit" ? (
+              <>
+                <h3 id="grammar-leave-title">放棄未儲存的變更？</h3>
 
-            <p>要先儲存目前的內容，還是直接離開？</p>
+                <p>目前的修改不會被儲存。</p>
 
-            <div className="grammar-modal-actions">
-              <button
-                type="button"
-                className="grammar-button-secondary"
-                onClick={() => setIsLeaveConfirmOpen(false)}
-              >
-                取消
-              </button>
+                <div className="grammar-modal-actions">
+                  <button
+                    type="button"
+                    className="grammar-button-secondary"
+                    onClick={() => setIsLeaveConfirmOpen(false)}
+                  >
+                    繼續編輯
+                  </button>
 
-              <button
-                type="button"
-                className="grammar-button-secondary"
-                onClick={handleDiscardAndLeave}
-              >
-                捨棄並離開
-              </button>
+                  <button
+                    type="button"
+                    className="grammar-button-secondary"
+                    onClick={handleDiscardEdit}
+                  >
+                    捨棄變更
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <h3 id="grammar-leave-title">尚有未儲存的變更</h3>
 
-              <button
-                type="button"
-                className="grammar-button-primary"
-                onClick={handleSaveAndLeave}
-              >
-                儲存並離開
-              </button>
-            </div>
+                <p>要先儲存目前的內容，還是直接離開？</p>
+
+                <div className="grammar-modal-actions">
+                  <button
+                    type="button"
+                    className="grammar-button-secondary"
+                    onClick={() => setIsLeaveConfirmOpen(false)}
+                  >
+                    取消
+                  </button>
+
+                  <button
+                    type="button"
+                    className="grammar-button-secondary"
+                    onClick={handleDiscardAndLeave}
+                  >
+                    捨棄並離開
+                  </button>
+
+                  <button
+                    type="button"
+                    className="grammar-button-primary"
+                    disabled={isSaving}
+                    onClick={handleSaveAndLeave}
+                  >
+                    {isSaving ? "儲存中…" : "儲存並離開"}
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}

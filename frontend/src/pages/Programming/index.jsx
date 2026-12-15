@@ -1,16 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Plus } from "lucide-react";
 
+import { getNotes } from "../../api/notes";
 import SearchBar from "../../components/SearchBar";
 import NoteIndexList from "../../components/NoteIndexList";
 import {
   PROGRAMMING_CATEGORIES,
   getCategoryTone,
-  loadProgrammingNotes,
-  sortByUpdatedAt,
+  normalizeProgrammingNote,
 } from "./noteData";
-import { toPlainText } from "../../utils/noteStorage";
+import { sortByUpdatedAt, toPlainText } from "../../utils/noteUtils";
 
 function buildGroups(notes) {
   const groups = PROGRAMMING_CATEGORIES.filter((category) =>
@@ -39,8 +39,42 @@ function buildGroups(notes) {
 }
 
 function Programming() {
-  const [notes] = useState(loadProgrammingNotes);
+  const [notes, setNotes] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [reloadToken, setReloadToken] = useState(0);
   const [keyword, setKeyword] = useState("");
+
+  useEffect(() => {
+    let cancelled = false;
+
+    getNotes({ type: "PROGRAMMING" })
+      .then((data) => {
+        if (cancelled) return;
+
+        setNotes(data.map(normalizeProgrammingNote));
+        setLoadError("");
+      })
+      .catch((requestError) => {
+        if (cancelled) return;
+
+        setNotes([]);
+        setLoadError(requestError.message);
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadToken]);
+
+  function handleReload() {
+    setIsLoading(true);
+    setLoadError("");
+    setReloadToken((token) => token + 1);
+  }
 
   const normalizedKeyword = keyword.trim().toLowerCase();
 
@@ -68,7 +102,7 @@ function Programming() {
 
           <h1>程式與技術筆記</h1>
 
-          {notes.length > 0 && (
+          {!isLoading && !loadError && notes.length > 0 && (
             <span className="note-index-count">共 {notes.length} 篇筆記</span>
           )}
         </div>
@@ -91,7 +125,19 @@ function Programming() {
         </div>
       </div>
 
-      {notes.length === 0 ? (
+      {isLoading ? (
+        <div className="note-index-empty">
+          <p>正在載入程式筆記…</p>
+        </div>
+      ) : loadError ? (
+        <div className="note-index-empty" role="alert">
+          <p>無法載入程式筆記：{loadError}</p>
+
+          <button type="button" onClick={handleReload}>
+            重新載入
+          </button>
+        </div>
+      ) : notes.length === 0 ? (
         <div className="note-index-empty">
           <p>還沒有任何筆記。先把一個技術主題記下來吧。</p>
 

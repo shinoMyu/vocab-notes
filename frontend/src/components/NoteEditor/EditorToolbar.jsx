@@ -13,6 +13,8 @@ import {
   Undo2,
 } from "lucide-react";
 
+import EditorColorControl from "../EditorColorControl";
+
 const TOOL_GROUPS = [
   [
     {
@@ -98,13 +100,13 @@ const TOOL_GROUPS = [
   ],
 ];
 
-function EditorToolbar({ editor }) {
+function EditorToolbar({ editor, variant = "note" }) {
   if (!editor) return null;
 
   return (
-    <div className="note-toolbar" role="toolbar" aria-label="筆記編輯工具">
+    <div className={`${variant}-toolbar`} role="toolbar" aria-label="筆記編輯工具">
       {TOOL_GROUPS.map((group, groupIndex) => (
-        <div className="note-toolbar-group" key={groupIndex}>
+        <div className={`${variant}-toolbar-group`} key={groupIndex}>
           {group.map((action) => {
             const Icon = action.icon;
             const isActive = action.isActive?.(editor);
@@ -114,7 +116,7 @@ function EditorToolbar({ editor }) {
               <button
                 key={action.label}
                 type="button"
-                className={`note-toolbar-button ${isActive ? "is-active" : ""}`}
+                className={`${variant}-toolbar-button ${isActive ? "is-active" : ""}`}
                 title={action.label}
                 aria-label={action.label}
                 aria-pressed={action.isActive ? isActive : undefined}
@@ -126,8 +128,10 @@ function EditorToolbar({ editor }) {
             );
           })}
 
+          {groupIndex === 0 && <EditorColorControl editor={editor} />}
+
           {groupIndex < TOOL_GROUPS.length - 1 && (
-            <span className="note-toolbar-divider" aria-hidden="true" />
+            <span className={`${variant}-toolbar-divider`} aria-hidden="true" />
           )}
         </div>
       ))}

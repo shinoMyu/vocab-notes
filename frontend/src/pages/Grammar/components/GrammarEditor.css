@@ -113,9 +113,11 @@
 
 /* ===== 標題與 metadata ===== */
 
-.grammar-title-input {
+.grammar-title-input,
+.grammar-title-view {
   display: block;
   width: 100%;
+  margin: 0;
   padding: 0 0 8px;
   border: none;
   border-bottom: 1px dashed transparent;
@@ -127,7 +129,16 @@
   font-weight: 650;
   letter-spacing: -0.4px;
   line-height: 1.3;
+  overflow-wrap: anywhere;
   transition: border-color var(--transition-fast);
+}
+
+.grammar-title-input {
+  border-bottom-style: dashed;
+}
+
+.grammar-title-view {
+  border-bottom-style: none;
 }
 
 .grammar-title-input::placeholder {
@@ -205,6 +216,38 @@
   font-weight: var(--font-weight-semibold);
 }
 
+.grammar-category-chip-view {
+  cursor: default;
+}
+
+.grammar-category-chip-view:hover {
+  opacity: 1;
+}
+
+.grammar-category-empty {
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.grammar-primary-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.grammar-primary-category select {
+  padding: 2px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: 11px;
+}
+
 /* ===== 工具列 ===== */
 
 .grammar-toolbar {
@@ -280,6 +323,12 @@
   font-size: 15px;
   line-height: 1.95;
   overflow-wrap: anywhere;
+}
+
+.grammar-prose[contenteditable="false"] {
+  min-height: 0;
+  padding-bottom: 12px;
+  cursor: default;
 }
 
 .grammar-prose > * {
@@ -647,7 +696,8 @@
     padding: 18px 18px 28px;
   }
 
-  .grammar-title-input {
+  .grammar-title-input,
+  .grammar-title-view {
     font-size: clamp(24px, 5vw, 32px);
   }
 
