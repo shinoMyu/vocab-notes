@@ -8,6 +8,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * BM25 評分實作。IDF 與詞頻長度正規化公式參考
+ * Robertson &amp; Zaragoza (2009) [10] 與 Manning et al. (2008) [12] 第 11 章：
+ * k1 = 1.2、b = 0.75，IDF = ln(1 + (N - df + 0.5) / (df + 0.5))。
+ * 各欄位分開計分後再加權求和，為簡化版的 fielded BM25（BM25F）。
+ */
 public final class Bm25Scorer {
 
     public static final double K1 = 1.2;

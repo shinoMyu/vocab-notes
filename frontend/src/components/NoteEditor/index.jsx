@@ -16,6 +16,7 @@ function NoteEditor({
   mode,
   isEditing = true,
   isDirty,
+  isSaving = false,
   onChange,
   onSave,
   onDelete,
@@ -28,6 +29,7 @@ function NoteEditor({
   contentPlaceholder,
   proseLabel,
   meta,
+  children,
 }) {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
 
@@ -42,7 +44,6 @@ function NoteEditor({
     ],
     content: draft.content,
     editable: isEditing,
-    shouldRerenderOnTransaction: true,
     editorProps: {
       attributes: {
         class: "note-prose",
@@ -97,10 +98,14 @@ function NoteEditor({
               <button
                 type="button"
                 className="note-button-primary"
-                disabled={!isDirty}
+                disabled={!isDirty || isSaving}
                 onClick={onSave}
               >
-                {mode === "create" ? "建立筆記" : "儲存"}
+                {isSaving
+                  ? "儲存中…"
+                  : mode === "create"
+                    ? "建立筆記"
+                    : "儲存"}
               </button>
             </>
           ) : isDeleteConfirmOpen ? (
@@ -110,6 +115,7 @@ function NoteEditor({
               <button
                 type="button"
                 className="note-button-danger"
+                disabled={isSaving}
                 onClick={onDelete}
               >
                 刪除
@@ -166,6 +172,8 @@ function NoteEditor({
       {isEditing && <EditorToolbar editor={editor} />}
 
       <EditorContent editor={editor} />
+
+      {children}
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useEditorState } from "@tiptap/react";
 import { Palette } from "lucide-react";
 
 import "./editor-color-control.css";
@@ -18,6 +19,11 @@ const COLOR_OPTIONS = [
 function EditorColorControl({ editor }) {
   const rootRef = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
+  const currentColor = useEditorState({
+    editor,
+    selector: ({ editor: current }) =>
+      current ? (current.getAttributes("textStyle").color ?? null) : null,
+  });
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -35,7 +41,11 @@ function EditorColorControl({ editor }) {
 
   if (!editor) return null;
 
-  const currentColor = editor.getAttributes("textStyle").color ?? null;
+  function handleKeyDown(event) {
+    if (event.key === "Escape") {
+      setIsOpen(false);
+    }
+  }
 
   function applyColor(value) {
     if (value) {
@@ -48,21 +58,23 @@ function EditorColorControl({ editor }) {
   }
 
   return (
-    <div className="editor-color-control" ref={rootRef}>
+    <div
+      className="editor-color-control"
+      ref={rootRef}
+      onKeyDown={handleKeyDown}
+    >
       <button
         type="button"
         className={`editor-color-trigger ${currentColor ? "is-active" : ""}`}
         title="文字顏色"
         aria-label="文字顏色"
-        aria-haspopup="true"
-        aria-expanded={isOpen}
         onClick={() => setIsOpen((previous) => !previous)}
       >
         <Palette size={17} strokeWidth={1.8} />
       </button>
 
       {isOpen && (
-        <div className="editor-color-popover" role="group" aria-label="文字顏色">
+        <div className="editor-color-popover">
           {COLOR_OPTIONS.map((option) => {
             const isActive = option.value
               ? currentColor?.toLowerCase() === option.value.toLowerCase()
@@ -75,7 +87,6 @@ function EditorColorControl({ editor }) {
                 className={`editor-color-swatch ${isActive ? "is-active" : ""}`}
                 title={option.label}
                 aria-label={option.label}
-                aria-pressed={isActive}
                 onClick={() => applyColor(option.value)}
               >
                 {option.value ? (

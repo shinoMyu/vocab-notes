@@ -121,10 +121,34 @@
   font-weight: var(--font-weight-semibold);
 }
 
-.home-result-language,
-.home-result-score {
+.home-result-language {
   color: var(--color-text-muted);
   font-size: var(--font-size-xs);
+}
+
+.home-result-score {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-1) var(--spacing-3);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-tint);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.home-result-score-label {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.home-result-score-value {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
 }
 
 .home-result-explanation {
@@ -247,6 +271,52 @@
 
 .category-card:hover .category-arrow {
   opacity: 1;
+}
+
+/* 大螢幕：首頁標題與搜尋列放大，配合加寬後的內容區 */
+@media (min-width: 1600px) {
+  .home-page {
+    gap: 40px;
+  }
+
+  .home-intro {
+    gap: var(--spacing-3);
+  }
+
+  .home-eyebrow {
+    font-size: 13px;
+    letter-spacing: 2.4px;
+  }
+
+  .home-intro h1 {
+    font-size: 48px;
+    line-height: 1.2;
+  }
+
+  .home-description {
+    font-size: var(--font-size-base);
+  }
+
+  .home-page > .search-bar {
+    min-height: 56px;
+    padding: 0 var(--spacing-4);
+    gap: var(--spacing-3);
+  }
+
+  .home-page > .search-bar input,
+  .home-page > .search-bar .search-bar-submit {
+    font-size: var(--font-size-base);
+  }
+
+  .home-page > .search-bar .search-bar-submit {
+    padding: 7px 20px;
+  }
+
+  .home-page > .search-bar .search-bar-clear {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+  }
 }
 
 /* Responsive */

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import {
   frequencyOptions,
   getInflectionLabels,
@@ -27,6 +28,9 @@ function VocabularyDetailEditor({ entry, onSave, onCancel }) {
     addCollocation,
     updateCollocation,
     removeCollocation,
+    addCounterpart,
+    updateCounterpart,
+    removeCounterpart,
     addExample,
     updateExample,
     removeExample,
@@ -37,6 +41,11 @@ function VocabularyDetailEditor({ entry, onSave, onCancel }) {
   // 拖曳排序狀態：field 區分搭配詞 / 例句兩個清單
   const [dragging, setDragging] = useState(null);
   const [dropTarget, setDropTarget] = useState(null);
+
+  // 語源是補充欄位，預設收合以縮短表單；已有內容時預設展開
+  const [isEtymologyOpen, setIsEtymologyOpen] = useState(
+    Boolean(entry.etymology?.trim())
+  );
 
   function handleDragStart(field, id) {
     return (event) => {
@@ -131,8 +140,11 @@ function VocabularyDetailEditor({ entry, onSave, onCancel }) {
     entry.language,
     form.partOfSpeech
   );
-  const visibleInflections = form.inflections.filter((item) =>
-    visibleInflectionLabels.includes(item.label)
+  const visibleInflections = form.inflections.filter(
+    (item) =>
+      visibleInflectionLabels.includes(item.label) ||
+      // 已存過值的詞形一律保留，避免改詞性後儲存把舊資料清掉
+      item.value.trim() !== ""
   );
 
   return (
@@ -142,19 +154,6 @@ function VocabularyDetailEditor({ entry, onSave, onCancel }) {
     >
       <div className="detail-actions">
         <span className="language-badge">{meta.badge}</span>
-
-        <div className="detail-action-buttons">
-          <button
-            type="button"
-            className="secondary-button"
-            onClick={onCancel}
-          >
-            取消
-          </button>
-          <button type="submit" className="primary-button">
-            儲存
-          </button>
-        </div>
       </div>
 
       <header className="detail-word-heading">
@@ -269,14 +268,40 @@ function VocabularyDetailEditor({ entry, onSave, onCancel }) {
           </div>
         </div>
 
-        <label className="detail-edit-related">
-          <span>{meta.counterpartLabel}</span>
-          <input
-            name="relatedTerm"
-            value={form.relatedTerm}
-            onChange={handleChange}
-          />
-        </label>
+        <div className="detail-edit-group detail-edit-counterparts">
+          <span className="detail-edit-group-label">
+            {meta.counterpartLabel}
+          </span>
+
+          {form.counterparts.map((item, index) => (
+            <div className="detail-edit-related" key={item.id}>
+              <input
+                value={item.term}
+                onChange={(event) =>
+                  updateCounterpart(item.id, event.target.value)
+                }
+                placeholder={meta.counterpartPlaceholder}
+                aria-label={`${meta.counterpartLabel} ${index + 1}`}
+              />
+              <button
+                type="button"
+                className="detail-edit-remove"
+                onClick={() => removeCounterpart(item.id)}
+                aria-label={`刪除${meta.counterpartLabel} ${index + 1}`}
+              >
+                ×
+              </button>
+            </div>
+          ))}
+
+          <button
+            type="button"
+            className="detail-edit-add"
+            onClick={addCounterpart}
+          >
+            + 新增{meta.counterpartLabel}
+          </button>
+        </div>
       </header>
 
       <div className="detail-sections">
@@ -293,7 +318,23 @@ function VocabularyDetailEditor({ entry, onSave, onCancel }) {
         </DetailSection>
 
         {meta.hasEtymology && (
-          <DetailSection id="etymology" jaLabel="語源" zhLabel="字源與構詞">
+          <details
+            className="detail-section section-etymology is-collapsible"
+            open={isEtymologyOpen}
+            onToggle={(event) =>
+              setIsEtymologyOpen(event.currentTarget.open)
+            }
+          >
+            <summary className="detail-section-title">
+              <ChevronDown
+                size={18}
+                className="detail-section-caret"
+                aria-hidden="true"
+              />
+              <span className="section-label-ja">語源</span>
+              <span className="section-label-zh">字源與構詞</span>
+            </summary>
+
             <textarea
               className="detail-edit-textarea"
               name="etymology"
@@ -303,7 +344,7 @@ function VocabularyDetailEditor({ entry, onSave, onCancel }) {
               placeholder="記錄單字的來源、字根或構詞方式（選填）"
               aria-label="語源"
             />
-          </DetailSection>
+          </details>
         )}
 
         {meta.hasCollocations && (
@@ -450,6 +491,19 @@ function VocabularyDetailEditor({ entry, onSave, onCancel }) {
             aria-label="其他重要事項"
           />
         </DetailSection>
+      </div>
+
+      <div className="detail-edit-footer">
+        <button
+          type="button"
+          className="secondary-button"
+          onClick={onCancel}
+        >
+          取消
+        </button>
+        <button type="submit" className="primary-button">
+          儲存
+        </button>
       </div>
     </form>
   );

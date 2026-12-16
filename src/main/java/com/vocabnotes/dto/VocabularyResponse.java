@@ -1,5 +1,6 @@
 package com.vocabnotes.dto;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public record VocabularyResponse(
@@ -14,9 +15,12 @@ public record VocabularyResponse(
     String usageNotes,
     String katakana,
     String relatedTerm,
+    List<CounterpartResponse> counterparts,
     List<InflectionResponse> inflections,
     List<CollocationResponse> collocations,
     List<ExampleResponse> examples,
-    List<TagResponse> tags
+    List<TagResponse> tags,
+    LocalDateTime createdAt,
+    LocalDateTime updatedAt
 ) {
 }

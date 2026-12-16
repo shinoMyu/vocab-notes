@@ -1,5 +1,9 @@
 package com.vocabnotes.search;
 
+/**
+ * 索引欄位與其 BM25 權重。分欄位加權的概念對應 BM25F，
+ * 見 Robertson &amp; Zaragoza (2009) [10]。
+ */
 public enum SearchField {
     TERM_EN("term_en", 2.0),
     TERM_JA("term_ja", 2.0),

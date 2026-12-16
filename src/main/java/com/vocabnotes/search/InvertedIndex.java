@@ -4,10 +4,17 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
+/**
+ * 自實作的記憶體內倒排索引，結構參考 Manning et al. (2008) [12] 第 1 章。
+ * 以 MySQL 為唯一資料源，重建時整批載入詞條並重新分詞；
+ * 不依賴 Lucene 的 IndexWriter／Searcher。
+ */
 public final class InvertedIndex {
 
     // field -> term -> (docId -> tf)
@@ -131,6 +138,167 @@ public final class InvertedIndex {
                 Collections.unmodifiableMap(avgFieldLengths),
                 Collections.unmodifiableMap(fieldDocCounts)
         );
+    }
+
+    /**
+     * 只更新有異動的文件：保留其他文件的倒排資料，
+     * 僅對新舊文件重新分詞並調整受影響的貼文清單與欄位長度。
+     */
+    public InvertedIndex applyChanges(
+            Map<Long, VocabularyDocument> replacements,
+            TextTokenizer tokenizer) {
+
+        if (replacements.isEmpty()) {
+            return this;
+        }
+
+        Map<Long, VocabularyDocument> updatedDocuments =
+                new LinkedHashMap<>(documents);
+
+        for (Map.Entry<Long, VocabularyDocument> change :
+                replacements.entrySet()) {
+            if (change.getValue() == null) {
+                updatedDocuments.remove(change.getKey());
+            } else {
+                updatedDocuments.put(change.getKey(), change.getValue());
+            }
+        }
+
+        Map<SearchField, Map<String, Map<Long, Integer>>> updatedPostings =
+                new EnumMap<>(SearchField.class);
+        Map<SearchField, Map<Long, Integer>> updatedFieldLengths =
+                new EnumMap<>(SearchField.class);
+        Map<SearchField, Double> updatedAvgFieldLengths =
+                new EnumMap<>(SearchField.class);
+        Map<SearchField, Integer> updatedFieldDocCounts =
+                new EnumMap<>(SearchField.class);
+
+        for (SearchField field : SearchField.values()) {
+            Map<String, Map<Long, Integer>> fieldPostings =
+                    new HashMap<>(postings.get(field));
+            Map<Long, Integer> lengths = new HashMap<>(fieldLengths.get(field));
+
+            for (Map.Entry<Long, VocabularyDocument> change :
+                    replacements.entrySet()) {
+                Long documentId = change.getKey();
+                VocabularyDocument oldDocument = documents.get(documentId);
+                VocabularyDocument newDocument = change.getValue();
+
+                if (oldDocument != null) {
+                    removeDocument(
+                            field,
+                            documentId,
+                            oldDocument,
+                            tokenizer,
+                            fieldPostings,
+                            lengths);
+                }
+
+                if (newDocument != null) {
+                    addDocument(
+                            field,
+                            documentId,
+                            newDocument,
+                            tokenizer,
+                            fieldPostings,
+                            lengths);
+                }
+            }
+
+            long totalLength = 0;
+
+            for (Integer length : lengths.values()) {
+                totalLength += length;
+            }
+
+            int docCount = lengths.size();
+
+            updatedPostings.put(
+                    field, Collections.unmodifiableMap(fieldPostings));
+            updatedFieldLengths.put(
+                    field, Collections.unmodifiableMap(lengths));
+            updatedAvgFieldLengths.put(
+                    field,
+                    docCount == 0 ? 0.0 : (double) totalLength / docCount);
+            updatedFieldDocCounts.put(field, docCount);
+        }
+
+        return new InvertedIndex(
+                Collections.unmodifiableMap(updatedDocuments),
+                Collections.unmodifiableMap(updatedPostings),
+                Collections.unmodifiableMap(updatedFieldLengths),
+                Collections.unmodifiableMap(updatedAvgFieldLengths),
+                Collections.unmodifiableMap(updatedFieldDocCounts)
+        );
+    }
+
+    private static void removeDocument(
+            SearchField field,
+            Long documentId,
+            VocabularyDocument document,
+            TextTokenizer tokenizer,
+            Map<String, Map<Long, Integer>> fieldPostings,
+            Map<Long, Integer> lengths) {
+
+        List<String> tokens = tokensForField(tokenizer, field, document);
+
+        if (tokens.isEmpty()) {
+            return;
+        }
+
+        lengths.remove(documentId);
+
+        Set<String> uniqueTerms = new HashSet<>(tokens);
+
+        for (String term : uniqueTerms) {
+            Map<Long, Integer> termPostings = fieldPostings.get(term);
+
+            if (termPostings == null || !termPostings.containsKey(documentId)) {
+                continue;
+            }
+
+            Map<Long, Integer> updated = new HashMap<>(termPostings);
+            updated.remove(documentId);
+
+            if (updated.isEmpty()) {
+                fieldPostings.remove(term);
+            } else {
+                fieldPostings.put(term, updated);
+            }
+        }
+    }
+
+    private static void addDocument(
+            SearchField field,
+            Long documentId,
+            VocabularyDocument document,
+            TextTokenizer tokenizer,
+            Map<String, Map<Long, Integer>> fieldPostings,
+            Map<Long, Integer> lengths) {
+
+        List<String> tokens = tokensForField(tokenizer, field, document);
+
+        if (tokens.isEmpty()) {
+            return;
+        }
+
+        lengths.put(documentId, tokens.size());
+
+        Map<String, Integer> termFrequencies = new HashMap<>();
+
+        for (String token : tokens) {
+            termFrequencies.merge(token, 1, Integer::sum);
+        }
+
+        for (Map.Entry<String, Integer> entry : termFrequencies.entrySet()) {
+            Map<Long, Integer> existing = fieldPostings.get(entry.getKey());
+            Map<Long, Integer> updated = existing == null
+                    ? new HashMap<>()
+                    : new HashMap<>(existing);
+
+            updated.put(documentId, entry.getValue());
+            fieldPostings.put(entry.getKey(), updated);
+        }
     }
 
     private static List<String> tokensForField(

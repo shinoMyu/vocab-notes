@@ -35,6 +35,7 @@ function Sidebar({
         )}
 
         <button
+          type="button"
           className="sidebar-toggle"
           onClick={toggleState.action}
           title={toggleState.label}

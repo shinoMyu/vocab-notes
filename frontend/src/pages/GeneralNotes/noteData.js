@@ -1,9 +1,13 @@
 export const GENERAL_NOTE_DEFAULT_TITLE = "未命名筆記";
 
 export function normalizeGeneralNote(note) {
+  const title = note.title ?? "";
+
+  // 後端會把空白標題存成預設值，讀回時還原成空字串，
+  // 讓畫面與編輯狀態一致（輸入框改以預設標題當 placeholder）
   return {
     id: note.id,
-    title: note.title ?? "",
+    title: title === GENERAL_NOTE_DEFAULT_TITLE ? "" : title,
     content: note.content ?? "",
     createdAt: note.createdAt ?? null,
     updatedAt: note.updatedAt ?? null,

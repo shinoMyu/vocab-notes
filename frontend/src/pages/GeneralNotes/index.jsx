@@ -19,6 +19,8 @@ import "./index.css";
 
 // 卡片是邊打邊存，用 debounce 合併連續輸入，避免每個字都送一次請求
 const SAVE_DELAY = 700;
+const RETRY_DELAY = 3000;
+const MAX_RETRIES = 3;
 
 function GeneralNotes() {
   const [notes, setNotes] = useState([]);
@@ -30,10 +32,15 @@ function GeneralNotes() {
   const [focusId, setFocusId] = useState(null);
   const [pendingSaves, setPendingSaves] = useState(0);
   const [saveError, setSaveError] = useState("");
+  const [isAdding, setIsAdding] = useState(false);
 
   const notesRef = useRef([]);
   const timersRef = useRef(new Map());
   const pendingRef = useRef(new Map());
+  const inFlightRef = useRef(new Map());
+  const retryCountsRef = useRef(new Map());
+  const deletingIdsRef = useRef(new Set());
+  const isAddingRef = useRef(false);
 
   function applyNotes(nextNotes) {
     notesRef.current = nextNotes;
@@ -69,15 +76,18 @@ function GeneralNotes() {
   useEffect(() => {
     const timers = timersRef.current;
     const pending = pendingRef.current;
+    const inFlight = inFlightRef.current;
 
     return () => {
       timers.forEach((timer) => clearTimeout(timer));
       timers.clear();
 
       pending.forEach((note) => {
+        if (inFlight.get(note.id) === note) return;
         updateNoteRequest(note.id, toGeneralNotePayload(note)).catch(() => {});
       });
       pending.clear();
+      inFlight.clear();
     };
   }, []);
 
@@ -89,44 +99,93 @@ function GeneralNotes() {
     });
   }
 
-  function saveNote(note) {
-    pendingRef.current.delete(note.id);
+  function clearTimer(id) {
+    const timers = timersRef.current;
+    const timer = timers.get(id);
 
-    trackSave(
-      updateNoteRequest(note.id, toGeneralNotePayload(note))
-        .then((response) => {
-          const saved = normalizeGeneralNote(response);
+    if (timer !== undefined) {
+      clearTimeout(timer);
+      timers.delete(id);
+    }
+  }
 
-          applyNotes(
-            notesRef.current.map((item) =>
-              item.id === saved.id
-                ? { ...item, updatedAt: saved.updatedAt }
-                : item
-            )
-          );
-          setSaveError("");
-        })
-        .catch((requestError) => {
-          setSaveError(
-            `「${note.title || GENERAL_NOTE_DEFAULT_TITLE}」儲存失敗：${requestError.message}`
-          );
-        })
+  function queueSave(note, delay) {
+    clearTimer(note.id);
+
+    timersRef.current.set(
+      note.id,
+      setTimeout(() => {
+        timersRef.current.delete(note.id);
+        saveNote(pendingRef.current.get(note.id) ?? note);
+      }, delay)
     );
   }
 
+  function saveNote(note) {
+    if (!note || deletingIdsRef.current.has(note.id)) return;
+
+    // 同一筆同時只送一個請求，避免較慢的舊請求覆蓋較新的內容
+    if (inFlightRef.current.has(note.id)) return;
+
+    inFlightRef.current.set(note.id, note);
+
+    trackSave(updateNoteRequest(note.id, toGeneralNotePayload(note)))
+      .then((response) => {
+        if (deletingIdsRef.current.has(note.id)) return;
+        if (!notesRef.current.some((item) => item.id === note.id)) return;
+
+        const saved = normalizeGeneralNote(response);
+
+        applyNotes(
+          notesRef.current.map((item) =>
+            item.id === saved.id
+              ? { ...item, updatedAt: saved.updatedAt }
+              : item
+          )
+        );
+
+        if (pendingRef.current.get(note.id) === note) {
+          pendingRef.current.delete(note.id);
+          retryCountsRef.current.delete(note.id);
+          setSaveError("");
+        }
+      })
+      .catch((requestError) => {
+        if (deletingIdsRef.current.has(note.id)) return;
+        if (!notesRef.current.some((item) => item.id === note.id)) return;
+
+        setSaveError(
+          `「${note.title || GENERAL_NOTE_DEFAULT_TITLE}」儲存失敗：${requestError.message}`
+        );
+
+        const attempts = (retryCountsRef.current.get(note.id) ?? 0) + 1;
+
+        if (attempts <= MAX_RETRIES) {
+          retryCountsRef.current.set(note.id, attempts);
+
+          if (!timersRef.current.has(note.id)) {
+            queueSave(pendingRef.current.get(note.id) ?? note, RETRY_DELAY);
+          }
+        }
+      })
+      .finally(() => {
+        inFlightRef.current.delete(note.id);
+
+        if (deletingIdsRef.current.has(note.id)) return;
+
+        const latest = pendingRef.current.get(note.id);
+
+        // 儲存期間又有新編輯，且沒有排定的 timer 時立刻續送最新版本
+        if (latest && latest !== note && !timersRef.current.has(note.id)) {
+          saveNote(latest);
+        }
+      });
+  }
+
   function scheduleSave(note) {
-    const timers = timersRef.current;
-
-    clearTimeout(timers.get(note.id));
     pendingRef.current.set(note.id, note);
-
-    timers.set(
-      note.id,
-      setTimeout(() => {
-        timers.delete(note.id);
-        saveNote(note);
-      }, SAVE_DELAY)
-    );
+    retryCountsRef.current.delete(note.id);
+    queueSave(note, SAVE_DELAY);
   }
 
   function updateNoteField(id, patch) {
@@ -143,6 +202,10 @@ function GeneralNotes() {
   }
 
   async function addNote() {
+    if (isAddingRef.current) return;
+
+    isAddingRef.current = true;
+    setIsAdding(true);
     setSaveError("");
 
     try {
@@ -155,23 +218,39 @@ function GeneralNotes() {
       setConfirmingId(null);
     } catch (requestError) {
       setSaveError(`新增筆記失敗：${requestError.message}`);
+    } finally {
+      isAddingRef.current = false;
+      setIsAdding(false);
     }
   }
 
   async function removeNote(id) {
-    const timers = timersRef.current;
+    const pendingNote = pendingRef.current.get(id);
 
-    clearTimeout(timers.get(id));
-    timers.delete(id);
+    deletingIdsRef.current.add(id);
+    clearTimer(id);
     pendingRef.current.delete(id);
+    retryCountsRef.current.delete(id);
     setSaveError("");
 
     try {
       await trackSave(deleteNote(id));
 
+      deletingIdsRef.current.delete(id);
+      inFlightRef.current.delete(id);
       applyNotes(notesRef.current.filter((note) => note.id !== id));
       setConfirmingId(null);
     } catch (requestError) {
+      deletingIdsRef.current.delete(id);
+
+      // 刪除失敗時把尚未儲存的變更重新排入儲存，避免遺失
+      if (
+        pendingNote &&
+        notesRef.current.some((note) => note.id === id)
+      ) {
+        scheduleSave(pendingNote);
+      }
+
       setSaveError(`刪除筆記失敗：${requestError.message}`);
     }
   }
@@ -216,10 +295,11 @@ function GeneralNotes() {
         <button
           type="button"
           className="note-button-primary"
+          disabled={isAdding}
           onClick={addNote}
         >
           <Plus size={16} strokeWidth={2} />
-          新增筆記
+          {isAdding ? "新增中…" : "新增筆記"}
         </button>
       </header>
 
@@ -261,9 +341,10 @@ function GeneralNotes() {
           <button
             type="button"
             className="note-button-primary"
+            disabled={isAdding}
             onClick={addNote}
           >
-            新增第一篇筆記
+            {isAdding ? "新增中…" : "新增第一篇筆記"}
           </button>
         </div>
       ) : visibleNotes.length === 0 ? (
@@ -283,7 +364,7 @@ function GeneralNotes() {
                   className="general-note-title"
                   type="text"
                   value={note.title}
-                  placeholder="筆記標題"
+                  placeholder={GENERAL_NOTE_DEFAULT_TITLE}
                   aria-label="筆記標題"
                   autoFocus={note.id === focusId}
                   spellCheck={false}

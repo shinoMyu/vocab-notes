@@ -1,7 +1,8 @@
 {
   "exportedAt": "2026-12-15T09:11:41.805Z",
-  "note": "檢索評測語料快照：50 英文 + 50 日文，其中 42 組為英日對譯詞對，另 8 筆為日文獨有詞。",
-  "size": 100,
+  "updatedAt": "2026-12-16",
+  "note": "檢索評測語料快照：50 英文 + 51 日文（42 組英日對譯詞對、8 筆日文獨有詞，另於 2026-12-16 補入 気になる id 158 以標註 Q25）。",
+  "size": 101,
   "entries": [
     {
       "id": 10,
@@ -1113,6 +1114,15 @@
       "frequencyRating": 2,
       "pronunciation": "かいろう",
       "chineseExplanation": "走廊、迴廊、環繞式廊道"
+    },
+    {
+      "id": 158,
+      "term": "気になる",
+      "language": "ja",
+      "partOfSpeech": [],
+      "frequencyRating": 9,
+      "pronunciation": "きになる",
+      "chineseExplanation": "在意、好奇、想知道、掛念、介意。"
     }
   ]
 }

@@ -1,5 +1,6 @@
 {
-  "version": 1,
+  "version": 3,
+  "updatedAt": "2026-12-16",
   "k": 5,
   "corpus": "corpus.json",
   "grading": {
@@ -7,7 +8,7 @@
     "1": "部分相關：同一語意場或近義、詞性不同但概念相近",
     "0": "未標註視為不相關"
   },
-  "note": "首批 20 條查詢：6 條英文詞形、6 條日文詞形、8 條中文語意（中文查詢同時涵蓋英日兩語，用於觀察跨語言檢索表現）。相關性判定以 corpus.json 內 100 筆為範圍。",
+  "note": "首批 26 條查詢：6 條英文詞形、6 條日文詞形、8 條中文單詞語意、6 條中文改寫句（用以區分字面關鍵字與 BM25 的差異）。相關性判定以 corpus.json 內 101 筆為範圍；grade >= 1 才算相關。",
   "queries": [
     {
       "id": "Q01",
@@ -173,6 +174,60 @@
         { "id": 71, "grade": 2 },
         { "id": 134, "grade": 2 },
         { "id": 5, "grade": 1 }
+      ]
+    },
+    {
+      "id": "Q21",
+      "query": "讓東西回到原本的狀態",
+      "type": "zh_paraphrase",
+      "note": "改寫句，不在詞條中出現字面；對應 restore / 元に戻す",
+      "relevant": [
+        { "id": 5, "grade": 2 },
+        { "id": 144, "grade": 2 }
+      ]
+    },
+    {
+      "id": "Q22",
+      "query": "讓對方接受自己的想法並採取行動",
+      "type": "zh_paraphrase",
+      "note": "改寫句，與 persuade 釋義同義但無字面重疊",
+      "relevant": [
+        { "id": 3, "grade": 2 },
+        { "id": 140, "grade": 2 }
+      ]
+    },
+    {
+      "id": "Q23",
+      "query": "購買商品或服務的人",
+      "type": "zh_paraphrase",
+      "note": "改寫句，consumer 釋義含此描述",
+      "relevant": [
+        { "id": 4, "grade": 2 },
+        { "id": 118, "grade": 2 }
+      ]
+    },
+    {
+      "id": "Q24",
+      "query": "完全放棄不再繼續某件事",
+      "type": "zh_paraphrase",
+      "note": "改寫句，abandon 釋義後半段；語料內僅英文詞條",
+      "relevant": [{ "id": 10, "grade": 2 }]
+    },
+    {
+      "id": "Q25",
+      "query": "對某件事感到好奇想知道",
+      "type": "zh_paraphrase",
+      "note": "改寫句；wonder 與 気になる（2026-12-16 補入語料）皆為直接對應。不思議に思う 經復核改判 0（釋義為疑惑、覺得奇怪，非好奇想知道）",
+      "relevant": [{ "id": 6, "grade": 2 }, { "id": 158, "grade": 2 }]
+    },
+    {
+      "id": "Q26",
+      "query": "沒有根據的傳聞或謠言",
+      "type": "zh_paraphrase",
+      "note": "改寫句，對應 rumor / 噂",
+      "relevant": [
+        { "id": 79, "grade": 2 },
+        { "id": 145, "grade": 2 }
       ]
     }
   ]

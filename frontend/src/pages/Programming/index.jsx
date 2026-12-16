@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Plus } from "lucide-react";
 
@@ -78,21 +78,25 @@ function Programming() {
 
   const normalizedKeyword = keyword.trim().toLowerCase();
 
-  const filteredNotes = sortByUpdatedAt(notes).filter((note) => {
-    if (!normalizedKeyword) return true;
+  const filteredNotes = useMemo(
+    () =>
+      sortByUpdatedAt(notes).filter((note) => {
+        if (!normalizedKeyword) return true;
 
-    const searchableText = [
-      note.title,
-      ...note.categories,
-      toPlainText(note.content),
-    ]
-      .join(" ")
-      .toLowerCase();
+        const searchableText = [
+          note.title,
+          ...note.categories,
+          toPlainText(note.content),
+        ]
+          .join(" ")
+          .toLowerCase();
 
-    return searchableText.includes(normalizedKeyword);
-  });
+        return searchableText.includes(normalizedKeyword);
+      }),
+    [notes, normalizedKeyword]
+  );
 
-  const groups = buildGroups(filteredNotes);
+  const groups = useMemo(() => buildGroups(filteredNotes), [filteredNotes]);
 
   return (
     <div className="note-index">

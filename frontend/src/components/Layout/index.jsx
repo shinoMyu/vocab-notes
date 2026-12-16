@@ -33,6 +33,7 @@ function Layout() {
 
       {isMobileOpen && (
         <button
+          type="button"
           className="sidebar-backdrop"
           onClick={closeMobileSidebar}
           aria-label="關閉選單"
@@ -41,6 +42,7 @@ function Layout() {
 
       <div className="main-area">
         <button
+          type="button"
           className="mobile-menu-button"
           onClick={() => setIsMobileOpen((prev) => !prev)}
           aria-label={isMobileOpen ? "關閉選單" : "開啟選單"}

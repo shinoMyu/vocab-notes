@@ -27,6 +27,15 @@
   gap: 6px;
 }
 
+/* 列表已隱藏（詳情佔滿版面）時只留圖示，縮小佔位 */
+.vocabulary-list-toggle.is-compact {
+  padding: 9px;
+}
+
+.vocabulary-list-toggle.is-compact .vocabulary-list-toggle-label {
+  display: none;
+}
+
 .vocabulary-heading-info h1 {
   margin: 0;
   color: var(--color-text-primary);
@@ -280,10 +289,32 @@
 
 /* ===== 響應式 ===== */
 
-/* 大螢幕：內容區原本固定 1280px，左右留白過多會顯得整體偏小，放寬到上層容器上限 */
+/* 大螢幕：列表欄加寬一點、詳情收窄，避免詳情過寬而列表太窄 */
 @media (min-width: 1600px) {
   .vocabulary-workspace {
-    max-width: 1420px;
+    max-width: 1360px;
+  }
+
+  .vocabulary-browser.has-selection {
+    grid-template-columns: minmax(340px, 380px) minmax(0, 1fr);
+  }
+
+  .vocabulary-page-heading {
+    margin-bottom: var(--spacing-5);
+  }
+
+  .vocabulary-eyebrow {
+    font-size: 13px;
+  }
+
+  .vocabulary-heading-info h1 {
+    font-size: 44px;
+  }
+
+  .vocab-count {
+    margin-top: 12px;
+    padding: 5px 11px;
+    font-size: 13px;
   }
 }
 

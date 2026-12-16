@@ -1,3 +1,4 @@
+import { useEditorState } from "@tiptap/react";
 import {
   Bold,
   Code,
@@ -101,7 +102,27 @@ const TOOL_GROUPS = [
 ];
 
 function EditorToolbar({ editor, variant = "note" }) {
-  if (!editor) return null;
+  const toolbarState = useEditorState({
+    editor,
+    selector: ({ editor: current }) => {
+      if (!current) return null;
+
+      const state = {};
+
+      for (const group of TOOL_GROUPS) {
+        for (const action of group) {
+          state[action.label] = {
+            isActive: action.isActive ? action.isActive(current) : null,
+            canRun: action.can ? action.can(current) : true,
+          };
+        }
+      }
+
+      return state;
+    },
+  });
+
+  if (!editor || !toolbarState) return null;
 
   return (
     <div className={`${variant}-toolbar`} role="toolbar" aria-label="筆記編輯工具">
@@ -109,8 +130,8 @@ function EditorToolbar({ editor, variant = "note" }) {
         <div className={`${variant}-toolbar-group`} key={groupIndex}>
           {group.map((action) => {
             const Icon = action.icon;
-            const isActive = action.isActive?.(editor);
-            const canRun = action.can ? action.can(editor) : true;
+            const isActive = toolbarState[action.label]?.isActive;
+            const canRun = toolbarState[action.label]?.canRun ?? true;
 
             return (
               <button

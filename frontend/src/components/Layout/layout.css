@@ -30,6 +30,13 @@
   display: none;
 }
 
+/* 大螢幕放寬內容區；各頁自己的 max-width（筆記、單字庫）仍會限制在閱讀寬度內 */
+@media (min-width: 1600px) {
+  .page-content {
+    max-width: 1680px;
+  }
+}
+
 @media (max-width: 768px) {
   .main-area {
     width: 100%;

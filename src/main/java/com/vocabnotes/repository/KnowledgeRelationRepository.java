@@ -34,6 +34,53 @@ public interface KnowledgeRelationRepository
             String sourceType,
             String relationType);
 
+    // 取與指定詞條相關的詞條對詞條關聯（雙向）
+    @Query("""
+            select r from KnowledgeRelation r
+            where r.sourceType = :vocabulary
+              and r.targetType = :vocabulary
+              and r.relationType = :relationType
+              and (r.sourceId in :entryIds or r.targetId in :entryIds)
+            order by r.id asc
+            """)
+    List<KnowledgeRelation> findVocabularyPairs(
+            @Param("vocabulary") String vocabulary,
+            @Param("relationType") String relationType,
+            @Param("entryIds") Collection<Long> entryIds);
+
+    @Query("""
+            select r from KnowledgeRelation r
+            where r.sourceType = :sourceType
+              and r.sourceId = :sourceId
+              and r.targetType = :targetType
+              and r.relationType = :relationType
+              and r.isConfirmed = :confirmed
+              and r.isIgnored = false
+            order by r.similarityScore desc, r.id asc
+            """)
+    List<KnowledgeRelation> findRelationsBySourceAndConfirmed(
+            @Param("sourceType") String sourceType,
+            @Param("sourceId") Long sourceId,
+            @Param("targetType") String targetType,
+            @Param("relationType") String relationType,
+            @Param("confirmed") boolean confirmed);
+
+    @Modifying(flushAutomatically = true)
+    @Query("""
+            delete from KnowledgeRelation r
+            where r.sourceType = :sourceType
+              and r.sourceId = :sourceId
+              and r.targetType = :targetType
+              and r.relationType = :relationType
+              and r.isConfirmed = false
+              and r.isIgnored = false
+            """)
+    void deleteUnconfirmedBySource(
+            @Param("sourceType") String sourceType,
+            @Param("sourceId") Long sourceId,
+            @Param("targetType") String targetType,
+            @Param("relationType") String relationType);
+
     @Modifying(flushAutomatically = true)
     @Query("""
             delete from KnowledgeRelation r

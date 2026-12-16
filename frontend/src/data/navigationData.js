@@ -4,7 +4,6 @@ import {
   BookOpen,
   Code2,
   NotebookPen,
-  Settings,
 } from "lucide-react";
 
 export const navigationItems = [
@@ -56,13 +55,6 @@ export const navigationItems = [
     icon: NotebookPen,
     description: "記錄靈感與其他想法。",
   },
-  {
-    key: "settings",
-    label: "設定",
-    subtitle: "Settings",
-    path: "/settings",
-    icon: Settings,
-  },
 ];
 
 export const sidebarGroups = [
@@ -81,10 +73,6 @@ export const sidebarGroups = [
   {
     title: "個人筆記",
     keys: ["notes"],
-  },
-  {
-    title: "系統",
-    keys: ["settings"],
   },
 ];
 

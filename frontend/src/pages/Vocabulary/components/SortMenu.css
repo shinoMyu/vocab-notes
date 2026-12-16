@@ -1,0 +1,111 @@
+/* ===== 排序觸發按鈕 ===== */
+.vocab-sort-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 8px 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: var(--color-bg-main);
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.vocab-sort-trigger:hover,
+.vocab-sort-trigger[aria-expanded="true"] {
+  background: var(--color-bg-hover);
+}
+
+.vocab-sort-trigger:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.vocab-sort-trigger-label {
+  color: var(--color-text-secondary);
+}
+
+.vocab-sort-trigger-value {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.vocab-sort-trigger > svg {
+  color: var(--color-text-secondary);
+  transition: transform var(--transition-fast);
+}
+
+.vocab-sort-trigger[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+
+/* ===== 下拉選單 ===== */
+.vocab-sort-listbox {
+  position: fixed;
+  z-index: 200;
+  min-width: 168px;
+  padding: 5px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 10px;
+  background: var(--color-bg-card);
+  box-shadow: var(--shadow-popover);
+  outline: none;
+  animation: sort-menu-in 0.12s ease;
+}
+
+@keyframes sort-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.vocab-sort-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+  padding: 0 8px 0 10px;
+  border-radius: 6px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.vocab-sort-option.is-active {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.vocab-sort-option.is-selected {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.vocab-sort-option-check {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  color: var(--color-check);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vocab-sort-listbox {
+    animation: none;
+  }
+}

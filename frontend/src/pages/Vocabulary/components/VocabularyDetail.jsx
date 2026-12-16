@@ -3,6 +3,12 @@ import { Link } from "react-router-dom";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
 import { getNotesByVocabulary } from "../../../api/notes";
+import {
+  confirmRecommendation,
+  generateRecommendations,
+  getRecommendations,
+  ignoreRecommendation,
+} from "../../../api/vocabulary";
 import VocabularyDetailEditor from "./VocabularyDetailEditor";
 import DetailSection from "./DetailSection";
 import {
@@ -12,6 +18,10 @@ import {
 } from "../vocabularyMeta";
 import { getColorStyle, getDerivedTag, getTagColorStyle } from "../tagUtils";
 import "./VocabularyDetail.css";
+
+function formatSimilarity(score) {
+  return Number(score ?? 0).toFixed(3);
+}
 
 // 在例句中把目標單字標示出來
 function highlightTerm(sentence, term) {
@@ -45,7 +55,7 @@ function VocabularyDetail({
   onSave,
   onCancel,
   onEdit,
-  onOpenRelated,
+  onOpenCounterpart,
   onDelete,
   onClose,
 }) {
@@ -85,6 +95,157 @@ function VocabularyDetail({
           (note) => note.noteType === "GRAMMAR"
         )
       : [];
+
+  const [recommendationState, setRecommendationState] = useState({
+    entryId: null,
+    confirmed: [],
+    pending: [],
+    error: null,
+  });
+  const [isGeneratingRecommendations, setIsGeneratingRecommendations] =
+    useState(false);
+  const [recommendationNotice, setRecommendationNotice] = useState(null);
+  const [busyRelationId, setBusyRelationId] = useState(null);
+
+  useEffect(() => {
+    // 編輯中不重新載入，儲存後回到檢視模式時再同步後端狀態
+    if (isEditing) return undefined;
+
+    let cancelled = false;
+
+    getRecommendations(entry.id)
+      .then((data) => {
+        if (cancelled) return;
+
+        setRecommendationState({
+          entryId: entry.id,
+          confirmed: data?.confirmed ?? [],
+          pending: data?.pending ?? [],
+          error: null,
+        });
+        setRecommendationNotice(null);
+      })
+      .catch((error) => {
+        if (cancelled) return;
+
+        setRecommendationState({
+          entryId: entry.id,
+          confirmed: [],
+          pending: [],
+          error: error?.message || "無法載入關聯推薦",
+        });
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [entry.id, isEditing]);
+
+  const recommendationsReady = recommendationState.entryId === entry.id;
+  const recommendations = recommendationsReady
+    ? recommendationState
+    : { confirmed: [], pending: [], error: null };
+  const isLoadingRecommendations = !recommendationsReady;
+
+  async function handleGenerateRecommendations() {
+    if (isGeneratingRecommendations) return;
+
+    setIsGeneratingRecommendations(true);
+
+    try {
+      const data = await generateRecommendations(entry.id);
+      const pending = data?.pending ?? [];
+
+      setRecommendationState({
+        entryId: entry.id,
+        confirmed: data?.confirmed ?? [],
+        pending,
+        error: null,
+      });
+      setRecommendationNotice(
+        pending.length === 0
+          ? "已重新計算，目前沒有分數達到相似度門檻的推薦詞條。新增更多詞條或補充釋義後可能會有新結果。"
+          : null
+      );
+    } catch (error) {
+      setRecommendationState((previous) => ({
+        entryId: entry.id,
+        confirmed: previous.entryId === entry.id ? previous.confirmed : [],
+        pending: previous.entryId === entry.id ? previous.pending : [],
+        error: error?.message || "無法產生關聯推薦",
+      }));
+      setRecommendationNotice(null);
+    } finally {
+      setIsGeneratingRecommendations(false);
+    }
+  }
+
+  async function handleConfirmRecommendation(relationId) {
+    if (busyRelationId !== null) return;
+
+    setBusyRelationId(relationId);
+
+    try {
+      const confirmedItem = await confirmRecommendation(relationId);
+
+      setRecommendationState((previous) => {
+        if (previous.entryId !== entry.id) return previous;
+
+        return {
+          ...previous,
+          pending: previous.pending.filter(
+            (item) => item.relationId !== relationId
+          ),
+          confirmed: [
+            ...previous.confirmed,
+            { ...confirmedItem, confirmed: true },
+          ].sort(
+            (first, second) =>
+              (second.similarityScore ?? 0) - (first.similarityScore ?? 0)
+          ),
+          error: null,
+        };
+      });
+    } catch (error) {
+      setRecommendationState((previous) =>
+        previous.entryId === entry.id
+          ? { ...previous, error: error?.message || "無法確認這筆推薦" }
+          : previous
+      );
+    } finally {
+      setBusyRelationId(null);
+    }
+  }
+
+  async function handleIgnoreRecommendation(relationId) {
+    if (busyRelationId !== null) return;
+
+    setBusyRelationId(relationId);
+
+    try {
+      await ignoreRecommendation(relationId);
+
+      setRecommendationState((previous) =>
+        previous.entryId === entry.id
+          ? {
+              ...previous,
+              pending: previous.pending.filter(
+                (item) => item.relationId !== relationId
+              ),
+              error: null,
+            }
+          : previous
+      );
+    } catch (error) {
+      setRecommendationState((previous) =>
+        previous.entryId === entry.id
+          ? { ...previous, error: error?.message || "無法忽略這筆推薦" }
+          : previous
+      );
+    } finally {
+      setBusyRelationId(null);
+    }
+  }
 
   useEffect(() => {
     const list = collocationListRef.current;
@@ -236,6 +397,166 @@ function VocabularyDetail({
             )}
           </>
         ) : null,
+    },
+    {
+      id: "recommendations",
+      jaLabel: "関連推薦",
+      zhLabel: "跨語言關聯推薦",
+      content: (
+        <div className="recommendation-panel">
+          <div className="recommendation-toolbar">
+            <p className="recommendation-hint">
+              依中文釋義計算 TF-IDF 餘弦相似度，找出另一語言中意思相近的詞條；這與標題列的對應詞不同，確認後只會列為已確認關聯，不會寫入對應詞。
+            </p>
+            <button
+              type="button"
+              className="recommendation-generate"
+              onClick={handleGenerateRecommendations}
+              disabled={
+                isLoadingRecommendations || isGeneratingRecommendations
+              }
+            >
+              {isGeneratingRecommendations ? "計算中…" : "產生推薦"}
+            </button>
+          </div>
+
+          {recommendations.error && (
+            <p className="recommendation-error" role="alert">
+              {recommendations.error}
+            </p>
+          )}
+
+          {isLoadingRecommendations ? (
+            <p className="recommendation-empty">正在載入推薦…</p>
+          ) : (
+            <>
+              {recommendations.confirmed.length > 0 && (
+                <div className="recommendation-group">
+                  <span className="recommendation-group-label">
+                    已確認關聯
+                  </span>
+                  <ul className="recommendation-confirmed-list">
+                    {recommendations.confirmed.map((item) => (
+                      <li key={item.relationId}>
+                        <button
+                          type="button"
+                          className="related-chip"
+                          onClick={() =>
+                            onOpenCounterpart({
+                              id: item.entryId,
+                              term: item.term,
+                              language: item.language,
+                            })
+                          }
+                          title={`前往 ${item.term}`}
+                        >
+                          {item.term} ↗
+                        </button>
+                        <span className="recommendation-score">
+                          <span className="recommendation-score-label">
+                            相似度
+                          </span>
+                          <span className="recommendation-score-value">
+                            {formatSimilarity(item.similarityScore)}
+                          </span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {recommendations.pending.length > 0 ? (
+                <ul className="recommendation-list">
+                  {recommendations.pending.map((item) => {
+                    const itemLanguage = getLanguageMeta(item.language);
+                    const isBusy = busyRelationId === item.relationId;
+
+                    return (
+                      <li
+                        className="recommendation-item"
+                        key={item.relationId}
+                      >
+                        <div className="recommendation-target">
+                          <button
+                            type="button"
+                            className="recommendation-term"
+                            onClick={() =>
+                              onOpenCounterpart({
+                                id: item.entryId,
+                                term: item.term,
+                                language: item.language,
+                              })
+                            }
+                            title={`前往 ${item.term}`}
+                          >
+                            {item.term} ↗
+                          </button>
+                          <span className="recommendation-language">
+                            {itemLanguage.name}
+                          </span>
+                        </div>
+
+                        {item.chineseExplanation && (
+                          <p className="recommendation-explanation">
+                            {item.chineseExplanation}
+                          </p>
+                        )}
+
+                        <div className="recommendation-meta">
+                          <span className="recommendation-score">
+                            <span className="recommendation-score-label">
+                              相似度
+                            </span>
+                            <span className="recommendation-score-value">
+                              {formatSimilarity(item.similarityScore)}
+                            </span>
+                          </span>
+
+                          <div className="recommendation-actions">
+                            <button
+                              type="button"
+                              className="recommendation-confirm"
+                              onClick={() =>
+                                handleConfirmRecommendation(item.relationId)
+                              }
+                              disabled={isBusy}
+                              aria-label={`確認與 ${item.term} 的關聯`}
+                            >
+                              確認
+                            </button>
+                            <button
+                              type="button"
+                              className="recommendation-ignore"
+                              onClick={() =>
+                                handleIgnoreRecommendation(item.relationId)
+                              }
+                              disabled={isBusy}
+                              aria-label={`忽略與 ${item.term} 的關聯`}
+                            >
+                              忽略
+                            </button>
+                          </div>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : recommendationNotice ? (
+                <p className="recommendation-notice" role="status">
+                  {recommendationNotice}
+                </p>
+              ) : (
+                <p className="recommendation-empty">
+                  {recommendations.confirmed.length > 0
+                    ? "目前沒有其他待確認的推薦。"
+                    : "目前沒有推薦關聯，點「產生推薦」依中文釋義找出相似詞條。"}
+                </p>
+              )}
+            </>
+          )}
+        </div>
+      ),
     },
     {
       id: "related-notes",
@@ -393,16 +714,17 @@ function VocabularyDetail({
               </span>
             )}
 
-            {entry.relatedTerm && (
+            {(entry.counterparts ?? []).map((counterpart) => (
               <button
+                key={counterpart.id ?? `legacy-${counterpart.term}`}
                 type="button"
                 className="related-chip"
-                onClick={onOpenRelated}
-                title={`前往 ${entry.relatedTerm}`}
+                onClick={() => onOpenCounterpart(counterpart)}
+                title={`前往 ${counterpart.term}`}
               >
-                {meta.counterpartShortBadge}｜{entry.relatedTerm} ↗
+                {meta.counterpartShortBadge}｜{counterpart.term} ↗
               </button>
-            )}
+            ))}
 
             {derivedTag && (
               <span

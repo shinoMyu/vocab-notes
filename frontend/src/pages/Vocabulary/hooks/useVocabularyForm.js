@@ -46,8 +46,24 @@ function createEmptyForm({
     usageNotes: "",
     katakana: "",
     inflections: createInflectionRows(language),
-    relatedTerm: "",
+    counterparts: [{ id: createId(), term: "" }],
   };
+}
+
+// 優先使用 API 的 counterparts 清單，舊資料只有 relatedTerm 時退回單一欄位
+function createCounterpartRows(entry) {
+  const counterparts = entry.counterparts ?? [];
+
+  if (counterparts.length > 0) {
+    return counterparts.map((item) => ({
+      id: createId(),
+      term: item.term ?? "",
+    }));
+  }
+
+  const legacyTerm = entry.relatedTerm ?? "";
+
+  return [{ id: createId(), term: legacyTerm }];
 }
 
 function createFormFromEntry(entry) {
@@ -71,7 +87,7 @@ function createFormFromEntry(entry) {
     usageNotes: entry.usageNotes ?? "",
     katakana: entry.katakana ?? "",
     inflections: createInflectionRows(entry.language, entry.inflections),
-    relatedTerm: entry.relatedTerm ?? "",
+    counterparts: createCounterpartRows(entry),
   };
 }
 
@@ -83,6 +99,7 @@ function buildCleanPayload(form, options = {}) {
   } = options;
 
   const seenPhrases = new Set();
+  const seenCounterparts = new Set();
 
   return {
     term: form.term.trim(),
@@ -137,7 +154,16 @@ function buildCleanPayload(form, options = {}) {
 
       return [{ label: item.label, value }];
     }),
-    relatedTerm: form.relatedTerm.trim() || null,
+    counterpartTerms: (form.counterparts ?? []).flatMap((item) => {
+      const term = (item.term ?? "").trim();
+      if (!term) return [];
+
+      const key = term.toLowerCase();
+      if (seenCounterparts.has(key)) return [];
+
+      seenCounterparts.add(key);
+      return [term];
+    }),
   };
 }
 
@@ -205,6 +231,34 @@ function useVocabularyForm(initialForm) {
     }));
   }, []);
 
+  const addCounterpart = useCallback(() => {
+    setForm((previous) => ({
+      ...previous,
+      counterparts: [
+        ...(previous.counterparts ?? []),
+        { id: createId(), term: "" },
+      ],
+    }));
+  }, []);
+
+  const updateCounterpart = useCallback((id, value) => {
+    setForm((previous) => ({
+      ...previous,
+      counterparts: (previous.counterparts ?? []).map((item) =>
+        item.id === id ? { ...item, term: value } : item
+      ),
+    }));
+  }, []);
+
+  const removeCounterpart = useCallback((id) => {
+    setForm((previous) => ({
+      ...previous,
+      counterparts: (previous.counterparts ?? []).filter(
+        (item) => item.id !== id
+      ),
+    }));
+  }, []);
+
   const addExample = useCallback(
     (initial = { sentence: "", translation: "" }) => {
       setForm((previous) => ({
@@ -269,6 +323,9 @@ function useVocabularyForm(initialForm) {
     addCollocation,
     updateCollocation,
     removeCollocation,
+    addCounterpart,
+    updateCounterpart,
+    removeCounterpart,
     addExample,
     updateExample,
     removeExample,

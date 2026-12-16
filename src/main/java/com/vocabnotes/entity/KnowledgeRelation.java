@@ -54,6 +54,9 @@ public class KnowledgeRelation {
     @Column(name = "is_confirmed", nullable = false)
     private boolean isConfirmed = false;
 
+    @Column(name = "is_ignored", nullable = false)
+    private boolean isIgnored = false;
+
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
 }

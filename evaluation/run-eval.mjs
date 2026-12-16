@@ -117,6 +117,24 @@ function pad(text, width) {
   return String(text).padEnd(width, " ");
 }
 
+function csvCell(value) {
+  const text = String(value ?? "");
+
+  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+function writeCsv(fileName, header, rows) {
+  const lines = [header, ...rows].map((row) => row.map(csvCell).join(","));
+
+  fs.writeFileSync(
+    path.join(scriptDir, fileName),
+    "\uFEFF" + lines.join("\n") + "\n",
+    "utf8"
+  );
+
+  return fileName;
+}
+
 const report = { base, k, limit, modes, generatedAt: new Date().toISOString() };
 
 for (const mode of modes) {
@@ -178,6 +196,64 @@ for (const mode of modes) {
   }
 }
 
+// ===== CSV 輸出：復核表與彙總 =====
+const compareModes = modes.includes("bm25") && modes.includes("keyword");
+
+const formatLabeled = (query) =>
+  query.relevant
+    .map((item) => `${item.id}:${termById.get(item.id)?.term ?? "?"}(${item.grade})`)
+    .join("; ");
+
+const formatExplanation = (query) =>
+  query.relevant
+    .map((item) => {
+      const entry = termById.get(item.id);
+      const text = entry?.chineseExplanation ?? "";
+
+      return `${entry?.term ?? item.id} — ${text.replace(/\s*\n\s*/g, " / ")}`;
+    })
+    .join(" | ");
+
+const formatTopK = (row) =>
+  row.topK
+    .slice(0, k)
+    .map((id) => `${id}:${termById.get(id)?.term ?? "?"}`)
+    .join("; ");
+
+const reviewHeader = compareModes
+  ? ["查詢ID", "查詢", "類型", "標註", "標註詞條釋義", "keyword前5", "bm25前5", `keyword Recall@${k}`, `bm25 Recall@${k}`, "人工確認"]
+  : ["查詢ID", "查詢", "類型", "標註", "標註詞條釋義", `${modes[0]}前${k}`, `${modes[0]} Recall@${k}`, "人工確認"];
+
+const reviewRows = querySet.queries.map((query) => {
+  const rows = modes.map((mode) => report[mode].perQuery.find((row) => row.id === query.id));
+  const base = [query.id, query.query, query.type, formatLabeled(query), formatExplanation(query)];
+
+  if (compareModes) {
+    return [...base, formatTopK(rows[0]), formatTopK(rows[1]), rows[0].recall.toFixed(4), rows[1].recall.toFixed(4), ""];
+  }
+
+  return [...base, formatTopK(rows[0]), rows[0].recall.toFixed(4), ""];
+});
+
+writeCsv("review.csv", reviewHeader, reviewRows);
+
+const summaryHeader = ["mode", "type", "queries", `P@${k}`, `R@${k}`, `MRR@${k}`];
+const summaryRows = [];
+
+for (const mode of modes) {
+  const { overall, byType } = report[mode];
+
+  summaryRows.push([mode, "ALL", overall.queries, overall.precision.toFixed(4), overall.recall.toFixed(4), overall.mrr.toFixed(4)]);
+
+  for (const [type, metrics] of Object.entries(byType)) {
+    summaryRows.push([mode, type, metrics.queries, metrics.precision.toFixed(4), metrics.recall.toFixed(4), metrics.mrr.toFixed(4)]);
+  }
+}
+
+writeCsv("summary.csv", summaryHeader, summaryRows);
+
 const outPath = path.join(scriptDir, "results.json");
 fs.writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n", "utf8");
 console.log(`\n結果已寫入 ${outPath}`);
+console.log(`復核表：${path.join(scriptDir, "review.csv")}`);
+console.log(`彙總表：${path.join(scriptDir, "summary.csv")}`);

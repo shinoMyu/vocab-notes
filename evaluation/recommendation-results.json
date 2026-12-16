@@ -1,0 +1,1004 @@
+{
+  "generatedAt": "2026-12-16T08:39:16.735Z",
+  "corpusSize": 150,
+  "candidatePairs": 35,
+  "labeledPairs": 35,
+  "labelCounts": {
+    "0": 24,
+    "1": 10,
+    "2": 1
+  },
+  "k": 5,
+  "thresholds": [
+    {
+      "threshold": 0.01,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.32,
+        "avgCandidates": 0.4666666666666667,
+        "precision": 0.029333333333333343,
+        "recall": 1,
+        "mrr": 0.8968253968253967,
+        "ndcg": 0.9234661552721131
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.4117647058823529,
+        "avgCandidates": 0.6862745098039216,
+        "precision": 0.04313725490196078,
+        "recall": 1,
+        "mrr": 0.8333333333333333,
+        "ndcg": 0.8761859507142915
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.2727272727272727,
+        "avgCandidates": 0.35353535353535354,
+        "precision": 0.02222222222222222,
+        "recall": 1,
+        "mrr": 0.9545454545454546,
+        "ndcg": 0.966448159415587
+      }
+    },
+    {
+      "threshold": 0.02,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.32,
+        "avgCandidates": 0.4666666666666667,
+        "precision": 0.029333333333333343,
+        "recall": 1,
+        "mrr": 0.8968253968253967,
+        "ndcg": 0.9234661552721131
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.4117647058823529,
+        "avgCandidates": 0.6862745098039216,
+        "precision": 0.04313725490196078,
+        "recall": 1,
+        "mrr": 0.8333333333333333,
+        "ndcg": 0.8761859507142915
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.2727272727272727,
+        "avgCandidates": 0.35353535353535354,
+        "precision": 0.02222222222222222,
+        "recall": 1,
+        "mrr": 0.9545454545454546,
+        "ndcg": 0.966448159415587
+      }
+    },
+    {
+      "threshold": 0.03,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.31333333333333335,
+        "avgCandidates": 0.4533333333333333,
+        "precision": 0.029333333333333343,
+        "recall": 1,
+        "mrr": 0.8968253968253967,
+        "ndcg": 0.9234661552721131
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.4117647058823529,
+        "avgCandidates": 0.6666666666666666,
+        "precision": 0.04313725490196078,
+        "recall": 1,
+        "mrr": 0.8333333333333333,
+        "ndcg": 0.8761859507142915
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.26262626262626265,
+        "avgCandidates": 0.3434343434343434,
+        "precision": 0.02222222222222222,
+        "recall": 1,
+        "mrr": 0.9545454545454546,
+        "ndcg": 0.966448159415587
+      }
+    },
+    {
+      "threshold": 0.04,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.30666666666666664,
+        "avgCandidates": 0.4266666666666667,
+        "precision": 0.029333333333333343,
+        "recall": 1,
+        "mrr": 0.8968253968253967,
+        "ndcg": 0.9234661552721131
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.4117647058823529,
+        "avgCandidates": 0.6274509803921569,
+        "precision": 0.04313725490196078,
+        "recall": 1,
+        "mrr": 0.8333333333333333,
+        "ndcg": 0.8761859507142915
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.25252525252525254,
+        "avgCandidates": 0.32323232323232326,
+        "precision": 0.02222222222222222,
+        "recall": 1,
+        "mrr": 0.9545454545454546,
+        "ndcg": 0.966448159415587
+      }
+    },
+    {
+      "threshold": 0.05,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.29333333333333333,
+        "avgCandidates": 0.4,
+        "precision": 0.026666666666666672,
+        "recall": 0.9047619047619048,
+        "mrr": 0.8333333333333334,
+        "ndcg": 0.8520375838435416
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.4117647058823529,
+        "avgCandidates": 0.5882352941176471,
+        "precision": 0.039215686274509796,
+        "recall": 0.9,
+        "mrr": 0.8,
+        "ndcg": 0.8261859507142916
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.23232323232323232,
+        "avgCandidates": 0.30303030303030304,
+        "precision": 0.0202020202020202,
+        "recall": 0.9090909090909091,
+        "mrr": 0.8636363636363636,
+        "ndcg": 0.8755390685064962
+      }
+    },
+    {
+      "threshold": 0.06,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.24,
+        "avgCandidates": 0.29333333333333333,
+        "precision": 0.021333333333333336,
+        "recall": 0.7142857142857143,
+        "mrr": 0.6666666666666666,
+        "ndcg": 0.6791361670068055
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.35294117647058826,
+        "avgCandidates": 0.43137254901960786,
+        "precision": 0.03137254901960784,
+        "recall": 0.7,
+        "mrr": 0.65,
+        "ndcg": 0.6630929753571457
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.18181818181818182,
+        "avgCandidates": 0.2222222222222222,
+        "precision": 0.01616161616161616,
+        "recall": 0.7272727272727273,
+        "mrr": 0.6818181818181818,
+        "ndcg": 0.6937208866883143
+      }
+    },
+    {
+      "threshold": 0.07,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.21333333333333335,
+        "avgCandidates": 0.25333333333333335,
+        "precision": 0.018666666666666668,
+        "recall": 0.6428571428571429,
+        "mrr": 0.6190476190476191,
+        "ndcg": 0.613095557138494
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.3137254901960784,
+        "avgCandidates": 0.37254901960784315,
+        "precision": 0.027450980392156862,
+        "recall": 0.65,
+        "mrr": 0.65,
+        "ndcg": 0.6244076946336916
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.16161616161616163,
+        "avgCandidates": 0.1919191919191919,
+        "precision": 0.01414141414141414,
+        "recall": 0.6363636363636364,
+        "mrr": 0.5909090909090909,
+        "ndcg": 0.6028117957792234
+      }
+    },
+    {
+      "threshold": 0.08,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.20666666666666667,
+        "avgCandidates": 0.24,
+        "precision": 0.018666666666666668,
+        "recall": 0.6428571428571429,
+        "mrr": 0.6190476190476191,
+        "ndcg": 0.613095557138494
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.29411764705882354,
+        "avgCandidates": 0.35294117647058826,
+        "precision": 0.027450980392156862,
+        "recall": 0.65,
+        "mrr": 0.65,
+        "ndcg": 0.6244076946336916
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.16161616161616163,
+        "avgCandidates": 0.18181818181818182,
+        "precision": 0.01414141414141414,
+        "recall": 0.6363636363636364,
+        "mrr": 0.5909090909090909,
+        "ndcg": 0.6028117957792234
+      }
+    },
+    {
+      "threshold": 0.09,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.18,
+        "avgCandidates": 0.21333333333333335,
+        "precision": 0.016,
+        "recall": 0.5476190476190477,
+        "mrr": 0.5238095238095238,
+        "ndcg": 0.5178574619003987
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.2549019607843137,
+        "avgCandidates": 0.3137254901960784,
+        "precision": 0.023529411764705882,
+        "recall": 0.55,
+        "mrr": 0.55,
+        "ndcg": 0.5244076946336916
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.1414141414141414,
+        "avgCandidates": 0.16161616161616163,
+        "precision": 0.012121212121212121,
+        "recall": 0.5454545454545454,
+        "mrr": 0.5,
+        "ndcg": 0.5119027048701326
+      }
+    },
+    {
+      "threshold": 0.1,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.14666666666666667,
+        "avgCandidates": 0.16,
+        "precision": 0.010666666666666666,
+        "recall": 0.35714285714285715,
+        "mrr": 0.38095238095238093,
+        "ndcg": 0.36253081870311704
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.21568627450980393,
+        "avgCandidates": 0.23529411764705882,
+        "precision": 0.01568627450980392,
+        "recall": 0.35,
+        "mrr": 0.4,
+        "ndcg": 0.36131471927654585
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.1111111111111111,
+        "avgCandidates": 0.12121212121212122,
+        "precision": 0.00808080808080808,
+        "recall": 0.36363636363636365,
+        "mrr": 0.36363636363636365,
+        "ndcg": 0.36363636363636365
+      }
+    },
+    {
+      "threshold": 0.11,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.12666666666666668,
+        "avgCandidates": 0.13333333333333333,
+        "precision": 0.010666666666666666,
+        "recall": 0.35714285714285715,
+        "mrr": 0.38095238095238093,
+        "ndcg": 0.36253081870311704
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.17647058823529413,
+        "avgCandidates": 0.19607843137254902,
+        "precision": 0.01568627450980392,
+        "recall": 0.35,
+        "mrr": 0.4,
+        "ndcg": 0.36131471927654585
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.10101010101010101,
+        "avgCandidates": 0.10101010101010101,
+        "precision": 0.00808080808080808,
+        "recall": 0.36363636363636365,
+        "mrr": 0.36363636363636365,
+        "ndcg": 0.36363636363636365
+      }
+    },
+    {
+      "threshold": 0.12,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.10666666666666667,
+        "avgCandidates": 0.10666666666666667,
+        "precision": 0.010666666666666666,
+        "recall": 0.35714285714285715,
+        "mrr": 0.38095238095238093,
+        "ndcg": 0.36253081870311704
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.1568627450980392,
+        "avgCandidates": 0.1568627450980392,
+        "precision": 0.01568627450980392,
+        "recall": 0.35,
+        "mrr": 0.4,
+        "ndcg": 0.36131471927654585
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.08080808080808081,
+        "avgCandidates": 0.08080808080808081,
+        "precision": 0.00808080808080808,
+        "recall": 0.36363636363636365,
+        "mrr": 0.36363636363636365,
+        "ndcg": 0.36363636363636365
+      }
+    },
+    {
+      "threshold": 0.13,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.08,
+        "avgCandidates": 0.08,
+        "precision": 0.010666666666666666,
+        "recall": 0.35714285714285715,
+        "mrr": 0.38095238095238093,
+        "ndcg": 0.36253081870311704
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.11764705882352941,
+        "avgCandidates": 0.11764705882352941,
+        "precision": 0.01568627450980392,
+        "recall": 0.35,
+        "mrr": 0.4,
+        "ndcg": 0.36131471927654585
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.06060606060606061,
+        "avgCandidates": 0.06060606060606061,
+        "precision": 0.00808080808080808,
+        "recall": 0.36363636363636365,
+        "mrr": 0.36363636363636365,
+        "ndcg": 0.36363636363636365
+      }
+    },
+    {
+      "threshold": 0.14,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.06666666666666667,
+        "avgCandidates": 0.06666666666666667,
+        "precision": 0.008,
+        "recall": 0.2619047619047619,
+        "mrr": 0.2857142857142857,
+        "ndcg": 0.2672927234650218
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.09803921568627451,
+        "avgCandidates": 0.09803921568627451,
+        "precision": 0.011764705882352943,
+        "recall": 0.25,
+        "mrr": 0.3,
+        "ndcg": 0.2613147192765458
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.050505050505050504,
+        "avgCandidates": 0.050505050505050504,
+        "precision": 0.0060606060606060615,
+        "recall": 0.2727272727272727,
+        "mrr": 0.2727272727272727,
+        "ndcg": 0.2727272727272727
+      }
+    },
+    {
+      "threshold": 0.15,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.05333333333333334,
+        "avgCandidates": 0.05333333333333334,
+        "precision": 0.008,
+        "recall": 0.2619047619047619,
+        "mrr": 0.2857142857142857,
+        "ndcg": 0.2672927234650218
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.0784313725490196,
+        "avgCandidates": 0.0784313725490196,
+        "precision": 0.011764705882352943,
+        "recall": 0.25,
+        "mrr": 0.3,
+        "ndcg": 0.2613147192765458
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.04040404040404041,
+        "avgCandidates": 0.04040404040404041,
+        "precision": 0.0060606060606060615,
+        "recall": 0.2727272727272727,
+        "mrr": 0.2727272727272727,
+        "ndcg": 0.2727272727272727
+      }
+    },
+    {
+      "threshold": 0.16,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.05333333333333334,
+        "avgCandidates": 0.05333333333333334,
+        "precision": 0.008,
+        "recall": 0.2619047619047619,
+        "mrr": 0.2857142857142857,
+        "ndcg": 0.2672927234650218
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.0784313725490196,
+        "avgCandidates": 0.0784313725490196,
+        "precision": 0.011764705882352943,
+        "recall": 0.25,
+        "mrr": 0.3,
+        "ndcg": 0.2613147192765458
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.04040404040404041,
+        "avgCandidates": 0.04040404040404041,
+        "precision": 0.0060606060606060615,
+        "recall": 0.2727272727272727,
+        "mrr": 0.2727272727272727,
+        "ndcg": 0.2727272727272727
+      }
+    },
+    {
+      "threshold": 0.17,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.04,
+        "avgCandidates": 0.04,
+        "precision": 0.005333333333333334,
+        "recall": 0.16666666666666666,
+        "mrr": 0.19047619047619047,
+        "ndcg": 0.17205462822692658
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.058823529411764705,
+        "avgCandidates": 0.058823529411764705,
+        "precision": 0.00784313725490196,
+        "recall": 0.15,
+        "mrr": 0.2,
+        "ndcg": 0.16131471927654584
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.030303030303030304,
+        "avgCandidates": 0.030303030303030304,
+        "precision": 0.00404040404040404,
+        "recall": 0.18181818181818182,
+        "mrr": 0.18181818181818182,
+        "ndcg": 0.18181818181818182
+      }
+    },
+    {
+      "threshold": 0.18,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.04,
+        "avgCandidates": 0.04,
+        "precision": 0.005333333333333334,
+        "recall": 0.16666666666666666,
+        "mrr": 0.19047619047619047,
+        "ndcg": 0.17205462822692658
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.058823529411764705,
+        "avgCandidates": 0.058823529411764705,
+        "precision": 0.00784313725490196,
+        "recall": 0.15,
+        "mrr": 0.2,
+        "ndcg": 0.16131471927654584
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.030303030303030304,
+        "avgCandidates": 0.030303030303030304,
+        "precision": 0.00404040404040404,
+        "recall": 0.18181818181818182,
+        "mrr": 0.18181818181818182,
+        "ndcg": 0.18181818181818182
+      }
+    },
+    {
+      "threshold": 0.19,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.04,
+        "avgCandidates": 0.04,
+        "precision": 0.005333333333333334,
+        "recall": 0.16666666666666666,
+        "mrr": 0.19047619047619047,
+        "ndcg": 0.17205462822692658
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.058823529411764705,
+        "avgCandidates": 0.058823529411764705,
+        "precision": 0.00784313725490196,
+        "recall": 0.15,
+        "mrr": 0.2,
+        "ndcg": 0.16131471927654584
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.030303030303030304,
+        "avgCandidates": 0.030303030303030304,
+        "precision": 0.00404040404040404,
+        "recall": 0.18181818181818182,
+        "mrr": 0.18181818181818182,
+        "ndcg": 0.18181818181818182
+      }
+    },
+    {
+      "threshold": 0.2,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.02666666666666667,
+        "avgCandidates": 0.02666666666666667,
+        "precision": 0.005333333333333334,
+        "recall": 0.16666666666666666,
+        "mrr": 0.19047619047619047,
+        "ndcg": 0.17205462822692658
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.0392156862745098,
+        "avgCandidates": 0.0392156862745098,
+        "precision": 0.00784313725490196,
+        "recall": 0.15,
+        "mrr": 0.2,
+        "ndcg": 0.16131471927654584
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.020202020202020204,
+        "avgCandidates": 0.020202020202020204,
+        "precision": 0.00404040404040404,
+        "recall": 0.18181818181818182,
+        "mrr": 0.18181818181818182,
+        "ndcg": 0.18181818181818182
+      }
+    },
+    {
+      "threshold": 0.21,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.02666666666666667,
+        "avgCandidates": 0.02666666666666667,
+        "precision": 0.005333333333333334,
+        "recall": 0.16666666666666666,
+        "mrr": 0.19047619047619047,
+        "ndcg": 0.17205462822692658
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.0392156862745098,
+        "avgCandidates": 0.0392156862745098,
+        "precision": 0.00784313725490196,
+        "recall": 0.15,
+        "mrr": 0.2,
+        "ndcg": 0.16131471927654584
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.020202020202020204,
+        "avgCandidates": 0.020202020202020204,
+        "precision": 0.00404040404040404,
+        "recall": 0.18181818181818182,
+        "mrr": 0.18181818181818182,
+        "ndcg": 0.18181818181818182
+      }
+    },
+    {
+      "threshold": 0.22,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.013333333333333334,
+        "avgCandidates": 0.013333333333333334,
+        "precision": 0.002666666666666667,
+        "recall": 0.09523809523809523,
+        "mrr": 0.09523809523809523,
+        "ndcg": 0.09523809523809523
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.0196078431372549,
+        "avgCandidates": 0.0196078431372549,
+        "precision": 0.00392156862745098,
+        "recall": 0.1,
+        "mrr": 0.1,
+        "ndcg": 0.1
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.010101010101010102,
+        "avgCandidates": 0.010101010101010102,
+        "precision": 0.00202020202020202,
+        "recall": 0.09090909090909091,
+        "mrr": 0.09090909090909091,
+        "ndcg": 0.09090909090909091
+      }
+    },
+    {
+      "threshold": 0.23,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.013333333333333334,
+        "avgCandidates": 0.013333333333333334,
+        "precision": 0.002666666666666667,
+        "recall": 0.09523809523809523,
+        "mrr": 0.09523809523809523,
+        "ndcg": 0.09523809523809523
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.0196078431372549,
+        "avgCandidates": 0.0196078431372549,
+        "precision": 0.00392156862745098,
+        "recall": 0.1,
+        "mrr": 0.1,
+        "ndcg": 0.1
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.010101010101010102,
+        "avgCandidates": 0.010101010101010102,
+        "precision": 0.00202020202020202,
+        "recall": 0.09090909090909091,
+        "mrr": 0.09090909090909091,
+        "ndcg": 0.09090909090909091
+      }
+    },
+    {
+      "threshold": 0.24,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.013333333333333334,
+        "avgCandidates": 0.013333333333333334,
+        "precision": 0.002666666666666667,
+        "recall": 0.09523809523809523,
+        "mrr": 0.09523809523809523,
+        "ndcg": 0.09523809523809523
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.0196078431372549,
+        "avgCandidates": 0.0196078431372549,
+        "precision": 0.00392156862745098,
+        "recall": 0.1,
+        "mrr": 0.1,
+        "ndcg": 0.1
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.010101010101010102,
+        "avgCandidates": 0.010101010101010102,
+        "precision": 0.00202020202020202,
+        "recall": 0.09090909090909091,
+        "mrr": 0.09090909090909091,
+        "ndcg": 0.09090909090909091
+      }
+    },
+    {
+      "threshold": 0.25,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.013333333333333334,
+        "avgCandidates": 0.013333333333333334,
+        "precision": 0.002666666666666667,
+        "recall": 0.09523809523809523,
+        "mrr": 0.09523809523809523,
+        "ndcg": 0.09523809523809523
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.0196078431372549,
+        "avgCandidates": 0.0196078431372549,
+        "precision": 0.00392156862745098,
+        "recall": 0.1,
+        "mrr": 0.1,
+        "ndcg": 0.1
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.010101010101010102,
+        "avgCandidates": 0.010101010101010102,
+        "precision": 0.00202020202020202,
+        "recall": 0.09090909090909091,
+        "mrr": 0.09090909090909091,
+        "ndcg": 0.09090909090909091
+      }
+    },
+    {
+      "threshold": 0.26,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.013333333333333334,
+        "avgCandidates": 0.013333333333333334,
+        "precision": 0.002666666666666667,
+        "recall": 0.09523809523809523,
+        "mrr": 0.09523809523809523,
+        "ndcg": 0.09523809523809523
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.0196078431372549,
+        "avgCandidates": 0.0196078431372549,
+        "precision": 0.00392156862745098,
+        "recall": 0.1,
+        "mrr": 0.1,
+        "ndcg": 0.1
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.010101010101010102,
+        "avgCandidates": 0.010101010101010102,
+        "precision": 0.00202020202020202,
+        "recall": 0.09090909090909091,
+        "mrr": 0.09090909090909091,
+        "ndcg": 0.09090909090909091
+      }
+    },
+    {
+      "threshold": 0.27,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.013333333333333334,
+        "avgCandidates": 0.013333333333333334,
+        "precision": 0.002666666666666667,
+        "recall": 0.09523809523809523,
+        "mrr": 0.09523809523809523,
+        "ndcg": 0.09523809523809523
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.0196078431372549,
+        "avgCandidates": 0.0196078431372549,
+        "precision": 0.00392156862745098,
+        "recall": 0.1,
+        "mrr": 0.1,
+        "ndcg": 0.1
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.010101010101010102,
+        "avgCandidates": 0.010101010101010102,
+        "precision": 0.00202020202020202,
+        "recall": 0.09090909090909091,
+        "mrr": 0.09090909090909091,
+        "ndcg": 0.09090909090909091
+      }
+    },
+    {
+      "threshold": 0.28,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.013333333333333334,
+        "avgCandidates": 0.013333333333333334,
+        "precision": 0.002666666666666667,
+        "recall": 0.09523809523809523,
+        "mrr": 0.09523809523809523,
+        "ndcg": 0.09523809523809523
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.0196078431372549,
+        "avgCandidates": 0.0196078431372549,
+        "precision": 0.00392156862745098,
+        "recall": 0.1,
+        "mrr": 0.1,
+        "ndcg": 0.1
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.010101010101010102,
+        "avgCandidates": 0.010101010101010102,
+        "precision": 0.00202020202020202,
+        "recall": 0.09090909090909091,
+        "mrr": 0.09090909090909091,
+        "ndcg": 0.09090909090909091
+      }
+    },
+    {
+      "threshold": 0.29,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.013333333333333334,
+        "avgCandidates": 0.013333333333333334,
+        "precision": 0.002666666666666667,
+        "recall": 0.09523809523809523,
+        "mrr": 0.09523809523809523,
+        "ndcg": 0.09523809523809523
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.0196078431372549,
+        "avgCandidates": 0.0196078431372549,
+        "precision": 0.00392156862745098,
+        "recall": 0.1,
+        "mrr": 0.1,
+        "ndcg": 0.1
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.010101010101010102,
+        "avgCandidates": 0.010101010101010102,
+        "precision": 0.00202020202020202,
+        "recall": 0.09090909090909091,
+        "mrr": 0.09090909090909091,
+        "ndcg": 0.09090909090909091
+      }
+    },
+    {
+      "threshold": 0.3,
+      "all": {
+        "sources": 150,
+        "relevantSources": 21,
+        "coverage": 0.013333333333333334,
+        "avgCandidates": 0.013333333333333334,
+        "precision": 0.002666666666666667,
+        "recall": 0.09523809523809523,
+        "mrr": 0.09523809523809523,
+        "ndcg": 0.09523809523809523
+      },
+      "enToJa": {
+        "sources": 51,
+        "relevantSources": 10,
+        "coverage": 0.0196078431372549,
+        "avgCandidates": 0.0196078431372549,
+        "precision": 0.00392156862745098,
+        "recall": 0.1,
+        "mrr": 0.1,
+        "ndcg": 0.1
+      },
+      "jaToEn": {
+        "sources": 99,
+        "relevantSources": 11,
+        "coverage": 0.010101010101010102,
+        "avgCandidates": 0.010101010101010102,
+        "precision": 0.00202020202020202,
+        "recall": 0.09090909090909091,
+        "mrr": 0.09090909090909091,
+        "ndcg": 0.09090909090909091
+      }
+    }
+  ]
+}

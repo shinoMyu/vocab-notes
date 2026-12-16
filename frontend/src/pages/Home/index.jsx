@@ -130,7 +130,7 @@ function Home() {
   const hasQuery = query.length > 0;
   const isCurrent = hasQuery && searchState.key === requestKey;
   const isLoading = hasQuery && !isCurrent;
-  const results = hasQuery ? searchState.results : [];
+  const results = isCurrent ? searchState.results : [];
   const total = isCurrent ? searchState.total : 0;
   const error = isCurrent ? searchState.error : "";
 
@@ -170,17 +170,17 @@ function Home() {
           <div className="home-mode" role="group" aria-label="排序方式">
             <button
               type="button"
-              className={mode === "bm25" ? "is-active" : ""}
-              onClick={() => updateSearch(query, "bm25")}
-            >
-              BM25 相關度
-            </button>
-            <button
-              type="button"
               className={mode === "keyword" ? "is-active" : ""}
               onClick={() => updateSearch(query, "keyword")}
             >
               關鍵字比對
+            </button>
+            <button
+              type="button"
+              className={mode === "bm25" ? "is-active" : ""}
+              onClick={() => updateSearch(query, "bm25")}
+            >
+              BM25 相關度
             </button>
           </div>
 
@@ -228,7 +228,12 @@ function Home() {
                   </span>
 
                   {score && (
-                    <span className="home-result-score">BM25 {score}</span>
+                    <span className="home-result-score">
+                      <span className="home-result-score-label">
+                        {mode === "keyword" ? "關鍵字" : "BM25"}
+                      </span>
+                      <span className="home-result-score-value">{score}</span>
+                    </span>
                   )}
                 </button>
               </li>

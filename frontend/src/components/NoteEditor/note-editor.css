@@ -11,7 +11,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-bg-card);
-  box-shadow: 0 1px 2px rgba(28, 38, 46, 0.05);
+  box-shadow: var(--shadow-card);
 }
 
 .note-missing {
@@ -51,32 +51,6 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: var(--spacing-3);
-}
-
-/* ===== 錯誤提示 ===== */
-
-.note-error {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--spacing-3);
-  margin-bottom: var(--spacing-4);
-  padding: 10px var(--spacing-3);
-  border: 1px solid #f0cfcb;
-  border-radius: var(--radius-md);
-  background: var(--color-danger-bg);
-  color: var(--color-danger);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-relaxed);
-}
-
-.note-error button {
-  border: none;
-  background: none;
-  color: inherit;
-  font-size: var(--font-size-lg);
-  line-height: 1;
-  cursor: pointer;
 }
 
 /* ===== 編輯區 ===== */
@@ -153,7 +127,7 @@
 }
 
 .note-editor-status.is-dirty {
-  color: #8a6d63;
+  color: var(--color-status-dirty);
 }
 
 .note-editor-actions {
@@ -174,7 +148,7 @@
   align-items: center;
   gap: 6px;
   padding: 3px 3px 3px 10px;
-  border: 1px solid #f0cfcb;
+  border: 1px solid var(--color-danger-border-soft);
   border-radius: var(--radius-md);
   background: var(--color-danger-bg);
 }
@@ -204,7 +178,7 @@
   border-bottom: 1px dashed transparent;
   outline: none;
   background: transparent;
-  color: #202b34;
+  color: var(--color-title-text);
   font-family: inherit;
   font-size: clamp(28px, 2.6vw, 38px);
   font-weight: 650;
@@ -219,7 +193,7 @@
 }
 
 .note-title-input::placeholder {
-  color: #b4bfc7;
+  color: var(--color-title-placeholder);
   font-weight: 500;
 }
 
@@ -407,7 +381,7 @@
 .note-prose h2 {
   margin-top: 1.6em;
   padding-left: 10px;
-  border-left: 3px solid #a9bfce;
+  border-left: 3px solid var(--color-editor-rule);
   font-size: 1.12rem;
   font-weight: 650;
 }
@@ -436,16 +410,16 @@
 }
 
 .note-prose strong {
-  color: #1f2b35;
+  color: var(--color-editor-strong);
   font-weight: 650;
 }
 
 .note-prose em {
-  color: #4a5b6a;
+  color: var(--color-editor-muted);
 }
 
 .note-prose a {
-  color: #456d99;
+  color: var(--color-link);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -453,8 +427,8 @@
 .note-prose code {
   padding: 2px 5px;
   border-radius: 4px;
-  background: #eef2f5;
-  color: #3d4d5b;
+  background: var(--color-editor-code-bg);
+  color: var(--color-editor-code-text);
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 0.88em;
 }
@@ -462,8 +436,8 @@
 .note-prose pre {
   padding: 14px 16px;
   border-radius: 8px;
-  background: #28343d;
-  color: #e7edf2;
+  background: var(--color-editor-codeblock-bg);
+  color: var(--color-editor-codeblock-text);
   line-height: 1.7;
   overflow-x: auto;
 }
@@ -478,10 +452,10 @@
 .note-prose blockquote {
   margin: 1em 0;
   padding: 10px 14px;
-  border-left: 3px solid #a9bfce;
+  border-left: 3px solid var(--color-editor-rule);
   border-radius: 0 6px 6px 0;
-  background: #f5f8fa;
-  color: #4a5b6a;
+  background: var(--color-editor-quote-bg);
+  color: var(--color-editor-muted);
 }
 
 .note-prose blockquote p {
@@ -501,54 +475,6 @@
   height: 0;
   color: var(--color-text-muted);
   pointer-events: none;
-}
-
-/* ===== 未儲存變更視窗 ===== */
-
-.note-modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--spacing-4);
-  background: rgba(28, 38, 46, 0.4);
-}
-
-.note-modal {
-  width: min(440px, 100%);
-  padding: var(--spacing-5);
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-card);
-  box-shadow: 0 18px 50px rgba(20, 30, 40, 0.25);
-}
-
-.note-modal h3 {
-  margin: 0 0 var(--spacing-2);
-  color: var(--color-content-heading);
-  font-size: var(--font-size-lg);
-}
-
-.note-modal p {
-  margin: 0;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
-  line-height: 1.8;
-}
-
-.note-modal-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: var(--spacing-2);
-  margin-top: var(--spacing-5);
-}
-
-.note-modal-actions .note-button-primary,
-.note-modal-actions .note-button-secondary {
-  padding: 8px 12px;
-  font-size: var(--font-size-xs);
 }
 
 /* ===== 響應式 ===== */
@@ -579,14 +505,6 @@
 
   .note-meta-grow {
     flex-basis: 100%;
-  }
-
-  .note-modal-actions {
-    flex-direction: column-reverse;
-  }
-
-  .note-modal-actions button {
-    width: 100%;
   }
 
   .note-missing {

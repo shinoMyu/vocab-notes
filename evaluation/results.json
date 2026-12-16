@@ -6,13 +6,13 @@
     "bm25",
     "keyword"
   ],
-  "generatedAt": "2026-12-15T09:12:18.064Z",
+  "generatedAt": "2026-12-16T04:22:22.774Z",
   "bm25": {
     "overall": {
-      "queries": 20,
-      "precision": 0.29,
-      "recall": 0.9833333333333334,
-      "mrr": 1
+      "queries": 26,
+      "precision": 0.28461538461538466,
+      "recall": 0.9294871794871795,
+      "mrr": 0.9807692307692307
     },
     "byType": {
       "en_term": {
@@ -32,6 +32,12 @@
         "precision": 0.425,
         "recall": 0.9583333333333334,
         "mrr": 1
+      },
+      "zh_paraphrase": {
+        "queries": 6,
+        "precision": 0.26666666666666666,
+        "recall": 0.75,
+        "mrr": 0.9166666666666666
       }
     },
     "perQuery": [
@@ -604,15 +610,209 @@
             "rank": null
           }
         ]
+      },
+      {
+        "id": "Q21",
+        "query": "讓東西回到原本的狀態",
+        "type": "zh_paraphrase",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          5,
+          144
+        ],
+        "topK": [
+          5,
+          77,
+          144,
+          74,
+          113
+        ],
+        "ranks": [
+          {
+            "id": 5,
+            "term": "restore",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 144,
+            "term": "元に戻す",
+            "grade": 2,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "id": "Q22",
+        "query": "讓對方接受自己的想法並採取行動",
+        "type": "zh_paraphrase",
+        "relevant": 2,
+        "precision": 0.2,
+        "recall": 0.5,
+        "reciprocalRank": 1,
+        "hits": [
+          3
+        ],
+        "topK": [
+          3,
+          8,
+          139,
+          102,
+          69
+        ],
+        "ranks": [
+          {
+            "id": 3,
+            "term": "persuade",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 140,
+            "term": "説得する",
+            "grade": 2,
+            "rank": null
+          }
+        ]
+      },
+      {
+        "id": "Q23",
+        "query": "購買商品或服務的人",
+        "type": "zh_paraphrase",
+        "relevant": 2,
+        "precision": 0.2,
+        "recall": 0.5,
+        "reciprocalRank": 1,
+        "hits": [
+          4
+        ],
+        "topK": [
+          4,
+          77,
+          131,
+          151,
+          140
+        ],
+        "ranks": [
+          {
+            "id": 4,
+            "term": "consumer",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 118,
+            "term": "消費者",
+            "grade": 2,
+            "rank": null
+          }
+        ]
+      },
+      {
+        "id": "Q24",
+        "query": "完全放棄不再繼續某件事",
+        "type": "zh_paraphrase",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          10
+        ],
+        "topK": [
+          10,
+          85,
+          154,
+          144,
+          100
+        ],
+        "ranks": [
+          {
+            "id": 10,
+            "term": "abandon",
+            "grade": 2,
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "id": "Q25",
+        "query": "對某件事感到好奇想知道",
+        "type": "zh_paraphrase",
+        "relevant": 2,
+        "precision": 0.2,
+        "recall": 0.5,
+        "reciprocalRank": 0.5,
+        "hits": [
+          158
+        ],
+        "topK": [
+          154,
+          158,
+          85,
+          10,
+          146
+        ],
+        "ranks": [
+          {
+            "id": 6,
+            "term": "wonder",
+            "grade": 2,
+            "rank": 6
+          },
+          {
+            "id": 158,
+            "term": "気になる",
+            "grade": 2,
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "id": "Q26",
+        "query": "沒有根據的傳聞或謠言",
+        "type": "zh_paraphrase",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          79,
+          145
+        ],
+        "topK": [
+          79,
+          145,
+          57,
+          156,
+          74
+        ],
+        "ranks": [
+          {
+            "id": 79,
+            "term": "rumor",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 145,
+            "term": "噂",
+            "grade": 2,
+            "rank": 2
+          }
+        ]
       }
     ]
   },
   "keyword": {
     "overall": {
-      "queries": 20,
-      "precision": 0.29,
-      "recall": 0.9833333333333334,
-      "mrr": 1
+      "queries": 26,
+      "precision": 0.22307692307692306,
+      "recall": 0.7564102564102565,
+      "mrr": 0.7692307692307693
     },
     "byType": {
       "en_term": {
@@ -632,6 +832,12 @@
         "precision": 0.425,
         "recall": 0.9583333333333334,
         "mrr": 1
+      },
+      "zh_paraphrase": {
+        "queries": 6,
+        "precision": 0,
+        "recall": 0,
+        "mrr": 0
       }
     },
     "perQuery": [
@@ -1169,6 +1375,150 @@
             "id": 5,
             "term": "restore",
             "grade": 1,
+            "rank": null
+          }
+        ]
+      },
+      {
+        "id": "Q21",
+        "query": "讓東西回到原本的狀態",
+        "type": "zh_paraphrase",
+        "relevant": 2,
+        "precision": 0,
+        "recall": 0,
+        "reciprocalRank": 0,
+        "hits": [],
+        "topK": [],
+        "ranks": [
+          {
+            "id": 5,
+            "term": "restore",
+            "grade": 2,
+            "rank": null
+          },
+          {
+            "id": 144,
+            "term": "元に戻す",
+            "grade": 2,
+            "rank": null
+          }
+        ]
+      },
+      {
+        "id": "Q22",
+        "query": "讓對方接受自己的想法並採取行動",
+        "type": "zh_paraphrase",
+        "relevant": 2,
+        "precision": 0,
+        "recall": 0,
+        "reciprocalRank": 0,
+        "hits": [],
+        "topK": [],
+        "ranks": [
+          {
+            "id": 3,
+            "term": "persuade",
+            "grade": 2,
+            "rank": null
+          },
+          {
+            "id": 140,
+            "term": "説得する",
+            "grade": 2,
+            "rank": null
+          }
+        ]
+      },
+      {
+        "id": "Q23",
+        "query": "購買商品或服務的人",
+        "type": "zh_paraphrase",
+        "relevant": 2,
+        "precision": 0,
+        "recall": 0,
+        "reciprocalRank": 0,
+        "hits": [],
+        "topK": [],
+        "ranks": [
+          {
+            "id": 4,
+            "term": "consumer",
+            "grade": 2,
+            "rank": null
+          },
+          {
+            "id": 118,
+            "term": "消費者",
+            "grade": 2,
+            "rank": null
+          }
+        ]
+      },
+      {
+        "id": "Q24",
+        "query": "完全放棄不再繼續某件事",
+        "type": "zh_paraphrase",
+        "relevant": 1,
+        "precision": 0,
+        "recall": 0,
+        "reciprocalRank": 0,
+        "hits": [],
+        "topK": [],
+        "ranks": [
+          {
+            "id": 10,
+            "term": "abandon",
+            "grade": 2,
+            "rank": null
+          }
+        ]
+      },
+      {
+        "id": "Q25",
+        "query": "對某件事感到好奇想知道",
+        "type": "zh_paraphrase",
+        "relevant": 2,
+        "precision": 0,
+        "recall": 0,
+        "reciprocalRank": 0,
+        "hits": [],
+        "topK": [],
+        "ranks": [
+          {
+            "id": 6,
+            "term": "wonder",
+            "grade": 2,
+            "rank": null
+          },
+          {
+            "id": 158,
+            "term": "気になる",
+            "grade": 2,
+            "rank": null
+          }
+        ]
+      },
+      {
+        "id": "Q26",
+        "query": "沒有根據的傳聞或謠言",
+        "type": "zh_paraphrase",
+        "relevant": 2,
+        "precision": 0,
+        "recall": 0,
+        "reciprocalRank": 0,
+        "hits": [],
+        "topK": [],
+        "ranks": [
+          {
+            "id": 79,
+            "term": "rumor",
+            "grade": 2,
+            "rank": null
+          },
+          {
+            "id": 145,
+            "term": "噂",
+            "grade": 2,
             "rank": null
           }
         ]

@@ -1,0 +1,11 @@
+﻿mode,type,queries,P@5,R@5,MRR@5
+bm25,ALL,26,0.2846,0.9295,0.9808
+bm25,en_term,6,0.2000,1.0000,1.0000
+bm25,ja_term,6,0.2000,1.0000,1.0000
+bm25,zh_semantic,8,0.4250,0.9583,1.0000
+bm25,zh_paraphrase,6,0.2667,0.7500,0.9167
+keyword,ALL,26,0.2231,0.7564,0.7692
+keyword,en_term,6,0.2000,1.0000,1.0000
+keyword,ja_term,6,0.2000,1.0000,1.0000
+keyword,zh_semantic,8,0.4250,0.9583,1.0000
+keyword,zh_paraphrase,6,0.0000,0.0000,0.0000

@@ -95,7 +95,7 @@
 }
 
 .general-note-card:focus-within {
-  border-color: #c3d3df;
+  border-color: var(--color-focus-border);
   box-shadow: 0 1px 3px rgba(28, 38, 46, 0.06);
 }
 
@@ -120,7 +120,7 @@
 }
 
 .general-note-title::placeholder {
-  color: #b4bfc7;
+  color: var(--color-title-placeholder);
   font-weight: 500;
 }
 
@@ -169,7 +169,7 @@
   align-items: center;
   gap: 6px;
   padding: 3px 3px 3px 10px;
-  border: 1px solid #f0cfcb;
+  border: 1px solid var(--color-danger-border-soft);
   border-radius: var(--radius-md);
   background: var(--color-danger-bg);
 }
@@ -196,7 +196,7 @@
 }
 
 .general-note-delete:hover {
-  background: #8f3f3b;
+  background: var(--color-danger-hover);
 }
 
 .general-note-cancel {
@@ -250,7 +250,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: #456d99;
+  color: var(--color-link);
   font-family: inherit;
   font-size: var(--font-size-xs);
   text-decoration: underline;
@@ -285,5 +285,47 @@
 
   .general-note-time {
     display: none;
+  }
+}
+
+/* 大螢幕：列表頁加寬並放大頁首，與首頁一致 */
+@media (min-width: 1600px) {
+  .general-notes {
+    max-width: var(--content-max-width-wide);
+  }
+
+  .general-notes-heading {
+    margin-bottom: var(--spacing-6);
+  }
+
+  .general-notes-eyebrow {
+    font-size: 13px;
+  }
+
+  .general-notes-heading-info h1 {
+    font-size: 44px;
+  }
+
+  .general-notes-count {
+    margin-top: 12px;
+    padding: 5px 11px;
+    font-size: 13px;
+  }
+
+  .general-notes-search .search-bar {
+    min-height: 48px;
+    padding: 0 var(--spacing-4);
+  }
+
+  .general-notes-search .search-bar input {
+    font-size: var(--font-size-base);
+  }
+
+  .general-note-card {
+    padding: 18px 20px 16px;
+  }
+
+  .general-note-title {
+    font-size: var(--font-size-xl);
   }
 }

@@ -135,7 +135,7 @@
 }
 
 .grammar-language-add:hover {
-  border-color: #c3d3df;
+  border-color: var(--color-focus-border);
   background: var(--color-bg-hover);
   color: var(--color-text-primary);
 }
@@ -276,7 +276,7 @@
 }
 
 .grammar-index-row:hover {
-  background: #f6f9fb;
+  background: var(--color-row-hover-bg);
 }
 
 .grammar-index-row:focus-visible {
@@ -356,7 +356,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: #456d99;
+  color: var(--color-link);
   font-family: inherit;
   font-size: var(--font-size-xs);
   text-decoration: underline;
@@ -484,5 +484,51 @@
 
   .grammar-language-switch-count {
     display: none;
+  }
+}
+
+/* 大螢幕：列表頁加寬並放大頁首，與首頁一致 */
+@media (min-width: 1600px) {
+  .grammar-index {
+    max-width: var(--content-max-width-wide);
+  }
+
+  .grammar-page-heading {
+    margin-bottom: var(--spacing-8);
+  }
+
+  .grammar-eyebrow {
+    font-size: 13px;
+  }
+
+  .grammar-heading-info h1 {
+    font-size: 44px;
+  }
+
+  .grammar-count {
+    margin-top: 12px;
+    padding: 5px 11px;
+    font-size: 13px;
+  }
+
+  .grammar-index-search {
+    max-width: 520px;
+  }
+
+  .grammar-index-search .search-bar {
+    min-height: 48px;
+    padding: 0 var(--spacing-4);
+  }
+
+  .grammar-index-search .search-bar input {
+    font-size: var(--font-size-base);
+  }
+
+  .grammar-language-sections {
+    gap: 40px;
+  }
+
+  .grammar-language-title {
+    font-size: var(--font-size-xl);
   }
 }

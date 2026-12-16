@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  ArrowDown,
+  ArrowUp,
   ChevronDown,
   GripVertical,
   LayoutGrid,
@@ -10,9 +12,17 @@ import {
 } from "lucide-react";
 
 import SearchBar from "../../../components/SearchBar";
+import SortMenu from "./SortMenu";
 import TagLanguageField from "./TagLanguageField";
 import TagPicker from "./TagPicker";
-import { getFrequencyBucket, formatPartOfSpeech } from "../vocabularyMeta";
+import {
+  getFrequencyBucket,
+  formatPartOfSpeech,
+  sortOptions,
+  sortDirectionLabels,
+  toRomaji,
+  normalizeRomaji,
+} from "../vocabularyMeta";
 import {
   TAG_COLORS,
   getColorStyle,
@@ -31,7 +41,10 @@ function VocabularyList({
   tagColors,
   tags,
   onSelect,
-  onImport,
+  sortKey,
+  sortDirection,
+  onSortDirectionChange,
+  onSortChange,
   onCreateTag,
   onAttachTag,
   onDetachTag,
@@ -44,12 +57,6 @@ function VocabularyList({
   // null 代表「全部」；derived 用頻度分類，custom 用標籤 id
   const [activeFilter, setActiveFilter] = useState(null);
 
-  const [isImportOpen, setIsImportOpen] = useState(false);
-  const [importText, setImportText] = useState("");
-  const [importError, setImportError] = useState("");
-  const [importResult, setImportResult] = useState(null);
-  const [isImporting, setIsImporting] = useState(false);
-
   const [isTagPopoverOpen, setIsTagPopoverOpen] = useState(false);
   const [newTagName, setNewTagName] = useState("");
   const [newTagColor, setNewTagColor] = useState("gray");
@@ -61,7 +68,7 @@ function VocabularyList({
   const [isDraggingEntry, setIsDraggingEntry] = useState(false);
   const [confirmDeleteTagId, setConfirmDeleteTagId] = useState(null);
   const [pickerEntryId, setPickerEntryId] = useState(null);
-  const [pickerRect, setPickerRect] = useState(null);
+  const [pickerAnchor, setPickerAnchor] = useState(null);
 
   const tagPopoverRef = useRef(null);
   const tagButtonRef = useRef(null);
@@ -104,16 +111,22 @@ function VocabularyList({
     return () => document.removeEventListener("mousedown", handleMouseDown);
   }, [isTagPopoverOpen]);
 
-  const customTagCounts = new Map();
+  const customTagCounts = useMemo(() => {
+    const counts = new Map();
 
-  for (const entry of entries) {
-    for (const tag of entry.tags ?? []) {
-      customTagCounts.set(tag.id, (customTagCounts.get(tag.id) ?? 0) + 1);
+    for (const entry of entries) {
+      for (const tag of entry.tags ?? []) {
+        counts.set(tag.id, (counts.get(tag.id) ?? 0) + 1);
+      }
     }
-  }
 
-  const pickerEntry =
-    entries.find((entry) => entry.id === pickerEntryId) ?? null;
+    return counts;
+  }, [entries]);
+
+  const pickerEntry = useMemo(
+    () => entries.find((entry) => entry.id === pickerEntryId) ?? null,
+    [entries, pickerEntryId]
+  );
 
   // 標籤被刪除後，原本的篩選條件自動視為「全部」
   const visibleFilter =
@@ -122,27 +135,11 @@ function VocabularyList({
       ? null
       : activeFilter;
 
-  const queryTokens = keyword
-    .trim()
-    .toLowerCase()
-    .split(/[\s\u3000()（）/／・,，]+/)
-    .filter(Boolean);
+  // 搜尋用的文字與羅馬字只在詞條清單變動時算一次
+  const searchIndex = useMemo(() => {
+    const index = new Map();
 
-  const filteredEntries = entries
-    .filter((entry) => {
-      if (!visibleFilter) return true;
-
-      if (visibleFilter.kind === "derived") {
-        return getDerivedTag(entry.frequencyRating) === visibleFilter.value;
-      }
-
-      return (entry.tags ?? []).some(
-        (tag) => tag.id === visibleFilter.value
-      );
-    })
-    .filter((entry) => {
-      if (queryTokens.length === 0) return true;
-
+    for (const entry of entries) {
       const text = [
         entry.term,
         entry.pronunciation,
@@ -153,55 +150,120 @@ function VocabularyList({
         .join(" ")
         .toLowerCase();
 
-      return queryTokens.every((token) => text.includes(token));
+      // 日文詞條另外支援羅馬字查詢（kizashi、ki-za-shi 都能命中 兆し）
+      const romajiSource =
+        entry.language === "ja"
+          ? entry.pronunciation || entry.katakana || entry.term
+          : "";
+
+      index.set(entry.id, {
+        text,
+        romajiKeys: romajiSource
+          ? [
+              toRomaji(romajiSource),
+              toRomaji(romajiSource, { repeatLongVowel: true }),
+            ]
+          : [],
+      });
+    }
+
+    return index;
+  }, [entries]);
+
+  const queryTokens = useMemo(
+    () =>
+      keyword
+        .trim()
+        .toLowerCase()
+        .split(/[\s\u3000()（）/／・,，]+/)
+        .filter(Boolean)
+        .map((token) => ({
+          text: token,
+          romaji: normalizeRomaji(token),
+        })),
+    [keyword]
+  );
+
+  const filteredEntries = useMemo(() => {
+    return entries.filter((entry) => {
+      if (visibleFilter) {
+        if (visibleFilter.kind === "derived") {
+          if (getDerivedTag(entry.frequencyRating) !== visibleFilter.value) {
+            return false;
+          }
+        } else if (
+          !(entry.tags ?? []).some((tag) => tag.id === visibleFilter.value)
+        ) {
+          return false;
+        }
+      }
+
+      if (queryTokens.length === 0) return true;
+
+      const { text, romajiKeys } = searchIndex.get(entry.id) ?? {
+        text: "",
+        romajiKeys: [],
+      };
+
+      return queryTokens.every(
+        (token) =>
+          text.includes(token.text) ||
+          (token.romaji.length >= 2 &&
+            romajiKeys.some((key) => key.includes(token.romaji)))
+      );
     });
+  }, [entries, queryTokens, searchIndex, visibleFilter]);
 
   // 分組檢視：先依頻度標籤歸組；沒有頻度標籤的單字再依自訂標籤歸組，
   // 連自訂標籤都沒有的才收進「未標籤」
-  const groupMap = new Map(DERIVED_TAGS.map((tag) => [tag, []]));
-  const customGroups = new Map();
-  const untaggedEntries = [];
+  const groups = useMemo(() => {
+    const groupMap = new Map(DERIVED_TAGS.map((tag) => [tag, []]));
+    const customGroups = new Map();
+    const untaggedEntries = [];
 
-  for (const entry of filteredEntries) {
-    const tag = getDerivedTag(entry.frequencyRating);
+    for (const entry of filteredEntries) {
+      const tag = getDerivedTag(entry.frequencyRating);
 
-    if (tag) {
-      groupMap.get(tag).push(entry);
-      continue;
-    }
-
-    const entryTags = entry.tags ?? [];
-
-    if (entryTags.length === 0) {
-      untaggedEntries.push(entry);
-      continue;
-    }
-
-    for (const entryTag of entryTags) {
-      if (!customGroups.has(entryTag.id)) {
-        customGroups.set(entryTag.id, { tag: entryTag, list: [] });
+      if (tag) {
+        groupMap.get(tag).push(entry);
+        continue;
       }
 
-      customGroups.get(entryTag.id).list.push(entry);
+      const entryTags = entry.tags ?? [];
+
+      if (entryTags.length === 0) {
+        untaggedEntries.push(entry);
+        continue;
+      }
+
+      for (const entryTag of entryTags) {
+        if (!customGroups.has(entryTag.id)) {
+          customGroups.set(entryTag.id, { tag: entryTag, list: [] });
+        }
+
+        customGroups.get(entryTag.id).list.push(entry);
+      }
     }
-  }
 
-  const groups = [...groupMap.entries()]
-    .filter(([, list]) => list.length > 0)
-    .map(([tag, list]) => ({ key: tag, label: tag, list }));
+    const result = [...groupMap.entries()]
+      .filter(([, list]) => list.length > 0)
+      .map(([tag, list]) => ({ key: tag, label: tag, list }));
 
-  for (const { tag, list } of customGroups.values()) {
-    groups.push({
-      key: `tag-${tag.id}`,
-      label: tag.name,
-      tag,
-      list,
-    });
-  }
+    for (const { tag, list } of customGroups.values()) {
+      result.push({
+        key: `tag-${tag.id}`,
+        label: tag.name,
+        tag,
+        list,
+      });
+    }
 
-  if (untaggedEntries.length > 0) {
-    groups.push({ key: "untagged", label: "未標籤", list: untaggedEntries });
-  }
+    if (untaggedEntries.length > 0) {
+      result.push({ key: "untagged", label: "未標籤", list: untaggedEntries });
+    }
+
+    return result;
+  }, [filteredEntries]);
 
   function toggleGroup(tag) {
     setCollapsedGroups((previous) => ({
@@ -269,10 +331,10 @@ function VocabularyList({
     }
   }
 
-  function closeTagPicker() {
+  const closeTagPicker = useCallback(() => {
     setPickerEntryId(null);
-    setPickerRect(null);
-  }
+    setPickerAnchor(null);
+  }, []);
 
   function openTagPicker(event, entry) {
     event.stopPropagation();
@@ -283,7 +345,7 @@ function VocabularyList({
     }
 
     setPickerEntryId(entry.id);
-    setPickerRect(event.currentTarget.getBoundingClientRect());
+    setPickerAnchor(event.currentTarget);
   }
 
   function handleToggleEntryTag(tag, isAttached) {
@@ -352,42 +414,6 @@ function VocabularyList({
       setTagError(requestError.message);
     } finally {
       setIsCreatingTag(false);
-    }
-  }
-
-  function closeImportModal() {
-    setIsImportOpen(false);
-    setImportError("");
-    setImportResult(null);
-  }
-
-  async function handleImportSubmit() {
-    setImportError("");
-    setImportResult(null);
-
-    let items;
-
-    try {
-      items = JSON.parse(importText);
-    } catch {
-      setImportError("JSON 格式不正確，請檢查是否為陣列格式。");
-      return;
-    }
-
-    if (!Array.isArray(items) || items.length === 0) {
-      setImportError("請貼上至少一筆單字資料（JSON 陣列）。");
-      return;
-    }
-
-    setIsImporting(true);
-
-    try {
-      const result = await onImport(items);
-      setImportResult(result);
-    } catch {
-      // 失敗時 workspace 上方會顯示錯誤訊息
-    } finally {
-      setIsImporting(false);
     }
   }
 
@@ -615,13 +641,31 @@ function VocabularyList({
             </button>
           </div>
 
-          <button
-            type="button"
-            className="vocab-toolbar-button"
-            onClick={() => setIsImportOpen(true)}
-          >
-            匯入
-          </button>
+          <div className="vocab-sort">
+            <SortMenu
+              value={sortKey}
+              options={sortOptions}
+              onChange={onSortChange}
+            />
+
+            {sortDirectionLabels[sortKey] && (
+              <button
+                type="button"
+                className="vocab-sort-direction"
+                onClick={() =>
+                  onSortDirectionChange(sortDirection === "desc" ? "asc" : "desc")
+                }
+                title={`排序方向：${sortDirectionLabels[sortKey][sortDirection]}，點擊切換`}
+                aria-label={`排序方向：${sortDirectionLabels[sortKey][sortDirection]}，點擊切換`}
+              >
+                {sortDirection === "desc" ? (
+                  <ArrowDown size={14} strokeWidth={1.8} aria-hidden="true" />
+                ) : (
+                  <ArrowUp size={14} strokeWidth={1.8} aria-hidden="true" />
+                )}
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -873,9 +917,9 @@ function VocabularyList({
         </div>
       )}
 
-      {pickerEntry && pickerRect && (
+      {pickerEntry && pickerAnchor && (
         <TagPicker
-          anchorRect={pickerRect}
+          anchorElement={pickerAnchor}
           language={pickerEntry.language}
           tags={tags}
           attachedIds={(pickerEntry.tags ?? []).map((tag) => tag.id)}
@@ -888,67 +932,6 @@ function VocabularyList({
         />
       )}
 
-      {isImportOpen && (
-        <div className="vocab-import-overlay" onClick={closeImportModal}>
-          <div
-            className="vocab-import-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-label="批次匯入"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <h3>批次匯入</h3>
-
-            <p className="vocab-import-hint">
-              貼上單字 JSON 陣列（欄位與「新增單字」相同，語言會自動代入目前頁面）。
-              已存在的單字會自動跳過，不影響其他資料。
-            </p>
-
-            <textarea
-              className="vocab-import-textarea"
-              value={importText}
-              onChange={(event) => setImportText(event.target.value)}
-              placeholder='[{"term":"persuade","pronunciation":"/pərˈsweɪd/","partOfSpeech":["v."],"chineseExplanation":"說服；勸說。","frequencyRating":4,"etymology":"源自拉丁語 persuadere……","collocations":[{"phrase":"persuade someone to do something","explanation":"說服某人做某事"}],"examples":[{"sentence":"I finally persuaded him to come with us.","translation":"我終於說服他跟我們一起來了。"}],"usageNotes":"……"}]'
-            />
-
-            {importError && (
-              <p className="vocab-import-error" role="alert">
-                {importError}
-              </p>
-            )}
-
-            {importResult && (
-              <p className="vocab-import-result">
-                匯入完成：新增 {importResult.created} 筆
-                {importResult.skipped.length > 0 &&
-                  `，跳過 ${importResult.skipped.length} 筆（${importResult.skipped.join("、")}）`}
-                。
-                {importResult.failed.length > 0 &&
-                  ` 失敗 ${importResult.failed.length} 筆：${importResult.failed.join("；")}`}
-              </p>
-            )}
-
-            <div className="vocab-import-actions">
-              <button
-                type="button"
-                className="secondary-button"
-                onClick={closeImportModal}
-              >
-                關閉
-              </button>
-
-              <button
-                type="button"
-                className="primary-button"
-                disabled={isImporting}
-                onClick={handleImportSubmit}
-              >
-                {isImporting ? "匯入中…" : "開始匯入"}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

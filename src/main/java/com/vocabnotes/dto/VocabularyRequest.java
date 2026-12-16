@@ -13,6 +13,7 @@ public record VocabularyRequest(
     String usageNotes,
     String katakana,
     String relatedTerm,
+    List<String> counterpartTerms,
     List<InflectionRequest> inflections,
     List<CollocationRequest> collocations,
     List<ExampleRequest> examples

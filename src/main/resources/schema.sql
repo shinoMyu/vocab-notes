@@ -166,6 +166,7 @@ CREATE TABLE knowledge_relation (
     relation_type VARCHAR(30) NOT NULL,
     similarity_score DOUBLE NULL,
     is_confirmed BOOLEAN NOT NULL DEFAULT FALSE,
+    is_ignored BOOLEAN NOT NULL DEFAULT FALSE,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     PRIMARY KEY (id),

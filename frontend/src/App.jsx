@@ -1,4 +1,9 @@
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import {
+  createBrowserRouter,
+  Navigate,
+  RouterProvider,
+  useLocation,
+} from "react-router-dom";
 
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
@@ -20,25 +25,26 @@ function SearchRedirect() {
   );
 }
 
+const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      { index: true, element: <Home /> },
+      { path: "vocabulary/english", element: <Vocabulary /> },
+      { path: "vocabulary/japanese", element: <Vocabulary /> },
+      { path: "grammar", element: <Grammar /> },
+      { path: "grammar/:noteId", element: <GrammarNoteRoute /> },
+      { path: "programming", element: <Programming /> },
+      { path: "programming/:noteId", element: <ProgrammingNoteRoute /> },
+      { path: "notes", element: <GeneralNotes /> },
+      { path: "search", element: <SearchRedirect /> },
+    ],
+  },
+  { path: "*", element: <Navigate to="/" replace /> },
+]);
+
 function App() {
-  return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<Home />} />
-
-        <Route path="vocabulary/english" element={<Vocabulary />} />
-        <Route path="vocabulary/japanese" element={<Vocabulary />} />
-        <Route path="grammar" element={<Grammar />} />
-        <Route path="grammar/:noteId" element={<GrammarNoteRoute />} />
-        <Route path="programming" element={<Programming />} />
-        <Route path="programming/:noteId" element={<ProgrammingNoteRoute />} />
-        <Route path="notes" element={<GeneralNotes />} />
-        <Route path="search" element={<SearchRedirect />} />
-      </Route>
-
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
-  );
+  return <RouterProvider router={router} />;
 }
 
 export default App;

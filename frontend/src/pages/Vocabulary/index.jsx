@@ -10,7 +10,6 @@ import {
   createVocabulary,
   deleteVocabulary,
   getVocabulary,
-  importVocabulary,
   updateVocabulary,
 } from "../../api/vocabulary";
 import { attachTag, createTag, deleteTag, detachTag, getTags } from "../../api/tags";
@@ -30,7 +29,7 @@ function toRequest(formData, language) {
     etymology: formData.etymology,
     usageNotes: formData.usageNotes,
     katakana: formData.katakana,
-    relatedTerm: formData.relatedTerm,
+    counterpartTerms: formData.counterpartTerms,
     inflections: formData.inflections,
     collocations: formData.collocations,
     examples: formData.examples,
@@ -53,28 +52,31 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
   );
   const [selectedId, setSelectedId] = useState(initialEntryId);
   const [isListHidden, setIsListHidden] = useState(false);
+  const [isWideViewport, setIsWideViewport] = useState(
+    () => window.matchMedia("(min-width: 1200px)").matches
+  );
   const [isSaving, setIsSaving] = useState(false);
+  const [sortKey, setSortKey] = useState("reading");
+  const [sortDirection, setSortDirection] = useState("desc");
   const [tagColors] = useState(loadTagColors);
   const detailPanelRef = useRef(null);
 
-  async function handleImport(items) {
-    setActionError("");
+  // 寬螢幕固定顯示列表，不提供收合，避免詳情被拉到整頁寬
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1200px)");
 
-    try {
-      const result = await importVocabulary(
-        items.map((item) => ({ ...item, language }))
-      );
+    function handleChange(event) {
+      setIsWideViewport(event.matches);
 
-      if (result.created > 0) {
-        setReloadToken((value) => value + 1);
+      if (event.matches) {
+        setIsListHidden(false);
       }
-
-      return result;
-    } catch (requestError) {
-      setActionError(requestError.message);
-      throw requestError;
     }
-  }
+
+    query.addEventListener("change", handleChange);
+
+    return () => query.removeEventListener("change", handleChange);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -252,7 +254,10 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
   }, [language]);
 
   // 列表與鍵盤切換共用同一份排序結果，避免兩邊順序不一致
-  const sortedEntries = useMemo(() => sortEntries(entries), [entries]);
+  const sortedEntries = useMemo(
+    () => sortEntries(entries, sortKey, language, sortDirection),
+    [entries, sortKey, language, sortDirection]
+  );
 
   const selectedEntry =
     sortedEntries.find((entry) => entry.id === selectedId) || null;
@@ -357,14 +362,20 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
     setPageMode("edit");
   }
 
-  function handleOpenRelated() {
-    const relatedTerm = selectedEntry?.relatedTerm?.trim();
+  function handleOpenCounterpart(counterpart) {
+    const term = counterpart?.term?.trim();
 
-    if (!relatedTerm) return;
+    if (!term) return;
+
+    const state = counterpart.id != null
+      ? { entryId: counterpart.id }
+      : { entryTerm: term };
 
     navigate(
-      language === "en" ? "/vocabulary/japanese" : "/vocabulary/english",
-      { state: { entryTerm: relatedTerm } }
+      counterpart.language === "ja"
+        ? "/vocabulary/japanese"
+        : "/vocabulary/english",
+      { state }
     );
   }
 
@@ -465,10 +476,10 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
             </div>
 
             <div className="vocabulary-heading-actions">
-              {selectedEntry && (
+              {selectedEntry && !isWideViewport && (
                 <button
                   type="button"
-                  className="secondary-button vocabulary-list-toggle"
+                  className={`secondary-button vocabulary-list-toggle ${isListHidden ? "is-compact" : ""}`}
                   onClick={() => setIsListHidden((value) => !value)}
                   aria-controls="vocabulary-browser-sidebar"
                   aria-expanded={!isListHidden}
@@ -562,7 +573,10 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
                   tagColors={tagColors}
                   tags={tags}
                   onSelect={handleSelect}
-                  onImport={handleImport}
+                  sortKey={sortKey}
+                  sortDirection={sortDirection}
+                  onSortChange={setSortKey}
+                  onSortDirectionChange={setSortDirection}
                   onCreateTag={handleCreateTag}
                   onAttachTag={handleAttachTag}
                   onDetachTag={handleDetachTag}
@@ -590,7 +604,7 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
                     onSave={handleSave}
                     onCancel={handleCancel}
                     onEdit={handleEdit}
-                    onOpenRelated={handleOpenRelated}
+                    onOpenCounterpart={handleOpenCounterpart}
                     onDelete={handleDelete}
                     onClose={handleCloseDetail}
                     onCreateTag={handleCreateTag}

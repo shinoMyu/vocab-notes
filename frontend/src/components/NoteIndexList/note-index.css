@@ -189,7 +189,7 @@
 }
 
 .note-index-row:hover {
-  background: #f6f9fb;
+  background: var(--color-row-hover-bg);
 }
 
 .note-index-row:focus-visible {
@@ -258,7 +258,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: #456d99;
+  color: var(--color-link);
   font-family: inherit;
   font-size: var(--font-size-xs);
   text-decoration: underline;
@@ -288,5 +288,43 @@
   .note-index-heading {
     flex-direction: column;
     align-items: stretch;
+  }
+}
+
+/* 大螢幕：列表頁加寬並放大頁首，與首頁一致 */
+@media (min-width: 1600px) {
+  .note-index {
+    max-width: var(--content-max-width-wide);
+  }
+
+  .note-index-heading {
+    margin-bottom: var(--spacing-6);
+  }
+
+  .note-index-eyebrow {
+    font-size: 13px;
+  }
+
+  .note-index-heading-info h1 {
+    font-size: 44px;
+  }
+
+  .note-index-count {
+    margin-top: 12px;
+    padding: 5px 11px;
+    font-size: 13px;
+  }
+
+  .note-index-search {
+    max-width: 520px;
+  }
+
+  .note-index-search .search-bar {
+    min-height: 48px;
+    padding: 0 var(--spacing-4);
+  }
+
+  .note-index-search .search-bar input {
+    font-size: var(--font-size-base);
   }
 }

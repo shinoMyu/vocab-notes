@@ -25,6 +25,9 @@ function VocabularyForm({ language, onSave, onCancel }) {
     addCollocation,
     updateCollocation,
     removeCollocation,
+    addCounterpart,
+    updateCounterpart,
+    removeCounterpart,
     addExample,
     updateExample,
     removeExample,
@@ -55,8 +58,11 @@ function VocabularyForm({ language, onSave, onCancel }) {
     language,
     form.partOfSpeech
   );
-  const visibleInflections = form.inflections.filter((item) =>
-    visibleInflectionLabels.includes(item.label)
+  const visibleInflections = form.inflections.filter(
+    (item) =>
+      visibleInflectionLabels.includes(item.label) ||
+      // 已存過值的詞形一律保留，避免改詞性後儲存把舊資料清掉
+      item.value.trim() !== ""
   );
 
   let sectionNumber = 4;
@@ -113,18 +119,43 @@ function VocabularyForm({ language, onSave, onCancel }) {
               />
             </label>
 
-            <label className="vocab-form-field">
+            <div className="vocab-form-field vocab-counterpart-field">
               <span>
                 {meta.counterpartLabel}
-                <small>選填，只需填寫對應單字</small>
+                <small>選填，可新增多筆對應單字</small>
               </span>
-              <input
-                name="relatedTerm"
-                value={form.relatedTerm}
-                onChange={handleChange}
-                placeholder={meta.counterpartPlaceholder}
-              />
-            </label>
+
+              <div className="vocab-counterpart-list">
+                {form.counterparts.map((item, index) => (
+                  <div className="vocab-counterpart-row" key={item.id}>
+                    <input
+                      value={item.term}
+                      onChange={(event) =>
+                        updateCounterpart(item.id, event.target.value)
+                      }
+                      placeholder={meta.counterpartPlaceholder}
+                      aria-label={`${meta.counterpartLabel} ${index + 1}`}
+                    />
+                    <button
+                      type="button"
+                      className="vocab-counterpart-remove"
+                      onClick={() => removeCounterpart(item.id)}
+                      aria-label={`刪除${meta.counterpartLabel} ${index + 1}`}
+                    >
+                      ×
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                className="vocab-add-item vocab-counterpart-add"
+                onClick={addCounterpart}
+              >
+                + 新增{meta.counterpartLabel}
+              </button>
+            </div>
 
             <label className="vocab-form-field">
               <span>

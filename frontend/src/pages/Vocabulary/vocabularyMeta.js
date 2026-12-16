@@ -34,9 +34,9 @@ export const LANGUAGES = {
     pronunciationEditPlaceholder: "輸入讀音（選填）",
     posLabel: "品詞",
     counterpartLabel: "英文對應單字",
-    counterpartPlaceholder: "例如：maintain",
+    counterpartPlaceholder: "",
     examplePlaceholder: "輸入日文例句",
-    hasEtymology: false,
+    hasEtymology: true,
     hasCollocations: true,
   },
 };
@@ -96,7 +96,16 @@ export const inflectionLabels = {
     "比較級",
     "最高級",
   ],
-  ja: [],
+  ja: [
+    "ます形",
+    "て形",
+    "ない形（否定形）",
+    "た形（過去形）",
+    "可能形",
+    "意向形",
+    "連用形（副詞形）",
+    "条件形（ば形）",
+  ],
 };
 
 // 依詞性決定要顯示哪些詞形變化
@@ -107,7 +116,40 @@ export const inflectionLabelsByPartOfSpeech = {
     "adj.": ["比較級", "最高級"],
     "adv.": ["比較級", "最高級"],
   },
-  ja: {},
+  ja: {
+    五段動詞: [
+      "ます形",
+      "て形",
+      "ない形（否定形）",
+      "た形（過去形）",
+      "可能形",
+      "意向形",
+      "連用形（副詞形）",
+      "条件形（ば形）",
+    ],
+    一段動詞: [
+      "ます形",
+      "て形",
+      "ない形（否定形）",
+      "た形（過去形）",
+      "可能形",
+      "意向形",
+      "連用形（副詞形）",
+      "条件形（ば形）",
+    ],
+    不規則動詞: [
+      "ます形",
+      "て形",
+      "ない形（否定形）",
+      "た形（過去形）",
+      "可能形",
+      "意向形",
+      "連用形（副詞形）",
+      "条件形（ば形）",
+    ],
+    い形容詞: ["て形", "ない形（否定形）", "た形（過去形）", "連用形（副詞形）"],
+    な形容詞: ["ない形（否定形）", "た形（過去形）", "連用形（副詞形）"],
+  },
 };
 
 // 尚未選詞性時顯示全部，選了之後只留對應詞性的欄位
@@ -178,6 +220,118 @@ function toHiragana(value) {
   );
 }
 
+// 單假名對應的羅馬字（ヘボン式）
+const KANA_ROMAJI = {
+  あ: "a", い: "i", う: "u", え: "e", お: "o",
+  か: "ka", き: "ki", く: "ku", け: "ke", こ: "ko",
+  が: "ga", ぎ: "gi", ぐ: "gu", げ: "ge", ご: "go",
+  さ: "sa", し: "shi", す: "su", せ: "se", そ: "so",
+  ざ: "za", じ: "ji", ず: "zu", ぜ: "ze", ぞ: "zo",
+  た: "ta", ち: "chi", つ: "tsu", て: "te", と: "to",
+  だ: "da", ぢ: "ji", づ: "zu", で: "de", ど: "do",
+  な: "na", に: "ni", ぬ: "nu", ね: "ne", の: "no",
+  は: "ha", ひ: "hi", ふ: "fu", へ: "he", ほ: "ho",
+  ば: "ba", び: "bi", ぶ: "bu", べ: "be", ぼ: "bo",
+  ぱ: "pa", ぴ: "pi", ぷ: "pu", ぺ: "pe", ぽ: "po",
+  ま: "ma", み: "mi", む: "mu", め: "me", も: "mo",
+  や: "ya", ゆ: "yu", よ: "yo",
+  ら: "ra", り: "ri", る: "ru", れ: "re", ろ: "ro",
+  わ: "wa", ゐ: "i", ゑ: "e", を: "o", ん: "n",
+  ゔ: "vu",
+  ぁ: "a", ぃ: "i", ぅ: "u", ぇ: "e", ぉ: "o",
+  ゃ: "ya", ゅ: "yu", ょ: "yo", ゎ: "wa",
+};
+
+// 拗音
+const YOON_ROMAJI = {
+  きゃ: "kya", きゅ: "kyu", きょ: "kyo",
+  ぎゃ: "gya", ぎゅ: "gyu", ぎょ: "gyo",
+  しゃ: "sha", しゅ: "shu", しょ: "sho",
+  じゃ: "ja", じゅ: "ju", じょ: "jo",
+  ちゃ: "cha", ちゅ: "chu", ちょ: "cho",
+  ぢゃ: "ja", ぢゅ: "ju", ぢょ: "jo",
+  にゃ: "nya", にゅ: "nyu", にょ: "nyo",
+  ひゃ: "hya", ひゅ: "hyu", ひょ: "hyo",
+  びゃ: "bya", びゅ: "byu", びょ: "byo",
+  ぴゃ: "pya", ぴゅ: "pyu", ぴょ: "pyo",
+  みゃ: "mya", みゅ: "myu", みょ: "myo",
+  りゃ: "rya", りゅ: "ryu", りょ: "ryo",
+};
+
+function readKanaUnit(kana, index) {
+  const pair = kana.slice(index, index + 2);
+
+  if (YOON_ROMAJI[pair]) {
+    return { romaji: YOON_ROMAJI[pair], length: 2 };
+  }
+
+  return { romaji: KANA_ROMAJI[kana[index]] ?? "", length: 1 };
+}
+
+/**
+ * 假名轉羅馬字（ヘボン式）。漢字、空白與符號會被略過，
+ * 長音符「ー」預設省略，讓「コテージ」也能用 koteji 命中。
+ */
+export function toRomaji(value, { repeatLongVowel = false } = {}) {
+  if (!value) return "";
+
+  const kana = toHiragana(value);
+  let result = "";
+
+  for (let index = 0; index < kana.length; ) {
+    const char = kana[index];
+
+    // 促音：重複下一個音節的起始子音（きって → kitte）
+    if (char === "っ") {
+      const next = readKanaUnit(kana, index + 1);
+      const head = next.romaji[0];
+
+      if (head && !"aiueo".includes(head)) result += head;
+
+      index += 1;
+      continue;
+    }
+
+    // 長音符：可選擇重複前一個母音（こてーじ → koteeji）
+    if (char === "ー") {
+      const vowel = result.match(/[aiueo]$/);
+
+      if (repeatLongVowel && vowel) result += vowel[0];
+
+      index += 1;
+      continue;
+    }
+
+    const unit = readKanaUnit(kana, index);
+    result += unit.romaji;
+    index += unit.length;
+  }
+
+  return result;
+}
+
+// 查詢字串的羅馬字正規化：去掉連字號、空白等分隔符
+export function normalizeRomaji(value) {
+  return (value ?? "")
+    .toLowerCase()
+    .replace(/[\s\u3000\-‐‑‒–—_.,、，。・/／]+/g, "");
+}
+
+export const sortOptions = [
+  { value: "reading", label: "讀音／字母順" },
+  { value: "frequency", label: "頻度" },
+  { value: "created", label: "新增時間" },
+  { value: "updated", label: "更新時間" },
+  { value: "part-of-speech", label: "詞性" },
+];
+
+// 只有這幾種排序有方向之分，方向由右側按鈕切換
+export const sortDirectionLabels = {
+  frequency: { desc: "高→低", asc: "低→高" },
+  created: { desc: "新→舊", asc: "舊→新" },
+  updated: { desc: "新→舊", asc: "舊→新" },
+};
+
 // 日文按讀音（五十音）排序，片假名視同平假名；英文按字面排序
 function getSortKey(entry) {
   const source =
@@ -186,14 +340,86 @@ function getSortKey(entry) {
   return toHiragana(source ?? "");
 }
 
-export function sortEntries(entries) {
-  return [...entries].sort((a, b) => {
-    const compared = getSortKey(a).localeCompare(getSortKey(b), "ja", {
-      sensitivity: "base",
-    });
+// direction 1 遞增、-1 遞減；沒有值的項目一律排最後
+function compareNullable(a, b, direction) {
+  const aMissing = a == null || Number.isNaN(a);
+  const bMissing = b == null || Number.isNaN(b);
 
-    if (compared !== 0) return compared;
+  if (aMissing && bMissing) return 0;
+  if (aMissing) return 1;
+  if (bMissing) return -1;
+  if (a === b) return 0;
 
-    return (a.term ?? "").localeCompare(b.term ?? "", "ja");
-  });
+  return (a - b) * direction;
+}
+
+function getPartOfSpeechRank(order, entry) {
+  const ranks = (entry.partOfSpeech ?? [])
+    .map((pos) => order.get(pos))
+    .filter((rank) => rank != null);
+
+  return ranks.length > 0 ? Math.min(...ranks) : null;
+}
+
+export function sortEntries(
+  entries,
+  sortKey = "reading",
+  language,
+  direction = "desc"
+) {
+  const lang = language ?? entries[0]?.language ?? "en";
+  const sign = direction === "asc" ? 1 : -1;
+  const partOfSpeechOrder = new Map(
+    (partOfSpeechOptions[lang] ?? partOfSpeechOptions.en).map(
+      (option, index) => [option.value, index]
+    )
+  );
+
+  // 排序鍵只算一次，避免每次比較都重新轉換假名或解析時間
+  const items = entries.map((entry) => ({
+    entry,
+    reading: getSortKey(entry),
+    term: entry.term ?? "",
+    frequency: entry.frequencyRating,
+    created: entry.createdAt ? Date.parse(entry.createdAt) : NaN,
+    updated: entry.updatedAt ? Date.parse(entry.updatedAt) : NaN,
+    partOfSpeech: getPartOfSpeechRank(partOfSpeechOrder, entry),
+  }));
+
+  let comparePrimary;
+
+  switch (sortKey) {
+    case "frequency":
+      comparePrimary = (a, b) =>
+        compareNullable(a.frequency, b.frequency, sign);
+      break;
+    case "created":
+      comparePrimary = (a, b) => compareNullable(a.created, b.created, sign);
+      break;
+    case "updated":
+      comparePrimary = (a, b) => compareNullable(a.updated, b.updated, sign);
+      break;
+    case "part-of-speech":
+      comparePrimary = (a, b) =>
+        compareNullable(a.partOfSpeech, b.partOfSpeech, 1);
+      break;
+    default:
+      comparePrimary = () => 0;
+  }
+
+  return items
+    .sort((a, b) => {
+      const primary = comparePrimary(a, b);
+
+      if (primary !== 0) return primary;
+
+      const reading = a.reading.localeCompare(b.reading, "ja", {
+        sensitivity: "base",
+      });
+
+      if (reading !== 0) return reading;
+
+      return a.term.localeCompare(b.term, "ja");
+    })
+    .map((item) => item.entry);
 }

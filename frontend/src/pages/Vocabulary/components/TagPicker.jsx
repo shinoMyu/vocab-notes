@@ -12,8 +12,23 @@ const CREATABLE_COLORS = TAG_COLORS.filter(
   (color) => color.id !== "default"
 );
 
+function getPickerPosition(anchorElement) {
+  const rect = anchorElement.getBoundingClientRect();
+
+  return {
+    top: Math.max(
+      8,
+      Math.min(rect.bottom + 6, window.innerHeight - PICKER_MAX_HEIGHT)
+    ),
+    left: Math.max(
+      8,
+      Math.min(rect.left, window.innerWidth - PICKER_WIDTH - 8)
+    ),
+  };
+}
+
 function TagPicker({
-  anchorRect,
+  anchorElement,
   language,
   tags,
   attachedIds,
@@ -23,6 +38,9 @@ function TagPicker({
   onClose,
 }) {
   const pickerRef = useRef(null);
+  const [position, setPosition] = useState(() =>
+    getPickerPosition(anchorElement)
+  );
   const [newName, setNewName] = useState("");
   const [newColor, setNewColor] = useState("gray");
   const [appliesEn, setAppliesEn] = useState(true);
@@ -30,6 +48,29 @@ function TagPicker({
   const [isCreating, setIsCreating] = useState(false);
   const [confirmDeleteId, setConfirmDeleteId] = useState(null);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    function updatePosition() {
+      if (!anchorElement?.isConnected) return;
+
+      setPosition((previous) => {
+        const next = getPickerPosition(anchorElement);
+
+        return previous.top === next.top && previous.left === next.left
+          ? previous
+          : next;
+      });
+    }
+
+    updatePosition();
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+
+    return () => {
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
+    };
+  }, [anchorElement]);
 
   useEffect(() => {
     function handleMouseDown(event) {
@@ -56,17 +97,7 @@ function TagPicker({
     };
   }, [onClose]);
 
-  const top = Math.max(
-    8,
-    Math.min(
-      anchorRect.bottom + 6,
-      window.innerHeight - PICKER_MAX_HEIGHT
-    )
-  );
-  const left = Math.max(
-    8,
-    Math.min(anchorRect.left, window.innerWidth - PICKER_WIDTH - 8)
-  );
+  const { top, left } = position;
 
   async function handleCreate(event) {
     event.preventDefault();
@@ -112,8 +143,6 @@ function TagPicker({
       className="tag-picker"
       style={{ top, left, width: PICKER_WIDTH }}
       ref={pickerRef}
-      role="dialog"
-      aria-label="選擇標籤"
     >
       <p className="tag-picker-title">標籤</p>
 

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown, FileText, Plus } from "lucide-react";
 
@@ -44,36 +44,48 @@ function GrammarList({ notes }) {
   const [collapsedKeys, setCollapsedKeys] = useState([]);
 
   const normalizedKeyword = keyword.trim().toLowerCase();
-  const sortedNotes = sortByUpdatedAt(notes);
+  const sortedNotes = useMemo(() => sortByUpdatedAt(notes), [notes]);
 
-  const visibleNotes = sortedNotes.filter((note) => {
-    if (!normalizedKeyword) return true;
+  const visibleNotes = useMemo(
+    () =>
+      sortedNotes.filter((note) => {
+        if (!normalizedKeyword) return true;
 
-    const searchableText = [
-      note.title,
-      ...note.categories,
-      ...note.relatedVocab.map((item) => item.term),
-    ]
-      .join(" ")
-      .toLowerCase();
+        const searchableText = [
+          note.title,
+          ...note.categories,
+          ...note.relatedVocab.map((item) => item.term),
+        ]
+          .join(" ")
+          .toLowerCase();
 
-    return searchableText.includes(normalizedKeyword);
-  });
+        return searchableText.includes(normalizedKeyword);
+      }),
+    [sortedNotes, normalizedKeyword]
+  );
 
-  const sections = LANGUAGE_OPTIONS.map((option) => {
-    const sectionNotes = visibleNotes.filter(
-      (note) => note.language === option.value
-    );
+  const sections = useMemo(
+    () =>
+      LANGUAGE_OPTIONS.map((option) => {
+        const sectionNotes = visibleNotes.filter(
+          (note) => note.language === option.value
+        );
 
-    return {
-      ...option,
-      notes: sectionNotes,
-      groups: buildCategoryGroups(sectionNotes, option.value),
-    };
-  });
+        return {
+          ...option,
+          notes: sectionNotes,
+          groups: buildCategoryGroups(sectionNotes, option.value),
+        };
+      }),
+    [visibleNotes]
+  );
 
-  const visibleSections = sections.filter(
-    (section) => !normalizedKeyword || section.notes.length > 0
+  const visibleSections = useMemo(
+    () =>
+      sections.filter(
+        (section) => !normalizedKeyword || section.notes.length > 0
+      ),
+    [sections, normalizedKeyword]
   );
 
   const displayLanguage = visibleSections.some(
@@ -198,7 +210,7 @@ function GrammarList({ notes }) {
                               />
 
                               <span
-                                className={`grammar-group-chip grammar-tone-${group.tone}`}
+                                className={`grammar-group-chip note-tone-${group.tone}`}
                               >
                                 {group.label}
                               </span>
@@ -246,7 +258,7 @@ function GrammarList({ notes }) {
                                           .map((category) => (
                                             <span
                                               key={category}
-                                              className={`grammar-index-row-chip grammar-tone-${getCategoryTone(category)}`}
+                                              className={`grammar-index-row-chip note-tone-${getCategoryTone(category)}`}
                                             >
                                               {category}
                                             </span>

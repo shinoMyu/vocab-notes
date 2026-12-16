@@ -1,38 +1,43 @@
 /* ===== 分類色 ===== */
 
 .note-tone-blue {
-  background: #e4edf8;
-  color: #456d99;
+  background: var(--tone-blue-bg);
+  color: var(--tone-blue-text);
 }
 
 .note-tone-indigo {
-  background: #e8e9f8;
-  color: #555c99;
+  background: var(--tone-indigo-bg);
+  color: var(--tone-indigo-text);
 }
 
 .note-tone-amber {
-  background: #f7efe0;
-  color: #8a6a35;
+  background: var(--tone-amber-bg);
+  color: var(--tone-amber-text);
 }
 
 .note-tone-teal {
-  background: #e2f1ee;
-  color: #3f6f66;
+  background: var(--tone-teal-bg);
+  color: var(--tone-teal-text);
 }
 
 .note-tone-rose {
-  background: #f6e9e6;
-  color: #8a6d63;
+  background: var(--tone-rose-bg);
+  color: var(--tone-rose-text);
 }
 
 .note-tone-violet {
-  background: #efe8f6;
-  color: #6b5488;
+  background: var(--tone-violet-bg);
+  color: var(--tone-violet-text);
+}
+
+.note-tone-olive {
+  background: var(--tone-olive-bg);
+  color: var(--tone-olive-text);
 }
 
 .note-tone-slate {
-  background: #eef1f4;
-  color: #5a6672;
+  background: var(--tone-slate-bg);
+  color: var(--tone-slate-text);
 }
 
 /* ===== 共用按鈕 ===== */
@@ -66,9 +71,15 @@
   background: var(--color-button-primary-hover);
 }
 
-.note-button-primary:disabled {
-  background: #c3ccd4;
+.note-button-primary:disabled,
+.note-button-secondary:disabled {
+  opacity: 0.55;
   cursor: not-allowed;
+}
+
+.note-button-primary:disabled {
+  background: var(--color-button-primary-disabled);
+  opacity: 1;
 }
 
 .note-button-secondary {
@@ -77,7 +88,7 @@
   color: var(--color-text-primary);
 }
 
-.note-button-secondary:hover {
+.note-button-secondary:hover:not(:disabled) {
   background: var(--color-bg-hover);
 }
 
@@ -86,8 +97,8 @@
   color: #fff;
 }
 
-.note-button-danger:hover {
-  background: #8f3f3b;
+.note-button-danger:hover:not(:disabled) {
+  background: var(--color-danger-hover);
 }
 
 .note-icon-text-button {
@@ -118,4 +129,92 @@
 .note-icon-text-button:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 1px;
+}
+
+/* ===== 錯誤提示 ===== */
+
+.note-error {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  margin-bottom: var(--spacing-4);
+  padding: 10px var(--spacing-3);
+  border: 1px solid var(--color-danger-border-soft);
+  border-radius: var(--radius-md);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+.note-error button {
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: var(--font-size-lg);
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ===== 未儲存變更視窗 ===== */
+
+.note-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-4);
+  background: var(--color-overlay);
+}
+
+.note-modal {
+  width: min(440px, 100%);
+  padding: var(--spacing-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-card);
+  box-shadow: var(--shadow-modal);
+}
+
+.note-modal:focus {
+  outline: none;
+}
+
+.note-modal h3 {
+  margin: 0 0 var(--spacing-2);
+  color: var(--color-content-heading);
+  font-size: var(--font-size-lg);
+}
+
+.note-modal p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.8;
+}
+
+.note-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--spacing-2);
+  margin-top: var(--spacing-5);
+}
+
+.note-modal-actions .note-button-primary,
+.note-modal-actions .note-button-secondary {
+  padding: 8px 12px;
+  font-size: var(--font-size-xs);
+}
+
+@media (max-width: 560px) {
+  .note-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .note-modal-actions button {
+    width: 100%;
+  }
 }

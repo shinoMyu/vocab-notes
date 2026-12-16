@@ -122,29 +122,44 @@
   box-shadow: 0 1px 2px rgba(28, 38, 46, 0.12);
 }
 
-/* 工具列文字按鈕 */
-.vocab-toolbar-button {
-  min-height: 32px;
-  padding: 0 10px;
-  border: none;
-  border-radius: 7px;
-  background: transparent;
-  color: var(--color-text-secondary);
-  font-family: inherit;
-  font-size: var(--font-size-xs);
-  cursor: pointer;
-  transition:
-    background var(--transition-fast),
-    color var(--transition-fast);
+/* 排序選單（觸發按鈕與下拉樣式見 SortMenu.css） */
+.vocab-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
 }
 
-.vocab-toolbar-button:hover {
-  background: var(--color-bg-hover);
+/* 詳情開啟時左欄變窄，排序收起來把空間讓給搜尋框 */
+.vocab-panel.has-split .vocab-sort {
+  display: none;
+}
+
+.vocab-sort-direction {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: var(--color-bg-main);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.vocab-sort-direction:hover {
+  background: var(--color-bg-hover, #eef2f5);
   color: var(--color-text-primary);
 }
 
-.vocab-view-toggle button:focus-visible,
-.vocab-toolbar-button:focus-visible {
+.vocab-sort-direction:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.vocab-view-toggle button:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 1px;
 }
@@ -661,83 +676,6 @@
 .vocab-tag-submit:disabled {
   opacity: 0.5;
   cursor: default;
-}
-
-/* 批次匯入視窗 */
-.vocab-import-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--spacing-4);
-  background: var(--color-overlay);
-}
-
-.vocab-import-dialog {
-  width: min(560px, 100%);
-  max-height: 85vh;
-  overflow: auto;
-  padding: var(--spacing-5);
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-card);
-  box-shadow: var(--shadow-modal);
-}
-
-.vocab-import-dialog h3 {
-  margin: 0 0 var(--spacing-2);
-  color: var(--color-content-heading);
-  font-size: var(--font-size-lg);
-}
-
-.vocab-import-hint {
-  margin: 0 0 var(--spacing-3);
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-xs);
-  line-height: var(--line-height-relaxed);
-}
-
-.vocab-import-textarea {
-  display: block;
-  width: 100%;
-  min-height: 220px;
-  padding: 10px var(--spacing-3);
-  border: 1px solid var(--color-field-border);
-  border-radius: 7px;
-  outline: none;
-  background: var(--color-field-bg);
-  color: var(--color-content-text);
-  font-family: ui-monospace, Consolas, monospace;
-  font-size: 12px;
-  line-height: 1.7;
-  resize: vertical;
-}
-
-.vocab-import-textarea:focus {
-  border-color: var(--color-accent);
-  background: var(--color-bg-card);
-}
-
-.vocab-import-error {
-  margin: var(--spacing-2) 0 0;
-  color: var(--color-danger);
-  font-size: var(--font-size-xs);
-}
-
-.vocab-import-result {
-  margin: var(--spacing-2) 0 0;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-xs);
-  line-height: var(--line-height-relaxed);
-  overflow-wrap: anywhere;
-}
-
-.vocab-import-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--spacing-2);
-  margin-top: var(--spacing-4);
 }
 
 .vocab-grid {

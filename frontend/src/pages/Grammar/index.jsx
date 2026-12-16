@@ -76,7 +76,7 @@ function Grammar() {
 
           <button
             type="button"
-            className="grammar-button-secondary"
+            className="note-button-secondary"
             onClick={handleReload}
           >
             重新載入

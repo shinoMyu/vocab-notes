@@ -1,0 +1,1114 @@
+{
+  "exportedAt": "2026-12-16T08:15:42.290Z",
+  "note": "關聯推薦評測語料快照：完整 150 筆詞條（51 英文 + 99 日文）與其手動對應詞對。評測時排除 translationPairs，只評跨語言（英↔日）詞條對。",
+  "size": 150,
+  "translationPairCount": 51,
+  "entries": [
+    {
+      "id": 2,
+      "term": "summarize",
+      "language": "en",
+      "chineseExplanation": "總結、摘要、將重要內容整理成簡短版本\n概述；作總結；作概括\nまとめる"
+    },
+    {
+      "id": 3,
+      "term": "persuade",
+      "language": "en",
+      "chineseExplanation": "說服；勸說；勸服、使某人相信或採取某個行動\n納得させる、促す"
+    },
+    {
+      "id": 4,
+      "term": "consumer",
+      "language": "en",
+      "chineseExplanation": "消費者；消耗者；用戶；顧客。購買或使用商品及服務的人\n商品やサービスを購入・利用する人"
+    },
+    {
+      "id": 5,
+      "term": "restore",
+      "language": "en",
+      "chineseExplanation": "恢復、修復；使某物回到原本的狀態\n修復する、回復させる"
+    },
+    {
+      "id": 6,
+      "term": "wonder",
+      "language": "en",
+      "chineseExplanation": "v. 想知道；感到好奇；納悶；驚奇；懷疑；驚訝；\n疑問に思う、知りたいと思う\n\nn. 驚嘆；奇觀(令人驚奇的事物)；奇蹟；驚奇；驚愕；奇才(厲害的人)\nadj. 奇妙的；非凡的  =>（少見）"
+    },
+    {
+      "id": 7,
+      "term": "definite",
+      "language": "en",
+      "chineseExplanation": "明確的、確定的、肯定的、確切的、一定的\n明確な、確定した、確実な、決定的な"
+    },
+    {
+      "id": 8,
+      "term": "perform",
+      "language": "en",
+      "chineseExplanation": "執行、進行；表演、演奏；運作、表現\n做；履行；運行；完成；行動；運轉\n実行する、演じる、演奏する、機能する"
+    },
+    {
+      "id": 9,
+      "term": "suffer",
+      "language": "en",
+      "chineseExplanation": "遭受、承受痛苦；患病；受到損害\n受苦；變差；變糟；忍受；容忍；經歷\n悩む、被害を受ける"
+    },
+    {
+      "id": 10,
+      "term": "abandon",
+      "language": "en",
+      "chineseExplanation": "放棄、遺棄、拋棄；丟棄；不再繼續某件事\n放棄する、見捨てる、断念する\n\nn.放縱；放任；狂熱（？）"
+    },
+    {
+      "id": 11,
+      "term": "assistant",
+      "language": "en",
+      "chineseExplanation": "n. 助理、助手\n店員；助教；助劑；起輔助作用的事物\n助手、補佐役\n\nadj. 助理的、輔助的。"
+    },
+    {
+      "id": 12,
+      "term": "back",
+      "language": "en",
+      "chineseExplanation": "n. 背部、後面；靠背；背脊；後部；椅背\nv. 支持、倒退；資助；後退；使後退；支援；援助；逆時針轉向；返回\nadj. 後面的、過去的；拖欠的；過期的\nadv. 回去、以前；後退地；向後地；在原處；回原處\n\n背中、戻る、支援する\n背後、裏側、後方"
+    },
+    {
+      "id": 13,
+      "term": "desire",
+      "language": "en",
+      "chineseExplanation": "v. 渴望、想要；要求；請求\nn. 渴望、慾望、強烈的願望；欲望；要求\n\n強く望むこと、欲望、願望"
+    },
+    {
+      "id": 14,
+      "term": "fantastic",
+      "language": "en",
+      "chineseExplanation": "極好的、棒極了；令人驚嘆的\n奇異的；空想的；異想天開的；古怪的；不切實際的；奇妙的；稀奇的。\n\n最高の、驚くべき"
+    },
+    {
+      "id": 15,
+      "term": "depression",
+      "language": "en",
+      "chineseExplanation": "憂鬱、憂鬱症、情緒低落；也可指經濟蕭條\n沮喪；不景氣；消沈\n\n憂鬱、落ち込み、不況"
+    },
+    {
+      "id": 17,
+      "term": "結末",
+      "language": "ja",
+      "chineseExplanation": "結局、結局發展、最後的結果、結尾、收場"
+    },
+    {
+      "id": 18,
+      "term": "兆し",
+      "language": "ja",
+      "chineseExplanation": "徵兆、預兆、跡象、苗頭"
+    },
+    {
+      "id": 19,
+      "term": "若干",
+      "language": "ja",
+      "chineseExplanation": "稍微、多少、若干、一些、少許"
+    },
+    {
+      "id": 20,
+      "term": "てっきり",
+      "language": "ja",
+      "chineseExplanation": "原以為、一直以為、想當然地以為（結果卻不是如此）"
+    },
+    {
+      "id": 21,
+      "term": "傾く",
+      "language": "ja",
+      "chineseExplanation": "傾斜、歪斜、偏向、衰退；（太陽）西沉"
+    },
+    {
+      "id": 22,
+      "term": "憤る",
+      "language": "ja",
+      "chineseExplanation": "憤怒、憤慨、感到憤慨"
+    },
+    {
+      "id": 23,
+      "term": "競う",
+      "language": "ja",
+      "chineseExplanation": "競爭、較量、比拼"
+    },
+    {
+      "id": 24,
+      "term": "縮む",
+      "language": "ja",
+      "chineseExplanation": "縮小、縮短、縮水、收縮"
+    },
+    {
+      "id": 25,
+      "term": "鋭い",
+      "language": "ja",
+      "chineseExplanation": "尖銳、鋒利、敏銳、犀利"
+    },
+    {
+      "id": 26,
+      "term": "乏しい",
+      "language": "ja",
+      "chineseExplanation": "缺乏、不足、稀少、貧乏"
+    },
+    {
+      "id": 27,
+      "term": "垂直",
+      "language": "ja",
+      "chineseExplanation": "垂直、直立、與水平面成直角"
+    },
+    {
+      "id": 28,
+      "term": "外見",
+      "language": "ja",
+      "chineseExplanation": "外表、外觀、表面上的樣子"
+    },
+    {
+      "id": 29,
+      "term": "人脈",
+      "language": "ja",
+      "chineseExplanation": "人脈、人際關係網"
+    },
+    {
+      "id": 30,
+      "term": "賢い",
+      "language": "ja",
+      "chineseExplanation": "聰明、明智、精明、懂得做出好選擇"
+    },
+    {
+      "id": 31,
+      "term": "顕著",
+      "language": "ja",
+      "chineseExplanation": "顯著、明顯、突出"
+    },
+    {
+      "id": 32,
+      "term": "多岐",
+      "language": "ja",
+      "chineseExplanation": "多方面、多種多樣、範圍廣泛、涉及廣泛領域"
+    },
+    {
+      "id": 33,
+      "term": "廃れる",
+      "language": "ja",
+      "chineseExplanation": "衰退、沒落、逐漸不流行、被淘汰"
+    },
+    {
+      "id": 34,
+      "term": "相場",
+      "language": "ja",
+      "chineseExplanation": "行情、市價、一般價格、通常的水準"
+    },
+    {
+      "id": 35,
+      "term": "色盲",
+      "language": "ja",
+      "chineseExplanation": "色盲、色覺障礙、辨識顏色的能力受到限制"
+    },
+    {
+      "id": 36,
+      "term": "励ます",
+      "language": "ja",
+      "chineseExplanation": "鼓勵、激勵、打氣"
+    },
+    {
+      "id": 37,
+      "term": "斤量",
+      "language": "ja",
+      "chineseExplanation": "重量、負重量；（賽馬）馬匹在比賽中被指定需要承擔的負重，包含騎師及相關裝備等重量。"
+    },
+    {
+      "id": 38,
+      "term": "徴候",
+      "language": "ja",
+      "chineseExplanation": "徵兆、症狀、跡象、徵候、徵象"
+    },
+    {
+      "id": 39,
+      "term": "回廊",
+      "language": "ja",
+      "chineseExplanation": "走廊、迴廊、環繞式廊道"
+    },
+    {
+      "id": 40,
+      "term": "疫病",
+      "language": "ja",
+      "chineseExplanation": "疫病、傳染病、瘟疫、流行性疾病"
+    },
+    {
+      "id": 41,
+      "term": "携わる",
+      "language": "ja",
+      "chineseExplanation": "參與、從事、涉足、投入某項工作"
+    },
+    {
+      "id": 42,
+      "term": "概略",
+      "language": "ja",
+      "chineseExplanation": "概略、大致內容、概要"
+    },
+    {
+      "id": 43,
+      "term": "伴う",
+      "language": "ja",
+      "chineseExplanation": "伴隨、隨之而來、伴同、涉及"
+    },
+    {
+      "id": 44,
+      "term": "後遺症",
+      "language": "ja",
+      "chineseExplanation": "後遺症"
+    },
+    {
+      "id": 45,
+      "term": "行方",
+      "language": "ja",
+      "chineseExplanation": "去向、下落、行蹤、未來發展"
+    },
+    {
+      "id": 46,
+      "term": "禁物",
+      "language": "ja",
+      "chineseExplanation": "禁忌、不可做的事、不可掉以輕心的事"
+    },
+    {
+      "id": 47,
+      "term": "不評",
+      "language": "ja",
+      "chineseExplanation": "評價不好、負評、不受好評"
+    },
+    {
+      "id": 48,
+      "term": "思考",
+      "language": "ja",
+      "chineseExplanation": "思考、思索、考慮"
+    },
+    {
+      "id": 49,
+      "term": "平静",
+      "language": "ja",
+      "chineseExplanation": "平靜、冷靜、沉著"
+    },
+    {
+      "id": 50,
+      "term": "漂う",
+      "language": "ja",
+      "chineseExplanation": "飄浮、飄散、瀰漫、散發某種氛圍"
+    },
+    {
+      "id": 51,
+      "term": "渋い",
+      "language": "ja",
+      "chineseExplanation": "澀、苦澀；沉穩有品味；不爽快；表情不悅"
+    },
+    {
+      "id": 52,
+      "term": "臨む",
+      "language": "ja",
+      "chineseExplanation": "面對、迎接某場合或局面時的姿態；參與、應對"
+    },
+    {
+      "id": 53,
+      "term": "報復",
+      "language": "ja",
+      "chineseExplanation": "報復、復仇"
+    },
+    {
+      "id": 54,
+      "term": "因縁",
+      "language": "ja",
+      "chineseExplanation": "因緣、宿命般的關係、糾葛、淵源"
+    },
+    {
+      "id": 55,
+      "term": "苦情",
+      "language": "ja",
+      "chineseExplanation": "抱怨、投訴、抗議、不滿"
+    },
+    {
+      "id": 56,
+      "term": "チャンス",
+      "language": "ja",
+      "chineseExplanation": "機會、良機"
+    },
+    {
+      "id": 57,
+      "term": "ニュース",
+      "language": "ja",
+      "chineseExplanation": "新聞、消息、新聞報導"
+    },
+    {
+      "id": 58,
+      "term": "スキャンダル",
+      "language": "ja",
+      "chineseExplanation": "醜聞、丑事、負面事件"
+    },
+    {
+      "id": 59,
+      "term": "動揺",
+      "language": "ja",
+      "chineseExplanation": "動搖、慌亂、不安、受到打擊而失去平靜"
+    },
+    {
+      "id": 60,
+      "term": "耐えがたい",
+      "language": "ja",
+      "chineseExplanation": "難以忍受、難以承受、難以容忍"
+    },
+    {
+      "id": 61,
+      "term": "捗る",
+      "language": "ja",
+      "chineseExplanation": "進展順利、進度加快、效率良好"
+    },
+    {
+      "id": 62,
+      "term": "賄う",
+      "language": "ja",
+      "chineseExplanation": "供應、支應、維持所需、負擔費用"
+    },
+    {
+      "id": 63,
+      "term": "肝心",
+      "language": "ja",
+      "chineseExplanation": "最重要、關鍵、要緊"
+    },
+    {
+      "id": 64,
+      "term": "もろい",
+      "language": "ja",
+      "chineseExplanation": "脆弱、易碎、不堅固、容易崩潰"
+    },
+    {
+      "id": 65,
+      "term": "Thai",
+      "language": "en",
+      "chineseExplanation": "n.泰國人；泰語\nadj.泰國(人)的;泰文的"
+    },
+    {
+      "id": 66,
+      "term": "cello",
+      "language": "en",
+      "chineseExplanation": "大提琴"
+    },
+    {
+      "id": 67,
+      "term": "lawn",
+      "language": "en",
+      "chineseExplanation": "草坪；庭院中的草地\n屋外草地"
+    },
+    {
+      "id": 68,
+      "term": "Jew",
+      "language": "en",
+      "chineseExplanation": "猶太人；猶太教徒"
+    },
+    {
+      "id": 69,
+      "term": "mule",
+      "language": "en",
+      "chineseExplanation": "騾子（公驢與母馬交配所生的動物）；頑固的人（比喻）\n毒品走私犯"
+    },
+    {
+      "id": 70,
+      "term": "tortoise",
+      "language": "en",
+      "chineseExplanation": "陸龜"
+    },
+    {
+      "id": 71,
+      "term": "mend",
+      "language": "en",
+      "chineseExplanation": "修補；修理；改善（關係、健康等）"
+    },
+    {
+      "id": 72,
+      "term": "yawn",
+      "language": "en",
+      "chineseExplanation": "v. 打哈欠\nn. 哈欠"
+    },
+    {
+      "id": 73,
+      "term": "substance",
+      "language": "en",
+      "chineseExplanation": "物質；材料；實質；本質"
+    },
+    {
+      "id": 74,
+      "term": "incoming",
+      "language": "en",
+      "chineseExplanation": "即將到來的；進入中的；傳入的；接收中的；新任的\n\n到着する、次期の、新任の"
+    },
+    {
+      "id": 75,
+      "term": "dose",
+      "language": "en",
+      "chineseExplanation": "n. 劑量；藥量\n一次用量；一劑\n一份（某種事物）\n\nv. 給予藥物；投藥\n使攝取某種物質\n\n薬の量、服用量、一回分、投与する"
+    },
+    {
+      "id": 76,
+      "term": "biology",
+      "language": "en",
+      "chineseExplanation": "生物學；生物特性；生理構造；生物"
+    },
+    {
+      "id": 77,
+      "term": "bundle",
+      "language": "en",
+      "chineseExplanation": "n. 一捆；一束（綑在一起的東西）\n一包；一堆（一包東西）\n一組；一套（組合商品或服務）\n\nv. 捆綁；束在一起\n把東西匆忙塞在一起\n組合販售（商品或服務）\n\nひとまとめ、束ねる、まとめる"
+    },
+    {
+      "id": 78,
+      "term": "missile",
+      "language": "en",
+      "chineseExplanation": "飛彈；投射物\n導彈；投擲物"
+    },
+    {
+      "id": 79,
+      "term": "rumor",
+      "language": "en",
+      "chineseExplanation": "n. 謠言；傳聞\nv. 謠傳"
+    },
+    {
+      "id": 80,
+      "term": "telescope",
+      "language": "en",
+      "chineseExplanation": "望遠鏡；（時間、事物）縮短、壓縮"
+    },
+    {
+      "id": 81,
+      "term": "broom",
+      "language": "en",
+      "chineseExplanation": "n. 掃帚；掃把；掃帚草；金雀花\nv. 掃除；用掃帚掃；樁頂開花或開裂"
+    },
+    {
+      "id": 82,
+      "term": "funeral",
+      "language": "en",
+      "chineseExplanation": "葬禮；喪禮\n\n葬儀、告別式"
+    },
+    {
+      "id": 83,
+      "term": "cottage",
+      "language": "en",
+      "chineseExplanation": "小屋；鄉間小屋；鄉村別墅；度假小屋\n\n小さな家、田舎の家、別荘"
+    },
+    {
+      "id": 84,
+      "term": "investor",
+      "language": "en",
+      "chineseExplanation": "投資者；投資人；出資者\n\n投資者"
+    },
+    {
+      "id": 85,
+      "term": "sake",
+      "language": "en",
+      "chineseExplanation": "為了；為某事的利益；為某人的緣故\n利益"
+    },
+    {
+      "id": 86,
+      "term": "bump",
+      "language": "en",
+      "chineseExplanation": "n. 碰撞；撞擊\n腫包；腫塊；隆起物\n顛簸；路面上的凸起\n\nv. 碰撞；撞到\n（數量、價格、薪水等）增加；提高\n偶然遇見（常用 bump into）\n\n衝突、こぶ、偶然会う"
+    },
+    {
+      "id": 87,
+      "term": "crack",
+      "language": "en",
+      "chineseExplanation": "v.破裂；裂開；崩潰；稍微打開；破解；強行進入\n使……發出爆裂聲；使……劈啪作響；使某物破裂\n\nn.裂縫；裂痕；爆裂聲；\nadj.訓練有素的；精銳的；頂尖的"
+    },
+    {
+      "id": 88,
+      "term": "moisture",
+      "language": "en",
+      "chineseExplanation": "水分；濕氣；潮濕\n水氣"
+    },
+    {
+      "id": 89,
+      "term": "身じろぎ",
+      "language": "ja",
+      "chineseExplanation": "動一下身體、稍微挪動身體、微微動彈"
+    },
+    {
+      "id": 91,
+      "term": "examination",
+      "language": "en",
+      "chineseExplanation": "檢查；檢驗；詳細調查；審查；考試；測驗\n\n検査、調査。"
+    },
+    {
+      "id": 92,
+      "term": "champion",
+      "language": "en",
+      "chineseExplanation": "n. 冠軍、優勝者；擁護者、支持者；捍衛者；倡導者\nv. 擁護；支持；保衛；積極倡導；為……發聲\nadj. 優秀的；一流的（較口語，尤其英式英文）\n\n優勝者、支持者。支持する"
+    },
+    {
+      "id": 93,
+      "term": "publish",
+      "language": "en",
+      "chineseExplanation": "出版、發行（書籍、雜誌等）\n發表、刊登（文章、研究、報告等）\n公布、發布（資訊、消息等）\n\n発表する、公開する。"
+    },
+    {
+      "id": 95,
+      "term": "barrier",
+      "language": "en",
+      "chineseExplanation": "屏障；障礙物；隔離物\n柵欄；圍欄\n障礙；阻礙；阻礙因素\n\nバリア、妨げ。"
+    },
+    {
+      "id": 96,
+      "term": "concentrate",
+      "language": "en",
+      "chineseExplanation": "v.\n集中；聚集；集中注意力；專心；全神貫注\n濃縮（液體或物質）\n全力以赴（依語境）\n\n専念する、濃縮する。\n\nn.\n濃縮物；濃縮液；濃縮品"
+    },
+    {
+      "id": 97,
+      "term": "devote",
+      "language": "en",
+      "chineseExplanation": "奉獻、奉獻給\n投入（時間、精力、心力）\n致力於、專心從事\n獻身\n\n専念する、充てる。"
+    },
+    {
+      "id": 98,
+      "term": "weep",
+      "language": "en",
+      "chineseExplanation": "v.\n哭泣；流淚\n（因悲傷、痛苦或感動而）落淚\n哭著使……滴下（較少見，通常出現在特定用法中）\n\nn.\n哭泣；哭聲（較少見）\n\n涙を流す。"
+    },
+    {
+      "id": 99,
+      "term": "rely",
+      "language": "en",
+      "chineseExplanation": "依賴、依靠；信賴、信任；依仗、指望\n依存する、信頼する。"
+    },
+    {
+      "id": 100,
+      "term": "necessity",
+      "language": "en",
+      "chineseExplanation": "必要性\n必需品、生活必需品\n必要條件、不可或缺的事物\n不得已的需要（視語境而定）\n\n必需品、必要なもの。"
+    },
+    {
+      "id": 101,
+      "term": "largely",
+      "language": "en",
+      "chineseExplanation": "主要地、大部分地\n在很大程度上\n基本上、大致上\n\n大部分は、大いに"
+    },
+    {
+      "id": 102,
+      "term": "promotion",
+      "language": "en",
+      "chineseExplanation": "升職、晉升、升遷（職場）\n促銷、優惠活動（商業）\n宣傳、推廣（行銷）\n促進、推動、提倡（某種活動、理念或事業）\n\n販売促進、宣伝、普及。"
+    },
+    {
+      "id": 103,
+      "term": "back up",
+      "language": "en",
+      "chineseExplanation": "倒退、倒車\n支持、聲援\n備份\n堵塞、阻塞"
+    },
+    {
+      "id": 106,
+      "term": "アシスタント",
+      "language": "ja",
+      "chineseExplanation": "助理、助手、協助者"
+    },
+    {
+      "id": 107,
+      "term": "後ろ",
+      "language": "ja",
+      "chineseExplanation": "後面、後方、背後"
+    },
+    {
+      "id": 108,
+      "term": "障壁",
+      "language": "ja",
+      "chineseExplanation": "障礙、阻礙、壁壘"
+    },
+    {
+      "id": 109,
+      "term": "捨てる",
+      "language": "ja",
+      "chineseExplanation": "丟掉、捨棄、放棄"
+    },
+    {
+      "id": 111,
+      "term": "生物学",
+      "language": "ja",
+      "chineseExplanation": "生物學"
+    },
+    {
+      "id": 112,
+      "term": "ほうき",
+      "language": "ja",
+      "chineseExplanation": "掃把"
+    },
+    {
+      "id": 113,
+      "term": "ぶつかる",
+      "language": "ja",
+      "chineseExplanation": "撞到、碰撞、衝突、遇到困難"
+    },
+    {
+      "id": 114,
+      "term": "束",
+      "language": "ja",
+      "chineseExplanation": "一束、一捆、一綑"
+    },
+    {
+      "id": 115,
+      "term": "チェロ",
+      "language": "ja",
+      "chineseExplanation": "大提琴"
+    },
+    {
+      "id": 116,
+      "term": "チャンピオン",
+      "language": "ja",
+      "chineseExplanation": "冠軍、優勝者、霸主"
+    },
+    {
+      "id": 117,
+      "term": "集中する",
+      "language": "ja",
+      "chineseExplanation": "集中、專注、聚集"
+    },
+    {
+      "id": 118,
+      "term": "消費者",
+      "language": "ja",
+      "chineseExplanation": "消費者"
+    },
+    {
+      "id": 119,
+      "term": "コテージ",
+      "language": "ja",
+      "chineseExplanation": "小木屋、度假小屋"
+    },
+    {
+      "id": 120,
+      "term": "ひび",
+      "language": "ja",
+      "chineseExplanation": "裂縫、裂痕、龜裂"
+    },
+    {
+      "id": 121,
+      "term": "確か",
+      "language": "ja",
+      "chineseExplanation": "確實的、可靠的；我記得、好像"
+    },
+    {
+      "id": 122,
+      "term": "うつ病",
+      "language": "ja",
+      "chineseExplanation": "憂鬱症、抑鬱症"
+    },
+    {
+      "id": 123,
+      "term": "望む",
+      "language": "ja",
+      "chineseExplanation": "希望、期望、渴望"
+    },
+    {
+      "id": 124,
+      "term": "捧げる",
+      "language": "ja",
+      "chineseExplanation": "奉獻、獻上、捧上"
+    },
+    {
+      "id": 125,
+      "term": "用量",
+      "language": "ja",
+      "chineseExplanation": "用量、使用量、服用量"
+    },
+    {
+      "id": 126,
+      "term": "試験",
+      "language": "ja",
+      "chineseExplanation": "考試、測試、試驗"
+    },
+    {
+      "id": 127,
+      "term": "素晴らしい",
+      "language": "ja",
+      "chineseExplanation": "極好的、精彩的、出色的、令人讚嘆的"
+    },
+    {
+      "id": 128,
+      "term": "葬式",
+      "language": "ja",
+      "chineseExplanation": "葬禮、喪禮"
+    },
+    {
+      "id": 129,
+      "term": "入ってくる",
+      "language": "ja",
+      "chineseExplanation": "進來、進入、傳入、進到視線或意識中"
+    },
+    {
+      "id": 130,
+      "term": "投資家",
+      "language": "ja",
+      "chineseExplanation": "投資者、投資人"
+    },
+    {
+      "id": 131,
+      "term": "ユダヤ人",
+      "language": "ja",
+      "chineseExplanation": "猶太人"
+    },
+    {
+      "id": 132,
+      "term": "主に",
+      "language": "ja",
+      "chineseExplanation": "主要、主要地、大多"
+    },
+    {
+      "id": 133,
+      "term": "芝生",
+      "language": "ja",
+      "chineseExplanation": "草坪、草地"
+    },
+    {
+      "id": 134,
+      "term": "修理する",
+      "language": "ja",
+      "chineseExplanation": "修理、修復"
+    },
+    {
+      "id": 135,
+      "term": "ミサイル",
+      "language": "ja",
+      "chineseExplanation": "飛彈、導彈"
+    },
+    {
+      "id": 136,
+      "term": "水分",
+      "language": "ja",
+      "chineseExplanation": "水分、含水量"
+    },
+    {
+      "id": 137,
+      "term": "ラバ",
+      "language": "ja",
+      "chineseExplanation": "騾子"
+    },
+    {
+      "id": 138,
+      "term": "必要性",
+      "language": "ja",
+      "chineseExplanation": "必要性"
+    },
+    {
+      "id": 139,
+      "term": "行う",
+      "language": "ja",
+      "chineseExplanation": "進行、實施、舉行、執行"
+    },
+    {
+      "id": 140,
+      "term": "説得する",
+      "language": "ja",
+      "chineseExplanation": "說服、勸服"
+    },
+    {
+      "id": 141,
+      "term": "昇進",
+      "language": "ja",
+      "chineseExplanation": "升職、晉升"
+    },
+    {
+      "id": 142,
+      "term": "出版する",
+      "language": "ja",
+      "chineseExplanation": "出版、發行"
+    },
+    {
+      "id": 143,
+      "term": "頼る",
+      "language": "ja",
+      "chineseExplanation": "依靠、依賴、仰賴"
+    },
+    {
+      "id": 144,
+      "term": "元に戻す",
+      "language": "ja",
+      "chineseExplanation": "恢復原狀、放回原處、還原"
+    },
+    {
+      "id": 145,
+      "term": "噂",
+      "language": "ja",
+      "chineseExplanation": "傳聞、謠言、八卦"
+    },
+    {
+      "id": 146,
+      "term": "ため",
+      "language": "ja",
+      "chineseExplanation": "利益、好處、目的、原因"
+    },
+    {
+      "id": 147,
+      "term": "物質",
+      "language": "ja",
+      "chineseExplanation": "物質、物質材料"
+    },
+    {
+      "id": 148,
+      "term": "苦しむ",
+      "language": "ja",
+      "chineseExplanation": "痛苦、受苦、苦惱、遭受折磨"
+    },
+    {
+      "id": 149,
+      "term": "要約する",
+      "language": "ja",
+      "chineseExplanation": "摘要、概括、總結"
+    },
+    {
+      "id": 150,
+      "term": "望遠鏡",
+      "language": "ja",
+      "chineseExplanation": "望遠鏡"
+    },
+    {
+      "id": 151,
+      "term": "タイ人",
+      "language": "ja",
+      "chineseExplanation": "泰國人"
+    },
+    {
+      "id": 152,
+      "term": "リクガメ",
+      "language": "ja",
+      "chineseExplanation": "陸龜"
+    },
+    {
+      "id": 153,
+      "term": "泣く",
+      "language": "ja",
+      "chineseExplanation": "哭泣、流淚"
+    },
+    {
+      "id": 154,
+      "term": "不思議に思う",
+      "language": "ja",
+      "chineseExplanation": "覺得不可思議、感到奇怪、對某事感到疑惑"
+    },
+    {
+      "id": 155,
+      "term": "あくびをする",
+      "language": "ja",
+      "chineseExplanation": "打哈欠"
+    },
+    {
+      "id": 156,
+      "term": "Jewish",
+      "language": "en",
+      "chineseExplanation": "猶太人的；猶太教的；猶太文化的；與猶太人、猶太教或猶太文化有關的\nユダヤ人の、ユダヤ教の、ユダヤ文化の"
+    },
+    {
+      "id": 158,
+      "term": "気になる",
+      "language": "ja",
+      "chineseExplanation": "在意、好奇、想知道、掛念、介意。"
+    }
+  ],
+  "translationPairs": [
+    {
+      "a": 2,
+      "b": 149
+    },
+    {
+      "a": 3,
+      "b": 140
+    },
+    {
+      "a": 4,
+      "b": 118
+    },
+    {
+      "a": 5,
+      "b": 144
+    },
+    {
+      "a": 6,
+      "b": 154
+    },
+    {
+      "a": 6,
+      "b": 158
+    },
+    {
+      "a": 7,
+      "b": 121
+    },
+    {
+      "a": 8,
+      "b": 139
+    },
+    {
+      "a": 9,
+      "b": 148
+    },
+    {
+      "a": 10,
+      "b": 109
+    },
+    {
+      "a": 11,
+      "b": 106
+    },
+    {
+      "a": 12,
+      "b": 107
+    },
+    {
+      "a": 13,
+      "b": 123
+    },
+    {
+      "a": 14,
+      "b": 127
+    },
+    {
+      "a": 15,
+      "b": 122
+    },
+    {
+      "a": 65,
+      "b": 151
+    },
+    {
+      "a": 66,
+      "b": 115
+    },
+    {
+      "a": 67,
+      "b": 133
+    },
+    {
+      "a": 68,
+      "b": 131
+    },
+    {
+      "a": 69,
+      "b": 137
+    },
+    {
+      "a": 70,
+      "b": 152
+    },
+    {
+      "a": 71,
+      "b": 134
+    },
+    {
+      "a": 72,
+      "b": 155
+    },
+    {
+      "a": 73,
+      "b": 147
+    },
+    {
+      "a": 74,
+      "b": 129
+    },
+    {
+      "a": 75,
+      "b": 125
+    },
+    {
+      "a": 76,
+      "b": 111
+    },
+    {
+      "a": 77,
+      "b": 114
+    },
+    {
+      "a": 78,
+      "b": 135
+    },
+    {
+      "a": 79,
+      "b": 145
+    },
+    {
+      "a": 80,
+      "b": 150
+    },
+    {
+      "a": 81,
+      "b": 112
+    },
+    {
+      "a": 82,
+      "b": 128
+    },
+    {
+      "a": 83,
+      "b": 119
+    },
+    {
+      "a": 84,
+      "b": 130
+    },
+    {
+      "a": 85,
+      "b": 146
+    },
+    {
+      "a": 86,
+      "b": 113
+    },
+    {
+      "a": 87,
+      "b": 120
+    },
+    {
+      "a": 88,
+      "b": 136
+    },
+    {
+      "a": 91,
+      "b": 126
+    },
+    {
+      "a": 92,
+      "b": 116
+    },
+    {
+      "a": 93,
+      "b": 142
+    },
+    {
+      "a": 95,
+      "b": 108
+    },
+    {
+      "a": 96,
+      "b": 117
+    },
+    {
+      "a": 97,
+      "b": 124
+    },
+    {
+      "a": 98,
+      "b": 153
+    },
+    {
+      "a": 99,
+      "b": 143
+    },
+    {
+      "a": 100,
+      "b": 138
+    },
+    {
+      "a": 101,
+      "b": 132
+    },
+    {
+      "a": 102,
+      "b": 141
+    },
+    {
+      "a": 131,
+      "b": 156
+    }
+  ]
+}
