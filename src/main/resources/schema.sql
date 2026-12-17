@@ -81,6 +81,8 @@ CREATE TABLE knowledge_note (
     note_type VARCHAR(30) NOT NULL,
     language VARCHAR(10) NULL,
     categories TEXT NULL,
+    parent_id BIGINT NULL,
+    view_count INT NOT NULL DEFAULT 0,
 	created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP,
@@ -93,7 +95,13 @@ CREATE TABLE knowledge_note (
                 'PROGRAMMING',
                 'GENERAL'
             )
-        )
+        ),
+    CONSTRAINT fk_knowledge_note_parent
+        FOREIGN KEY (parent_id)
+        REFERENCES knowledge_note(id)
+        ON DELETE SET NULL,
+    INDEX idx_knowledge_note_parent
+        (parent_id)
 ) ENGINE=InnoDB
   DEFAULT CHARSET=utf8mb4
   COLLATE=utf8mb4_unicode_ci;
@@ -116,41 +124,25 @@ CREATE TABLE tag (
   DEFAULT CHARSET=utf8mb4
   COLLATE=utf8mb4_unicode_ci;
 
--- 6. 標籤關聯
-CREATE TABLE note_tag (
+-- 6. 詞條標籤關聯
+CREATE TABLE vocabulary_tag (
 	id BIGINT NOT NULL AUTO_INCREMENT,
-    note_id BIGINT NULL,
-    vocabulary_entry_id BIGINT NULL,
+    vocabulary_entry_id BIGINT NOT NULL,
     tag_id BIGINT NOT NULL,
 
     PRIMARY KEY (id),
 
-    CONSTRAINT fk_note_tag_note
-        FOREIGN KEY (note_id)
-        REFERENCES knowledge_note(id)
-        ON DELETE CASCADE,
-
-    CONSTRAINT fk_note_tag_vocabulary
+    CONSTRAINT fk_vocabulary_tag_entry
         FOREIGN KEY (vocabulary_entry_id)
         REFERENCES vocabulary_entry(id)
         ON DELETE CASCADE,
 
-    CONSTRAINT fk_note_tag_tag
+    CONSTRAINT fk_vocabulary_tag_tag
         FOREIGN KEY (tag_id)
         REFERENCES tag(id)
         ON DELETE CASCADE,
 
-    CONSTRAINT chk_note_tag_target
-        CHECK (
-            (note_id IS NOT NULL AND vocabulary_entry_id IS NULL)
-            OR
-            (note_id IS NULL AND vocabulary_entry_id IS NOT NULL)
-        ),
-
-    CONSTRAINT uk_note_tag_note
-        UNIQUE (note_id, tag_id),
-
-    CONSTRAINT uk_note_tag_vocabulary
+    CONSTRAINT uk_vocabulary_tag
         UNIQUE (vocabulary_entry_id, tag_id)
 ) ENGINE=InnoDB
   DEFAULT CHARSET=utf8mb4

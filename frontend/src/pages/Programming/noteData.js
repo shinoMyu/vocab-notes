@@ -3,6 +3,7 @@ import { createNoteDraft, normalizeNoteBase } from "../../utils/noteUtils";
 export { getCategoryTone } from "../../utils/noteTones";
 
 export const PROGRAMMING_CATEGORIES = [
+  "程式語言",
   "前端",
   "後端",
   "資料庫",
@@ -20,6 +21,7 @@ export function toProgrammingNotePayload(draft) {
     noteType: "PROGRAMMING",
     title: draft.title.trim(),
     categories: draft.categories,
+    parentId: draft.parentId ?? null,
     content: draft.content ?? "",
     relatedVocabularyIds: null,
   };

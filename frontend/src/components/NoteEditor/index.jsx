@@ -1,12 +1,21 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Color } from "@tiptap/extension-color";
+import Highlight from "@tiptap/extension-highlight";
 import Placeholder from "@tiptap/extension-placeholder";
+import { TableKit } from "@tiptap/extension-table";
+import TextAlign from "@tiptap/extension-text-align";
 import { TextStyle } from "@tiptap/extension-text-style";
-import { EditorContent, useEditor } from "@tiptap/react";
+import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import { ArrowLeft, Trash2 } from "lucide-react";
+import { ArrowLeft, ChevronDown, Trash2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 import EditorToolbar from "./EditorToolbar";
+import FoldBlock from "./extensions/foldBlock";
+import HeadingFold from "./extensions/headingFold";
+import NoteCallout from "./extensions/noteCallout";
+import NoteColumns, { NoteColumn } from "./extensions/noteColumns";
+import NoteImage from "./extensions/noteImage";
 import { formatUpdatedAt } from "../../utils/noteUtils";
 
 import "./note-editor.css";
@@ -32,12 +41,34 @@ function NoteEditor({
   children,
 }) {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+  const navigate = useNavigate();
+  const isEditingRef = useRef(isEditing);
 
   const editor = useEditor({
     extensions: [
-      StarterKit,
+      StarterKit.configure({
+        heading: { levels: [1, 2, 3] },
+        link: {
+          // 點連結的行為由下方 handleContentClick 統一處理（編輯中不跳轉、站內走 router）
+          openOnClick: false,
+          autolink: true,
+          linkOnPaste: true,
+          HTMLAttributes: { target: "_blank", rel: "noopener noreferrer" },
+          isAllowedUri: (url, { defaultValidate }) =>
+            url.startsWith("/") || url.startsWith("#") || defaultValidate(url),
+        },
+      }),
+      HeadingFold,
+      FoldBlock,
+      NoteImage,
+      NoteCallout,
+      NoteColumns,
+      NoteColumn,
       TextStyle,
       Color,
+      Highlight.configure({ multicolor: true }),
+      TextAlign.configure({ types: ["heading", "paragraph"] }),
+      TableKit.configure({ table: { resizable: true } }),
       Placeholder.configure({
         placeholder: contentPlaceholder,
       }),
@@ -52,18 +83,78 @@ function NoteEditor({
       },
     },
     onUpdate: ({ editor: instance }) => {
+      // 檢視模式點折疊只改變閱讀狀態，不應該把筆記標成已修改
+      if (!isEditingRef.current) return;
+
       onChange({ content: instance.getHTML() });
     },
   });
 
   useEffect(() => {
+    // onUpdate 建立後才切換檢視／編輯時，用 ref 取得當下狀態
+    isEditingRef.current = isEditing;
+
     if (editor && editor.isEditable !== isEditing) {
       editor.setEditable(isEditing, false);
     }
   }, [editor, isEditing]);
 
+  // 目錄：從文件中的標題節點即時產生，標題一改目錄就跟著更新
+  const headings = useEditorState({
+    editor,
+    selector: ({ editor: current }) => {
+      if (!current) return [];
+
+      const result = [];
+
+      current.state.doc.descendants((node) => {
+        if (node.type.name === "heading") {
+          result.push({
+            level: node.attrs.level,
+            text: node.textContent.trim(),
+          });
+        }
+
+        return true;
+      });
+
+      return result;
+    },
+  });
+
+  function scrollToHeading(index) {
+    const elements = editor?.view.dom.querySelectorAll("h1, h2, h3, h4, h5, h6");
+    const target = elements?.[index];
+
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  // 站內連結（/grammar/12 這種）改用 router 跳轉，避免整頁重新載入；
+  // 編輯模式下點連結只放游標，避免打字途中被帶走
+  function handleContentClick(event) {
+    const anchor = event.target.closest?.("a");
+
+    if (!anchor) return;
+
+    const href = anchor.getAttribute("href");
+
+    if (!href) return;
+
+    if (isEditing) {
+      event.preventDefault();
+      return;
+    }
+
+    if (href.startsWith("/")) {
+      event.preventDefault();
+      navigate(href);
+    }
+  }
+
   return (
-    <div className="note-editor">
+    <div className="note-editor" onClick={handleContentClick}>
       <div className="note-editor-top">
         <div className="note-editor-top-left">
           <button type="button" className="note-back-button" onClick={onBack}>
@@ -170,6 +261,38 @@ function NoteEditor({
       {meta}
 
       {isEditing && <EditorToolbar editor={editor} />}
+
+      {headings && headings.length > 0 && (
+        <details className="note-outline">
+          <summary className="note-outline-summary">
+            <ChevronDown
+              size={15}
+              strokeWidth={2}
+              className="note-outline-caret"
+              aria-hidden="true"
+            />
+            <span>目錄</span>
+            <span className="note-outline-count">{headings.length}</span>
+          </summary>
+
+          <ol className="note-outline-list">
+            {headings.map((heading, index) => (
+              <li
+                key={`${index}-${heading.level}`}
+                className={`note-outline-item level-${heading.level}`}
+              >
+                <button
+                  type="button"
+                  className="note-outline-link"
+                  onClick={() => scrollToHeading(index)}
+                >
+                  {heading.text || "（空白標題）"}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
 
       <EditorContent editor={editor} />
 

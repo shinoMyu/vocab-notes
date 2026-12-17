@@ -1,9 +1,17 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronDown, FileText, Plus } from "lucide-react";
+import { ChevronDown, FileText, MoreHorizontal, Plus } from "lucide-react";
 
 import SearchBar from "../../../components/SearchBar";
-import { formatUpdatedAt, sortByUpdatedAt } from "../../../utils/noteUtils";
+import SortMenu from "../../../components/SortMenu";
+import {
+  NOTE_GROUP_PREVIEW_COUNT,
+  NOTE_SORT_DIRECTION_LABELS,
+  NOTE_SORT_OPTIONS,
+  formatUpdatedAt,
+  orderGroupNotes,
+  sortNotes,
+} from "../../../utils/noteUtils";
 import {
   LANGUAGE_OPTIONS,
   getCategoriesForLanguage,
@@ -42,9 +50,20 @@ function GrammarList({ notes }) {
     LANGUAGE_OPTIONS[0].value
   );
   const [collapsedKeys, setCollapsedKeys] = useState([]);
+  const [showAllKeys, setShowAllKeys] = useState([]);
+  const [sortKey, setSortKey] = useState("updated");
+  const [sortDirection, setSortDirection] = useState("desc");
 
   const normalizedKeyword = keyword.trim().toLowerCase();
-  const sortedNotes = useMemo(() => sortByUpdatedAt(notes), [notes]);
+  const sortedNotes = useMemo(
+    () => sortNotes(notes, sortKey, sortDirection),
+    [notes, sortKey, sortDirection]
+  );
+
+  function handleSortKeyChange(nextKey) {
+    setSortKey(nextKey);
+    setSortDirection(nextKey === "title" ? "asc" : "desc");
+  }
 
   const visibleNotes = useMemo(
     () =>
@@ -102,6 +121,14 @@ function GrammarList({ notes }) {
     );
   }
 
+  function toggleShowAll(key) {
+    setShowAllKeys((previous) =>
+      previous.includes(key)
+        ? previous.filter((item) => item !== key)
+        : [...previous, key]
+    );
+  }
+
   return (
     <div className="grammar-list">
       <div className="grammar-index-toolbar">
@@ -114,6 +141,17 @@ function GrammarList({ notes }) {
             onSubmit={(value) => setKeyword(value)}
           />
         </div>
+
+        {notes.length > 0 && (
+          <SortMenu
+            value={sortKey}
+            options={NOTE_SORT_OPTIONS}
+            onChange={handleSortKeyChange}
+            direction={sortDirection}
+            directionLabels={NOTE_SORT_DIRECTION_LABELS}
+            onDirectionChange={setSortDirection}
+          />
+        )}
 
         {visibleSections.length > 0 && (
           <div className="grammar-language-switch">
@@ -186,7 +224,17 @@ function GrammarList({ notes }) {
                   <div className="grammar-groups">
                     {section.groups.map((group) => {
                       const groupKey = `${section.value}:${group.key}`;
-                      const isCollapsed = collapsedKeys.includes(groupKey);
+                      const isCollapsed =
+                        !normalizedKeyword && collapsedKeys.includes(groupKey);
+                      const orderedNotes = orderGroupNotes(group.notes);
+                      const isShowingAll =
+                        Boolean(normalizedKeyword) ||
+                        showAllKeys.includes(groupKey);
+                      const visibleNotes = isShowingAll
+                        ? orderedNotes
+                        : orderedNotes.slice(0, NOTE_GROUP_PREVIEW_COUNT);
+                      const hiddenCount =
+                        orderedNotes.length - NOTE_GROUP_PREVIEW_COUNT;
                       const createState = group.isUncategorized
                         ? { language: section.value }
                         : {
@@ -233,7 +281,7 @@ function GrammarList({ notes }) {
 
                           {!isCollapsed && (
                             <div className="grammar-group-rows">
-                              {group.notes.map((note) => (
+                              {visibleNotes.map((note) => (
                                 <Link
                                   to={`/grammar/${note.id}`}
                                   className="grammar-index-row"
@@ -272,6 +320,20 @@ function GrammarList({ notes }) {
                                   </span>
                                 </Link>
                               ))}
+
+                              {!normalizedKeyword && hiddenCount > 0 && (
+                                <button
+                                  type="button"
+                                  className="note-list-more"
+                                  aria-expanded={isShowingAll}
+                                  onClick={() => toggleShowAll(groupKey)}
+                                >
+                                  <MoreHorizontal size={16} strokeWidth={2} />
+                                  {isShowingAll
+                                    ? "收合"
+                                    : `還有 ${hiddenCount} 篇`}
+                                </button>
+                              )}
                             </div>
                           )}
                         </section>

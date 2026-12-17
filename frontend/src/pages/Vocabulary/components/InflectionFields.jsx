@@ -1,4 +1,4 @@
-// 新增表單與詳情編輯器共用同一組詞形變化欄位，只差樣式 class
+// 新增表單與詳情編輯器共用同一組詞形變化欄位
 const VARIANTS = {
   form: {
     container: "vocab-form-field vocab-form-inflections-field",

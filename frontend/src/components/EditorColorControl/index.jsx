@@ -16,6 +16,22 @@ const COLOR_OPTIONS = [
   { label: "粉色", value: "#b0577f" },
 ];
 
+function normalizeColor(color) {
+  if (!color) return null;
+
+  const value = color.trim().toLowerCase();
+  const match = value.match(
+    /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/
+  );
+
+  if (!match) return value;
+
+  return `#${match
+    .slice(1, 4)
+    .map((channel) => Math.round(Number(channel)).toString(16).padStart(2, "0"))
+    .join("")}`;
+}
+
 function EditorColorControl({ editor }) {
   const rootRef = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -77,7 +93,7 @@ function EditorColorControl({ editor }) {
         <div className="editor-color-popover">
           {COLOR_OPTIONS.map((option) => {
             const isActive = option.value
-              ? currentColor?.toLowerCase() === option.value.toLowerCase()
+              ? normalizeColor(currentColor) === normalizeColor(option.value)
               : !currentColor;
 
             return (

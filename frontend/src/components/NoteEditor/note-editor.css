@@ -273,6 +273,218 @@
   font-size: 11px;
 }
 
+.note-parent-control {
+  position: relative;
+  min-width: 0;
+}
+
+.note-parent-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 280px;
+  height: 30px;
+  padding: 0 8px 0 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.note-parent-trigger:hover,
+.note-parent-trigger[aria-expanded="true"] {
+  background: var(--color-bg-hover);
+}
+
+.note-parent-trigger:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.note-parent-trigger > svg {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+.note-parent-trigger-caret {
+  transition: transform var(--transition-fast);
+}
+
+.note-parent-trigger[aria-expanded="true"] .note-parent-trigger-caret {
+  transform: rotate(180deg);
+}
+
+.note-parent-trigger-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-parent-popover {
+  position: fixed;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 10px;
+  background: var(--color-bg-card);
+  box-shadow: var(--shadow-popover);
+  animation: note-parent-in 0.12s ease;
+}
+
+@keyframes note-parent-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.note-parent-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--color-border-light);
+  color: var(--color-text-muted);
+}
+
+.note-parent-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+}
+
+.note-parent-search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.note-parent-listbox {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.note-parent-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  padding: 0 8px 0 10px;
+  border-radius: 6px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.note-parent-option.is-active {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.note-parent-option.is-selected {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.note-parent-option-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-parent-option-category {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-weight: var(--font-weight-normal);
+}
+
+.note-parent-option-check {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 14px;
+  color: var(--color-check);
+}
+
+.note-parent-empty {
+  padding: 14px 10px;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note-parent-popover {
+    animation: none;
+  }
+}
+
+.note-parent-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: var(--radius-sm);
+  color: var(--color-link);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.note-parent-link:hover {
+  color: var(--color-button-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.note-parent-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.note-primary-category {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  flex-basis: 100%;
+  gap: 8px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.note-primary-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
 /* ===== 工具列 ===== */
 
 .note-toolbar {
@@ -421,7 +633,55 @@
 .note-prose a {
   color: var(--color-link);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 3px;
+  transition:
+    color var(--transition-fast),
+    text-decoration-color var(--transition-fast);
+}
+
+.note-prose a:hover {
+  color: var(--color-button-primary);
+  text-decoration-color: currentColor;
+}
+
+/* 站內筆記連結：加上小頁面圖示，平時不帶底色，避免和螢光標記混淆 */
+.note-prose a[href^="/"],
+.note-prose a[href^="#"] {
+  padding: 0 2px;
+  border-radius: var(--radius-sm);
+  color: var(--color-link);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.note-prose a[href^="/"]::before,
+.note-prose a[href^="#"]::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+  vertical-align: -1px;
+  background-color: currentColor;
+  opacity: 0.55;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.note-prose a[href^="/"]:hover,
+.note-prose a[href^="#"]:hover {
+  background: var(--color-row-hover-bg);
+  color: var(--color-button-primary);
+}
+
+.note-prose a[href^="/"]:hover::before,
+.note-prose a[href^="#"]:hover::before {
+  opacity: 0.8;
 }
 
 .note-prose code {
@@ -477,6 +737,272 @@
   pointer-events: none;
 }
 
+/* ===== 螢光標記與表格 ===== */
+
+.note-prose mark {
+  padding: 1px 2px;
+  border-radius: 3px;
+  background: var(--color-editor-highlight);
+  color: inherit;
+}
+
+.note-prose h1,
+.note-prose h2,
+.note-prose h3 {
+  /* 目錄跳轉時預留 sticky 工具列的高度，避免標題被蓋住 */
+  scroll-margin-top: 74px;
+}
+
+.note-prose .tableWrapper {
+  margin: 4px 0;
+  overflow-x: auto;
+}
+
+.note-prose table {
+  width: 100%;
+  min-width: 320px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.note-prose th,
+.note-prose td {
+  position: relative;
+  min-width: 80px;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+.note-prose th {
+  background: var(--color-bg-hover);
+  font-weight: 650;
+  text-align: left;
+}
+
+.note-prose th p,
+.note-prose td p {
+  margin: 0;
+}
+
+.note-prose .selectedCell::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgba(58, 110, 165, 0.12);
+  content: "";
+  pointer-events: none;
+}
+
+.note-prose .column-resize-handle {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  bottom: -2px;
+  width: 4px;
+  background: var(--color-accent);
+  pointer-events: none;
+}
+
+.note-prose .resize-cursor {
+  cursor: col-resize;
+}
+
+/* ===== 目錄 ===== */
+
+.note-outline {
+  margin: 10px 0 2px;
+  padding: 9px 14px 11px;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-main);
+}
+
+.note-outline-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.04em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.note-outline-summary::-webkit-details-marker {
+  display: none;
+}
+
+.note-outline-caret {
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+.note-outline:not([open]) .note-outline-caret {
+  transform: rotate(-90deg);
+}
+
+.note-outline-count {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--color-bg-hover);
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.note-outline-list {
+  display: grid;
+  gap: 1px;
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note-outline-link {
+  display: block;
+  width: 100%;
+  padding: 3px 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.note-outline-link:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.note-outline-item.level-1 .note-outline-link {
+  font-weight: var(--font-weight-semibold);
+}
+
+.note-outline-item.level-2 .note-outline-link {
+  padding-left: 18px;
+}
+
+.note-outline-item.level-3 .note-outline-link {
+  padding-left: 32px;
+  color: var(--color-text-muted);
+}
+
+/* ===== 標題折疊 ===== */
+
+/* 被折疊標題蓋住的內容（由 ProseMirror decoration 加上） */
+.note-prose .is-folded-content {
+  display: none;
+}
+
+.note-fold-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin: 0 4px 0 -2px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: 10px;
+  line-height: 1;
+  vertical-align: middle;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.note-fold-toggle:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+/* ===== 折疊區塊 ===== */
+
+.note-prose .note-fold-block {
+  margin: 0.85em 0;
+  padding: 2px 0 2px 12px;
+  border-left: 3px solid var(--color-editor-rule);
+}
+
+.note-fold-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.note-fold-caret {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: 10px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.note-fold-caret:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.note-fold-title {
+  flex: 1;
+  min-width: 0;
+  padding: 1px 0;
+  border: none;
+  background: transparent;
+  color: var(--color-content-heading);
+  font-family: inherit;
+  font-size: 0.98em;
+  font-weight: 650;
+  outline: none;
+}
+
+.note-fold-title::placeholder {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.note-fold-title:read-only {
+  cursor: default;
+}
+
+.note-fold-body {
+  padding-left: 22px;
+}
+
+.note-fold-body > * + * {
+  margin-top: 0.85em;
+}
+
+.note-fold-block.is-collapsed .note-fold-body {
+  display: none;
+}
+
 /* ===== 響應式 ===== */
 
 @media (max-width: 820px) {
@@ -511,4 +1037,117 @@
     margin-top: var(--spacing-4);
     padding: 36px var(--spacing-4);
   }
+}
+
+/* ===== 搬遷筆記：富文字折疊標題、圖片、提示框、欄位 ===== */
+
+.note-prose .note-fold-title-rich {
+  display: block;
+  padding: 1px 0;
+  color: var(--color-content-heading);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.note-prose .note-fold-title-rich mark {
+  color: inherit;
+}
+
+.note-prose .note-image {
+  margin: 0.9em 0;
+  text-align: center;
+}
+
+.note-prose .note-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.note-prose .note-image-left {
+  text-align: left;
+}
+
+.note-prose .note-image-right {
+  text-align: right;
+}
+
+.note-prose .note-image-caption {
+  margin-top: 6px;
+  padding: 0 6px;
+  color: var(--color-text-muted);
+  font-size: 0.82em;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.note-prose .note-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0.85em 0;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: var(--color-bg-main);
+  color: var(--color-content-text);
+}
+
+.note-prose .note-callout-gray,
+.note-prose .note-callout-default {
+  background: #f1f1ef;
+}
+
+.note-prose .note-callout-icon {
+  flex-shrink: 0;
+  font-size: 1em;
+  line-height: 1.8;
+}
+
+.note-prose .note-callout-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.note-prose .note-callout-body > * {
+  margin: 0;
+}
+
+.note-prose .note-callout-body > * + * {
+  margin-top: 0.6em;
+}
+
+.note-prose .note-columns {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 0.85em 0;
+}
+
+.note-prose .note-column {
+  min-width: 0;
+}
+
+.note-prose .note-column > * {
+  margin: 0;
+}
+
+.note-prose .note-column > * + * {
+  margin-top: 0.85em;
+}
+
+@media (max-width: 640px) {
+  .note-prose .note-columns {
+    flex-direction: column;
+    gap: 0.85em;
+  }
+
+  .note-prose .note-column {
+    flex: 1 1 auto !important;
+    width: 100%;
+  }
+}
+
+.note-prose .note-fold-block.is-heading .note-fold-title {
+  font-size: 1.05rem;
+  font-weight: 650;
 }

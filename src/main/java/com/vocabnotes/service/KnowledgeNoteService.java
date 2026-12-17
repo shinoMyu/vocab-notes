@@ -214,6 +214,41 @@ public class KnowledgeNoteService {
         // 一般筆記允許先留空內容，等其他類型有需要再收緊
         note.setContent(trimToEmpty(request.content()));
         note.setCategories(toCategoriesJson(noteType, request.categories()));
+        note.setParentId(resolveParentId(note.getId(), noteType, request.parentId()));
+    }
+
+    // 只支援兩層：頂層（總覽）→ 子頁，子頁底下不能再放筆記
+    private Long resolveParentId(Long noteId, String noteType, Long parentId) {
+
+        if (parentId == null) {
+            return null;
+        }
+
+        if (parentId.equals(noteId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "筆記不能將自己設為上層筆記");
+        }
+
+        KnowledgeNote parent = noteRepository.findById(parentId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST, "找不到指定的上層筆記"));
+
+        if (!noteType.equals(parent.getNoteType())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "上層筆記必須與目前筆記類型相同");
+        }
+
+        if (parent.getParentId() != null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "只支援兩層筆記，上層筆記本身不能再有上層");
+        }
+
+        if (noteId != null && noteRepository.existsByParentId(noteId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "這篇筆記底下已有子筆記，不能再設為其他筆記的下層");
+        }
+
+        return parentId;
     }
 
     // relatedVocabularyIds 為 null 表示不更動既有的關聯；空陣列則清空
@@ -222,12 +257,6 @@ public class KnowledgeNoteService {
         if (vocabularyIds == null) {
             return;
         }
-
-        relationRepository.deleteBySourceAndTarget(
-                RELATION_SOURCE_NOTE,
-                noteId,
-                RELATION_TARGET_VOCABULARY,
-                RELATION_REFERENCES);
 
         List<Long> uniqueIds = new ArrayList<>(
                 new LinkedHashSet<>(vocabularyIds));
@@ -247,6 +276,12 @@ public class KnowledgeNoteService {
                         "找不到要連結的單字資料：" + vocabularyId);
             }
         }
+
+        relationRepository.deleteBySourceAndTarget(
+                RELATION_SOURCE_NOTE,
+                noteId,
+                RELATION_TARGET_VOCABULARY,
+                RELATION_REFERENCES);
 
         List<KnowledgeRelation> relations = uniqueIds.stream()
                 .map(vocabularyId -> {
@@ -324,6 +359,7 @@ public class KnowledgeNoteService {
                 note.getLanguage(),
                 note.getTitle(),
                 parseCategories(note.getCategories()),
+                note.getParentId(),
                 note.getContent(),
                 relatedVocabulary,
                 note.getCreatedAt(),

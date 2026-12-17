@@ -58,6 +58,7 @@ export const partOfSpeechOptions = {
   ],
   ja: [
     { label: "名詞", value: "名詞" },
+    { label: "サ変動詞", value: "サ変動詞" },
     { label: "代名詞", value: "代名詞" },
     { label: "五段動詞", value: "五段動詞" },
     { label: "一段動詞", value: "一段動詞" },
@@ -70,7 +71,6 @@ export const partOfSpeechOptions = {
     { label: "接続詞", value: "接続詞" },
     { label: "連体詞", value: "連体詞" },
     { label: "感動詞", value: "感動詞" },
-    { label: "連語・慣用表現", value: "連語・慣用表現" },
   ],
 };
 
@@ -83,6 +83,21 @@ export function getPartOfSpeechLabel(language, value) {
 // 日文用「・」分隔詞性，英文的值本身帶句點，用空白即可
 export function formatPartOfSpeech(language, values) {
   return (values ?? []).join(language === "ja" ? "・" : " ");
+}
+
+// 名詞若勾選「サ変動詞」，回傳提示用的原形（例：輸出 → 輸出する）
+export function getSuruVerbBase(language, term, partOfSpeech) {
+  if (language !== "ja") return null;
+
+  if (!(partOfSpeech ?? []).includes("サ変動詞")) return null;
+
+  const normalizedTerm = (term ?? "").trim();
+
+  if (!normalizedTerm) return null;
+
+  return normalizedTerm.endsWith("する")
+    ? normalizedTerm
+    : `${normalizedTerm}する`;
 }
 
 // 自由記述頂端的詞形變化欄位；日文之後再另外定義
@@ -101,9 +116,16 @@ export const inflectionLabels = {
     "て形",
     "ない形（否定形）",
     "た形（過去形）",
+    "否定過去形",
     "可能形",
+    "受身形",
+    "使役形",
+    "使役受身形",
     "意向形",
-    "連用形（副詞形）",
+    "命令形",
+    "禁止形",
+    "連用形",
+    "連体形",
     "条件形（ば形）",
   ],
 };
@@ -122,9 +144,15 @@ export const inflectionLabelsByPartOfSpeech = {
       "て形",
       "ない形（否定形）",
       "た形（過去形）",
+      "否定過去形",
       "可能形",
+      "受身形",
+      "使役形",
+      "使役受身形",
       "意向形",
-      "連用形（副詞形）",
+      "命令形",
+      "禁止形",
+      "連用形",
       "条件形（ば形）",
     ],
     一段動詞: [
@@ -132,9 +160,15 @@ export const inflectionLabelsByPartOfSpeech = {
       "て形",
       "ない形（否定形）",
       "た形（過去形）",
+      "否定過去形",
       "可能形",
+      "受身形",
+      "使役形",
+      "使役受身形",
       "意向形",
-      "連用形（副詞形）",
+      "命令形",
+      "禁止形",
+      "連用形",
       "条件形（ば形）",
     ],
     不規則動詞: [
@@ -142,13 +176,48 @@ export const inflectionLabelsByPartOfSpeech = {
       "て形",
       "ない形（否定形）",
       "た形（過去形）",
+      "否定過去形",
       "可能形",
+      "受身形",
+      "使役形",
+      "使役受身形",
       "意向形",
-      "連用形（副詞形）",
+      "命令形",
+      "禁止形",
+      "連用形",
       "条件形（ば形）",
     ],
-    い形容詞: ["て形", "ない形（否定形）", "た形（過去形）", "連用形（副詞形）"],
-    な形容詞: ["ない形（否定形）", "た形（過去形）", "連用形（副詞形）"],
+    サ変動詞: [
+      "ます形",
+      "て形",
+      "ない形（否定形）",
+      "た形（過去形）",
+      "否定過去形",
+      "可能形",
+      "受身形",
+      "使役形",
+      "使役受身形",
+      "意向形",
+      "命令形",
+      "禁止形",
+      "連用形",
+      "条件形（ば形）",
+    ],
+    い形容詞: [
+      "て形",
+      "ない形（否定形）",
+      "た形（過去形）",
+      "否定過去形",
+      "連用形",
+      "条件形（ば形）",
+    ],
+    な形容詞: [
+      "ない形（否定形）",
+      "た形（過去形）",
+      "否定過去形",
+      "連用形",
+      "連体形",
+    ],
   },
 };
 
@@ -331,6 +400,44 @@ export const sortDirectionLabels = {
   created: { desc: "新→舊", asc: "舊→新" },
   updated: { desc: "新→舊", asc: "舊→新" },
 };
+
+const SORT_STORAGE_KEY = "vocabnotes.vocabSort";
+const DEFAULT_SORT = { key: "reading", direction: "desc" };
+
+export function loadSortPreference() {
+  try {
+    const stored = JSON.parse(
+      window.localStorage.getItem(SORT_STORAGE_KEY) ?? "null"
+    );
+
+    if (!stored || typeof stored !== "object") {
+      return { ...DEFAULT_SORT };
+    }
+
+    return {
+      key: sortOptions.some((option) => option.value === stored.key)
+        ? stored.key
+        : DEFAULT_SORT.key,
+      direction:
+        stored.direction === "asc" || stored.direction === "desc"
+          ? stored.direction
+          : DEFAULT_SORT.direction,
+    };
+  } catch {
+    return { ...DEFAULT_SORT };
+  }
+}
+
+export function saveSortPreference(key, direction) {
+  try {
+    window.localStorage.setItem(
+      SORT_STORAGE_KEY,
+      JSON.stringify({ key, direction })
+    );
+  } catch {
+    // 無痕模式等無法寫入時略過，排序仍可在本次瀏覽有效
+  }
+}
 
 // 日文按讀音（五十音）排序，片假名視同平假名；英文按字面排序
 function getSortKey(entry) {

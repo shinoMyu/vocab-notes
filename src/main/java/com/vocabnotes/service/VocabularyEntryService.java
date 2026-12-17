@@ -51,7 +51,7 @@ public class VocabularyEntryService {
     private final VocabularyCollocationRepository collocationRepository;
     private final VocabularyExampleRepository exampleRepository;
     private final TagRepository tagRepository;
-    private final NoteTagRepository noteTagRepository;
+    private final VocabularyTagRepository vocabularyTagRepository;
     private final KnowledgeRelationRepository relationRepository;
     private final VocabularySearchService searchService;
     private final RelationRecommendationService recommendationService;
@@ -62,7 +62,7 @@ public class VocabularyEntryService {
             VocabularyCollocationRepository collocationRepository,
             VocabularyExampleRepository exampleRepository,
             TagRepository tagRepository,
-            NoteTagRepository noteTagRepository,
+            VocabularyTagRepository vocabularyTagRepository,
             KnowledgeRelationRepository relationRepository,
             VocabularySearchService searchService,
             RelationRecommendationService recommendationService,
@@ -72,7 +72,7 @@ public class VocabularyEntryService {
         this.collocationRepository = collocationRepository;
         this.exampleRepository = exampleRepository;
         this.tagRepository = tagRepository;
-        this.noteTagRepository = noteTagRepository;
+        this.vocabularyTagRepository = vocabularyTagRepository;
         this.relationRepository = relationRepository;
         this.searchService = searchService;
         this.recommendationService = recommendationService;
@@ -155,21 +155,16 @@ public class VocabularyEntryService {
                     : plan.targets().get(0).getTerm());
         }
 
-        VocabularyEntry savedEntry = vocabularyRepository.save(entry);
+        VocabularyEntry savedEntry = vocabularyRepository.saveAndFlush(entry);
 
         saveChildren(savedEntry.getId(), request);
 
         syncCounterparts(savedEntry, plan, null);
 
-        // created_at/updated_at 由資料庫預設值產生，重讀一次才拿得到
-        VocabularyEntry refreshed = vocabularyRepository
-                .findById(savedEntry.getId())
-                .orElse(savedEntry);
-
         return toResponse(
-                refreshed,
+                savedEntry,
                 List.of(),
-                loadCounterparts(List.of(refreshed))
+                loadCounterparts(List.of(savedEntry))
                         .getOrDefault(savedEntry.getId(), List.of()));
     }
 
@@ -195,7 +190,7 @@ public class VocabularyEntryService {
                     : plan.targets().get(0).getTerm());
         }
 
-        VocabularyEntry savedEntry = vocabularyRepository.save(entry);
+        VocabularyEntry savedEntry = vocabularyRepository.saveAndFlush(entry);
 
         // 先刪除原本的常見搭配和例句
         collocationRepository.deleteAllByVocabularyEntryId(id);
@@ -210,15 +205,10 @@ public class VocabularyEntryService {
         relationRepository.deleteUnconfirmedBySource(
                 RELATION_VOCABULARY, id, RELATION_VOCABULARY, RELATION_RELATED);
 
-        // updated_at 由資料庫 ON UPDATE 產生，重讀一次才拿得到
-        VocabularyEntry refreshed = vocabularyRepository
-                .findById(id)
-                .orElse(savedEntry);
-
         VocabularyResponse response = toResponse(
-                refreshed,
+                savedEntry,
                 loadTags(id),
-                loadCounterparts(List.of(refreshed))
+                loadCounterparts(List.of(savedEntry))
                         .getOrDefault(id, List.of()));
 
         refreshSearchIndexAfterCommit(id, false);
@@ -991,8 +981,8 @@ public class VocabularyEntryService {
             return Map.of();
         }
 
-        List<NoteTag> links =
-                noteTagRepository.findByVocabularyEntryIdIn(entryIds);
+        List<VocabularyTag> links =
+                vocabularyTagRepository.findByVocabularyEntryIdIn(entryIds);
 
         if (links.isEmpty()) {
             return Map.of();
@@ -1000,7 +990,7 @@ public class VocabularyEntryService {
 
         Map<Long, Tag> tagsById = tagRepository
                 .findAllById(links.stream()
-                        .map(NoteTag::getTagId)
+                        .map(VocabularyTag::getTagId)
                         .distinct()
                         .toList())
                 .stream()
@@ -1014,7 +1004,7 @@ public class VocabularyEntryService {
                         link -> tagsById.get(link.getTagId()).getName()
                 ))
                 .collect(Collectors.groupingBy(
-                        NoteTag::getVocabularyEntryId,
+                        VocabularyTag::getVocabularyEntryId,
                         LinkedHashMap::new,
                         Collectors.mapping(
                                 link -> TagResponse.from(

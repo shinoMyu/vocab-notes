@@ -52,6 +52,7 @@
 .note-index-toolbar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--spacing-3);
   margin-bottom: var(--spacing-5);
 }
@@ -69,9 +70,14 @@
 /* ===== 分組 ===== */
 
 .note-index-groups {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 22px 32px;
+}
+
+.note-index-group:only-child {
+  grid-column: 1 / -1;
 }
 
 .note-index-group-header {
@@ -231,6 +237,21 @@
   white-space: nowrap;
 }
 
+.note-index-row-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.note-index-row-chip {
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
 .note-index-row-date {
   color: var(--color-text-muted);
   font-size: 11px;
@@ -270,6 +291,12 @@
 @media (hover: none) {
   .note-index-group-add {
     opacity: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .note-index-groups {
+    grid-template-columns: 1fr;
   }
 }
 

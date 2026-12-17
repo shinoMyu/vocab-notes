@@ -5,21 +5,28 @@ import { Plus } from "lucide-react";
 import { getNotes } from "../../api/notes";
 import SearchBar from "../../components/SearchBar";
 import NoteIndexList from "../../components/NoteIndexList";
+import SortMenu from "../../components/SortMenu";
 import {
   PROGRAMMING_CATEGORIES,
   getCategoryTone,
   normalizeProgrammingNote,
 } from "./noteData";
-import { sortByUpdatedAt, toPlainText } from "../../utils/noteUtils";
+import {
+  NOTE_SORT_DIRECTION_LABELS,
+  NOTE_SORT_OPTIONS,
+  sortNotes,
+  toPlainText,
+} from "../../utils/noteUtils";
 
+// 每篇只歸在主分類（categories[0]）底下，其餘分類顯示在列上
 function buildGroups(notes) {
   const groups = PROGRAMMING_CATEGORIES.filter((category) =>
-    notes.some((note) => note.categories.includes(category))
+    notes.some((note) => note.categories[0] === category)
   ).map((category) => ({
     key: category,
     label: category,
     tone: getCategoryTone(category),
-    notes: notes.filter((note) => note.categories.includes(category)),
+    notes: notes.filter((note) => note.categories[0] === category),
     createState: { category },
   }));
 
@@ -44,6 +51,13 @@ function Programming() {
   const [loadError, setLoadError] = useState("");
   const [reloadToken, setReloadToken] = useState(0);
   const [keyword, setKeyword] = useState("");
+  const [sortKey, setSortKey] = useState("updated");
+  const [sortDirection, setSortDirection] = useState("desc");
+
+  function handleSortKeyChange(nextKey) {
+    setSortKey(nextKey);
+    setSortDirection(nextKey === "title" ? "asc" : "desc");
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -52,7 +66,11 @@ function Programming() {
       .then((data) => {
         if (cancelled) return;
 
-        setNotes(data.map(normalizeProgrammingNote));
+        setNotes(
+          data
+            .map(normalizeProgrammingNote)
+            .filter((note) => note.parentId == null)
+        );
         setLoadError("");
       })
       .catch((requestError) => {
@@ -80,7 +98,7 @@ function Programming() {
 
   const filteredNotes = useMemo(
     () =>
-      sortByUpdatedAt(notes).filter((note) => {
+      sortNotes(notes, sortKey, sortDirection).filter((note) => {
         if (!normalizedKeyword) return true;
 
         const searchableText = [
@@ -93,7 +111,7 @@ function Programming() {
 
         return searchableText.includes(normalizedKeyword);
       }),
-    [notes, normalizedKeyword]
+    [notes, normalizedKeyword, sortKey, sortDirection]
   );
 
   const groups = useMemo(() => buildGroups(filteredNotes), [filteredNotes]);
@@ -127,6 +145,17 @@ function Programming() {
             onSubmit={(value) => setKeyword(value)}
           />
         </div>
+
+        {notes.length > 0 && (
+          <SortMenu
+            value={sortKey}
+            options={NOTE_SORT_OPTIONS}
+            onChange={handleSortKeyChange}
+            direction={sortDirection}
+            directionLabels={NOTE_SORT_DIRECTION_LABELS}
+            onDirectionChange={setSortDirection}
+          />
+        )}
       </div>
 
       {isLoading ? (
@@ -162,6 +191,7 @@ function Programming() {
           groups={groups}
           basePath="/programming"
           createPath="/programming/new"
+          expandAll={Boolean(normalizedKeyword)}
         />
       )}
     </div>

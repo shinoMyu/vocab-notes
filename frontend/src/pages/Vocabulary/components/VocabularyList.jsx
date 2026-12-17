@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowDown,
-  ArrowUp,
   ChevronDown,
   GripVertical,
   LayoutGrid,
@@ -12,7 +10,7 @@ import {
 } from "lucide-react";
 
 import SearchBar from "../../../components/SearchBar";
-import SortMenu from "./SortMenu";
+import SortMenu from "../../../components/SortMenu";
 import TagLanguageField from "./TagLanguageField";
 import TagPicker from "./TagPicker";
 import {
@@ -33,6 +31,20 @@ import "./VocabularyList.css";
 
 const DERIVED_TAGS = ["必須", "超使える", "使える"];
 const CREATABLE_COLORS = TAG_COLORS.filter((color) => color.id !== "default");
+
+// 「令人」中的「人」不是指人的名詞，查單字「人」時排除
+const SINGLE_CHAR_EXCLUDED_COMPOUNDS = { 人: "令人" };
+
+function explanationIncludes(explanation, query) {
+  const excludedCompound = SINGLE_CHAR_EXCLUDED_COMPOUNDS[query];
+
+  return (
+    (excludedCompound
+      ? explanation.replaceAll(excludedCompound, "")
+      : explanation
+    ).includes(query)
+  );
+}
 
 function VocabularyList({
   entries,
@@ -140,15 +152,15 @@ function VocabularyList({
     const index = new Map();
 
     for (const entry of entries) {
-      const text = [
+      const primaryText = [
         entry.term,
         entry.pronunciation,
         entry.katakana,
-        entry.chineseExplanation,
       ]
         .filter(Boolean)
         .join(" ")
         .toLowerCase();
+      const explanation = (entry.chineseExplanation ?? "").toLowerCase();
 
       // 日文詞條另外支援羅馬字查詢（kizashi、ki-za-shi 都能命中 兆し）
       const romajiSource =
@@ -157,7 +169,8 @@ function VocabularyList({
           : "";
 
       index.set(entry.id, {
-        text,
+        primaryText,
+        explanation,
         romajiKeys: romajiSource
           ? [
               toRomaji(romajiSource),
@@ -200,14 +213,17 @@ function VocabularyList({
 
       if (queryTokens.length === 0) return true;
 
-      const { text, romajiKeys } = searchIndex.get(entry.id) ?? {
-        text: "",
-        romajiKeys: [],
-      };
+      const { primaryText, explanation, romajiKeys } =
+        searchIndex.get(entry.id) ?? {
+          primaryText: "",
+          explanation: "",
+          romajiKeys: [],
+        };
 
       return queryTokens.every(
         (token) =>
-          text.includes(token.text) ||
+          primaryText.includes(token.text) ||
+          explanationIncludes(explanation, token.text) ||
           (token.romaji.length >= 2 &&
             romajiKeys.some((key) => key.includes(token.romaji)))
       );
@@ -641,31 +657,14 @@ function VocabularyList({
             </button>
           </div>
 
-          <div className="vocab-sort">
-            <SortMenu
-              value={sortKey}
-              options={sortOptions}
-              onChange={onSortChange}
-            />
-
-            {sortDirectionLabels[sortKey] && (
-              <button
-                type="button"
-                className="vocab-sort-direction"
-                onClick={() =>
-                  onSortDirectionChange(sortDirection === "desc" ? "asc" : "desc")
-                }
-                title={`排序方向：${sortDirectionLabels[sortKey][sortDirection]}，點擊切換`}
-                aria-label={`排序方向：${sortDirectionLabels[sortKey][sortDirection]}，點擊切換`}
-              >
-                {sortDirection === "desc" ? (
-                  <ArrowDown size={14} strokeWidth={1.8} aria-hidden="true" />
-                ) : (
-                  <ArrowUp size={14} strokeWidth={1.8} aria-hidden="true" />
-                )}
-              </button>
-            )}
-          </div>
+          <SortMenu
+            value={sortKey}
+            options={sortOptions}
+            onChange={onSortChange}
+            direction={sortDirection}
+            directionLabels={sortDirectionLabels}
+            onDirectionChange={onSortDirectionChange}
+          />
         </div>
       </div>
 

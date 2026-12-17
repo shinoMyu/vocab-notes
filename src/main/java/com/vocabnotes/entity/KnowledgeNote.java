@@ -33,6 +33,9 @@ public class KnowledgeNote {
     @Column(columnDefinition = "TEXT")
     private String categories;
 
+    @Column(name = "parent_id")
+    private Long parentId;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 

@@ -1,0 +1,54 @@
+.editor-table-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.editor-table-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  display: grid;
+  gap: 2px;
+  min-width: 148px;
+  padding: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-card);
+  box-shadow: 0 14px 36px rgba(20, 30, 40, 0.18);
+}
+
+.editor-table-action {
+  padding: 7px 10px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.editor-table-action:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.editor-table-action.is-danger {
+  color: var(--color-danger);
+}
+
+.editor-table-action.is-danger:hover {
+  background: var(--color-danger-bg);
+}
+
+.editor-table-action:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}

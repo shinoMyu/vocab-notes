@@ -1,13 +1,19 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronDown, FileText, Plus } from "lucide-react";
+import { ChevronDown, FileText, MoreHorizontal, Plus } from "lucide-react";
 
-import { formatUpdatedAt } from "../../utils/noteUtils";
+import {
+  NOTE_GROUP_PREVIEW_COUNT,
+  formatUpdatedAt,
+  orderGroupNotes,
+} from "../../utils/noteUtils";
+import { getCategoryTone } from "../../utils/noteTones";
 
 import "./note-index.css";
 
-function NoteIndexList({ groups, basePath, createPath, renderSubtitle }) {
+function NoteIndexList({ groups, basePath, createPath, expandAll = false }) {
   const [collapsedKeys, setCollapsedKeys] = useState([]);
+  const [showAllKeys, setShowAllKeys] = useState([]);
 
   function toggleGroup(key) {
     setCollapsedKeys((previous) =>
@@ -17,10 +23,24 @@ function NoteIndexList({ groups, basePath, createPath, renderSubtitle }) {
     );
   }
 
+  function toggleShowAll(key) {
+    setShowAllKeys((previous) =>
+      previous.includes(key)
+        ? previous.filter((item) => item !== key)
+        : [...previous, key]
+    );
+  }
+
   return (
     <div className="note-index-groups">
       {groups.map((group) => {
-        const isCollapsed = collapsedKeys.includes(group.key);
+        const isCollapsed = !expandAll && collapsedKeys.includes(group.key);
+        const orderedNotes = orderGroupNotes(group.notes);
+        const isShowingAll = expandAll || showAllKeys.includes(group.key);
+        const visibleNotes = isShowingAll
+          ? orderedNotes
+          : orderedNotes.slice(0, NOTE_GROUP_PREVIEW_COUNT);
+        const hiddenCount = orderedNotes.length - NOTE_GROUP_PREVIEW_COUNT;
 
         return (
           <section className="note-index-group" key={group.key}>
@@ -65,7 +85,7 @@ function NoteIndexList({ groups, basePath, createPath, renderSubtitle }) {
 
             {!isCollapsed && (
               <div className="note-index-rows">
-                {group.notes.map((note) => (
+                {visibleNotes.map((note) => (
                   <Link
                     to={`${basePath}/${note.id}`}
                     className="note-index-row"
@@ -80,7 +100,18 @@ function NoteIndexList({ groups, basePath, createPath, renderSubtitle }) {
                         {note.title || "未命名筆記"}
                       </span>
 
-                      {renderSubtitle?.(note)}
+                      {note.categories.length > 1 && (
+                        <span className="note-index-row-categories">
+                          {note.categories.slice(1).map((category) => (
+                            <span
+                              key={category}
+                              className={`note-index-row-chip note-tone-${getCategoryTone(category)}`}
+                            >
+                              {category}
+                            </span>
+                          ))}
+                        </span>
+                      )}
                     </span>
 
                     <span className="note-index-row-date">
@@ -88,6 +119,18 @@ function NoteIndexList({ groups, basePath, createPath, renderSubtitle }) {
                     </span>
                   </Link>
                 ))}
+
+                {!expandAll && hiddenCount > 0 && (
+                  <button
+                    type="button"
+                    className="note-list-more"
+                    aria-expanded={isShowingAll}
+                    onClick={() => toggleShowAll(group.key)}
+                  >
+                    <MoreHorizontal size={16} strokeWidth={2} />
+                    {isShowingAll ? "收合" : `還有 ${hiddenCount} 篇`}
+                  </button>
+                )}
               </div>
             )}
           </section>

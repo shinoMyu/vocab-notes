@@ -118,17 +118,6 @@ export function loadTagColors() {
   }
 }
 
-export function persistTagColors(tagColors) {
-  try {
-    window.localStorage.setItem(
-      TAG_COLOR_STORAGE_KEY,
-      JSON.stringify(tagColors)
-    );
-  } catch {
-    // 寫入失敗時只影響下次開啟時的顏色
-  }
-}
-
 // 自訂標籤的顏色來自後端 tag.color，直接依色票 id 取樣式
 export function getColorStyle(colorId) {
   const color = TAG_COLOR_MAP[colorId] ?? TAG_COLOR_MAP.default;

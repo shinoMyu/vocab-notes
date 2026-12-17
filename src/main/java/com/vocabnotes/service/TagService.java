@@ -2,9 +2,8 @@ package com.vocabnotes.service;
 
 import com.vocabnotes.dto.TagRequest;
 import com.vocabnotes.dto.TagResponse;
-import com.vocabnotes.entity.NoteTag;
 import com.vocabnotes.entity.Tag;
-import com.vocabnotes.repository.NoteTagRepository;
+import com.vocabnotes.repository.VocabularyTagRepository;
 import com.vocabnotes.repository.TagRepository;
 import com.vocabnotes.repository.VocabularyEntryRepository;
 
@@ -32,16 +31,16 @@ public class TagService {
     );
 
     private final TagRepository tagRepository;
-    private final NoteTagRepository noteTagRepository;
+    private final VocabularyTagRepository vocabularyTagRepository;
     private final VocabularyEntryRepository vocabularyRepository;
 
     public TagService(
             TagRepository tagRepository,
-            NoteTagRepository noteTagRepository,
+            VocabularyTagRepository vocabularyTagRepository,
             VocabularyEntryRepository vocabularyRepository) {
 
         this.tagRepository = tagRepository;
-        this.noteTagRepository = noteTagRepository;
+        this.vocabularyTagRepository = vocabularyTagRepository;
         this.vocabularyRepository = vocabularyRepository;
     }
 
@@ -128,7 +127,7 @@ public class TagService {
         return TagResponse.from(tagRepository.save(tag));
     }
 
-    // note_tag 的外鍵是 ON DELETE CASCADE，關聯會一起清掉
+    // vocabulary_tag 的外鍵是 ON DELETE CASCADE，關聯會一起清掉
     @Transactional
     public void delete(Long id) {
         tagRepository.delete(findTag(id));
@@ -139,23 +138,15 @@ public class TagService {
         requireEntry(entryId);
         findTag(tagId);
 
-        if (noteTagRepository.existsByVocabularyEntryIdAndTagId(
-                entryId, tagId)) {
-            return;
-        }
-
-        NoteTag link = new NoteTag();
-        link.setVocabularyEntryId(entryId);
-        link.setTagId(tagId);
-
-        noteTagRepository.save(link);
+        vocabularyTagRepository.insertIgnoreVocabularyTag(entryId, tagId);
     }
 
     @Transactional
     public void detach(Long entryId, Long tagId) {
         requireEntry(entryId);
 
-        noteTagRepository.deleteByVocabularyEntryIdAndTagId(entryId, tagId);
+        vocabularyTagRepository.deleteByVocabularyEntryIdAndTagId(
+                entryId, tagId);
     }
 
     private Tag findTag(Long id) {

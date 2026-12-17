@@ -31,6 +31,7 @@ function toGrammarNotePayload(draft) {
     language: draft.language,
     title: draft.title.trim(),
     categories: draft.categories,
+    parentId: draft.parentId ?? null,
     content: draft.content,
     relatedVocabularyIds: draft.relatedVocab.map((item) => item.id),
   };

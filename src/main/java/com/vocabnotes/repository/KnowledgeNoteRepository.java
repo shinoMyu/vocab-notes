@@ -20,4 +20,6 @@ public interface KnowledgeNoteRepository
     List<KnowledgeNote> findByNoteTypeAndLanguageOrderByUpdatedAtDescIdDesc(
             String noteType,
             String language);
+
+    boolean existsByParentId(Long parentId);
 }

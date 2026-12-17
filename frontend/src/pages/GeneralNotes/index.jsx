@@ -8,7 +8,13 @@ import {
   updateNote as updateNoteRequest,
 } from "../../api/notes";
 import SearchBar from "../../components/SearchBar";
-import { formatUpdatedAt } from "../../utils/noteUtils";
+import SortMenu from "../../components/SortMenu";
+import {
+  NOTE_SORT_DIRECTION_LABELS,
+  NOTE_SORT_OPTIONS,
+  formatUpdatedAt,
+  sortNotes,
+} from "../../utils/noteUtils";
 import {
   GENERAL_NOTE_DEFAULT_TITLE,
   normalizeGeneralNote,
@@ -28,6 +34,8 @@ function GeneralNotes() {
   const [loadError, setLoadError] = useState("");
   const [reloadToken, setReloadToken] = useState(0);
   const [keyword, setKeyword] = useState("");
+  const [sortKey, setSortKey] = useState("updated");
+  const [sortDirection, setSortDirection] = useState("desc");
   const [confirmingId, setConfirmingId] = useState(null);
   const [focusId, setFocusId] = useState(null);
   const [pendingSaves, setPendingSaves] = useState(0);
@@ -54,7 +62,11 @@ function GeneralNotes() {
       .then((data) => {
         if (cancelled) return;
 
-        applyNotes(data.map(normalizeGeneralNote));
+        applyNotes(
+          data
+            .map(normalizeGeneralNote)
+            .filter((note) => note.parentId == null)
+        );
         setLoadError("");
       })
       .catch((requestError) => {
@@ -263,13 +275,22 @@ function GeneralNotes() {
 
   const normalizedKeyword = keyword.trim().toLowerCase();
 
-  const visibleNotes = notes.filter((note) => {
-    if (!normalizedKeyword) return true;
+  const visibleNotes = sortNotes(
+    notes.filter((note) => {
+      if (!normalizedKeyword) return true;
 
-    return `${note.title} ${note.content}`
-      .toLowerCase()
-      .includes(normalizedKeyword);
-  });
+      return `${note.title} ${note.content}`
+        .toLowerCase()
+        .includes(normalizedKeyword);
+    }),
+    sortKey,
+    sortDirection
+  );
+
+  function handleSortKeyChange(nextKey) {
+    setSortKey(nextKey);
+    setSortDirection(nextKey === "title" ? "asc" : "desc");
+  }
 
   const saveState = saveError
     ? saveError
@@ -313,6 +334,17 @@ function GeneralNotes() {
             onSubmit={(value) => setKeyword(value)}
           />
         </div>
+
+        {notes.length > 0 && (
+          <SortMenu
+            value={sortKey}
+            options={NOTE_SORT_OPTIONS}
+            onChange={handleSortKeyChange}
+            direction={sortDirection}
+            directionLabels={NOTE_SORT_DIRECTION_LABELS}
+            onDirectionChange={setSortDirection}
+          />
+        )}
 
         <span
           className={`general-notes-autosave ${saveError ? "is-error" : ""}`}

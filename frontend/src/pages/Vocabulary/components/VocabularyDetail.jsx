@@ -15,6 +15,7 @@ import {
   getFrequencyBucket,
   getLanguageMeta,
   getPartOfSpeechLabel,
+  getSuruVerbBase,
 } from "../vocabularyMeta";
 import { getColorStyle, getDerivedTag, getTagColorStyle } from "../tagUtils";
 import "./VocabularyDetail.css";
@@ -301,6 +302,12 @@ function VocabularyDetail({
     (item) => item.label && (item.value ?? "").trim()
   );
 
+  const suruVerbBase = getSuruVerbBase(
+    entry.language,
+    entry.term,
+    entry.partOfSpeech
+  );
+
   const sections = [
     {
       id: "meaning",
@@ -372,6 +379,12 @@ function VocabularyDetail({
       content:
         inflectionRows.length > 0 || entry.usageNotes || entry.katakana ? (
           <>
+            {inflectionRows.length > 0 && suruVerbBase && (
+              <p className="inflection-hint">
+                「{suruVerbBase}」是サ変動詞，以下詞形皆為「する」的活用
+              </p>
+            )}
+
             {inflectionRows.length > 0 && (
               <dl className="inflection-list">
                 {inflectionRows.map((item) => (

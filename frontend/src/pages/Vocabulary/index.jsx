@@ -14,7 +14,12 @@ import {
 } from "../../api/vocabulary";
 import { attachTag, createTag, deleteTag, detachTag, getTags } from "../../api/tags";
 import { loadTagColors } from "./tagUtils";
-import { getLanguageMeta, sortEntries } from "./vocabularyMeta";
+import {
+  getLanguageMeta,
+  loadSortPreference,
+  saveSortPreference,
+  sortEntries,
+} from "./vocabularyMeta";
 
 import "./index.css";
 
@@ -56,10 +61,15 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
     () => window.matchMedia("(min-width: 1200px)").matches
   );
   const [isSaving, setIsSaving] = useState(false);
-  const [sortKey, setSortKey] = useState("reading");
-  const [sortDirection, setSortDirection] = useState("desc");
+  const [sortPreference] = useState(loadSortPreference);
+  const [sortKey, setSortKey] = useState(sortPreference.key);
+  const [sortDirection, setSortDirection] = useState(sortPreference.direction);
   const [tagColors] = useState(loadTagColors);
   const detailPanelRef = useRef(null);
+
+  useEffect(() => {
+    saveSortPreference(sortKey, sortDirection);
+  }, [sortKey, sortDirection]);
 
   // 寬螢幕固定顯示列表，不提供收合，避免詳情被拉到整頁寬
   useEffect(() => {
@@ -367,7 +377,7 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
 
     if (!term) return;
 
-    const state = counterpart.id != null
+    const state = counterpart.id != null && counterpart.id > 0
       ? { entryId: counterpart.id }
       : { entryTerm: term };
 
@@ -607,10 +617,6 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
                     onOpenCounterpart={handleOpenCounterpart}
                     onDelete={handleDelete}
                     onClose={handleCloseDetail}
-                    onCreateTag={handleCreateTag}
-                    onAttachTag={handleAttachTag}
-                    onDetachTag={handleDetachTag}
-                    onDeleteTag={handleDeleteTag}
                   />
                 </section>
               )}

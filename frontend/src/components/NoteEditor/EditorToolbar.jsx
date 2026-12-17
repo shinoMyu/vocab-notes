@@ -1,6 +1,10 @@
 import { useEditorState } from "@tiptap/react";
 import {
+  AlignCenter,
+  AlignLeft,
+  AlignRight,
   Bold,
+  ChevronsDownUp,
   Code,
   Heading2,
   Heading3,
@@ -15,6 +19,9 @@ import {
 } from "lucide-react";
 
 import EditorColorControl from "../EditorColorControl";
+import EditorHighlightControl from "./EditorHighlightControl";
+import EditorLinkControl from "./EditorLinkControl";
+import EditorTableControl from "./EditorTableControl";
 
 const TOOL_GROUPS = [
   [
@@ -58,6 +65,26 @@ const TOOL_GROUPS = [
       run: (editor) =>
         editor.chain().focus().toggleHeading({ level: 3 }).run(),
     },
+    {
+      label: "靠左對齊",
+      icon: AlignLeft,
+      isActive: (editor) =>
+        !editor.isActive({ textAlign: "center" }) &&
+        !editor.isActive({ textAlign: "right" }),
+      run: (editor) => editor.chain().focus().setTextAlign("left").run(),
+    },
+    {
+      label: "置中對齊",
+      icon: AlignCenter,
+      isActive: (editor) => editor.isActive({ textAlign: "center" }),
+      run: (editor) => editor.chain().focus().setTextAlign("center").run(),
+    },
+    {
+      label: "靠右對齊",
+      icon: AlignRight,
+      isActive: (editor) => editor.isActive({ textAlign: "right" }),
+      run: (editor) => editor.chain().focus().setTextAlign("right").run(),
+    },
   ],
   [
     {
@@ -71,6 +98,15 @@ const TOOL_GROUPS = [
       icon: ListOrdered,
       isActive: (editor) => editor.isActive("orderedList"),
       run: (editor) => editor.chain().focus().toggleOrderedList().run(),
+    },
+    {
+      label: "折疊區塊",
+      icon: ChevronsDownUp,
+      isActive: (editor) => editor.isActive("foldBlock"),
+      run: (editor) =>
+        editor.isActive("foldBlock")
+          ? editor.chain().focus().lift("foldBlock").run()
+          : editor.chain().focus().wrapIn("foldBlock").run(),
     },
     {
       label: "引用",
@@ -149,7 +185,15 @@ function EditorToolbar({ editor, variant = "note" }) {
             );
           })}
 
-          {groupIndex === 0 && <EditorColorControl editor={editor} />}
+          {groupIndex === 0 && (
+            <>
+              <EditorColorControl editor={editor} />
+              <EditorHighlightControl editor={editor} />
+              <EditorLinkControl editor={editor} />
+            </>
+          )}
+
+          {groupIndex === 2 && <EditorTableControl editor={editor} />}
 
           {groupIndex < TOOL_GROUPS.length - 1 && (
             <span className={`${variant}-toolbar-divider`} aria-hidden="true" />

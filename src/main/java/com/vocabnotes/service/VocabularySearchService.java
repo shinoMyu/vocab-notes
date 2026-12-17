@@ -43,6 +43,10 @@ public class VocabularySearchService {
     private static final int DEFAULT_LIMIT = 20;
     private static final int MAX_LIMIT = 100;
 
+    // 「令人」會被中文分詞器拆成「令」「人」，單字查「人」時要排除這種非指人的用法
+    private static final String REN = "人";
+    private static final String NON_PERSON_REN_COMPOUND = "令人";
+
     private final VocabularyEntryRepository vocabularyRepository;
     private final TextTokenizer tokenizer;
     private final TransactionTemplate readTransaction;
@@ -222,6 +226,7 @@ public class VocabularySearchService {
         List<Bm25Scorer.ScoredDocument> scored =
                 Bm25Scorer.score(index, queryTokens);
         List<VocabularySearchResult> results = new ArrayList<>();
+        boolean isSingleRenQuery = REN.equals(query);
 
         for (Bm25Scorer.ScoredDocument hit : scored) {
             VocabularyDocument document = index.document(hit.id());
@@ -234,6 +239,10 @@ public class VocabularySearchService {
                 continue;
             }
 
+            if (isSingleRenQuery && !matchesSingleRenQuery(document)) {
+                continue;
+            }
+
             results.add(new VocabularySearchResult(
                     document.id(),
                     document.term(),
@@ -243,6 +252,19 @@ public class VocabularySearchService {
         }
 
         return results;
+    }
+
+    private boolean matchesSingleRenQuery(VocabularyDocument document) {
+        if (document.term().contains(REN)) {
+            return true;
+        }
+
+        String explanation = document.chineseExplanation() == null
+                ? ""
+                : document.chineseExplanation()
+                        .replace(NON_PERSON_REN_COMPOUND, "");
+
+        return explanation.contains(REN);
     }
 
     private String normalizeMode(String mode) {

@@ -11,7 +11,7 @@ public final class NoteCategories {
             "語氣與情態", "敬語", "活用", "子句與修飾", "其他");
 
     public static final List<String> PROGRAMMING = List.of(
-            "前端", "後端", "資料庫", "工具", "架構");
+            "程式語言", "前端", "後端", "資料庫", "工具", "架構");
 
     // GENERAL 目前沒有分類欄位，只接受空清單
     private static final Map<String, Set<String>> ALLOWED_BY_TYPE = Map.of(

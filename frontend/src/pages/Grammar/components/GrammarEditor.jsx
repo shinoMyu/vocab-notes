@@ -4,6 +4,7 @@ import { Check, Link2, Plus, Search, X } from "lucide-react";
 
 import { getVocabulary } from "../../../api/vocabulary";
 import NoteEditor from "../../../components/NoteEditor";
+import ParentNoteField from "../../../components/NoteEditor/ParentNoteField";
 import {
   LANGUAGE_LABELS,
   getCategoriesForLanguage,
@@ -145,7 +146,7 @@ function GrammarEditor({
 
     navigate(
       item.language === "ja" ? "/vocabulary/japanese" : "/vocabulary/english",
-      { state: { entryTerm: item.term } }
+      { state: { entryId: item.id } }
     );
   }
 
@@ -212,6 +213,14 @@ function GrammarEditor({
           </label>
         )}
       </div>
+
+      <ParentNoteField
+        noteType="GRAMMAR"
+        basePath="/grammar"
+        draft={draft}
+        isEditing={isEditing}
+        onChange={onChange}
+      />
     </div>
   );
 

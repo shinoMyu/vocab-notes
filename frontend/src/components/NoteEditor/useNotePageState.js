@@ -21,15 +21,21 @@ export default function useNotePageState({
   const isInvalidId = !isNew && !isNumericNoteId(noteId);
 
   const [savedNote, setSavedNote] = useState(null);
+  // blocker 在導航當下才呼叫，用 ref 才不會拿到尚未重新渲染的舊狀態
+  const dirtyRef = useRef(false);
   const [draft, setDraft] = useState(() =>
     isNew ? createNewDraft(location.state) : null
+  );
+  const [baseline, setBaseline] = useState(() =>
+    isNew
+      ? JSON.stringify(toPayload(createNewDraft(location.state)))
+      : null
   );
   const [isLoading, setIsLoading] = useState(!isNew && !isInvalidId);
   const [loadError, setLoadError] = useState("");
   const [isNotFound, setIsNotFound] = useState(false);
   const [reloadToken, setReloadToken] = useState(0);
 
-  const [isDirty, setIsDirty] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
   const [isEditing, setIsEditing] = useState(isNew);
@@ -37,8 +43,13 @@ export default function useNotePageState({
   const [isDiscardEditOpen, setIsDiscardEditOpen] = useState(false);
   const [confirmMode, setConfirmMode] = useState("leave");
 
-  // blocker 在導航當下才呼叫，用 ref 才不會拿到尚未重新渲染的舊狀態
-  const dirtyRef = useRef(false);
+  const isDirty = draft
+    ? JSON.stringify(toPayload(draft)) !== baseline
+    : false;
+
+  useEffect(() => {
+    dirtyRef.current = isDirty;
+  }, [isDirty]);
 
   const shouldBlockNavigation = useCallback(() => dirtyRef.current, []);
   const blocker = useBlocker(shouldBlockNavigation);
@@ -67,9 +78,11 @@ export default function useNotePageState({
         if (cancelled) return;
 
         const note = normalize(data);
+        const loadedDraft = createDraftFromSaved(note);
 
         setSavedNote(note);
-        setDraft(createDraftFromSaved(note));
+        setDraft(loadedDraft);
+        setBaseline(JSON.stringify(toPayload(loadedDraft)));
         setLoadError("");
         setIsNotFound(false);
       })
@@ -89,7 +102,7 @@ export default function useNotePageState({
     return () => {
       cancelled = true;
     };
-  }, [isInvalidId, isNew, noteId, reloadToken, normalize, createDraftFromSaved]);
+  }, [isInvalidId, isNew, noteId, reloadToken, normalize, createDraftFromSaved, toPayload]);
 
   function handleReload() {
     setIsLoading(true);
@@ -100,14 +113,11 @@ export default function useNotePageState({
 
   function updateDraft(patch) {
     setDraft((previous) => (previous ? { ...previous, ...patch } : previous));
-    dirtyRef.current = true;
-    setIsDirty(true);
     setError("");
   }
 
   function markClean() {
     dirtyRef.current = false;
-    setIsDirty(false);
   }
 
   async function commitDraft() {
@@ -124,9 +134,11 @@ export default function useNotePageState({
         ? await createNote(payload)
         : await updateNote(draft.id, payload);
       const saved = normalize(response);
+      const savedDraft = createDraftFromSaved(saved);
 
       setSavedNote(saved);
-      setDraft(createDraftFromSaved(saved));
+      setDraft(savedDraft);
+      setBaseline(JSON.stringify(toPayload(savedDraft)));
       markClean();
       setError("");
 
@@ -161,8 +173,14 @@ export default function useNotePageState({
   }
 
   function exitEditMode() {
+    const restored = savedNote ? createDraftFromSaved(savedNote) : draft;
+
     if (savedNote) {
-      setDraft(createDraftFromSaved(savedNote));
+      setDraft(restored);
+    }
+
+    if (restored) {
+      setBaseline(JSON.stringify(toPayload(restored)));
     }
 
     markClean();
@@ -173,7 +191,7 @@ export default function useNotePageState({
   }
 
   function handleCancelEdit() {
-    if (dirtyRef.current) {
+    if (isDirty) {
       setConfirmMode("discard-edit");
       setIsDiscardEditOpen(true);
       return;

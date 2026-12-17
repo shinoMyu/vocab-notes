@@ -24,6 +24,8 @@
   /* Chips & list items */
   --color-chip-bg: #EEF1F4;
   --color-chip-text: #5A6672;
+  --color-control-bg: #F0EBE4;
+  --color-control-bg-hover: #E6DFD5;
   --color-surface-tint: #F2F7FB;
   --color-row-hover-bg: #F6F9FB;
   --color-row-selected-bg: #EDF3F8;
@@ -59,6 +61,7 @@
   --color-editor-codeblock-bg: #28343D;
   --color-editor-codeblock-text: #E7EDF2;
   --color-editor-quote-bg: #F5F8FA;
+  --color-editor-highlight: #FBF0A8;
   --color-status-dirty: #8A6D63;
   --color-language-ja-bg: #F4EDE8;
 

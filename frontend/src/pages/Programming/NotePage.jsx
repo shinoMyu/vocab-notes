@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import NotePageStatus from "../../components/NotePageStatus";
 import NoteEditor from "../../components/NoteEditor";
 import LeaveConfirmDialog from "../../components/NoteEditor/LeaveConfirmDialog";
+import ParentNoteField from "../../components/NoteEditor/ParentNoteField";
 import useNotePageState from "../../components/NoteEditor/useNotePageState";
 import {
   PROGRAMMING_CATEGORIES,
@@ -120,7 +121,46 @@ function ProgrammingNotePage({ noteId }) {
             <span className="note-category-empty">未分類</span>
           )}
         </div>
+
+        {isEditing && draft.categories.length > 1 && (
+          <div className="note-primary-category">
+            <span>主分類</span>
+
+            <div className="note-primary-options">
+              {draft.categories.map((category) => {
+                const isPrimary = draft.categories[0] === category;
+
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    className={`note-category-chip note-tone-${getCategoryTone(category)} ${isPrimary ? "is-active" : ""}`}
+                    aria-pressed={isPrimary}
+                    onClick={() =>
+                      updateDraft({
+                        categories: [
+                          category,
+                          ...draft.categories.filter((item) => item !== category),
+                        ],
+                      })
+                    }
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
+
+      <ParentNoteField
+        noteType="PROGRAMMING"
+        basePath="/programming"
+        draft={draft}
+        isEditing={isEditing}
+        onChange={updateDraft}
+      />
     </div>
   );
 

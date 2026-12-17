@@ -9,6 +9,7 @@ public record KnowledgeNoteResponse(
     String language,
     String title,
     List<String> categories,
+    Long parentId,
     String content,
     List<RelatedVocabularyResponse> relatedVocabulary,
     LocalDateTime createdAt,

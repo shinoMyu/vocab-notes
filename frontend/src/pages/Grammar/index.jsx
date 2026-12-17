@@ -20,7 +20,9 @@ function Grammar() {
       .then((data) => {
         if (cancelled) return;
 
-        const normalized = data.map(normalizeGrammarNote);
+        const normalized = data
+          .map(normalizeGrammarNote)
+          .filter((note) => note.parentId == null);
 
         setNotes(normalized);
         setLoadError("");

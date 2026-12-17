@@ -9,6 +9,7 @@ export function normalizeGeneralNote(note) {
     id: note.id,
     title: title === GENERAL_NOTE_DEFAULT_TITLE ? "" : title,
     content: note.content ?? "",
+    parentId: note.parentId ?? null,
     createdAt: note.createdAt ?? null,
     updatedAt: note.updatedAt ?? null,
   };
@@ -21,6 +22,7 @@ export function toGeneralNotePayload(note) {
     title: note.title.trim() || GENERAL_NOTE_DEFAULT_TITLE,
     content: note.content ?? "",
     categories: [],
+    parentId: note.parentId ?? null,
     relatedVocabularyIds: null,
   };
 }

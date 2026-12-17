@@ -9,20 +9,21 @@ separate what works today from what is planned.
 ## Features
 
 Currently implemented:
- 
+
 - Vocabulary entry CRUD (Japanese / English)
-- Vocabulary workspace: list, detail, and edit views
+- Vocabulary workspace: list, detail, and edit views, with sorting (kana / romaji), tags, and many-to-many counterparts
 - Text fields for examples, collocations, etymologies, and usage notes
-- Batch import of vocabulary entries
 - Tag creation and tag attachment to vocabulary entries
 - Vocabulary list in grouped and card views, with client-side keyword search
-- Rich-text note editor (Tiptap) for grammar, programming, and general notes
- 
-In progress / planned:
- 
-- Notes are still stored in browser localStorage; migration to MySQL is next
-- Full-text search (inverted index, Japanese / English / Chinese tokenization, BM25)
-- Cross-language relation recommendations
+- Rich-text note editor (Tiptap) with tables, highlights, links, callouts, foldable blocks, images, columns, and sub-notes
+- Grammar, programming, and general notes are stored in MySQL through `/api/notes`
+- Full-text vocabulary search with BM25 ranking and a keyword baseline (`/api/search`)
+- Cross-language relation recommendations (TF-IDF cosine similarity, with confirm / ignore)
+- Evaluation scripts and results in `evaluation/`
+
+Planned:
+
+- Hybrid ranking that combines BM25 scores with cross-language similarity
 
 ## Tech stack
 
@@ -32,8 +33,8 @@ In progress / planned:
 | Database | MySQL 8.0 (`utf8mb4_unicode_ci`)                                       |
 | Frontend | React 19, Vite 8, React Router 7, Tiptap 3, lucide-react              |
 
-Search and ranking (inverted index, BM25, Lucene analyzers) are planned, not yet part of
-the stack.
+Search uses a self-implemented inverted index and BM25 scorer; Lucene 10 analyzers
+(Standard, Kuromoji, SmartChinese) are used for tokenization only.
 
 ## Database structure
 
@@ -44,14 +45,15 @@ Seven tables. Full DDL lives in [`src/main/resources/schema.sql`](src/main/resou
 | `vocabulary_entry` | One row per word: language (`en`/`ja`), term, Chinese explanation, pronunciation, part of speech, frequency (1–10), etymology, usage notes, optional katakana, and inflections. `UNIQUE(language, term)` |
 | `vocabulary_collocation` | Collocations of an entry (1:N, ordered)                                                        |
 | `vocabulary_example`   | Example sentences and translations of an entry (1:N)                                             |
-| `knowledge_note`       | Rich-text notes; `note_type` is `GRAMMAR`, `PROGRAMMING` or `TECHNOLOGY`. Reserved — notes are still in `localStorage` |
-| `tag`                  | Shared tag dictionary. `UNIQUE(name, category)`                                                  |
-| `note_tag`             | Links a tag to **either** a note **or** an entry (a `CHECK` enforces exactly one target), so both share the same tags |
-| `knowledge_relation`   | Generic typed edge between any two nodes (`VOCABULARY` / `NOTE`): `TRANSLATION`, `RELATED` or `REFERENCES`, with `similarity_score` and `is_confirmed` |
+| `knowledge_note`       | Rich-text notes; `note_type` is `GRAMMAR`, `PROGRAMMING` or `GENERAL`. Categories are stored as a JSON array string; `parent_id` links a sub-note to its parent (`ON DELETE SET NULL`) |
+| `tag`                  | Shared tag dictionary; each tag applies to English, Japanese, or both (`applies_en` / `applies_ja`). `UNIQUE(name, category)` |
+| `vocabulary_tag` | Links a tag to a vocabulary entry (`UNIQUE(vocabulary_entry_id, tag_id)`) |
+| `knowledge_relation`   | Generic typed edge between any two nodes (`VOCABULARY` / `NOTE`): `TRANSLATION`, `RELATED` or `REFERENCES`, with `similarity_score`, `is_confirmed` and `is_ignored`. `TRANSLATION` stores the manual vocabulary counterparts (many-to-many, one row per pair); `REFERENCES` stores note-to-vocabulary citations; `RELATED` stores the TF-IDF / cosine similarity recommendations |
 
-In short: an entry owns its collocations and examples; entries and notes share tags through
-`note_tag`; `knowledge_relation` is the edge table the planned cross-language linking and
-recommendation features will build on.
+In short: an entry owns its collocations and examples and is tagged through
+`vocabulary_tag`; notes use a fixed category list instead of tags. `knowledge_relation`
+stores the many-to-many vocabulary counterparts (`TRANSLATION`), note citations
+(`REFERENCES`), and the similarity-based recommendations (`RELATED`).
 
 ## Project structure
 
@@ -62,6 +64,7 @@ src/
 │   │   └── com/vocabnotes/
 │   │       ├── controller/
 │   │       ├── service/
+│   │       ├── search/
 │   │       ├── repository/
 │   │       ├── entity/
 │   │       └── dto/
@@ -70,6 +73,7 @@ src/
 │       ├── schema.sql
 │       ├── static/
 │       └── templates/
+evaluation/
 frontend/
 └── src/
     ├── api/
@@ -110,6 +114,11 @@ mysql -u root -p vocab_notes < src/main/resources/schema.sql
 
 The backend runs with `spring.jpa.hibernate.ddl-auto=validate`, so tables are
 not created automatically — the schema must be loaded first.
+
+One-off data migrations live in `docs/sql/`, which is git-ignored along with the author's
+other local materials, so those scripts are not part of the repository. For example,
+`2026-12-16-related-term-to-knowledge-relation.sql` copies existing `related_term` pairs
+into `knowledge_relation` as `TRANSLATION` rows (idempotent, reports unresolved pairs).
 
 ### 3. Backend environment
 
