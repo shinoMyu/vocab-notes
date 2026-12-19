@@ -26,6 +26,8 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import static com.vocabnotes.constant.RelationTypes.*;
+
 /**
  * 跨語言關聯推薦。以中文釋義作為跨語言樞軸 [6][7][14]，將詞條釋義
  * 轉成 TF-IDF 向量後計算英日詞條對的餘弦相似度（詞項權重參考
@@ -37,10 +39,7 @@ import java.util.stream.Collectors;
 @Service
 public class RelationRecommendationService {
 
-    private static final String RELATION_VOCABULARY = "VOCABULARY";
-    private static final String RELATION_TRANSLATION = "TRANSLATION";
-    private static final String RELATION_RELATED = "RELATED";
-
+    // 與 evaluation/recommendation-lib.mjs 的同名常數互為對照，修改時兩邊一起改
     private static final double SIMILARITY_THRESHOLD = 0.08;
     private static final int MAX_RECOMMENDATIONS = 5;
 
@@ -128,18 +127,18 @@ public class RelationRecommendationService {
                 .thenComparing(item -> item.entry().getId()));
 
         relationRepository.deleteUnconfirmedBySource(
-                RELATION_VOCABULARY, entryId,
-                RELATION_VOCABULARY, RELATION_RELATED);
+                VOCABULARY, entryId,
+                VOCABULARY, RELATED);
 
         int limit = Math.min(MAX_RECOMMENDATIONS, candidates.size());
         for (int index = 0; index < limit; index++) {
             ScoredCandidate candidate = candidates.get(index);
             KnowledgeRelation relation = new KnowledgeRelation();
-            relation.setSourceType(RELATION_VOCABULARY);
+            relation.setSourceType(VOCABULARY);
             relation.setSourceId(entryId);
-            relation.setTargetType(RELATION_VOCABULARY);
+            relation.setTargetType(VOCABULARY);
             relation.setTargetId(candidate.entry().getId());
-            relation.setRelationType(RELATION_RELATED);
+            relation.setRelationType(RELATED);
             relation.setSimilarityScore(roundScore(candidate.score()));
             relation.setConfirmed(false);
             relationRepository.save(relation);
@@ -175,8 +174,8 @@ public class RelationRecommendationService {
 
         List<KnowledgeRelation> duplicates = relationRepository
                 .findVocabularyPairs(
-                        RELATION_VOCABULARY,
-                        RELATION_RELATED,
+                        VOCABULARY,
+                        RELATED,
                         List.of(relation.getSourceId(), relation.getTargetId()))
                 .stream()
                 .filter(item -> item.getSourceId().equals(relation.getTargetId())
@@ -192,8 +191,7 @@ public class RelationRecommendationService {
     private VocabularyEntry requireEntry(Long entryId) {
 
         return vocabularyRepository.findById(entryId)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "找不到這筆單字資料"));
+                .orElseThrow(ServiceErrors::vocabularyNotFound);
     }
 
     private KnowledgeRelation requireRelatedRelation(Long relationId) {
@@ -202,9 +200,9 @@ public class RelationRecommendationService {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "找不到這筆關聯"));
 
-        if (!RELATION_VOCABULARY.equals(relation.getSourceType())
-                || !RELATION_VOCABULARY.equals(relation.getTargetType())
-                || !RELATION_RELATED.equals(relation.getRelationType())) {
+        if (!VOCABULARY.equals(relation.getSourceType())
+                || !VOCABULARY.equals(relation.getTargetType())
+                || !RELATED.equals(relation.getRelationType())) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST, "只能操作詞條的推薦關聯");
         }
@@ -220,10 +218,10 @@ public class RelationRecommendationService {
         excluded.add(entryId);
 
         addPartners(excluded, relationRepository.findVocabularyPairs(
-                RELATION_VOCABULARY, RELATION_TRANSLATION, List.of(entryId)), entryId);
+                VOCABULARY, TRANSLATION, List.of(entryId)), entryId);
 
         for (KnowledgeRelation relation : relationRepository.findVocabularyPairs(
-                RELATION_VOCABULARY, RELATION_RELATED, List.of(entryId))) {
+                VOCABULARY, RELATED, List.of(entryId))) {
             boolean ownPending = relation.getSourceId().equals(entryId)
                     && !relation.isConfirmed()
                     && !relation.isIgnored();
@@ -363,12 +361,12 @@ public class RelationRecommendationService {
 
         List<KnowledgeRelation> confirmed = relationRepository
                 .findRelationsBySourceAndConfirmed(
-                        RELATION_VOCABULARY, entryId,
-                        RELATION_VOCABULARY, RELATION_RELATED, true);
+                        VOCABULARY, entryId,
+                        VOCABULARY, RELATED, true);
         List<KnowledgeRelation> pending = relationRepository
                 .findRelationsBySourceAndConfirmed(
-                        RELATION_VOCABULARY, entryId,
-                        RELATION_VOCABULARY, RELATION_RELATED, false);
+                        VOCABULARY, entryId,
+                        VOCABULARY, RELATED, false);
 
         List<Long> targetIds = new ArrayList<>();
         confirmed.forEach(relation -> targetIds.add(relation.getTargetId()));

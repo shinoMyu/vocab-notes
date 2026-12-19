@@ -1,9 +1,6 @@
 import { useCallback, useState } from "react";
 
-import {
-  getInflectionLabels,
-  inflectionLabels,
-} from "../vocabularyMeta";
+import { inflectionLabels } from "../vocabularyMeta";
 
 function createId() {
   return crypto.randomUUID();
@@ -95,7 +92,6 @@ function buildCleanPayload(form, options = {}) {
   const {
     skipCollocations = false,
     skipEtymology = false,
-    allowedInflectionLabels = null,
   } = options;
 
   const seenPhrases = new Set();
@@ -144,14 +140,6 @@ function buildCleanPayload(form, options = {}) {
 
       if (!value) return [];
 
-      // 簡單版：只儲存目前詞性對應的詞形，切換詞性後隱藏的欄位不寫入
-      if (
-        allowedInflectionLabels &&
-        !allowedInflectionLabels.includes(item.label)
-      ) {
-        return [];
-      }
-
       return [{ label: item.label, value }];
     }),
     counterpartTerms: (form.counterparts ?? []).flatMap((item) => {
@@ -175,7 +163,6 @@ function buildPayloadForMeta(form, meta) {
   return buildCleanPayload(form, {
     skipCollocations: !meta.hasCollocations,
     skipEtymology: !meta.hasEtymology,
-    allowedInflectionLabels: getInflectionLabels(meta.code, form.partOfSpeech),
   });
 }
 

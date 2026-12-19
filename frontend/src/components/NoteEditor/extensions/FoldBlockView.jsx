@@ -1,7 +1,12 @@
-import { NodeViewContent, NodeViewWrapper } from "@tiptap/react";
+import { NodeViewContent, NodeViewWrapper, useEditorState } from "@tiptap/react";
+import { ChevronDown } from "lucide-react";
 
 function FoldBlockView({ node, updateAttributes, editor }) {
   const { open, title, titleHtml, level } = node.attrs;
+  const editable = useEditorState({
+    editor,
+    selector: ({ editor: current }) => current?.isEditable ?? false,
+  });
 
   return (
     <NodeViewWrapper
@@ -16,10 +21,10 @@ function FoldBlockView({ node, updateAttributes, editor }) {
           aria-label={open ? "收合" : "展開"}
           onClick={() => updateAttributes({ open: !open })}
         >
-          {open ? "▾" : "▸"}
+          <ChevronDown size={18} strokeWidth={2} aria-hidden="true" />
         </button>
 
-        {titleHtml && !editor.isEditable ? (
+        {titleHtml && !editable ? (
           <span
             className="note-fold-title note-fold-title-rich"
             dangerouslySetInnerHTML={{ __html: titleHtml }}
@@ -32,7 +37,7 @@ function FoldBlockView({ node, updateAttributes, editor }) {
             placeholder="折疊標題"
             aria-label="折疊標題"
             spellCheck={false}
-            readOnly={!editor.isEditable}
+            readOnly={!editable}
             onChange={(event) =>
               updateAttributes({ title: event.target.value, titleHtml: "" })
             }

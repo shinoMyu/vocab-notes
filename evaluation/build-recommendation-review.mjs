@@ -12,6 +12,7 @@ import {
   loadRecommendationCorpus,
   scoreAllCandidatePairs,
 } from "./recommendation-lib.mjs";
+import { writeCsv } from "./eval-helpers.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const corpus = loadRecommendationCorpus();
@@ -20,12 +21,6 @@ const entryById = new Map(corpus.entries.map((entry) => [entry.id, entry]));
 
 const languageLabel = (language) => (language === "en" ? "英文" : "日文");
 const flatten = (text) => (text ?? "").replace(/\s*\n\s*/g, " / ").trim();
-
-function csvCell(value) {
-  const text = String(value ?? "");
-
-  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-}
 
 const header = [
   "編號",
@@ -64,9 +59,8 @@ const rows = pairs.map((pair, index) => {
   ];
 });
 
-const lines = [header, ...rows].map((row) => row.map(csvCell).join(","));
 const reviewPath = path.join(scriptDir, "recommendation-review.csv");
-fs.writeFileSync(reviewPath, "\uFEFF" + lines.join("\n") + "\n", "utf8");
+writeCsv(reviewPath, header, rows);
 
 const candidatesPath = path.join(scriptDir, "recommendation-candidates.json");
 fs.writeFileSync(

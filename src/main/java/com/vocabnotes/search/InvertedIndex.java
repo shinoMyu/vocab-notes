@@ -23,10 +23,10 @@ public final class InvertedIndex {
     private final Map<SearchField, Map<Long, Integer>> fieldLengths;
     private final Map<SearchField, Double> avgFieldLengths;
     private final Map<SearchField, Integer> fieldDocCounts;
-    private final Map<Long, VocabularyDocument> documents;
+    private final Map<Long, SearchDocument> documents;
 
     private InvertedIndex(
-            Map<Long, VocabularyDocument> documents,
+            Map<Long, SearchDocument> documents,
             Map<SearchField, Map<String, Map<Long, Integer>>> postings,
             Map<SearchField, Map<Long, Integer>> fieldLengths,
             Map<SearchField, Double> avgFieldLengths,
@@ -66,10 +66,10 @@ public final class InvertedIndex {
     }
 
     public static InvertedIndex build(
-            List<VocabularyDocument> documents,
+            List<SearchDocument> documents,
             TextTokenizer tokenizer) {
 
-        Map<Long, VocabularyDocument> documentMap = new LinkedHashMap<>();
+        Map<Long, SearchDocument> documentMap = new LinkedHashMap<>();
         Map<SearchField, Map<String, Map<Long, Integer>>> postings =
                 new EnumMap<>(SearchField.class);
         Map<SearchField, Map<Long, Integer>> fieldLengths =
@@ -85,8 +85,8 @@ public final class InvertedIndex {
             fieldDocCounts.put(field, 0);
         }
 
-        for (VocabularyDocument document : documents) {
-            documentMap.put(document.id(), document);
+        for (SearchDocument document : documents) {
+            documentMap.put(document.key(), document);
 
             for (SearchField field : SearchField.values()) {
                 List<String> tokens = tokensForField(tokenizer, field, document);
@@ -95,7 +95,7 @@ public final class InvertedIndex {
                     continue;
                 }
 
-                fieldLengths.get(field).put(document.id(), tokens.size());
+                fieldLengths.get(field).put(document.key(), tokens.size());
                 totalLengths.merge(field, (long) tokens.size(), Long::sum);
                 fieldDocCounts.merge(field, 1, Integer::sum);
 
@@ -113,7 +113,7 @@ public final class InvertedIndex {
 
                     fieldPostings
                             .computeIfAbsent(entry.getKey(), key -> new HashMap<>())
-                            .put(document.id(), entry.getValue());
+                            .put(document.key(), entry.getValue());
                 }
             }
         }
@@ -145,17 +145,17 @@ public final class InvertedIndex {
      * 僅對新舊文件重新分詞並調整受影響的貼文清單與欄位長度。
      */
     public InvertedIndex applyChanges(
-            Map<Long, VocabularyDocument> replacements,
+            Map<Long, SearchDocument> replacements,
             TextTokenizer tokenizer) {
 
         if (replacements.isEmpty()) {
             return this;
         }
 
-        Map<Long, VocabularyDocument> updatedDocuments =
+        Map<Long, SearchDocument> updatedDocuments =
                 new LinkedHashMap<>(documents);
 
-        for (Map.Entry<Long, VocabularyDocument> change :
+        for (Map.Entry<Long, SearchDocument> change :
                 replacements.entrySet()) {
             if (change.getValue() == null) {
                 updatedDocuments.remove(change.getKey());
@@ -178,11 +178,11 @@ public final class InvertedIndex {
                     new HashMap<>(postings.get(field));
             Map<Long, Integer> lengths = new HashMap<>(fieldLengths.get(field));
 
-            for (Map.Entry<Long, VocabularyDocument> change :
+            for (Map.Entry<Long, SearchDocument> change :
                     replacements.entrySet()) {
                 Long documentId = change.getKey();
-                VocabularyDocument oldDocument = documents.get(documentId);
-                VocabularyDocument newDocument = change.getValue();
+                SearchDocument oldDocument = documents.get(documentId);
+                SearchDocument newDocument = change.getValue();
 
                 if (oldDocument != null) {
                     removeDocument(
@@ -235,7 +235,7 @@ public final class InvertedIndex {
     private static void removeDocument(
             SearchField field,
             Long documentId,
-            VocabularyDocument document,
+            SearchDocument document,
             TextTokenizer tokenizer,
             Map<String, Map<Long, Integer>> fieldPostings,
             Map<Long, Integer> lengths) {
@@ -271,7 +271,7 @@ public final class InvertedIndex {
     private static void addDocument(
             SearchField field,
             Long documentId,
-            VocabularyDocument document,
+            SearchDocument document,
             TextTokenizer tokenizer,
             Map<String, Map<Long, Integer>> fieldPostings,
             Map<Long, Integer> lengths) {
@@ -304,25 +304,44 @@ public final class InvertedIndex {
     private static List<String> tokensForField(
             TextTokenizer tokenizer,
             SearchField field,
-            VocabularyDocument document) {
+            SearchDocument document) {
 
         return switch (field) {
-            case TERM_EN -> "en".equals(document.language())
-                    ? tokenizer.tokenizeEnglish(document.term())
+            case TERM_EN -> document.isVocabulary()
+                    && "en".equals(document.language())
+                    ? tokenizer.tokenizeEnglish(document.title())
                     : List.of();
-            case TERM_JA -> "ja".equals(document.language())
-                    ? tokenizer.tokenizeJapanese(document.term())
+            case TERM_JA -> document.isVocabulary()
+                    && "ja".equals(document.language())
+                    ? tokenizer.tokenizeJapanese(document.title())
                     : List.of();
-            case EXPLANATION -> tokenizer.tokenizeChinese(
-                    document.chineseExplanation());
+            case EXPLANATION -> document.isVocabulary()
+                    ? tokenizer.tokenizeChinese(document.body())
+                    : List.of();
+            case NOTE_TITLE -> document.isNote()
+                    ? tokenizeNoteText(tokenizer, document, document.title())
+                    : List.of();
+            case NOTE_CONTENT -> document.isNote()
+                    ? tokenizeNoteText(tokenizer, document, document.body())
+                    : List.of();
         };
     }
 
-    public Collection<VocabularyDocument> documents() {
+    private static List<String> tokenizeNoteText(
+            TextTokenizer tokenizer,
+            SearchDocument document,
+            String text) {
+
+        return "ja".equals(document.language())
+                ? tokenizer.tokenizeJapanese(text)
+                : tokenizer.tokenizeChinese(text);
+    }
+
+    public Collection<SearchDocument> documents() {
         return documents.values();
     }
 
-    public VocabularyDocument document(long id) {
+    public SearchDocument document(long id) {
         return documents.get(id);
     }
 

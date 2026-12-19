@@ -158,9 +158,7 @@ public class TagService {
 
     private void requireEntry(Long entryId) {
         if (!vocabularyRepository.existsById(entryId)) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "找不到這筆單字資料"
-            );
+            throw ServiceErrors.vocabularyNotFound();
         }
     }
 

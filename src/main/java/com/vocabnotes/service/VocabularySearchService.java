@@ -3,14 +3,17 @@ package com.vocabnotes.service;
 import com.vocabnotes.dto.SearchIndexStatus;
 import com.vocabnotes.dto.SearchResponse;
 import com.vocabnotes.dto.VocabularySearchResult;
+import com.vocabnotes.entity.KnowledgeNote;
 import com.vocabnotes.entity.VocabularyEntry;
+import com.vocabnotes.repository.KnowledgeNoteRepository;
 import com.vocabnotes.repository.VocabularyEntryRepository;
 import com.vocabnotes.search.Bm25Scorer;
+import com.vocabnotes.search.HtmlTextExtractor;
 import com.vocabnotes.search.InvertedIndex;
+import com.vocabnotes.search.SearchDocument;
 import com.vocabnotes.search.SearchField;
 import com.vocabnotes.search.StubExplanation;
 import com.vocabnotes.search.TextTokenizer;
-import com.vocabnotes.search.VocabularyDocument;
 
 import jakarta.annotation.PostConstruct;
 
@@ -32,22 +35,25 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
- * 詞條全文檢索。啟動時與詞條異動後維護倒排索引：新增、修改、刪除
- * 只增量更新受影響的詞條，批次匯入才整批重建；提供 BM25 相關度
- * 與關鍵字比對兩種模式，作為後續檢索實驗的兩個對照組；
- * 索引範圍目前為英文／日文詞條與中文釋義，不含「（待補）」的關聯佔位詞條。
+ * 全文檢索。啟動時與資料異動後維護倒排索引：詞條與知識筆記共用同一份索引，
+ * 但欄位分開計分（詞條用 term_en／term_ja／explanation，筆記用
+ * note_title／note_content），因此筆記不會改變詞條的 BM25 統計量。
+ * 支援 BM25 相關度與關鍵字比對兩種模式；索引不含「（待補）」的關聯佔位詞條。
  */
 @Service
 public class VocabularySearchService {
 
+    // 與前端 Home/index.jsx 的搜尋 limit、evaluation/run-eval.mjs 的預設 limit 互為對照
     private static final int DEFAULT_LIMIT = 20;
     private static final int MAX_LIMIT = 100;
+    private static final int EXCERPT_LENGTH = 140;
 
     // 「令人」會被中文分詞器拆成「令」「人」，單字查「人」時要排除這種非指人的用法
     private static final String REN = "人";
     private static final String NON_PERSON_REN_COMPOUND = "令人";
 
     private final VocabularyEntryRepository vocabularyRepository;
+    private final KnowledgeNoteRepository noteRepository;
     private final TextTokenizer tokenizer;
     private final TransactionTemplate readTransaction;
     private final AtomicReference<IndexSnapshot> snapshot =
@@ -62,10 +68,12 @@ public class VocabularySearchService {
 
     public VocabularySearchService(
             VocabularyEntryRepository vocabularyRepository,
+            KnowledgeNoteRepository noteRepository,
             TextTokenizer tokenizer,
             PlatformTransactionManager transactionManager) {
 
         this.vocabularyRepository = vocabularyRepository;
+        this.noteRepository = noteRepository;
         this.tokenizer = tokenizer;
         this.readTransaction = new TransactionTemplate(transactionManager);
         this.readTransaction.setPropagationBehavior(
@@ -81,13 +89,23 @@ public class VocabularySearchService {
     // 獨立交易：可在交易提交後的 afterCommit 回呼中安全地重讀資料庫
     public synchronized SearchIndexStatus rebuild() {
 
-        List<VocabularyDocument> documents = readTransaction.execute(status ->
-                vocabularyRepository.findAll()
-                        .stream()
-                        .filter(entry -> !StubExplanation.isStub(
-                                entry.getChineseExplanation()))
-                        .map(this::toDocument)
-                        .toList());
+        List<SearchDocument> documents = readTransaction.execute(status -> {
+            List<SearchDocument> loaded = new ArrayList<>();
+
+            vocabularyRepository.findAll()
+                    .stream()
+                    .filter(entry -> !StubExplanation.isStub(
+                            entry.getChineseExplanation()))
+                    .map(this::toVocabularyDocument)
+                    .forEach(loaded::add);
+
+            noteRepository.findAll()
+                    .stream()
+                    .map(this::toNoteDocument)
+                    .forEach(loaded::add);
+
+            return loaded;
+        });
 
         InvertedIndex index = InvertedIndex.build(documents, tokenizer);
         LocalDateTime builtAt = LocalDateTime.now();
@@ -100,33 +118,55 @@ public class VocabularySearchService {
     // 單筆新增或修改：只對這筆詞條重新分詞並套用到現有索引
     public synchronized void updateEntry(Long entryId) {
 
-        VocabularyDocument document = readTransaction.execute(status ->
+        SearchDocument document = readTransaction.execute(status ->
                 vocabularyRepository.findById(entryId)
                         .filter(entry -> !StubExplanation.isStub(
                                 entry.getChineseExplanation()))
-                        .map(this::toDocument)
+                        .map(this::toVocabularyDocument)
                         .orElse(null));
 
-        Map<Long, VocabularyDocument> changes = new LinkedHashMap<>();
-        changes.put(entryId, document);
-
-        applyChanges(changes);
+        updateSingle(SearchDocument.vocabularyKey(entryId), document);
     }
 
     // 單筆刪除：從現有索引移除這筆詞條的貼文
     public synchronized void removeEntry(Long entryId) {
+        removeSingle(SearchDocument.vocabularyKey(entryId));
+    }
 
-        if (snapshot.get().index().document(entryId) == null) {
-            return;
-        }
+    // 單筆筆記新增或修改：重新抽取純文字並更新索引
+    public synchronized void updateNote(Long noteId) {
 
-        Map<Long, VocabularyDocument> changes = new LinkedHashMap<>();
-        changes.put(entryId, null);
+        SearchDocument document = readTransaction.execute(status ->
+                noteRepository.findById(noteId)
+                        .map(this::toNoteDocument)
+                        .orElse(null));
+
+        updateSingle(SearchDocument.noteKey(noteId), document);
+    }
+
+    // 單筆筆記刪除：從現有索引移除
+    public synchronized void removeNote(Long noteId) {
+        removeSingle(SearchDocument.noteKey(noteId));
+    }
+
+    private void updateSingle(long key, SearchDocument document) {
+
+        Map<Long, SearchDocument> changes = new LinkedHashMap<>();
+        changes.put(key, document);
 
         applyChanges(changes);
     }
 
-    private void applyChanges(Map<Long, VocabularyDocument> changes) {
+    private void removeSingle(long key) {
+
+        if (snapshot.get().index().document(key) == null) {
+            return;
+        }
+
+        updateSingle(key, null);
+    }
+
+    private void applyChanges(Map<Long, SearchDocument> changes) {
 
         InvertedIndex updated = snapshot.get().index()
                 .applyChanges(changes, tokenizer);
@@ -137,24 +177,36 @@ public class VocabularySearchService {
                 LocalDateTime.now()));
     }
 
-    private VocabularyDocument toDocument(VocabularyEntry entry) {
+    private SearchDocument toVocabularyDocument(VocabularyEntry entry) {
 
-        return new VocabularyDocument(
+        return SearchDocument.vocabulary(
                 entry.getId(),
                 entry.getLanguage(),
                 entry.getTerm(),
                 entry.getChineseExplanation());
     }
 
+    private SearchDocument toNoteDocument(KnowledgeNote note) {
+
+        return SearchDocument.note(
+                note.getId(),
+                note.getNoteType(),
+                note.getLanguage(),
+                note.getTitle(),
+                HtmlTextExtractor.toPlainText(note.getContent()));
+    }
+
     public SearchResponse search(
             String query,
             String language,
             Integer limit,
-            String mode) {
+            String mode,
+            String source) {
 
         String normalizedQuery = query == null ? "" : query.trim();
         String normalizedMode = normalizeMode(mode);
         String normalizedLanguage = normalizeLanguage(language);
+        String normalizedSource = normalizeSource(source);
         int maxResults = normalizeLimit(limit);
 
         if (normalizedQuery.isEmpty()) {
@@ -168,8 +220,8 @@ public class VocabularySearchService {
         InvertedIndex index = snapshot.get().index();
 
         List<VocabularySearchResult> matched = "keyword".equals(normalizedMode)
-                ? keywordSearch(index, normalizedQuery, normalizedLanguage)
-                : bm25Search(index, normalizedQuery, normalizedLanguage);
+                ? keywordSearch(index, normalizedQuery, normalizedLanguage, normalizedSource)
+                : bm25Search(index, normalizedQuery, normalizedLanguage, normalizedSource);
 
         int total = matched.size();
 
@@ -184,44 +236,50 @@ public class VocabularySearchService {
                 matched);
     }
 
-    // 關鍵字基線：不分詞，直接比對詞條與中文釋義是否包含查詢字串
+    // 關鍵字基線：不分詞，直接比對詞條與中文釋義（筆記則比對標題與純文字內容）
     private List<VocabularySearchResult> keywordSearch(
             InvertedIndex index,
             String query,
-            String language) {
+            String language,
+            String source) {
 
         String needle = query.toLowerCase(Locale.ROOT);
 
         return index.documents()
                 .stream()
-                .filter(document -> language == null
-                        || language.equals(document.language()))
+                .filter(document -> matchesFilters(
+                        document, language, source))
                 .filter(document ->
-                        document.lowerTerm().contains(needle)
-                                || document.lowerExplanation().contains(needle))
-                .sorted(Comparator.comparingLong(VocabularyDocument::id))
-                .map(document -> new VocabularySearchResult(
-                        document.id(),
-                        document.term(),
-                        document.language(),
-                        document.chineseExplanation(),
-                        null))
+                        document.lowerTitle().contains(needle)
+                                || document.lowerBody().contains(needle))
+                .sorted(Comparator
+                        .comparingInt((SearchDocument document) ->
+                                document.isNote() ? 1 : 0)
+                        .thenComparingLong(SearchDocument::sourceId))
+                .map(document -> toResult(document, null))
                 .toList();
     }
 
     private List<VocabularySearchResult> bm25Search(
             InvertedIndex index,
             String query,
-            String language) {
+            String language,
+            String source) {
+
+        List<String> chineseQueryTokens = tokenizer.tokenizeChinese(query);
+        List<String> japaneseQueryTokens = tokenizer.tokenizeJapanese(query);
+        List<String> noteQueryTokens =
+                new ArrayList<>(chineseQueryTokens);
+        noteQueryTokens.addAll(japaneseQueryTokens);
 
         Map<SearchField, List<String>> queryTokens =
                 new EnumMap<>(SearchField.class);
 
         queryTokens.put(SearchField.TERM_EN, tokenizer.tokenizeEnglish(query));
-        queryTokens.put(SearchField.TERM_JA, tokenizer.tokenizeJapanese(query));
-        queryTokens.put(
-                SearchField.EXPLANATION,
-                tokenizer.tokenizeChinese(query));
+        queryTokens.put(SearchField.TERM_JA, japaneseQueryTokens);
+        queryTokens.put(SearchField.EXPLANATION, chineseQueryTokens);
+        queryTokens.put(SearchField.NOTE_TITLE, noteQueryTokens);
+        queryTokens.put(SearchField.NOTE_CONTENT, noteQueryTokens);
 
         List<Bm25Scorer.ScoredDocument> scored =
                 Bm25Scorer.score(index, queryTokens);
@@ -229,13 +287,13 @@ public class VocabularySearchService {
         boolean isSingleRenQuery = REN.equals(query);
 
         for (Bm25Scorer.ScoredDocument hit : scored) {
-            VocabularyDocument document = index.document(hit.id());
+            SearchDocument document = index.document(hit.id());
 
             if (document == null) {
                 continue;
             }
 
-            if (language != null && !language.equals(document.language())) {
+            if (!matchesFilters(document, language, source)) {
                 continue;
             }
 
@@ -243,28 +301,69 @@ public class VocabularySearchService {
                 continue;
             }
 
-            results.add(new VocabularySearchResult(
-                    document.id(),
-                    document.term(),
-                    document.language(),
-                    document.chineseExplanation(),
-                    hit.score()));
+            results.add(toResult(document, hit.score()));
         }
 
         return results;
     }
 
-    private boolean matchesSingleRenQuery(VocabularyDocument document) {
-        if (document.term().contains(REN)) {
+    private boolean matchesFilters(
+            SearchDocument document,
+            String language,
+            String source) {
+
+        if (source != null && !source.equals(document.source())) {
+            return false;
+        }
+
+        return language == null || language.equals(document.language());
+    }
+
+    private VocabularySearchResult toResult(
+            SearchDocument document,
+            Double score) {
+
+        String explanation = document.isNote()
+                ? excerpt(document.body())
+                : document.body();
+
+        return new VocabularySearchResult(
+                document.sourceId(),
+                document.source(),
+                document.title(),
+                document.language(),
+                explanation,
+                score,
+                document.noteType());
+    }
+
+    private String excerpt(String body) {
+
+        if (body == null || body.isEmpty()) {
+            return "";
+        }
+
+        int length = body.codePointCount(0, body.length());
+
+        if (length <= EXCERPT_LENGTH) {
+            return body;
+        }
+
+        int endIndex = body.offsetByCodePoints(0, EXCERPT_LENGTH);
+        return body.substring(0, endIndex) + "…";
+    }
+
+    private boolean matchesSingleRenQuery(SearchDocument document) {
+
+        if (document.title().contains(REN)) {
             return true;
         }
 
-        String explanation = document.chineseExplanation() == null
+        String body = document.body() == null
                 ? ""
-                : document.chineseExplanation()
-                        .replace(NON_PERSON_REN_COMPOUND, "");
+                : document.body().replace(NON_PERSON_REN_COMPOUND, "");
 
-        return explanation.contains(REN);
+        return body.contains(REN);
     }
 
     private String normalizeMode(String mode) {
@@ -296,6 +395,28 @@ public class VocabularySearchService {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "語言必須是 en 或 ja");
+        }
+
+        return normalized;
+    }
+
+    private String normalizeSource(String source) {
+
+        if (source == null || source.isBlank()) {
+            return null;
+        }
+
+        String normalized = source.trim().toLowerCase(Locale.ROOT);
+
+        if ("all".equals(normalized)) {
+            return null;
+        }
+
+        if (!SearchDocument.SOURCE_VOCABULARY.equals(normalized)
+                && !SearchDocument.SOURCE_NOTE.equals(normalized)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "來源必須是 vocabulary 或 note");
         }
 
         return normalized;

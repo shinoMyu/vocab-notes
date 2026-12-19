@@ -12,7 +12,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/notes")
-@CrossOrigin(originPatterns = "http://localhost:*")
 public class KnowledgeNoteController {
 
     private final KnowledgeNoteService noteService;

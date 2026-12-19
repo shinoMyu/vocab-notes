@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(originPatterns = "http://localhost:*")
 public class RelationRecommendationController {
 
     private final RelationRecommendationService recommendationService;

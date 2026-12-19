@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Plus, Trash2 } from "lucide-react";
 
 import {
@@ -9,9 +10,8 @@ import {
 } from "../../api/notes";
 import SearchBar from "../../components/SearchBar";
 import SortMenu from "../../components/SortMenu";
+import useNoteSort from "../../hooks/useNoteSort";
 import {
-  NOTE_SORT_DIRECTION_LABELS,
-  NOTE_SORT_OPTIONS,
   formatUpdatedAt,
   sortNotes,
 } from "../../utils/noteUtils";
@@ -29,13 +29,16 @@ const RETRY_DELAY = 3000;
 const MAX_RETRIES = 3;
 
 function GeneralNotes() {
+  const location = useLocation();
+  const focusNoteId = location.state?.focusNoteId ?? null;
+  const handledFocusRef = useRef("");
+
   const [notes, setNotes] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [reloadToken, setReloadToken] = useState(0);
   const [keyword, setKeyword] = useState("");
-  const [sortKey, setSortKey] = useState("updated");
-  const [sortDirection, setSortDirection] = useState("desc");
+  const { sortKey, sortDirection, sortMenuProps } = useNoteSort();
   const [confirmingId, setConfirmingId] = useState(null);
   const [focusId, setFocusId] = useState(null);
   const [pendingSaves, setPendingSaves] = useState(0);
@@ -287,10 +290,22 @@ function GeneralNotes() {
     sortDirection
   );
 
-  function handleSortKeyChange(nextKey) {
-    setSortKey(nextKey);
-    setSortDirection(nextKey === "title" ? "asc" : "desc");
-  }
+  // 從首頁檢索結果跳過來時，捲動到對應卡片並聚焦標題
+  useEffect(() => {
+    if (!focusNoteId) return;
+
+    const focusKey = `${location.key}:${focusNoteId}`;
+
+    if (handledFocusRef.current === focusKey) return;
+
+    const target = document.getElementById(`general-note-${focusNoteId}`);
+
+    if (!target) return;
+
+    handledFocusRef.current = focusKey;
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    target.querySelector(".general-note-title")?.focus({ preventScroll: true });
+  }, [focusNoteId, location.key, notes]);
 
   const saveState = saveError
     ? saveError
@@ -335,16 +350,7 @@ function GeneralNotes() {
           />
         </div>
 
-        {notes.length > 0 && (
-          <SortMenu
-            value={sortKey}
-            options={NOTE_SORT_OPTIONS}
-            onChange={handleSortKeyChange}
-            direction={sortDirection}
-            directionLabels={NOTE_SORT_DIRECTION_LABELS}
-            onDirectionChange={setSortDirection}
-          />
-        )}
+        {notes.length > 0 && <SortMenu {...sortMenuProps} />}
 
         <span
           className={`general-notes-autosave ${saveError ? "is-error" : ""}`}
@@ -390,7 +396,11 @@ function GeneralNotes() {
       ) : (
         <div className="general-notes-list">
           {visibleNotes.map((note) => (
-            <article className="general-note-card" key={note.id}>
+            <article
+              className="general-note-card"
+              id={`general-note-${note.id}`}
+              key={note.id}
+            >
               <div className="general-note-card-top">
                 <input
                   className="general-note-title"

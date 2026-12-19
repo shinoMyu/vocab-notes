@@ -1,11 +1,9 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowDown, ArrowUp, Check, ChevronDown } from "lucide-react";
 
-import "./sort-menu.css";
+import useFloatingListbox from "../../hooks/useFloatingListbox";
 
-const VIEWPORT_MARGIN = 8;
-const MENU_GAP = 6;
+import "./sort-menu.css";
 
 // 自訂排序下拉選單：原生 select 的系統選單無法配合版面樣式，
 // 這裡用按鈕 + listbox（portal 到 body，避免被側欄的 overflow 裁切）
@@ -18,13 +16,22 @@ function SortMenu({
   onDirectionChange,
   ariaLabel = "排序方式",
 }) {
-  const baseId = useId();
-  const triggerRef = useRef(null);
-  const menuRef = useRef(null);
-  const optionRefs = useRef([]);
-  const [isOpen, setIsOpen] = useState(false);
-  const [position, setPosition] = useState(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const {
+    baseId,
+    triggerRef,
+    menuRef,
+    optionRefs,
+    isOpen,
+    position,
+    activeIndex,
+    setActiveIndex,
+    openMenu,
+    closeMenu,
+    moveActive,
+  } = useFloatingListbox({
+    align: "right",
+    optionCount: options.length,
+  });
 
   const selectedIndex = Math.max(
     0,
@@ -36,96 +43,23 @@ function SortMenu({
     directionLabel && onDirectionChange
   );
 
-  function openMenu() {
+  function handleOpen() {
     setActiveIndex(selectedIndex);
-    setPosition(null);
-    setIsOpen(true);
-  }
-
-  function closeMenu({ restoreFocus = false } = {}) {
-    setIsOpen(false);
-    setPosition(null);
-
-    if (restoreFocus) {
-      triggerRef.current?.focus();
-    }
+    openMenu();
   }
 
   function selectOption(option) {
     if (option.value !== value) {
       onChange(option.value);
     }
+
     closeMenu({ restoreFocus: true });
-  }
-
-  // 選單掛載後量測實際大小再定位：預設靠右對齊觸發按鈕，空間不足時往上開
-  useLayoutEffect(() => {
-    if (!isOpen) return;
-
-    const menu = menuRef.current;
-    const trigger = triggerRef.current;
-    if (!menu || !trigger) return;
-
-    const triggerRect = trigger.getBoundingClientRect();
-    const menuRect = menu.getBoundingClientRect();
-    const belowTop = triggerRect.bottom + MENU_GAP;
-    const fitsBelow =
-      belowTop + menuRect.height <= window.innerHeight - VIEWPORT_MARGIN;
-
-    const top = fitsBelow
-      ? belowTop
-      : Math.max(VIEWPORT_MARGIN, triggerRect.top - MENU_GAP - menuRect.height);
-
-    const left = Math.max(
-      VIEWPORT_MARGIN,
-      Math.min(
-        triggerRect.right - menuRect.width,
-        window.innerWidth - menuRect.width - VIEWPORT_MARGIN
-      )
-    );
-
-    setPosition({ top, left });
-    menu.focus({ preventScroll: true });
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (!isOpen) return undefined;
-
-    function handleMouseDown(event) {
-      // 點在觸發按鈕上時交給按鈕自己的 click 切換
-      if (triggerRef.current?.contains(event.target)) return;
-      if (menuRef.current?.contains(event.target)) return;
-
-      closeMenu();
-    }
-
-    function handleViewportChange() {
-      closeMenu();
-    }
-
-    document.addEventListener("mousedown", handleMouseDown);
-    window.addEventListener("resize", handleViewportChange);
-    window.addEventListener("scroll", handleViewportChange, true);
-
-    return () => {
-      document.removeEventListener("mousedown", handleMouseDown);
-      window.removeEventListener("resize", handleViewportChange);
-      window.removeEventListener("scroll", handleViewportChange, true);
-    };
-  }, [isOpen]);
-
-  function moveActive(index) {
-    const count = options.length;
-    const nextIndex = ((index % count) + count) % count;
-
-    setActiveIndex(nextIndex);
-    optionRefs.current[nextIndex]?.scrollIntoView({ block: "nearest" });
   }
 
   function handleTriggerKeyDown(event) {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
-      if (!isOpen) openMenu();
+      if (!isOpen) handleOpen();
     }
   }
 
@@ -182,7 +116,7 @@ function SortMenu({
         aria-expanded={isOpen}
         aria-controls={isOpen ? `${baseId}-listbox` : undefined}
         aria-label={`${ariaLabel}：${selectedOption?.label ?? ""}`}
-        onClick={() => (isOpen ? closeMenu() : openMenu())}
+        onClick={() => (isOpen ? closeMenu() : handleOpen())}
         onKeyDown={handleTriggerKeyDown}
       >
         <span className="sort-menu-trigger-label">排序</span>

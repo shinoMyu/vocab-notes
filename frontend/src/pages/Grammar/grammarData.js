@@ -2,6 +2,7 @@ import { createNoteDraft, normalizeNoteBase } from "../../utils/noteUtils";
 
 export { getCategoryTone } from "../../utils/noteTones";
 
+// 需與後端 src/main/java/com/vocabnotes/constant/NoteCategories.java 的 GRAMMAR 同步
 // languages 決定該分類出現在哪種語言的編輯器裡
 export const GRAMMAR_CATEGORIES = [
   { name: "時態", languages: ["en", "ja"] },

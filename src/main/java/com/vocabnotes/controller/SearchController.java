@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/search")
-@CrossOrigin(originPatterns = "http://localhost:*")
 public class SearchController {
 
     private final VocabularySearchService searchService;
@@ -22,9 +21,10 @@ public class SearchController {
             @RequestParam(required = false) String q,
             @RequestParam(required = false) String language,
             @RequestParam(required = false) Integer limit,
-            @RequestParam(required = false) String mode) {
+            @RequestParam(required = false) String mode,
+            @RequestParam(required = false) String source) {
 
-        return searchService.search(q, language, limit, mode);
+        return searchService.search(q, language, limit, mode, source);
     }
 
     @PostMapping("/reindex")

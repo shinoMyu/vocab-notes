@@ -2,8 +2,11 @@ import { createNoteDraft, normalizeNoteBase } from "../../utils/noteUtils";
 
 export { getCategoryTone } from "../../utils/noteTones";
 
+// 需與後端 src/main/java/com/vocabnotes/constant/NoteCategories.java 的 PROGRAMMING 同步
 export const PROGRAMMING_CATEGORIES = [
   "程式語言",
+  "資料結構",
+  "演算法",
   "前端",
   "後端",
   "資料庫",

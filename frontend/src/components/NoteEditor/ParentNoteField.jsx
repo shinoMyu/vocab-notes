@@ -1,32 +1,17 @@
-import {
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { Check, ChevronDown, FileText, Search } from "lucide-react";
 
 import { getNotes } from "../../api/notes";
+import useFloatingListbox from "../../hooks/useFloatingListbox";
 
-const VIEWPORT_MARGIN = 8;
-const MENU_GAP = 6;
 const MENU_WIDTH = 292;
 
 function ParentNoteField({ noteType, basePath, draft, isEditing, onChange }) {
-  const baseId = useId();
   const [notes, setNotes] = useState([]);
-  const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [position, setPosition] = useState(null);
-  const triggerRef = useRef(null);
-  const menuRef = useRef(null);
   const searchRef = useRef(null);
-  const optionRefs = useRef([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -92,7 +77,26 @@ function ParentNoteField({ noteType, basePath, draft, isEditing, onChange }) {
   }, [candidates, query]);
 
   const currentValue = draft.parentId == null ? "" : String(draft.parentId);
-  const safeActiveIndex = Math.min(activeIndex, options.length - 1);
+
+  const {
+    baseId,
+    triggerRef,
+    menuRef,
+    optionRefs,
+    isOpen,
+    position,
+    safeActiveIndex: activeIndex,
+    setActiveIndex,
+    openMenu,
+    closeMenu,
+    moveActive,
+  } = useFloatingListbox({
+    align: "left",
+    minWidth: MENU_WIDTH,
+    optionCount: options.length,
+    repositionKey: query,
+    focusRef: searchRef,
+  });
 
   const selectedCandidate = candidates.find(
     (note) => String(note.id) === currentValue
@@ -104,7 +108,7 @@ function ParentNoteField({ noteType, basePath, draft, isEditing, onChange }) {
       : notes.find((note) => note.id === draft.parentId)?.title ||
         "上層筆記";
 
-  function openMenu() {
+  function handleOpen() {
     const selectedIndex = currentValue
       ? candidates.findIndex(
           (note) => String(note.id) === currentValue
@@ -113,15 +117,7 @@ function ParentNoteField({ noteType, basePath, draft, isEditing, onChange }) {
 
     setQuery("");
     setActiveIndex(selectedIndex > 0 ? selectedIndex : 0);
-    setPosition(null);
-    setIsOpen(true);
-  }
-
-  function closeMenu({ restoreFocus = false } = {}) {
-    setIsOpen(false);
-    setPosition(null);
-
-    if (restoreFocus) triggerRef.current?.focus();
+    openMenu();
   }
 
   function selectOption(option) {
@@ -134,82 +130,10 @@ function ParentNoteField({ noteType, basePath, draft, isEditing, onChange }) {
     closeMenu({ restoreFocus: true });
   }
 
-  useEffect(() => {
-    if (!isOpen) return undefined;
-
-    const handleMouseDown = (event) => {
-      if (triggerRef.current?.contains(event.target)) return;
-      if (menuRef.current?.contains(event.target)) return;
-
-      closeMenu();
-    };
-
-    const handleViewportChange = (event) => {
-      if (event?.target && menuRef.current?.contains(event.target)) return;
-      closeMenu();
-    };
-
-    document.addEventListener("mousedown", handleMouseDown);
-    window.addEventListener("resize", handleViewportChange);
-    window.addEventListener("scroll", handleViewportChange, true);
-
-    return () => {
-      document.removeEventListener("mousedown", handleMouseDown);
-      window.removeEventListener("resize", handleViewportChange);
-      window.removeEventListener("scroll", handleViewportChange, true);
-    };
-  }, [isOpen]);
-
-  useLayoutEffect(() => {
-    if (!isOpen) return;
-
-    const menu = menuRef.current;
-    const trigger = triggerRef.current;
-    if (!menu || !trigger) return;
-
-    const triggerRect = trigger.getBoundingClientRect();
-    const menuRect = menu.getBoundingClientRect();
-    const width = Math.max(triggerRect.width, MENU_WIDTH);
-    const belowTop = triggerRect.bottom + MENU_GAP;
-    const fitsBelow =
-      belowTop + menuRect.height <= window.innerHeight - VIEWPORT_MARGIN;
-
-    const top = fitsBelow
-      ? belowTop
-      : Math.max(VIEWPORT_MARGIN, triggerRect.top - MENU_GAP - menuRect.height);
-
-    const left = Math.max(
-      VIEWPORT_MARGIN,
-      Math.min(
-        triggerRect.left,
-        window.innerWidth - width - VIEWPORT_MARGIN
-      )
-    );
-
-    setPosition({ top, left, width });
-
-    if (document.activeElement !== searchRef.current) {
-      searchRef.current?.focus({ preventScroll: true });
-    }
-  }, [isOpen, query, options.length]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    optionRefs.current[safeActiveIndex]?.scrollIntoView({ block: "nearest" });
-  }, [isOpen, safeActiveIndex]);
-
-  function moveActive(index) {
-    if (options.length === 0) return;
-
-    const count = options.length;
-    setActiveIndex(((index % count) + count) % count);
-  }
-
   function handleTriggerKeyDown(event) {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
-      if (!isOpen) openMenu();
+      if (!isOpen) handleOpen();
     } else if (event.key === "Escape" && isOpen) {
       event.preventDefault();
       closeMenu();
@@ -220,11 +144,11 @@ function ParentNoteField({ noteType, basePath, draft, isEditing, onChange }) {
     switch (event.key) {
       case "ArrowDown":
         event.preventDefault();
-        moveActive(safeActiveIndex + 1);
+        moveActive(activeIndex + 1);
         break;
       case "ArrowUp":
         event.preventDefault();
-        moveActive(safeActiveIndex - 1);
+        moveActive(activeIndex - 1);
         break;
       case "Home":
         event.preventDefault();
@@ -236,8 +160,8 @@ function ParentNoteField({ noteType, basePath, draft, isEditing, onChange }) {
         break;
       case "Enter":
         event.preventDefault();
-        if (options[safeActiveIndex]) {
-          selectOption(options[safeActiveIndex]);
+        if (options[activeIndex]) {
+          selectOption(options[activeIndex]);
         }
         break;
       case "Escape":
@@ -274,7 +198,7 @@ function ParentNoteField({ noteType, basePath, draft, isEditing, onChange }) {
   }
 
   const activeOptionId =
-    safeActiveIndex >= 0 ? `${baseId}-option-${safeActiveIndex}` : undefined;
+    options.length > 0 ? `${baseId}-option-${activeIndex}` : undefined;
 
   return (
     <div className="note-meta-group">
@@ -289,7 +213,7 @@ function ParentNoteField({ noteType, basePath, draft, isEditing, onChange }) {
           aria-expanded={isOpen}
           aria-controls={isOpen ? `${baseId}-listbox` : undefined}
           aria-label={`上層筆記：${selectedLabel}`}
-          onClick={() => (isOpen ? closeMenu() : openMenu())}
+          onClick={() => (isOpen ? closeMenu() : handleOpen())}
           onKeyDown={handleTriggerKeyDown}
         >
           <FileText size={13} strokeWidth={1.8} aria-hidden="true" />
@@ -354,7 +278,7 @@ function ParentNoteField({ noteType, basePath, draft, isEditing, onChange }) {
                         optionRefs.current[index] = node;
                       }}
                       id={`${baseId}-option-${index}`}
-                      className={`note-parent-option ${index === safeActiveIndex ? "is-active" : ""} ${isSelected ? "is-selected" : ""}`}
+                      className={`note-parent-option ${index === activeIndex ? "is-active" : ""} ${isSelected ? "is-selected" : ""}`}
                       role="option"
                       aria-selected={isSelected}
                       onMouseEnter={() => setActiveIndex(index)}

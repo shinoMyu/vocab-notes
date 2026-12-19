@@ -1,5 +1,6 @@
 package com.vocabnotes.service;
 
+import com.vocabnotes.constant.JsonSupport;
 import com.vocabnotes.constant.NoteCategories;
 import com.vocabnotes.dto.KnowledgeNoteRequest;
 import com.vocabnotes.dto.KnowledgeNoteResponse;
@@ -18,8 +19,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import tools.jackson.core.type.TypeReference;
-import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.json.JsonMapper;
+
+import static com.vocabnotes.constant.RelationTypes.*;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -35,27 +36,24 @@ import java.util.stream.Collectors;
 @Service
 public class KnowledgeNoteService {
 
-    private static final ObjectMapper JSON = JsonMapper.builder().build();
-
     private static final Set<String> NOTE_TYPES =
             Set.of("GRAMMAR", "PROGRAMMING", "GENERAL");
-
-    private static final String RELATION_SOURCE_NOTE = "NOTE";
-    private static final String RELATION_TARGET_VOCABULARY = "VOCABULARY";
-    private static final String RELATION_REFERENCES = "REFERENCES";
 
     private final KnowledgeNoteRepository noteRepository;
     private final KnowledgeRelationRepository relationRepository;
     private final VocabularyEntryRepository vocabularyRepository;
+    private final VocabularySearchService searchService;
 
     public KnowledgeNoteService(
             KnowledgeNoteRepository noteRepository,
             KnowledgeRelationRepository relationRepository,
-            VocabularyEntryRepository vocabularyRepository) {
+            VocabularyEntryRepository vocabularyRepository,
+            VocabularySearchService searchService) {
 
         this.noteRepository = noteRepository;
         this.relationRepository = relationRepository;
         this.vocabularyRepository = vocabularyRepository;
+        this.searchService = searchService;
     }
 
     // 查詢筆記，可依類型與語言篩選，預設依更新時間新到舊
@@ -106,16 +104,15 @@ public class KnowledgeNoteService {
     public List<NoteReferenceResponse> getByVocabulary(Long vocabularyId) {
 
         if (!vocabularyRepository.existsById(vocabularyId)) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "找不到這筆單字資料");
+            throw ServiceErrors.vocabularyNotFound();
         }
 
         List<KnowledgeRelation> relations = relationRepository
                 .findByTargetTypeAndTargetIdAndSourceTypeAndRelationTypeOrderByIdDesc(
-                        RELATION_TARGET_VOCABULARY,
+                        VOCABULARY,
                         vocabularyId,
-                        RELATION_SOURCE_NOTE,
-                        RELATION_REFERENCES);
+                        NOTE,
+                        REFERENCES);
 
         if (relations.isEmpty()) {
             return List.of();
@@ -164,6 +161,8 @@ public class KnowledgeNoteService {
 
         replaceRelations(saved.getId(), request.relatedVocabularyIds());
 
+        refreshSearchIndexAfterCommit(saved.getId(), false);
+
         return toResponse(saved);
     }
 
@@ -181,6 +180,8 @@ public class KnowledgeNoteService {
 
         replaceRelations(saved.getId(), request.relatedVocabularyIds());
 
+        refreshSearchIndexAfterCommit(saved.getId(), false);
+
         return toResponse(saved);
     }
 
@@ -189,19 +190,30 @@ public class KnowledgeNoteService {
     public void delete(Long id) {
 
         if (!noteRepository.existsById(id)) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "找不到這筆筆記資料");
+            throw ServiceErrors.noteNotFound();
         }
 
-        relationRepository.deleteBySource(RELATION_SOURCE_NOTE, id);
-        relationRepository.deleteByTarget(RELATION_SOURCE_NOTE, id);
+        relationRepository.deleteBySource(NOTE, id);
+        relationRepository.deleteByTarget(NOTE, id);
         noteRepository.deleteById(id);
+
+        refreshSearchIndexAfterCommit(id, true);
+    }
+
+    private void refreshSearchIndexAfterCommit(Long noteId, boolean removed) {
+
+        AfterCommit.run(() -> {
+            if (removed) {
+                searchService.removeNote(noteId);
+            } else {
+                searchService.updateNote(noteId);
+            }
+        });
     }
 
     private KnowledgeNote findById(Long id) {
         return noteRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "找不到這筆筆記資料"));
+                .orElseThrow(ServiceErrors::noteNotFound);
     }
 
     private void apply(KnowledgeNote note, KnowledgeNoteRequest request) {
@@ -278,20 +290,20 @@ public class KnowledgeNoteService {
         }
 
         relationRepository.deleteBySourceAndTarget(
-                RELATION_SOURCE_NOTE,
+                NOTE,
                 noteId,
-                RELATION_TARGET_VOCABULARY,
-                RELATION_REFERENCES);
+                VOCABULARY,
+                REFERENCES);
 
         List<KnowledgeRelation> relations = uniqueIds.stream()
                 .map(vocabularyId -> {
                     KnowledgeRelation relation = new KnowledgeRelation();
 
-                    relation.setSourceType(RELATION_SOURCE_NOTE);
+                    relation.setSourceType(NOTE);
                     relation.setSourceId(noteId);
-                    relation.setTargetType(RELATION_TARGET_VOCABULARY);
+                    relation.setTargetType(VOCABULARY);
                     relation.setTargetId(vocabularyId);
-                    relation.setRelationType(RELATION_REFERENCES);
+                    relation.setRelationType(REFERENCES);
                     relation.setConfirmed(true);
 
                     return relation;
@@ -327,7 +339,7 @@ public class KnowledgeNoteService {
             return null;
         }
 
-        return JSON.writeValueAsString(cleaned);
+        return JsonSupport.MAPPER.writeValueAsString(cleaned);
     }
 
     private List<String> parseCategories(String json) {
@@ -336,7 +348,7 @@ public class KnowledgeNoteService {
             return List.of();
         }
 
-        return JSON.readValue(
+        return JsonSupport.MAPPER.readValue(
                 json,
                 new TypeReference<List<String>>() {}
         );
@@ -377,10 +389,10 @@ public class KnowledgeNoteService {
 
         List<KnowledgeRelation> relations = relationRepository
                 .findBySourceTypeAndSourceIdInAndTargetTypeAndRelationTypeOrderByIdAsc(
-                        RELATION_SOURCE_NOTE,
+                        NOTE,
                         noteIds,
-                        RELATION_TARGET_VOCABULARY,
-                        RELATION_REFERENCES);
+                        VOCABULARY,
+                        REFERENCES);
 
         if (relations.isEmpty()) {
             return Map.of();

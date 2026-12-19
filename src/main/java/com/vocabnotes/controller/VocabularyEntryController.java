@@ -13,7 +13,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/vocabulary")
-@CrossOrigin(originPatterns = "http://localhost:*")
 public class VocabularyEntryController {
 
     private final VocabularyEntryService vocabularyService;

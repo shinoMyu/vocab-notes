@@ -1,8 +1,6 @@
 import { useParams } from "react-router-dom";
 
-import NotePageStatus from "../../components/NotePageStatus";
-import LeaveConfirmDialog from "../../components/NoteEditor/LeaveConfirmDialog";
-import useNotePageState from "../../components/NoteEditor/useNotePageState";
+import NotePageShell from "../../components/NoteEditor/NotePageShell";
 import GrammarEditor from "./components/GrammarEditor";
 import {
   createGrammarDraft,
@@ -38,111 +36,24 @@ function toGrammarNotePayload(draft) {
 }
 
 function GrammarNotePage({ noteId }) {
-  const {
-    isNew,
-    draft,
-    isLoading,
-    loadError,
-    isNotFound,
-    handleReload,
-    updateDraft,
-    isDirty,
-    isSaving,
-    error,
-    setError,
-    isEditing,
-    setIsEditing,
-    editorKey,
-    isLeaveConfirmOpen,
-    confirmMode,
-    handleCancelLeaveConfirm,
-    handleSave,
-    handleCancelEdit,
-    handleBack,
-    handleSaveAndLeave,
-    handleDiscardAndLeave,
-    handleDiscardEdit,
-    handleDelete,
-  } = useNotePageState({
-    noteId,
-    basePath: "/grammar",
-    normalize: normalizeGrammarNote,
-    createNewDraft: buildNewDraft,
-    createDraftFromSaved: createGrammarDraft,
-    toPayload: toGrammarNotePayload,
-    titleRequiredMessage: "請先輸入文法標題，再儲存筆記。",
-  });
-
-  if (isLoading) {
-    return <NotePageStatus status="loading" />;
-  }
-
-  if (loadError) {
-    return (
-      <NotePageStatus
-        status="error"
-        errorMessage={loadError}
-        backTo="/grammar"
-        backLabel="回到文法筆記"
-        onReload={handleReload}
-      />
-    );
-  }
-
-  if (isNotFound || !draft) {
-    return (
-      <NotePageStatus
-        status="not-found"
-        backTo="/grammar"
-        backLabel="回到文法筆記"
-      />
-    );
-  }
-
   return (
-    <div className="note-page">
-      {error && (
-        <div className="note-error" role="alert">
-          <span>{error}</span>
-
-          <button
-            type="button"
-            onClick={() => setError("")}
-            aria-label="關閉錯誤訊息"
-          >
-            ×
-          </button>
-        </div>
+    <NotePageShell
+      config={{
+        noteId,
+        basePath: "/grammar",
+        normalize: normalizeGrammarNote,
+        createNewDraft: buildNewDraft,
+        createDraftFromSaved: createGrammarDraft,
+        toPayload: toGrammarNotePayload,
+        titleRequiredMessage: "請先輸入文法標題，再儲存筆記。",
+      }}
+      backTo="/grammar"
+      backLabel="回到文法筆記"
+    >
+      {({ editorKey, editorProps }) => (
+        <GrammarEditor key={editorKey} {...editorProps} />
       )}
-
-      <div className="note-page-surface">
-        <GrammarEditor
-          key={editorKey}
-          draft={draft}
-          mode={isNew ? "create" : "note"}
-          isEditing={isEditing}
-          isDirty={isDirty}
-          isSaving={isSaving}
-          onChange={updateDraft}
-          onSave={handleSave}
-          onDelete={handleDelete}
-          onEdit={() => setIsEditing(true)}
-          onCancel={handleCancelEdit}
-          onBack={handleBack}
-        />
-      </div>
-
-      {isLeaveConfirmOpen && (
-        <LeaveConfirmDialog
-          mode={confirmMode}
-          isSaving={isSaving}
-          onCancel={handleCancelLeaveConfirm}
-          onDiscard={handleDiscardAndLeave}
-          onSaveAndLeave={handleSaveAndLeave}
-          onDiscardEdit={handleDiscardEdit}
-        />
-      )}
-    </div>
+    </NotePageShell>
   );
 }
 

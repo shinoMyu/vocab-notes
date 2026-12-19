@@ -11,6 +11,8 @@ export const CATEGORY_TONES = {
   活用: "teal",
   子句與修飾: "indigo",
   前端: "blue",
+  資料結構: "olive",
+  演算法: "violet",
   後端: "indigo",
   資料庫: "amber",
   工具: "teal",

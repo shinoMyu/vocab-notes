@@ -1,14 +1,22 @@
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useCallback, useEffect, useState } from "react";
+import { BookOpen, Code2 } from "lucide-react";
 
 import SearchBar from "../../components/SearchBar";
 import { searchVocabulary } from "../../api/search";
 import { homeCategories as knowledgeCategories } from "../../data/navigationData";
+import { getRecentNotes } from "../../utils/recentNotes";
 import { getLanguageMeta } from "../Vocabulary/vocabularyMeta";
 
 import "./index.css";
 
 const SEARCH_DEBOUNCE_MS = 300;
+
+const NOTE_TYPE_LABELS = {
+  GRAMMAR: "文法筆記",
+  PROGRAMMING: "程式筆記",
+  GENERAL: "一般筆記",
+};
 
 function formatScore(score) {
   if (score == null || Number.isNaN(Number(score))) {
@@ -37,6 +45,7 @@ function Home() {
     error: "",
   });
   const [reloadToken, setReloadToken] = useState(0);
+  const [recentNotes] = useState(getRecentNotes);
 
   // 網址 query 被外部改變時（上一頁、重試等）同步回輸入框
   const [prevQuery, setPrevQuery] = useState(query);
@@ -55,6 +64,7 @@ function Home() {
 
     let cancelled = false;
 
+    // limit 20 對應後端 VocabularySearchService.DEFAULT_LIMIT
     searchVocabulary({ q: query, mode, limit: 20 })
       .then((data) => {
         if (cancelled) return;
@@ -121,6 +131,18 @@ function Home() {
   }, [draft, isComposing, mode, query, updateSearch]);
 
   function openResult(item) {
+    if (item.source === "note") {
+      if (item.noteType === "GRAMMAR") {
+        navigate(`/grammar/${item.id}`);
+      } else if (item.noteType === "PROGRAMMING") {
+        navigate(`/programming/${item.id}`);
+      } else {
+        navigate("/notes", { state: { focusNoteId: item.id } });
+      }
+
+      return;
+    }
+
     const path =
       item.language === "ja" ? "/vocabulary/japanese" : "/vocabulary/english";
 
@@ -142,7 +164,7 @@ function Home() {
         <h1>我的知識庫</h1>
 
         <p className="home-description">
-          搜尋英文、日文詞條與中文釋義。結果依相關度排在這一頁。
+          搜尋英文、日文詞條、中文釋義與文法、程式、一般筆記。結果依相關度排在這一頁。
         </p>
       </section>
 
@@ -157,8 +179,8 @@ function Home() {
         }}
         onCompositionStart={() => setIsComposing(true)}
         onCompositionEnd={() => setIsComposing(false)}
-        placeholder="搜尋英文、日文詞條或中文釋義"
-        ariaLabel="搜尋詞條"
+        placeholder="搜尋詞條、中文釋義或筆記"
+        ariaLabel="搜尋詞條與筆記"
         onSubmit={(keyword) => {
           if (isComposing) return;
           updateSearch(keyword, mode);
@@ -202,17 +224,21 @@ function Home() {
       )}
 
       {hasQuery && !isLoading && !error && results.length === 0 && (
-        <p className="home-search-state">沒有找到與「{query}」相關的詞條。</p>
+        <p className="home-search-state">沒有找到與「{query}」相關的詞條或筆記。</p>
       )}
 
       {hasQuery && !error && results.length > 0 && (
         <ul className="home-results">
           {results.map((item) => {
+            const isNote = item.source === "note";
             const language = getLanguageMeta(item.language);
+            const typeLabel = isNote
+              ? NOTE_TYPE_LABELS[item.noteType] ?? "知識筆記"
+              : language.name;
             const score = formatScore(item.score);
 
             return (
-              <li key={item.id}>
+              <li key={`${item.source}-${item.id}`}>
                 <button
                   type="button"
                   className="home-result"
@@ -220,7 +246,7 @@ function Home() {
                 >
                   <span className="home-result-main">
                     <span className="home-result-term">{item.term}</span>
-                    <span className="home-result-language">{language.name}</span>
+                    <span className="home-result-language">{typeLabel}</span>
                   </span>
 
                   <span className="home-result-explanation">
@@ -276,6 +302,50 @@ function Home() {
               );
             })}
           </div>
+        </section>
+      )}
+
+      {!hasQuery && recentNotes.length > 0 && (
+        <section className="home-section">
+          <div className="section-heading">
+            <h2>最近查看</h2>
+            <p>Recently Viewed</p>
+          </div>
+
+          <ul className="recent-note-list">
+            {recentNotes.map((note) => {
+              const isGrammar = note.noteType === "GRAMMAR";
+              const Icon = isGrammar ? BookOpen : Code2;
+
+              return (
+                <li key={note.path}>
+                  <Link to={note.path} className="recent-note-card">
+                    <span className="recent-note-icon">
+                      <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
+                    </span>
+
+                    <span className="recent-note-body">
+                      <span className="recent-note-title">{note.title}</span>
+
+                      <span className="recent-note-meta">
+                        <span>{isGrammar ? "文法筆記" : "程式筆記"}</span>
+
+                        {note.category && (
+                          <span className="recent-note-category">
+                            {note.category}
+                          </span>
+                        )}
+                      </span>
+                    </span>
+
+                    <span className="recent-note-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </section>
       )}
     </div>

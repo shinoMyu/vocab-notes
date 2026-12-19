@@ -25,6 +25,18 @@ export function orderGroupNotes(notes) {
   return [...pinned, ...notes.filter((note) => !pinnedIds.has(note.id))];
 }
 
+// 分組預覽：預設只顯示排序後的前幾篇，其餘收在「還有 N 篇」裡
+export function getGroupPreview(notes, isShowingAll) {
+  const orderedNotes = orderGroupNotes(notes);
+
+  return {
+    visibleNotes: isShowingAll
+      ? orderedNotes
+      : orderedNotes.slice(0, NOTE_GROUP_PREVIEW_COUNT),
+    hiddenCount: orderedNotes.length - NOTE_GROUP_PREVIEW_COUNT,
+  };
+}
+
 export const NOTE_SORT_DIRECTION_LABELS = {
   updated: { desc: "新→舊", asc: "舊→新" },
   created: { desc: "新→舊", asc: "舊→新" },

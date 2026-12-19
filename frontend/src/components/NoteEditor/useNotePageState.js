@@ -3,6 +3,27 @@ import { useBlocker, useLocation, useNavigate } from "react-router-dom";
 
 import { createNote, deleteNote, getNote, updateNote } from "../../api/notes";
 import { isNumericNoteId } from "../../utils/noteUtils";
+import {
+  addRecentNote,
+  removeRecentNote,
+} from "../../utils/recentNotes";
+
+function recordRecentNote(note, rawNoteType, basePath) {
+  if (!note?.id) return;
+
+  addRecentNote({
+    id: note.id,
+    noteType:
+      rawNoteType === "GRAMMAR" || rawNoteType === "PROGRAMMING"
+        ? rawNoteType
+        : basePath === "/grammar"
+          ? "GRAMMAR"
+          : "PROGRAMMING",
+    title: note.title,
+    path: `${basePath}/${note.id}`,
+    category: note.categories?.[0] ?? "",
+  });
+}
 
 // 文法 / 程式筆記共用的頁面狀態機：載入、草稿、儲存、編輯切換、離開確認、刪除
 export default function useNotePageState({
@@ -85,6 +106,7 @@ export default function useNotePageState({
         setBaseline(JSON.stringify(toPayload(loadedDraft)));
         setLoadError("");
         setIsNotFound(false);
+        recordRecentNote(note, data?.noteType, basePath);
       })
       .catch((requestError) => {
         if (cancelled) return;
@@ -102,7 +124,7 @@ export default function useNotePageState({
     return () => {
       cancelled = true;
     };
-  }, [isInvalidId, isNew, noteId, reloadToken, normalize, createDraftFromSaved, toPayload]);
+  }, [basePath, isInvalidId, isNew, noteId, reloadToken, normalize, createDraftFromSaved, toPayload]);
 
   function handleReload() {
     setIsLoading(true);
@@ -141,6 +163,7 @@ export default function useNotePageState({
       setBaseline(JSON.stringify(toPayload(savedDraft)));
       markClean();
       setError("");
+      recordRecentNote(saved, response?.noteType, basePath);
 
       return saved;
     } catch (requestError) {
@@ -264,6 +287,7 @@ export default function useNotePageState({
 
     try {
       await deleteNote(draft.id);
+      removeRecentNote(`${basePath}/${draft.id}`);
       markClean();
       navigate(basePath, { replace: true });
     } catch (requestError) {

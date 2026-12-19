@@ -13,33 +13,16 @@ import { fileURLToPath } from "node:url";
 
 import {
   MAX_RECOMMENDATIONS,
+  SIMILARITY_THRESHOLD,
   loadRecommendationCorpus,
   pairKey,
   parseCsv,
   readCsvText,
   scoreAllCandidatePairs,
 } from "./recommendation-lib.mjs";
+import { parseArgs, writeCsv } from "./eval-helpers.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
-
-function parseArgs(argv) {
-  const args = {};
-
-  for (let index = 0; index < argv.length; index += 1) {
-    const token = argv[index];
-
-    if (!token.startsWith("--")) continue;
-
-    const key = token.slice(2);
-    const value = argv[index + 1]?.startsWith("--") ? "true" : argv[index + 1];
-
-    args[key] = value ?? "true";
-
-    if (value !== undefined && !value.startsWith("--")) index += 1;
-  }
-
-  return args;
-}
 
 const args = parseArgs(process.argv.slice(2));
 const k = MAX_RECOMMENDATIONS;
@@ -288,7 +271,9 @@ console.log(
 for (const row of evaluationRows) {
   const metrics = row.all;
   const marker =
-    Math.abs(row.threshold - 0.08) < 1e-9 ? "  ← 目前門檻 0.08" : "";
+    Math.abs(row.threshold - SIMILARITY_THRESHOLD) < 1e-9
+      ? `  ← 目前門檻 ${SIMILARITY_THRESHOLD.toFixed(2)}`
+      : "";
 
   console.log(
     `${pad(row.threshold.toFixed(2), 8)}${pad(pct(metrics.coverage), 10)}${pad(metrics.avgCandidates.toFixed(2), 10)}${pad(pct(metrics.precision), 10)}${pad(pct(metrics.recall), 10)}${pad(fixed(metrics.mrr), 10)}${pad(fixed(metrics.ndcg), 10)}${metrics.relevantSources}${marker}`
@@ -347,15 +332,7 @@ for (const row of evaluationRows) {
 }
 
 const summaryPath = path.join(scriptDir, "recommendation-summary.csv");
-fs.writeFileSync(
-  summaryPath,
-  "\uFEFF" +
-    [summaryHeader, ...summaryRows]
-      .map((row) => row.join(","))
-      .join("\n") +
-    "\n",
-  "utf8"
-);
+writeCsv(summaryPath, summaryHeader, summaryRows);
 
 const resultsPath = path.join(scriptDir, "recommendation-results.json");
 fs.writeFileSync(

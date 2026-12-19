@@ -24,21 +24,7 @@ import {
 import "./index.css";
 
 function toRequest(formData, language) {
-  return {
-    language,
-    term: formData.term,
-    chineseExplanation: formData.chineseExplanation,
-    pronunciation: formData.pronunciation,
-    partOfSpeech: formData.partOfSpeech,
-    frequencyRating: formData.frequencyRating,
-    etymology: formData.etymology,
-    usageNotes: formData.usageNotes,
-    katakana: formData.katakana,
-    counterpartTerms: formData.counterpartTerms,
-    inflections: formData.inflections,
-    collocations: formData.collocations,
-    examples: formData.examples,
-  };
+  return { ...formData, language };
 }
 
 function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
@@ -150,76 +136,42 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
     return created;
   }
 
-  // 拖到標籤上時先更新畫面，API 失敗再回滾
-  async function handleAttachTag(entryId, tag) {
+  // 先更新畫面再送 API，失敗再回滾
+  async function toggleEntryTag(entryId, tag, shouldAttach) {
     const entry = entries.find((item) => item.id === entryId);
+    const hasTag = (entry?.tags ?? []).some((item) => item.id === tag.id);
 
-    if (!entry || (entry.tags ?? []).some((item) => item.id === tag.id)) {
-      return;
-    }
+    if (!entry || hasTag === shouldAttach) return;
+
+    const applyTag = (shouldAdd) => (previous) =>
+      previous.map((item) => {
+        if (item.id !== entryId) return item;
+
+        return {
+          ...item,
+          tags: shouldAdd
+            ? [...(item.tags ?? []), tag]
+            : (item.tags ?? []).filter((current) => current.id !== tag.id),
+        };
+      });
 
     setActionError("");
-    setEntries((previous) =>
-      previous.map((item) =>
-        item.id === entryId
-          ? { ...item, tags: [...(item.tags ?? []), tag] }
-          : item
-      )
-    );
+    setEntries(applyTag(shouldAttach));
 
     try {
-      await attachTag(entryId, tag.id);
+      await (shouldAttach ? attachTag : detachTag)(entryId, tag.id);
     } catch (requestError) {
-      setEntries((previous) =>
-        previous.map((item) =>
-          item.id === entryId
-            ? {
-                ...item,
-                tags: (item.tags ?? []).filter(
-                  (current) => current.id !== tag.id
-                ),
-              }
-            : item
-        )
-      );
+      setEntries(applyTag(!shouldAttach));
       setActionError(requestError.message);
     }
   }
 
-  // 移除標籤：先更新畫面，API 失敗再補回
-  async function handleDetachTag(entryId, tag) {
-    const entry = entries.find((item) => item.id === entryId);
+  function handleAttachTag(entryId, tag) {
+    return toggleEntryTag(entryId, tag, true);
+  }
 
-    if (!entry || !(entry.tags ?? []).some((item) => item.id === tag.id)) {
-      return;
-    }
-
-    setActionError("");
-    setEntries((previous) =>
-      previous.map((item) =>
-        item.id === entryId
-          ? {
-              ...item,
-              tags: (item.tags ?? []).filter(
-                (current) => current.id !== tag.id
-              ),
-            }
-          : item
-      )
-    );
-
-    try {
-      await detachTag(entryId, tag.id);
-    } catch (requestError) {
-      setEntries((previous) =>
-        previous.map((item) =>
-          item.id === entryId
-            ? { ...item, tags: [...(item.tags ?? []), tag] }
-            : item
-        )
-      );
-      setActionError(requestError.message);
-    }
+  function handleDetachTag(entryId, tag) {
+    return toggleEntryTag(entryId, tag, false);
   }
 
   // 刪除整個標籤，同時清掉所有單字上的關聯
@@ -603,7 +555,6 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
                     key={selectedEntry.id}
                     entry={selectedEntry}
                     tagColors={tagColors}
-                    tags={tags}
                     isEditing={pageMode === "edit"}
                     hasPrev={Boolean(prevEntry)}
                     hasNext={Boolean(nextEntry)}

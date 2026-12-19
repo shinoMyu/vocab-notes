@@ -5,6 +5,9 @@ import { fileURLToPath } from "node:url";
 const evaluationDir = path.dirname(fileURLToPath(import.meta.url));
 
 export const STUB_EXPLANATION = "（待補）";
+
+// 與後端 RelationRecommendationService 的同名常數互為對照，修改時兩邊一起改
+export const SIMILARITY_THRESHOLD = 0.08;
 export const MAX_RECOMMENDATIONS = 5;
 
 // 與後端 TextTokenizer.tokenizeChineseBigrams 相同：連續漢字切相鄰兩字

@@ -568,6 +568,34 @@
   cursor: default;
 }
 
+.note-drag-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--color-text-muted);
+  cursor: grab;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.note-drag-handle:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-secondary);
+}
+
+.note-drag-handle:active,
+.note-drag-handle[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+.note-drag-handle[data-dragging="true"] {
+  opacity: 0.55;
+}
+
 .note-prose > * {
   margin: 0;
 }
@@ -622,12 +650,12 @@
 }
 
 .note-prose strong {
-  color: var(--color-editor-strong);
+  color: inherit;
   font-weight: 650;
 }
 
 .note-prose em {
-  color: var(--color-editor-muted);
+  color: inherit;
 }
 
 .note-prose a {
@@ -699,6 +727,7 @@
   background: var(--color-editor-codeblock-bg);
   color: var(--color-editor-codeblock-text);
   line-height: 1.7;
+  tab-size: 4;
   overflow-x: auto;
 }
 
@@ -707,6 +736,92 @@
   background: transparent;
   color: inherit;
   font-size: 0.85rem;
+}
+
+.note-prose pre code .hljs-comment,
+.note-prose pre code .hljs-quote {
+  color: var(--color-code-comment);
+  font-style: italic;
+}
+
+.note-prose pre code .hljs-keyword,
+.note-prose pre code .hljs-selector-tag,
+.note-prose pre code .hljs-doctag,
+.note-prose pre code .hljs-meta .hljs-keyword {
+  color: var(--color-code-keyword);
+}
+
+.note-prose pre code .hljs-string,
+.note-prose pre code .hljs-regexp,
+.note-prose pre code .hljs-template-string,
+.note-prose pre code .hljs-char.escape_ {
+  color: var(--color-code-string);
+}
+
+.note-prose pre code .hljs-number,
+.note-prose pre code .hljs-literal,
+.note-prose pre code .hljs-symbol,
+.note-prose pre code .hljs-bullet,
+.note-prose pre code .hljs-link {
+  color: var(--color-code-number);
+}
+
+.note-prose pre code .hljs-title,
+.note-prose pre code .hljs-section,
+.note-prose pre code .hljs-function {
+  color: var(--color-code-function);
+}
+
+.note-prose pre code .hljs-type,
+.note-prose pre code .hljs-built_in,
+.note-prose pre code .hljs-class .hljs-title,
+.note-prose pre code .hljs-title.class_,
+.note-prose pre code .hljs-meta {
+  color: var(--color-code-type);
+}
+
+.note-prose pre code .hljs-tag,
+.note-prose pre code .hljs-name,
+.note-prose pre code .hljs-template-tag {
+  color: var(--color-code-tag);
+}
+
+.note-prose pre code .hljs-attr,
+.note-prose pre code .hljs-attribute,
+.note-prose pre code .hljs-property,
+.note-prose pre code .hljs-variable,
+.note-prose pre code .hljs-template-variable,
+.note-prose pre code .hljs-params,
+.note-prose pre code .hljs-selector-attr,
+.note-prose pre code .hljs-selector-class,
+.note-prose pre code .hljs-selector-id,
+.note-prose pre code .hljs-selector-pseudo {
+  color: var(--color-code-attribute);
+}
+
+.note-prose pre code .hljs-operator,
+.note-prose pre code .hljs-subst {
+  color: var(--color-code-operator);
+}
+
+.note-prose pre code .hljs-punctuation {
+  color: var(--color-code-punctuation);
+}
+
+.note-prose pre code .hljs-addition {
+  color: var(--color-code-string);
+}
+
+.note-prose pre code .hljs-deletion {
+  color: var(--color-code-tag);
+}
+
+.note-prose pre code .hljs-emphasis {
+  font-style: italic;
+}
+
+.note-prose pre code .hljs-strong {
+  font-weight: var(--font-weight-semibold);
 }
 
 .note-prose blockquote {
@@ -907,22 +1022,29 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
-  margin: 0 4px 0 -2px;
+  width: 22px;
+  height: 22px;
+  margin: 0 4px 0 -4px;
   padding: 0;
   border: none;
-  border-radius: 4px;
+  border-radius: 5px;
   background: transparent;
   color: var(--color-text-muted);
   font-family: inherit;
-  font-size: 10px;
   line-height: 1;
   vertical-align: middle;
   cursor: pointer;
   transition:
     background var(--transition-fast),
     color var(--transition-fast);
+}
+
+.note-fold-toggle svg {
+  transition: transform var(--transition-fast);
+}
+
+.is-folded-heading .note-fold-toggle svg {
+  transform: rotate(-90deg);
 }
 
 .note-fold-toggle:hover {
@@ -948,20 +1070,26 @@
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   padding: 0;
   border: none;
-  border-radius: 4px;
+  border-radius: 5px;
   background: transparent;
   color: var(--color-text-muted);
-  font-family: inherit;
-  font-size: 10px;
   line-height: 1;
   cursor: pointer;
   transition:
     background var(--transition-fast),
     color var(--transition-fast);
+}
+
+.note-fold-caret svg {
+  transition: transform var(--transition-fast);
+}
+
+.note-fold-block.is-collapsed .note-fold-caret svg {
+  transform: rotate(-90deg);
 }
 
 .note-fold-caret:hover {
@@ -1058,10 +1186,67 @@
   text-align: center;
 }
 
+.note-prose .note-image-frame {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+  vertical-align: top;
+}
+
 .note-prose .note-image img {
+  display: block;
   max-width: 100%;
   height: auto;
   border-radius: 4px;
+}
+
+.note-prose .note-image.is-selected .note-image-frame {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.note-prose .note-image-resize-handle {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 2px solid var(--color-bg-card);
+  border-radius: 50%;
+  background: var(--color-button-primary);
+  box-shadow: var(--shadow-card);
+  cursor: nwse-resize;
+  opacity: 0;
+  touch-action: none;
+  transition:
+    opacity var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.note-prose .note-image:hover .note-image-resize-handle,
+.note-prose .note-image.is-selected .note-image-resize-handle,
+.note-prose .note-image-resize-handle:focus-visible {
+  opacity: 1;
+}
+
+.note-prose .note-image-resize-handle:hover {
+  background: var(--color-button-primary-hover);
+}
+
+.note-prose .note-image-size-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-editor-codeblock-bg);
+  color: var(--color-editor-codeblock-text);
+  font-size: var(--font-size-xs);
+  line-height: 1.4;
+  pointer-events: none;
 }
 
 .note-prose .note-image-left {
@@ -1097,10 +1282,85 @@
   background: #f1f1ef;
 }
 
+.note-prose .note-callout-icon-wrap {
+  position: relative;
+  flex-shrink: 0;
+  line-height: 1.8;
+}
+
 .note-prose .note-callout-icon {
   flex-shrink: 0;
   font-size: 1em;
   line-height: 1.8;
+}
+
+.note-prose .note-callout-icon-button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1em;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.note-prose .note-callout-icon-button:hover,
+.note-prose .note-callout-icon-button.is-open {
+  background: var(--color-bg-card);
+  border-color: var(--color-border-light);
+}
+
+.note-prose .note-callout-icon-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(6, 30px);
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-card);
+  box-shadow: var(--shadow-popover);
+}
+
+.note-prose .note-callout-icon-option {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.note-prose .note-callout-icon-option:hover {
+  background: var(--color-bg-hover);
+}
+
+.note-prose .note-callout-icon-option.is-active {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+}
+
+.note-prose .note-callout-icon-button:focus-visible,
+.note-prose .note-callout-icon-option:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
 }
 
 .note-prose .note-callout-body {

@@ -1,8 +1,7 @@
 import {
-  frequencyOptions,
-  getInflectionLabels,
   getLanguageMeta,
-  partOfSpeechOptions,
+  getPartOfSpeechOptions,
+  getVisibleInflections,
 } from "../vocabularyMeta";
 import useVocabularyForm, {
   buildPayloadForMeta,
@@ -10,12 +9,14 @@ import useVocabularyForm, {
   isFormSubmittable,
 } from "../hooks/useVocabularyForm";
 
+import CounterpartsField from "./CounterpartsField";
+import FrequencyRating from "./FrequencyRating";
 import InflectionFields from "./InflectionFields";
 import "./VocabularyForm.css";
 
 function VocabularyForm({ language, onSave, onCancel }) {
   const meta = getLanguageMeta(language);
-  const posOptions = partOfSpeechOptions[language] ?? partOfSpeechOptions.en;
+  const posOptions = getPartOfSpeechOptions(language);
 
   const {
     form,
@@ -53,16 +54,10 @@ function VocabularyForm({ language, onSave, onCancel }) {
     });
   }
 
-  // 簡單版：只顯示目前詞性會用到的詞形；未選詞性時顯示全部
-  const visibleInflectionLabels = getInflectionLabels(
+  const visibleInflections = getVisibleInflections(
     language,
-    form.partOfSpeech
-  );
-  const visibleInflections = form.inflections.filter(
-    (item) =>
-      visibleInflectionLabels.includes(item.label) ||
-      // 已存過值的詞形一律保留，避免改詞性後儲存把舊資料清掉
-      item.value.trim() !== ""
+    form.partOfSpeech,
+    form.inflections
   );
 
   let sectionNumber = 4;
@@ -119,43 +114,14 @@ function VocabularyForm({ language, onSave, onCancel }) {
               />
             </label>
 
-            <div className="vocab-form-field vocab-counterpart-field">
-              <span>
-                {meta.counterpartLabel}
-                <small>選填，可新增多筆對應單字</small>
-              </span>
-
-              <div className="vocab-counterpart-list">
-                {form.counterparts.map((item, index) => (
-                  <div className="vocab-counterpart-row" key={item.id}>
-                    <input
-                      value={item.term}
-                      onChange={(event) =>
-                        updateCounterpart(item.id, event.target.value)
-                      }
-                      placeholder={meta.counterpartPlaceholder}
-                      aria-label={`${meta.counterpartLabel} ${index + 1}`}
-                    />
-                    <button
-                      type="button"
-                      className="vocab-counterpart-remove"
-                      onClick={() => removeCounterpart(item.id)}
-                      aria-label={`刪除${meta.counterpartLabel} ${index + 1}`}
-                    >
-                      ×
-                    </button>
-                  </div>
-                ))}
-              </div>
-
-              <button
-                type="button"
-                className="vocab-add-item vocab-counterpart-add"
-                onClick={addCounterpart}
-              >
-                + 新增{meta.counterpartLabel}
-              </button>
-            </div>
+            <CounterpartsField
+              variant="form"
+              meta={meta}
+              counterparts={form.counterparts}
+              onUpdate={updateCounterpart}
+              onRemove={removeCounterpart}
+              onAdd={addCounterpart}
+            />
 
             <label className="vocab-form-field">
               <span>
@@ -225,64 +191,11 @@ function VocabularyForm({ language, onSave, onCancel }) {
             </div>
           </div>
 
-          <div
-            className="vocab-frequency-list"
-            role="group"
-            aria-label="ネイティブが会話で使用する頻度"
-          >
-            {frequencyOptions.map((option) => {
-              const isSelected =
-                form.frequencyRating != null &&
-                form.frequencyRating >= option.min &&
-                form.frequencyRating <= option.max;
-              const values = Array.from(
-                { length: option.max - option.min + 1 },
-                (_, index) => option.min + index
-              );
-
-              return (
-                <div
-                  key={option.label}
-                  className={`vocab-frequency-option ${isSelected ? "selected" : ""
-                    }`}
-                >
-                  <button
-                    type="button"
-                    className="vocab-frequency-preset"
-                    title={`快速設定為 ${option.midpoint}`}
-                    onClick={() =>
-                      updateField("frequencyRating", option.midpoint)
-                    }
-                  >
-                    <span className="vocab-frequency-label">
-                      {option.label}
-                    </span>
-                    <span className="vocab-frequency-range">
-                      頻度 {option.range}
-                    </span>
-                  </button>
-
-                  <div className="vocab-frequency-ticks">
-                    {values.map((value) => (
-                      <label key={value} className="vocab-frequency-tick">
-                        <input
-                          type="radio"
-                          name="frequencyRating"
-                          value={value}
-                          checked={form.frequencyRating === value}
-                          aria-label={`頻度 ${value}（${option.label}）`}
-                          onChange={() =>
-                            updateField("frequencyRating", value)
-                          }
-                        />
-                        <span>{value}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <FrequencyRating
+            variant="form"
+            value={form.frequencyRating}
+            onChange={(value) => updateField("frequencyRating", value)}
+          />
         </section>
 
         {meta.hasEtymology && (

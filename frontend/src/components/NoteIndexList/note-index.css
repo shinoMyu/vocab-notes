@@ -70,14 +70,21 @@
 /* ===== 分組 ===== */
 
 .note-index-groups {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 22px 32px;
+  column-count: 2;
+  column-gap: 32px;
 }
 
-.note-index-group:only-child {
-  grid-column: 1 / -1;
+.note-index-group {
+  break-inside: avoid;
+  margin-bottom: 22px;
+}
+
+.note-index-group:last-child {
+  margin-bottom: 0;
+}
+
+.note-index-groups:has(> .note-index-group:only-child) {
+  column-count: 1;
 }
 
 .note-index-group-header {
@@ -169,6 +176,129 @@
 .note-index-group-add:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 1px;
+}
+
+/* ===== 分組內的總覽摘要卡 ===== */
+
+.note-index-overview {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.note-overview-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px 14px 10px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 10px;
+  background: var(--color-surface-tint);
+}
+
+.note-overview-card-title {
+  margin: 0 0 6px;
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.note-overview-card-content {
+  position: relative;
+  min-width: 0;
+}
+
+.note-overview-card-content.is-collapsed {
+  max-height: 150px;
+  overflow: hidden;
+}
+
+.note-overview-card-content.is-collapsed::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 48px;
+  background: linear-gradient(to bottom, transparent, var(--color-surface-tint));
+  content: "";
+  pointer-events: none;
+}
+
+.note-overview-card .note-overview-prose {
+  min-height: 0;
+  padding: 0;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.note-overview-card .note-overview-prose .note-fold-header {
+  color: var(--color-content-heading);
+  font-weight: var(--font-weight-semibold);
+}
+
+.note-overview-card .note-overview-prose .note-fold-body {
+  padding-left: 10px;
+}
+
+.note-overview-card .note-overview-prose .note-image img {
+  margin: 0 auto;
+}
+
+.note-overview-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.note-overview-card-source {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.note-overview-card-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 6px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.note-overview-card-toggle:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.note-overview-card-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.note-overview-card-caret {
+  transition: transform var(--transition-fast);
+}
+
+.note-overview-card-caret.is-expanded {
+  transform: rotate(180deg);
 }
 
 /* ===== 筆記列 ===== */
@@ -296,7 +426,7 @@
 
 @media (max-width: 900px) {
   .note-index-groups {
-    grid-template-columns: 1fr;
+    column-count: 1;
   }
 }
 

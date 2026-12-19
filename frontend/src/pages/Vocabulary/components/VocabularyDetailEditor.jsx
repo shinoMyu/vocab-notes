@@ -1,24 +1,21 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import {
-  frequencyOptions,
-  getInflectionLabels,
-  getLanguageMeta,
-  partOfSpeechOptions,
-} from "../vocabularyMeta";
+import { getLanguageMeta, getPartOfSpeechOptions, getVisibleInflections } from "../vocabularyMeta";
 import useVocabularyForm, {
   buildPayloadForMeta,
   createFormFromEntry,
   isFormSubmittable,
 } from "../hooks/useVocabularyForm";
 
+import CounterpartsField from "./CounterpartsField";
 import DetailSection from "./DetailSection";
+import FrequencyRating from "./FrequencyRating";
 import InflectionFields from "./InflectionFields";
 import "./VocabularyDetail.css";
 
 function VocabularyDetailEditor({ entry, onSave, onCancel }) {
   const meta = getLanguageMeta(entry.language);
-  const posOptions = partOfSpeechOptions[entry.language] ?? partOfSpeechOptions.en;
+  const posOptions = getPartOfSpeechOptions(entry.language);
 
   const {
     form,
@@ -135,16 +132,10 @@ function VocabularyDetailEditor({ entry, onSave, onCancel }) {
     onSave(buildPayloadForMeta(form, meta));
   }
 
-  // 簡單版：只顯示目前詞性會用到的詞形；未選詞性時顯示全部
-  const visibleInflectionLabels = getInflectionLabels(
+  const visibleInflections = getVisibleInflections(
     entry.language,
-    form.partOfSpeech
-  );
-  const visibleInflections = form.inflections.filter(
-    (item) =>
-      visibleInflectionLabels.includes(item.label) ||
-      // 已存過值的詞形一律保留，避免改詞性後儲存把舊資料清掉
-      item.value.trim() !== ""
+    form.partOfSpeech,
+    form.inflections
   );
 
   return (
@@ -212,96 +203,21 @@ function VocabularyDetailEditor({ entry, onSave, onCancel }) {
             ネイティブが会話で使用する頻度
           </span>
 
-          <div className="detail-edit-frequency">
-            {frequencyOptions.map((option) => {
-              const isSelected =
-                form.frequencyRating != null &&
-                form.frequencyRating >= option.min &&
-                form.frequencyRating <= option.max;
-              const values = Array.from(
-                { length: option.max - option.min + 1 },
-                (_, index) => option.min + index
-              );
-
-              return (
-                <div
-                  key={option.label}
-                  className={`detail-edit-freq-option ${isSelected ? "is-selected" : ""
-                    }`}
-                >
-                  <button
-                    type="button"
-                    className="detail-edit-freq-preset"
-                    title={`快速設定為 ${option.midpoint}`}
-                    onClick={() =>
-                      updateField("frequencyRating", option.midpoint)
-                    }
-                  >
-                    <span className="detail-edit-freq-label">
-                      {option.label}
-                    </span>
-                    <span className="detail-edit-freq-range">
-                      頻度 {option.range}
-                    </span>
-                  </button>
-
-                  <div className="detail-edit-freq-ticks">
-                    {values.map((value) => (
-                      <label key={value} className="detail-edit-freq-tick">
-                        <input
-                          type="radio"
-                          name="frequencyRating"
-                          value={value}
-                          checked={form.frequencyRating === value}
-                          aria-label={`頻度 ${value}（${option.label}）`}
-                          onChange={() =>
-                            updateField("frequencyRating", value)
-                          }
-                        />
-                        <span>{value}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <FrequencyRating
+            variant="detail"
+            value={form.frequencyRating}
+            onChange={(value) => updateField("frequencyRating", value)}
+          />
         </div>
 
-        <div className="detail-edit-group detail-edit-counterparts">
-          <span className="detail-edit-group-label">
-            {meta.counterpartLabel}
-          </span>
-
-          {form.counterparts.map((item, index) => (
-            <div className="detail-edit-related" key={item.id}>
-              <input
-                value={item.term}
-                onChange={(event) =>
-                  updateCounterpart(item.id, event.target.value)
-                }
-                placeholder={meta.counterpartPlaceholder}
-                aria-label={`${meta.counterpartLabel} ${index + 1}`}
-              />
-              <button
-                type="button"
-                className="detail-edit-remove"
-                onClick={() => removeCounterpart(item.id)}
-                aria-label={`刪除${meta.counterpartLabel} ${index + 1}`}
-              >
-                ×
-              </button>
-            </div>
-          ))}
-
-          <button
-            type="button"
-            className="detail-edit-add"
-            onClick={addCounterpart}
-          >
-            + 新增{meta.counterpartLabel}
-          </button>
-        </div>
+        <CounterpartsField
+          variant="detail"
+          meta={meta}
+          counterparts={form.counterparts}
+          onUpdate={updateCounterpart}
+          onRemove={removeCounterpart}
+          onAdd={addCounterpart}
+        />
       </header>
 
       <div className="detail-sections">

@@ -74,8 +74,12 @@ export const partOfSpeechOptions = {
   ],
 };
 
+export function getPartOfSpeechOptions(language) {
+  return partOfSpeechOptions[language] ?? partOfSpeechOptions.en;
+}
+
 export function getPartOfSpeechLabel(language, value) {
-  const options = partOfSpeechOptions[language] ?? partOfSpeechOptions.en;
+  const options = getPartOfSpeechOptions(language);
 
   return options.find((option) => option.value === value)?.label ?? value;
 }
@@ -236,6 +240,19 @@ export function getInflectionLabels(language, partOfSpeech) {
   return all.filter((label) => allowed.has(label));
 }
 
+// 只顯示目前詞性會用到的詞形；未選詞性時顯示全部
+export function getVisibleInflections(language, partOfSpeech, inflections) {
+  const labels = getInflectionLabels(language, partOfSpeech);
+
+  return (inflections ?? []).filter(
+    (item) =>
+      labels.includes(item.label) ||
+      // 已存過值的詞形一律保留，避免改詞性後儲存把舊資料清掉
+      item.value.trim() !== ""
+  );
+}
+
+// 1–10 的範圍契約由後端 VocabularyEntryService.toFrequencyRating 與資料庫 CHECK 把關
 export const frequencyOptions = [
   {
     label: "あまり使わない",
@@ -477,9 +494,10 @@ export function sortEntries(
   const lang = language ?? entries[0]?.language ?? "en";
   const sign = direction === "asc" ? 1 : -1;
   const partOfSpeechOrder = new Map(
-    (partOfSpeechOptions[lang] ?? partOfSpeechOptions.en).map(
-      (option, index) => [option.value, index]
-    )
+    getPartOfSpeechOptions(lang).map((option, index) => [
+      option.value,
+      index,
+    ])
   );
 
   // 排序鍵只算一次，避免每次比較都重新轉換假名或解析時間

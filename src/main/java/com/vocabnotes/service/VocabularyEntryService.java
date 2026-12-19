@@ -1,5 +1,6 @@
 package com.vocabnotes.service;
 
+import com.vocabnotes.constant.JsonSupport;
 import com.vocabnotes.dto.*;
 import com.vocabnotes.entity.*;
 import com.vocabnotes.repository.*;
@@ -8,14 +9,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.transaction.support.TransactionSynchronization;
-import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.server.ResponseStatusException;
 
 import tools.jackson.core.type.TypeReference;
-import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.json.JsonMapper;
+
+import static com.vocabnotes.constant.RelationTypes.*;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -35,11 +34,6 @@ import java.util.stream.Collectors;
 @Service
 public class VocabularyEntryService {
 
-    private static final ObjectMapper JSON = JsonMapper.builder().build();
-
-    private static final String RELATION_VOCABULARY = "VOCABULARY";
-    private static final String RELATION_TRANSLATION = "TRANSLATION";
-    private static final String RELATION_RELATED = "RELATED";
     private static final Set<String> SUPPORTED_LANGUAGES = Set.of("en", "ja");
 
     private record CounterpartPlan(
@@ -88,14 +82,12 @@ public class VocabularyEntryService {
                         ? vocabularyRepository.findAll()
                         : vocabularyRepository.findByLanguage(language);
 
-        Map<Long, List<TagResponse>> tagsByEntry = loadTags(
-                entries.stream().map(VocabularyEntry::getId).toList()
-        );
-        Map<Long, List<CounterpartResponse>> counterpartsByEntry =
-                loadCounterparts(entries);
         List<Long> entryIds = entries.stream()
                 .map(VocabularyEntry::getId)
                 .toList();
+        Map<Long, List<TagResponse>> tagsByEntry = loadTags(entryIds);
+        Map<Long, List<CounterpartResponse>> counterpartsByEntry =
+                loadCounterparts(entries);
         Map<Long, List<CollocationResponse>> collocationsByEntry =
                 loadCollocations(entryIds);
         Map<Long, List<ExampleResponse>> examplesByEntry =
@@ -118,9 +110,7 @@ public class VocabularyEntryService {
     // 查詢單一單字
     @Transactional(readOnly = true)
     public VocabularyResponse getById(Long id) {
-        VocabularyEntry entry = vocabularyRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "找不到這筆單字資料"));
+        VocabularyEntry entry = requireEntry(id);
 
         return toResponse(
                 entry,
@@ -172,9 +162,7 @@ public class VocabularyEntryService {
     @Transactional
     public VocabularyResponse update(Long id, VocabularyRequest request) {
 
-        VocabularyEntry entry = vocabularyRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "找不到這筆單字資料"));
+        VocabularyEntry entry = requireEntry(id);
 
         validateRequest(request, id);
 
@@ -203,7 +191,7 @@ public class VocabularyEntryService {
 
         // 釋義可能已變動，先清掉這筆詞條尚未確認的推薦
         relationRepository.deleteUnconfirmedBySource(
-                RELATION_VOCABULARY, id, RELATION_VOCABULARY, RELATION_RELATED);
+                VOCABULARY, id, VOCABULARY, RELATED);
 
         VocabularyResponse response = toResponse(
                 savedEntry,
@@ -260,12 +248,11 @@ public class VocabularyEntryService {
     public void delete(Long id) {
 
         if (!vocabularyRepository.existsById(id)) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "找不到這筆單字資料");
+            throw ServiceErrors.vocabularyNotFound();
         }
 
-        relationRepository.deleteBySource("VOCABULARY", id);
-        relationRepository.deleteByTarget("VOCABULARY", id);
+        relationRepository.deleteBySource(VOCABULARY, id);
+        relationRepository.deleteByTarget(VOCABULARY, id);
         vocabularyRepository.deleteById(id);
 
         refreshSearchIndexAfterCommit(id, true);
@@ -274,27 +261,14 @@ public class VocabularyEntryService {
     // 交易提交後才更新索引，避免 rollback 時索引與資料庫不一致
     private void refreshSearchIndexAfterCommit(Long entryId, boolean removed) {
 
-        Runnable task = () -> {
+        AfterCommit.run(() -> {
             if (removed) {
                 searchService.removeEntry(entryId);
             } else {
                 searchService.updateEntry(entryId);
             }
             recommendationService.invalidateVectors();
-        };
-
-        if (!TransactionSynchronizationManager.isSynchronizationActive()) {
-            task.run();
-            return;
-        }
-
-        TransactionSynchronizationManager.registerSynchronization(
-                new TransactionSynchronization() {
-                    @Override
-                    public void afterCommit() {
-                        task.run();
-                    }
-                });
+        });
     }
 
     // 檢查必填欄位與重複單字，避免無效資料變成 500
@@ -377,16 +351,8 @@ public class VocabularyEntryService {
 
         entry.setEtymology(request.etymology());
         entry.setUsageNotes(request.usageNotes());
-        entry.setKatakana(
-                request.katakana() == null || request.katakana().isBlank()
-                        ? null
-                        : request.katakana().trim()
-        );
-        entry.setRelatedTerm(
-                request.relatedTerm() == null || request.relatedTerm().isBlank()
-                        ? null
-                        : request.relatedTerm().trim()
-        );
+        entry.setKatakana(trimToNull(request.katakana()));
+        entry.setRelatedTerm(trimToNull(request.relatedTerm()));
         entry.setInflections(toInflectionsJson(request.inflections()));
     }
 
@@ -397,12 +363,12 @@ public class VocabularyEntryService {
             return null;
         }
 
-        List<InflectionRequest> cleaned = inflections.stream()
+        List<InflectionResponse> cleaned = inflections.stream()
                 .filter(item ->
                         item.label() != null && !item.label().isBlank() &&
                         item.value() != null && !item.value().isBlank()
                 )
-                .map(item -> new InflectionRequest(
+                .map(item -> new InflectionResponse(
                         item.label().trim(),
                         item.value().trim()
                 ))
@@ -412,7 +378,7 @@ public class VocabularyEntryService {
             return null;
         }
 
-        return JSON.writeValueAsString(cleaned);
+        return JsonSupport.MAPPER.writeValueAsString(cleaned);
     }
 
     private List<InflectionResponse> parseInflections(String json) {
@@ -421,7 +387,7 @@ public class VocabularyEntryService {
             return List.of();
         }
 
-        return JSON.readValue(
+        return JsonSupport.MAPPER.readValue(
                 json,
                 new TypeReference<List<InflectionResponse>>() {}
         );
@@ -529,7 +495,7 @@ public class VocabularyEntryService {
                 .collect(Collectors.toCollection(LinkedHashSet::new));
 
         List<KnowledgeRelation> existing = relationRepository.findVocabularyPairs(
-                RELATION_VOCABULARY, RELATION_TRANSLATION, List.of(entryId));
+                VOCABULARY, TRANSLATION, List.of(entryId));
 
         Map<Long, List<KnowledgeRelation>> existingByNeighbor =
                 new LinkedHashMap<>();
@@ -583,11 +549,11 @@ public class VocabularyEntryService {
 
             KnowledgeRelation relation = new KnowledgeRelation();
 
-            relation.setSourceType(RELATION_VOCABULARY);
+            relation.setSourceType(VOCABULARY);
             relation.setSourceId(Math.min(entryId, target.getId()));
-            relation.setTargetType(RELATION_VOCABULARY);
+            relation.setTargetType(VOCABULARY);
             relation.setTargetId(Math.max(entryId, target.getId()));
-            relation.setRelationType(RELATION_TRANSLATION);
+            relation.setRelationType(TRANSLATION);
             relation.setConfirmed(true);
 
             toCreate.add(relation);
@@ -658,7 +624,7 @@ public class VocabularyEntryService {
 
     private String findPrimaryCounterpartTerm(Long entryId) {
         List<KnowledgeRelation> pairs = relationRepository.findVocabularyPairs(
-                RELATION_VOCABULARY, RELATION_TRANSLATION, List.of(entryId));
+                VOCABULARY, TRANSLATION, List.of(entryId));
 
         if (pairs.isEmpty()) {
             return null;
@@ -706,8 +672,8 @@ public class VocabularyEntryService {
 
         List<KnowledgeRelation> relations =
                 relationRepository.findVocabularyPairs(
-                        RELATION_VOCABULARY,
-                        RELATION_TRANSLATION,
+                        VOCABULARY,
+                        TRANSLATION,
                         entryIds);
 
         Set<Long> relatedIds = new HashSet<>(entryIds);
@@ -834,6 +800,15 @@ public class VocabularyEntryService {
         }
 
         return result;
+    }
+
+    private VocabularyEntry requireEntry(Long id) {
+        return vocabularyRepository.findById(id)
+                .orElseThrow(ServiceErrors::vocabularyNotFound);
+    }
+
+    private String trimToNull(String value) {
+        return value == null || value.isBlank() ? null : value.trim();
     }
 
     private CounterpartResponse toCounterpart(VocabularyEntry entry) {
@@ -1016,6 +991,7 @@ public class VocabularyEntryService {
     }
 
     // 頻度直接存 1–10，範圍由資料庫 CHECK 與這裡一起把關
+    // 前端分桶邊界見 vocabularyMeta.js 的 frequencyOptions
     private Byte toFrequencyRating(Integer rating) {
 
         if (rating == null) {

@@ -10,31 +10,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { parseArgs, writeCsv } from "./eval-helpers.mjs";
+
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
-
-function parseArgs(argv) {
-  const args = {};
-
-  for (let i = 0; i < argv.length; i += 1) {
-    const token = argv[i];
-
-    if (!token.startsWith("--")) continue;
-
-    const key = token.slice(2);
-    const value = argv[i + 1]?.startsWith("--") ? "true" : argv[i + 1];
-
-    args[key] = value ?? "true";
-
-    if (value !== undefined && !value.startsWith("--")) i += 1;
-  }
-
-  return args;
-}
 
 const args = parseArgs(process.argv.slice(2));
 const base = (args.base ?? "http://localhost:8081").replace(/\/$/, "");
 const modes = (args.mode ?? "bm25,keyword").split(",").map((m) => m.trim());
-const limit = Number(args.limit ?? 100);
+const limit = Number(args.limit ?? 100); // 預設對應後端 VocabularySearchService.MAX_LIMIT
 
 const corpus = JSON.parse(
   fs.readFileSync(path.join(scriptDir, "corpus.json"), "utf8")
@@ -52,6 +35,7 @@ async function search(query, mode) {
     q: query,
     mode,
     limit: String(limit),
+    source: "vocabulary",
   });
 
   const res = await fetch(`${base}/api/search?${params.toString()}`);
@@ -115,24 +99,6 @@ function pct(value) {
 
 function pad(text, width) {
   return String(text).padEnd(width, " ");
-}
-
-function csvCell(value) {
-  const text = String(value ?? "");
-
-  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-}
-
-function writeCsv(fileName, header, rows) {
-  const lines = [header, ...rows].map((row) => row.map(csvCell).join(","));
-
-  fs.writeFileSync(
-    path.join(scriptDir, fileName),
-    "\uFEFF" + lines.join("\n") + "\n",
-    "utf8"
-  );
-
-  return fileName;
 }
 
 const report = { base, k, limit, modes, generatedAt: new Date().toISOString() };
@@ -235,7 +201,7 @@ const reviewRows = querySet.queries.map((query) => {
   return [...base, formatTopK(rows[0]), rows[0].recall.toFixed(4), ""];
 });
 
-writeCsv("review.csv", reviewHeader, reviewRows);
+writeCsv(path.join(scriptDir, "review.csv"), reviewHeader, reviewRows);
 
 const summaryHeader = ["mode", "type", "queries", `P@${k}`, `R@${k}`, `MRR@${k}`];
 const summaryRows = [];
@@ -250,7 +216,7 @@ for (const mode of modes) {
   }
 }
 
-writeCsv("summary.csv", summaryHeader, summaryRows);
+writeCsv(path.join(scriptDir, "summary.csv"), summaryHeader, summaryRows);
 
 const outPath = path.join(scriptDir, "results.json");
 fs.writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n", "utf8");

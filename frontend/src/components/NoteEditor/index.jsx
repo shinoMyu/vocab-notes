@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Color } from "@tiptap/extension-color";
+import CodeBlockLowlight from "@tiptap/extension-code-block-lowlight";
+import { DragHandle } from "@tiptap/extension-drag-handle-react";
 import Highlight from "@tiptap/extension-highlight";
 import Placeholder from "@tiptap/extension-placeholder";
 import { TableKit } from "@tiptap/extension-table";
@@ -7,18 +9,23 @@ import TextAlign from "@tiptap/extension-text-align";
 import { TextStyle } from "@tiptap/extension-text-style";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import { ArrowLeft, ChevronDown, Trash2 } from "lucide-react";
+import { ArrowLeft, ChevronDown, GripVertical, Trash2 } from "lucide-react";
+import { common, createLowlight } from "lowlight";
 import { useNavigate } from "react-router-dom";
 
 import EditorToolbar from "./EditorToolbar";
+import CodeBlockTab from "./extensions/codeBlockTab";
 import FoldBlock from "./extensions/foldBlock";
 import HeadingFold from "./extensions/headingFold";
 import NoteCallout from "./extensions/noteCallout";
 import NoteColumns, { NoteColumn } from "./extensions/noteColumns";
 import NoteImage from "./extensions/noteImage";
+import ParagraphIndent from "./extensions/paragraphIndent";
 import { formatUpdatedAt } from "../../utils/noteUtils";
 
 import "./note-editor.css";
+
+const lowlight = createLowlight(common);
 
 function NoteEditor({
   draft,
@@ -42,11 +49,11 @@ function NoteEditor({
 }) {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const navigate = useNavigate();
-  const isEditingRef = useRef(isEditing);
 
   const editor = useEditor({
     extensions: [
       StarterKit.configure({
+        codeBlock: false,
         heading: { levels: [1, 2, 3] },
         link: {
           // 點連結的行為由下方 handleContentClick 統一處理（編輯中不跳轉、站內走 router）
@@ -58,6 +65,9 @@ function NoteEditor({
             url.startsWith("/") || url.startsWith("#") || defaultValidate(url),
         },
       }),
+      CodeBlockTab,
+      CodeBlockLowlight.configure({ lowlight }),
+      ParagraphIndent,
       HeadingFold,
       FoldBlock,
       NoteImage,
@@ -82,20 +92,19 @@ function NoteEditor({
         spellcheck: "false",
       },
     },
-    onUpdate: ({ editor: instance }) => {
+    onUpdate: ({ editor: instance, transaction }) => {
+      if (!transaction?.docChanged) return;
+
       // 檢視模式點折疊只改變閱讀狀態，不應該把筆記標成已修改
-      if (!isEditingRef.current) return;
+      if (!instance.isEditable) return;
 
       onChange({ content: instance.getHTML() });
     },
   });
 
   useEffect(() => {
-    // onUpdate 建立後才切換檢視／編輯時，用 ref 取得當下狀態
-    isEditingRef.current = isEditing;
-
     if (editor && editor.isEditable !== isEditing) {
-      editor.setEditable(isEditing, false);
+      editor.setEditable(isEditing);
     }
   }, [editor, isEditing]);
 
@@ -295,6 +304,12 @@ function NoteEditor({
       )}
 
       <EditorContent editor={editor} />
+
+      {isEditing && editor && (
+        <DragHandle editor={editor} className="note-drag-handle">
+          <GripVertical size={16} strokeWidth={1.9} aria-hidden="true" />
+        </DragHandle>
+      )}
 
       {children}
     </div>

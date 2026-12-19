@@ -60,6 +60,16 @@
   --color-editor-code-text: #3D4D5B;
   --color-editor-codeblock-bg: #28343D;
   --color-editor-codeblock-text: #E7EDF2;
+  --color-code-comment: #8FA3B0;
+  --color-code-keyword: #C7A6E8;
+  --color-code-string: #A9D18E;
+  --color-code-number: #F2A65A;
+  --color-code-function: #8AB8F5;
+  --color-code-type: #F2CE7A;
+  --color-code-tag: #F08A80;
+  --color-code-attribute: #8FD8E0;
+  --color-code-operator: #B8C7D2;
+  --color-code-punctuation: #9FB0BC;
   --color-editor-quote-bg: #F5F8FA;
   --color-editor-highlight: #FBF0A8;
   --color-status-dirty: #8A6D63;
