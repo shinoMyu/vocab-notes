@@ -349,6 +349,10 @@ public final class InvertedIndex {
         return postings.get(field).getOrDefault(term, Map.of());
     }
 
+    public Map<String, Map<Long, Integer>> postingsForField(SearchField field) {
+        return postings.get(field);
+    }
+
     public int docCount(SearchField field) {
         return fieldDocCounts.get(field);
     }

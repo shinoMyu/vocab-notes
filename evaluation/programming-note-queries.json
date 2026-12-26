@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-25",
+  "k": 5,
+  "corpus": "programming-note-corpus.json",
+  "source": "note",
+  "noteType": "PROGRAMMING",
+  "annotationStatus": "draft-pending-review",
+  "grading": {
+    "2": "直接對應：該筆記以查詢主題為主要內容",
+    "1": "部分相關：該筆記以子題、延伸應用或總覽方式涵蓋查詢主題",
+    "0": "未標註視為不相關"
+  },
+  "note": "程式筆記檢索評測候選查詢草稿：共 18 條，分為英文技術詞、中文關鍵詞與中文改寫三類，用以比較關鍵字比對與 BM25 的差異。相關性標註為初稿，待人工逐條確認與補標；grade >= 1 才算相關。與詞條評測的 queries.json（26 條）合計 44 條候選查詢。",
+  "queries": [
+    {
+      "id": "N01",
+      "query": "Promise",
+      "type": "en_term",
+      "note": "英文技術詞，單一正解；目錄頁 134 與備忘錄 167 僅提及 Promise，未列為相關，人工可決定是否補 grade 1",
+      "relevant": [{ "id": 137, "grade": 2 }]
+    },
+    {
+      "id": "N02",
+      "query": "React Hook",
+      "type": "en_term",
+      "note": "英文技術詞；171 為專題，69（React 總覽）與 13（useEffect 子題）列部分相關",
+      "relevant": [
+        { "id": 171, "grade": 2 },
+        { "id": 69, "grade": 1 },
+        { "id": 13, "grade": 1 }
+      ]
+    },
+    {
+      "id": "N03",
+      "query": "useEffect",
+      "type": "en_term",
+      "note": "程式識別字；13 為專題，171（Hook 範例）與 168（生命週期對照）列部分相關",
+      "relevant": [
+        { "id": 13, "grade": 2 },
+        { "id": 171, "grade": 1 },
+        { "id": 168, "grade": 1 }
+      ]
+    },
+    {
+      "id": "N04",
+      "query": "JSX",
+      "type": "en_term",
+      "note": "英文技術詞；170 為專題，69（React 總覽含 JSX 元件）列部分相關，是否保留待人工確認",
+      "relevant": [
+        { "id": 170, "grade": 2 },
+        { "id": 69, "grade": 1 }
+      ]
+    },
+    {
+      "id": "N05",
+      "query": "Closure",
+      "type": "en_term",
+      "note": "英文技術詞，單一正解；目錄頁 134 僅列出連結，未列為相關",
+      "relevant": [{ "id": 135, "grade": 2 }]
+    },
+    {
+      "id": "N06",
+      "query": "原型鏈",
+      "type": "zh_semantic",
+      "note": "中文技術術語，單一正解；目錄頁 134 僅列出連結，未列為相關",
+      "relevant": [{ "id": 146, "grade": 2 }]
+    },
+    {
+      "id": "N07",
+      "query": "HTML DOM",
+      "type": "en_term",
+      "note": "英文技術詞；150 為專題，目錄頁 134 與其他僅提及 DOM 的筆記未列為相關",
+      "relevant": [{ "id": 150, "grade": 2 }]
+    },
+    {
+      "id": "N08",
+      "query": "非同步處理",
+      "type": "zh_semantic",
+      "note": "中文語意；137 標題為非同步操作，內容涵蓋事件循環與非同步處理",
+      "relevant": [{ "id": 137, "grade": 2 }]
+    },
+    {
+      "id": "N09",
+      "query": "深拷貝與淺拷貝",
+      "type": "zh_semantic",
+      "note": "中文關鍵詞；142 為專題，125（物件的拷貝、複製）以子題方式說明，列部分相關",
+      "relevant": [
+        { "id": 142, "grade": 2 },
+        { "id": 125, "grade": 1 }
+      ]
+    },
+    {
+      "id": "N10",
+      "query": "事件監聽",
+      "type": "zh_paraphrase",
+      "note": "中文改寫（事件處理／事件監聽器）；143 與 150 直接對應，135 以事件監聽說明閉包與記憶體，列部分相關",
+      "relevant": [
+        { "id": 143, "grade": 2 },
+        { "id": 150, "grade": 2 },
+        { "id": 135, "grade": 1 }
+      ]
+    },
+    {
+      "id": "N11",
+      "query": "閉包的用途與原理",
+      "type": "zh_paraphrase",
+      "note": "中文改寫問句，測試關鍵字整句比對與 BM25 分詞的差異",
+      "relevant": [{ "id": 135, "grade": 2 }]
+    },
+    {
+      "id": "N12",
+      "query": "如何避免 N+1 查詢",
+      "type": "zh_paraphrase",
+      "note": "中文改寫問句；14 說明 N+1 成因與 EntityGraph／join fetch 解法。SQL 語法等周邊筆記是否列部分相關待人工確認",
+      "relevant": [{ "id": 14, "grade": 2 }]
+    },
+    {
+      "id": "N13",
+      "query": "defer 與 async 的差別",
+      "type": "zh_paraphrase",
+      "note": "中文改寫問句；122 為專題，120（CRP 渲染路徑）提及 async／defer 改變執行時機，列部分相關",
+      "relevant": [
+        { "id": 122, "grade": 2 },
+        { "id": 120, "grade": 1 }
+      ]
+    },
+    {
+      "id": "N14",
+      "query": "SSR 與 CSR 差異",
+      "type": "zh_paraphrase",
+      "note": "中文改寫問句；123 為專題，119 為頁面載入主題目錄頁僅列出子題，列部分相關待人工確認",
+      "relevant": [
+        { "id": 123, "grade": 2 },
+        { "id": 119, "grade": 1 }
+      ]
+    },
+    {
+      "id": "N15",
+      "query": "頁面載入效能優化",
+      "type": "zh_paraphrase",
+      "note": "中文改寫的綜合性查詢；120、121、122 為直接相關技術，119 為主題目錄、123 為渲染方式比較列部分相關；118 僅為 17 字頁面佔位，未列入，待人工確認",
+      "relevant": [
+        { "id": 121, "grade": 2 },
+        { "id": 122, "grade": 2 },
+        { "id": 120, "grade": 2 },
+        { "id": 119, "grade": 1 },
+        { "id": 123, "grade": 1 }
+      ]
+    },
+    {
+      "id": "N16",
+      "query": "CSS 盒模型",
+      "type": "zh_semantic",
+      "note": "中文同義詞（盒模型／區塊模型）；128 為專題，127（CSS 總覽）列出區塊模型子題，列部分相關",
+      "relevant": [
+        { "id": 128, "grade": 2 },
+        { "id": 127, "grade": 1 }
+      ]
+    },
+    {
+      "id": "N17",
+      "query": "SQL 索引查詢",
+      "type": "zh_semantic",
+      "note": "中文技術詞；15 直接對應。SQL 語法 163、MySQL 67 等是否列部分相關待人工確認",
+      "relevant": [{ "id": 15, "grade": 2 }]
+    },
+    {
+      "id": "N18",
+      "query": "Two Sum",
+      "type": "en_term",
+      "note": "英文題名；159 為專題，65（LeetCode 目錄）未列為相關，人工可決定是否補 grade 1",
+      "relevant": [{ "id": 159, "grade": 2 }]
+    }
+  ]
+}

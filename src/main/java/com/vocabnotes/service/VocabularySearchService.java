@@ -9,11 +9,13 @@ import com.vocabnotes.repository.KnowledgeNoteRepository;
 import com.vocabnotes.repository.VocabularyEntryRepository;
 import com.vocabnotes.search.Bm25Scorer;
 import com.vocabnotes.search.HtmlTextExtractor;
+import com.vocabnotes.search.HybridRanker;
 import com.vocabnotes.search.InvertedIndex;
 import com.vocabnotes.search.SearchDocument;
 import com.vocabnotes.search.SearchField;
 import com.vocabnotes.search.StubExplanation;
 import com.vocabnotes.search.TextTokenizer;
+import com.vocabnotes.search.TfidfCosineScorer;
 
 import jakarta.annotation.PostConstruct;
 
@@ -32,6 +34,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
@@ -47,10 +50,15 @@ public class VocabularySearchService {
     private static final int DEFAULT_LIMIT = 20;
     private static final int MAX_LIMIT = 100;
     private static final int EXCERPT_LENGTH = 140;
+    // 與 evaluation/run-eval.mjs 的 --alpha 預設、論文 4.6 節方案互為對照
+    private static final double DEFAULT_HYBRID_ALPHA = 0.7;
+    private static final double HYBRID_COSINE_MIN_SCORE = 0.01;
 
     // 「令人」會被中文分詞器拆成「令」「人」，單字查「人」時要排除這種非指人的用法
     private static final String REN = "人";
     private static final String NON_PERSON_REN_COMPOUND = "令人";
+    private static final Set<String> NOTE_TYPES =
+            Set.of("GRAMMAR", "PROGRAMMING", "GENERAL");
 
     private final VocabularyEntryRepository vocabularyRepository;
     private final KnowledgeNoteRepository noteRepository;
@@ -201,13 +209,19 @@ public class VocabularySearchService {
             String language,
             Integer limit,
             String mode,
-            String source) {
+            String source,
+            String noteType,
+            Double alpha) {
 
         String normalizedQuery = query == null ? "" : query.trim();
         String normalizedMode = normalizeMode(mode);
         String normalizedLanguage = normalizeLanguage(language);
         String normalizedSource = normalizeSource(source);
+        String normalizedNoteType = normalizeNoteType(noteType);
         int maxResults = normalizeLimit(limit);
+        double hybridAlpha = "hybrid".equals(normalizedMode)
+                ? normalizeAlpha(alpha)
+                : DEFAULT_HYBRID_ALPHA;
 
         if (normalizedQuery.isEmpty()) {
             return new SearchResponse(
@@ -219,9 +233,17 @@ public class VocabularySearchService {
 
         InvertedIndex index = snapshot.get().index();
 
-        List<VocabularySearchResult> matched = "keyword".equals(normalizedMode)
-                ? keywordSearch(index, normalizedQuery, normalizedLanguage, normalizedSource)
-                : bm25Search(index, normalizedQuery, normalizedLanguage, normalizedSource);
+        List<VocabularySearchResult> matched = switch (normalizedMode) {
+            case "keyword" -> keywordSearch(
+                    index, normalizedQuery, normalizedLanguage,
+                    normalizedSource, normalizedNoteType);
+            case "hybrid" -> hybridSearch(
+                    index, normalizedQuery, normalizedLanguage,
+                    normalizedSource, normalizedNoteType, hybridAlpha);
+            default -> bm25Search(
+                    index, normalizedQuery, normalizedLanguage,
+                    normalizedSource, normalizedNoteType);
+        };
 
         int total = matched.size();
 
@@ -241,14 +263,15 @@ public class VocabularySearchService {
             InvertedIndex index,
             String query,
             String language,
-            String source) {
+            String source,
+            String noteType) {
 
         String needle = query.toLowerCase(Locale.ROOT);
 
         return index.documents()
                 .stream()
                 .filter(document -> matchesFilters(
-                        document, language, source))
+                        document, language, source, noteType))
                 .filter(document ->
                         document.lowerTitle().contains(needle)
                                 || document.lowerBody().contains(needle))
@@ -264,7 +287,21 @@ public class VocabularySearchService {
             InvertedIndex index,
             String query,
             String language,
-            String source) {
+            String source,
+            String noteType) {
+
+        return scoreBm25(index, query, language, source, noteType)
+                .stream()
+                .map(hit -> toResult(index.document(hit.id()), hit.score()))
+                .toList();
+    }
+
+    private List<Bm25Scorer.ScoredDocument> scoreBm25(
+            InvertedIndex index,
+            String query,
+            String language,
+            String source,
+            String noteType) {
 
         List<String> chineseQueryTokens = tokenizer.tokenizeChinese(query);
         List<String> japaneseQueryTokens = tokenizer.tokenizeJapanese(query);
@@ -281,19 +318,19 @@ public class VocabularySearchService {
         queryTokens.put(SearchField.NOTE_TITLE, noteQueryTokens);
         queryTokens.put(SearchField.NOTE_CONTENT, noteQueryTokens);
 
-        List<Bm25Scorer.ScoredDocument> scored =
-                Bm25Scorer.score(index, queryTokens);
-        List<VocabularySearchResult> results = new ArrayList<>();
+        List<Bm25Scorer.ScoredDocument> filtered = new ArrayList<>();
         boolean isSingleRenQuery = REN.equals(query);
 
-        for (Bm25Scorer.ScoredDocument hit : scored) {
+        for (Bm25Scorer.ScoredDocument hit :
+                Bm25Scorer.score(index, queryTokens)) {
+
             SearchDocument document = index.document(hit.id());
 
             if (document == null) {
                 continue;
             }
 
-            if (!matchesFilters(document, language, source)) {
+            if (!matchesFilters(document, language, source, noteType)) {
                 continue;
             }
 
@@ -301,7 +338,62 @@ public class VocabularySearchService {
                 continue;
             }
 
-            results.add(toResult(document, hit.score()));
+            filtered.add(hit);
+        }
+
+        return filtered;
+    }
+
+    // 混合排序：BM25 得分與查詢對中文釋義的 TF-IDF 餘弦得分各自 min-max 歸一化後，
+    // 以 alpha 加權融合；候選為兩路命中集合的聯集。
+    private List<VocabularySearchResult> hybridSearch(
+            InvertedIndex index,
+            String query,
+            String language,
+            String source,
+            String noteType,
+            double alpha) {
+
+        Map<Long, Double> bm25Scores = new LinkedHashMap<>();
+        for (Bm25Scorer.ScoredDocument hit :
+                scoreBm25(index, query, language, source, noteType)) {
+            bm25Scores.put(hit.id(), hit.score());
+        }
+
+        Map<Long, Double> cosineScores = new LinkedHashMap<>();
+        Map<Long, Double> allCosineScores = TfidfCosineScorer.score(
+                index, tokenizer.tokenizeChineseBigrams(query));
+
+        for (Map.Entry<Long, Double> entry : allCosineScores.entrySet()) {
+            if (entry.getValue() < HYBRID_COSINE_MIN_SCORE) {
+                continue;
+            }
+
+            SearchDocument document = index.document(entry.getKey());
+
+            if (document == null || !document.isVocabulary()) {
+                continue;
+            }
+
+            if (!matchesFilters(document, language, source, noteType)) {
+                continue;
+            }
+
+            cosineScores.put(entry.getKey(), entry.getValue());
+        }
+
+        List<VocabularySearchResult> results = new ArrayList<>();
+
+        for (HybridRanker.HybridScore hit :
+                HybridRanker.rank(bm25Scores, cosineScores, alpha)) {
+
+            SearchDocument document = index.document(hit.key());
+
+            if (document == null) {
+                continue;
+            }
+
+            results.add(toHybridResult(document, hit));
         }
 
         return results;
@@ -310,9 +402,14 @@ public class VocabularySearchService {
     private boolean matchesFilters(
             SearchDocument document,
             String language,
-            String source) {
+            String source,
+            String noteType) {
 
         if (source != null && !source.equals(document.source())) {
+            return false;
+        }
+
+        if (noteType != null && !noteType.equals(document.noteType())) {
             return false;
         }
 
@@ -334,6 +431,27 @@ public class VocabularySearchService {
                 document.language(),
                 explanation,
                 score,
+                document.noteType());
+    }
+
+    private VocabularySearchResult toHybridResult(
+            SearchDocument document,
+            HybridRanker.HybridScore hit) {
+
+        String explanation = document.isNote()
+                ? excerpt(document.body())
+                : document.body();
+
+        return new VocabularySearchResult(
+                document.sourceId(),
+                document.source(),
+                document.title(),
+                document.language(),
+                explanation,
+                hit.hybridScore(),
+                hit.bm25Score(),
+                hit.cosineScore(),
+                hit.hybridScore(),
                 document.noteType());
     }
 
@@ -374,13 +492,30 @@ public class VocabularySearchService {
 
         String normalized = mode.trim().toLowerCase(Locale.ROOT);
 
-        if (!"bm25".equals(normalized) && !"keyword".equals(normalized)) {
+        if (!"bm25".equals(normalized)
+                && !"keyword".equals(normalized)
+                && !"hybrid".equals(normalized)) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "搜尋模式必須是 bm25 或 keyword");
+                    "搜尋模式必須是 bm25、keyword 或 hybrid");
         }
 
         return normalized;
+    }
+
+    private double normalizeAlpha(Double alpha) {
+
+        if (alpha == null) {
+            return DEFAULT_HYBRID_ALPHA;
+        }
+
+        if (Double.isNaN(alpha) || alpha < 0.0 || alpha > 1.0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "alpha 必須介於 0 與 1 之間");
+        }
+
+        return alpha;
     }
 
     private String normalizeLanguage(String language) {
@@ -417,6 +552,23 @@ public class VocabularySearchService {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "來源必須是 vocabulary 或 note");
+        }
+
+        return normalized;
+    }
+
+    private String normalizeNoteType(String noteType) {
+
+        if (noteType == null || noteType.isBlank()) {
+            return null;
+        }
+
+        String normalized = noteType.trim().toUpperCase(Locale.ROOT);
+
+        if (!NOTE_TYPES.contains(normalized)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "筆記型別必須是 GRAMMAR、PROGRAMMING 或 GENERAL");
         }
 
         return normalized;

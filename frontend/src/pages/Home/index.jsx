@@ -34,7 +34,9 @@ function Home() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const query = (searchParams.get("q") ?? "").trim();
-  const mode = searchParams.get("mode") === "keyword" ? "keyword" : "bm25";
+  const modeParam = searchParams.get("mode");
+  const mode =
+    modeParam === "keyword" || modeParam === "hybrid" ? modeParam : "bm25";
 
   const [draft, setDraft] = useState(query);
   const [isComposing, setIsComposing] = useState(false);
@@ -204,6 +206,13 @@ function Home() {
             >
               BM25 相關度
             </button>
+            <button
+              type="button"
+              className={mode === "hybrid" ? "is-active" : ""}
+              onClick={() => updateSearch(query, "hybrid")}
+            >
+              混合排序
+            </button>
           </div>
 
           {!error && (
@@ -256,7 +265,11 @@ function Home() {
                   {score && (
                     <span className="home-result-score">
                       <span className="home-result-score-label">
-                        {mode === "keyword" ? "關鍵字" : "BM25"}
+                        {mode === "keyword"
+                          ? "關鍵字"
+                          : mode === "hybrid"
+                            ? "混合"
+                            : "BM25"}
                       </span>
                       <span className="home-result-score-value">{score}</span>
                     </span>

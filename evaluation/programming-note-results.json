@@ -1,0 +1,2072 @@
+{
+  "base": "http://localhost:8081",
+  "k": 5,
+  "limit": 100,
+  "source": "note",
+  "noteType": "PROGRAMMING",
+  "annotationStatus": "draft-pending-review",
+  "corpus": "programming-note-corpus.json",
+  "queries": "programming-note-queries.json",
+  "modes": [
+    "bm25",
+    "keyword"
+  ],
+  "generatedAt": "2026-12-26T12:51:57.858Z",
+  "bm25": {
+    "overall": {
+      "queries": 18,
+      "precision": 0.3555555555555556,
+      "recall": 0.9888888888888889,
+      "mrr": 1
+    },
+    "byType": {
+      "en_term": {
+        "queries": 7,
+        "precision": 0.34285714285714286,
+        "recall": 1,
+        "mrr": 1
+      },
+      "zh_semantic": {
+        "queries": 5,
+        "precision": 0.28,
+        "recall": 1,
+        "mrr": 1
+      },
+      "zh_paraphrase": {
+        "queries": 6,
+        "precision": 0.4333333333333333,
+        "recall": 0.9666666666666667,
+        "mrr": 1
+      }
+    },
+    "perQuery": [
+      {
+        "id": "N01",
+        "query": "Promise",
+        "type": "en_term",
+        "note": "英文技術詞，單一正解；目錄頁 134 與備忘錄 167 僅提及 Promise，未列為相關，人工可決定是否補 grade 1",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          137
+        ],
+        "topK": [
+          137,
+          134,
+          167
+        ],
+        "ranks": [
+          {
+            "id": 137,
+            "title": "非同步操作（Promise、Async、Await）",
+            "grade": 2,
+            "rank": 1
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 137,
+            "title": "非同步操作（Promise、Async、Await）",
+            "excerpt": "事件循環與非同步操作 Event Loop and Asynchronous Operations 完整解析 JavaScript 與 Node.js 的事件循環，包含 microtask/macrotask 差異、瀏覽器與 Node.js 執行順序、nextTick 與 Pro…",
+            "score": 16.244793202667076,
+            "bm25Score": null
+          },
+          {
+            "id": 134,
+            "title": "Javascript程式語言",
+            "excerpt": "（簡稱JS） 製作動態網頁的基礎 動態網頁：跟使用者互動 主要用在網頁前端開發 前端(瀏覽器上)、後端(Node.js上)都能寫 一般只能執行在瀏覽器 後來有Node.js的環境可以讓電腦認得Javascript檔案並執行它(可當作後端語言) Java 和 JavaScript …",
+            "score": 5.348298620223046,
+            "bm25Score": null
+          },
+          {
+            "id": 167,
+            "title": "備忘錄",
+            "excerpt": "Home分成上下兩個區塊：編輯元件、顯示元件 Home頁面下面分成Edit元件 List元件，List(列表)還可以再分出Item元件(代表每一條同樣的component) const Edit = () => { return <div>Edit</div> } export …",
+            "score": 2.087479277577821,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N02",
+        "query": "React Hook",
+        "type": "en_term",
+        "note": "英文技術詞；171 為專題，69（React 總覽）與 13（useEffect 子題）列部分相關",
+        "relevant": 3,
+        "precision": 0.6,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          171,
+          69,
+          13
+        ],
+        "topK": [
+          171,
+          69,
+          147,
+          135,
+          13
+        ],
+        "ranks": [
+          {
+            "id": 171,
+            "title": "React Hook",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 69,
+            "title": "React",
+            "grade": 1,
+            "rank": 2
+          },
+          {
+            "id": 13,
+            "title": "React useEffect 的依賴陣列",
+            "grade": 1,
+            "rank": 5
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 171,
+            "title": "React Hook",
+            "excerpt": "http://localhost:3000/#/menu-list 2019年由React Team發表，用來簡化Class的寫法 目前沒有計畫廢除Class寫法，但Hook是未來(前端開發,大多都以Hook為主) 為什麽需要Hook 共用Class組件的狀態邏輯，需要抽離然後包…",
+            "score": 33.46863771484231,
+            "bm25Score": null
+          },
+          {
+            "id": 69,
+            "title": "React",
+            "excerpt": "官網 React is a JavaScript library that enables you to create the appearance of websites. Furthermore, by using the mobile version of React, R…",
+            "score": 20.86382677278848,
+            "bm25Score": null
+          },
+          {
+            "id": 147,
+            "title": "運算符號 Operator",
+            "excerpt": "(運算子) 可以對資料進行某種操作的符號 對資料做一些運算會得到程式的結果 算術運算 基本的加減乘除、模運算 加法：+ 通常左邊跟右邊是數字，是字串的時候會把字串串在一起(連接在一起變成新的字串) let title = '提示訊息：'; let title1 = '錯誤'; l…",
+            "score": 9.09622880062343,
+            "bm25Score": null
+          },
+          {
+            "id": 135,
+            "title": "閉包（Closure）",
+            "excerpt": "從基礎理解 JavaScript 閉包（Closure）與 Lexical Scope，並搭配 useState 模型理解 React 如何記住 state，搭配記憶體洩漏案例與常見面試題，全面掌握閉包原理與陷阱。 Understand JavaScript Closure an…",
+            "score": 8.687448679749398,
+            "bm25Score": null
+          },
+          {
+            "id": 13,
+            "title": "React useEffect 的依賴陣列",
+            "excerpt": "useEffect 的依賴陣列決定副作用何時重跑；漏寫會每次渲染都執行，多寫則容易造成無限迴圈。 基本規則 空陣列：只在掛載後執行一次。 有依賴：依賴值變更時重新執行。 不寫：每次渲染後都執行。 useEffect(() => { const controller = new A…",
+            "score": 6.0559428085367015,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N03",
+        "query": "useEffect",
+        "type": "en_term",
+        "note": "程式識別字；13 為專題，171（Hook 範例）與 168（生命週期對照）列部分相關",
+        "relevant": 3,
+        "precision": 0.6,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          13,
+          168,
+          171
+        ],
+        "topK": [
+          13,
+          168,
+          171,
+          167,
+          123
+        ],
+        "ranks": [
+          {
+            "id": 13,
+            "title": "React useEffect 的依賴陣列",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 171,
+            "title": "React Hook",
+            "grade": 1,
+            "rank": 3
+          },
+          {
+            "id": 168,
+            "title": "生命週期 Lifecycle",
+            "grade": 1,
+            "rank": 2
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 13,
+            "title": "React useEffect 的依賴陣列",
+            "excerpt": "useEffect 的依賴陣列決定副作用何時重跑；漏寫會每次渲染都執行，多寫則容易造成無限迴圈。 基本規則 空陣列：只在掛載後執行一次。 有依賴：依賴值變更時重新執行。 不寫：每次渲染後都執行。 useEffect(() => { const controller = new A…",
+            "score": 13.079747928531035,
+            "bm25Score": null
+          },
+          {
+            "id": 168,
+            "title": "生命週期 Lifecycle",
+            "excerpt": "constructor ES6 語法糖 只有一開始會出現 用來初始化、建構物件 render 把JSX渲染到畫面 componentDidMount 只會在第一次 render 出現 之後即使重新渲染(同樣的元件)也不會再經歷（只會觸發一次） 用來串接API、綁定DOM 如果有綁…",
+            "score": 6.12741301814784,
+            "bm25Score": null
+          },
+          {
+            "id": 171,
+            "title": "React Hook",
+            "excerpt": "http://localhost:3000/#/menu-list 2019年由React Team發表，用來簡化Class的寫法 目前沒有計畫廢除Class寫法，但Hook是未來(前端開發,大多都以Hook為主) 為什麽需要Hook 共用Class組件的狀態邏輯，需要抽離然後包…",
+            "score": 6.0556778725222715,
+            "bm25Score": null
+          },
+          {
+            "id": 167,
+            "title": "備忘錄",
+            "excerpt": "Home分成上下兩個區塊：編輯元件、顯示元件 Home頁面下面分成Edit元件 List元件，List(列表)還可以再分出Item元件(代表每一條同樣的component) const Edit = () => { return <div>Edit</div> } export …",
+            "score": 5.638702081700116,
+            "bm25Score": null
+          },
+          {
+            "id": 123,
+            "title": "SSR vs SSG vs CSR",
+            "excerpt": "深入解析前端三大渲染方式：SSR、SSG、CSR 的運作原理、優缺點比較，以及 React Server Components 和 Hydration 機制的完整剖析。 In-depth analysis of the three major frontend rendering…",
+            "score": 4.873329306787622,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N04",
+        "query": "JSX",
+        "type": "en_term",
+        "note": "英文技術詞；170 為專題，69（React 總覽含 JSX 元件）列部分相關，是否保留待人工確認",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          170,
+          69
+        ],
+        "topK": [
+          170,
+          69,
+          168,
+          74,
+          169
+        ],
+        "ranks": [
+          {
+            "id": 170,
+            "title": "JSX",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 69,
+            "title": "React",
+            "grade": 1,
+            "rank": 2
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 170,
+            "title": "JSX",
+            "excerpt": "JSX 是一種 JS語法擴充、語法糖，用比較簡約的方式讓JS操控DOM 不是React必須要使用的 好處 寫起來比較簡單(像HTML的方式來撰寫) 可以實現聲明式寫法 React的架構以元件為基礎 不以html這些類別為基礎 元件的程式碼混雜了html css(長得像) 但都是j…",
+            "score": 19.10437211922128,
+            "bm25Score": null
+          },
+          {
+            "id": 69,
+            "title": "React",
+            "excerpt": "官網 React is a JavaScript library that enables you to create the appearance of websites. Furthermore, by using the mobile version of React, R…",
+            "score": 5.458954982422106,
+            "bm25Score": null
+          },
+          {
+            "id": 168,
+            "title": "生命週期 Lifecycle",
+            "excerpt": "constructor ES6 語法糖 只有一開始會出現 用來初始化、建構物件 render 把JSX渲染到畫面 componentDidMount 只會在第一次 render 出現 之後即使重新渲染(同樣的元件)也不會再經歷（只會觸發一次） 用來串接API、綁定DOM 如果有綁…",
+            "score": 4.538396687588578,
+            "bm25Score": null
+          },
+          {
+            "id": 74,
+            "title": "Webpack",
+            "excerpt": "官網 前端專案的管理器 幫你打包整個專案用到的所有工具 打包成瀏覽器真正看得懂的樣子 把所有檔案打包成HTML CSS JavaScript 譬如説箭頭函式在IE上面可能跑不起來 這個工具再搭配其他插件 可以把箭頭函式轉換成IE可以看得懂的樣子 開發的時候只需要顧開發時寫的cod…",
+            "score": 2.714888544792173,
+            "bm25Score": null
+          },
+          {
+            "id": 169,
+            "title": "引入css",
+            "excerpt": "src\\B.css 有很多 純：import \"./index.css\" style component：把css和JavaScript寫在同一個檔案 const app = { color: 'red' } const Home = () => { return <div st…",
+            "score": 2.7055507188785275,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N05",
+        "query": "Closure",
+        "type": "en_term",
+        "note": "英文技術詞，單一正解；目錄頁 134 僅列出連結，未列為相關",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          135
+        ],
+        "topK": [
+          135,
+          134,
+          146
+        ],
+        "ranks": [
+          {
+            "id": 135,
+            "title": "閉包（Closure）",
+            "grade": 2,
+            "rank": 1
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 135,
+            "title": "閉包（Closure）",
+            "excerpt": "從基礎理解 JavaScript 閉包（Closure）與 Lexical Scope，並搭配 useState 模型理解 React 如何記住 state，搭配記憶體洩漏案例與常見面試題，全面掌握閉包原理與陷阱。 Understand JavaScript Closure an…",
+            "score": 18.43922050159152,
+            "bm25Score": null
+          },
+          {
+            "id": 134,
+            "title": "Javascript程式語言",
+            "excerpt": "（簡稱JS） 製作動態網頁的基礎 動態網頁：跟使用者互動 主要用在網頁前端開發 前端(瀏覽器上)、後端(Node.js上)都能寫 一般只能執行在瀏覽器 後來有Node.js的環境可以讓電腦認得Javascript檔案並執行它(可當作後端語言) Java 和 JavaScript …",
+            "score": 5.348298620223046,
+            "bm25Score": null
+          },
+          {
+            "id": 146,
+            "title": "原型鏈",
+            "excerpt": "（類似其他語言的繼承） new、原型鏈與Class是什麼？ JS new, Prototype Chain and Class Implementation Analysis 深入講解JavaScript中的new關鍵字、原型鏈機制、Class語法，以及私有變數的實作原理與最佳實…",
+            "score": 4.400797803915409,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N06",
+        "query": "原型鏈",
+        "type": "zh_semantic",
+        "note": "中文技術術語，單一正解；目錄頁 134 僅列出連結，未列為相關",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          146
+        ],
+        "topK": [
+          146,
+          134,
+          23,
+          42,
+          171
+        ],
+        "ranks": [
+          {
+            "id": 146,
+            "title": "原型鏈",
+            "grade": 2,
+            "rank": 1
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 146,
+            "title": "原型鏈",
+            "excerpt": "（類似其他語言的繼承） new、原型鏈與Class是什麼？ JS new, Prototype Chain and Class Implementation Analysis 深入講解JavaScript中的new關鍵字、原型鏈機制、Class語法，以及私有變數的實作原理與最佳實…",
+            "score": 36.48376599980316,
+            "bm25Score": null
+          },
+          {
+            "id": 134,
+            "title": "Javascript程式語言",
+            "excerpt": "（簡稱JS） 製作動態網頁的基礎 動態網頁：跟使用者互動 主要用在網頁前端開發 前端(瀏覽器上)、後端(Node.js上)都能寫 一般只能執行在瀏覽器 後來有Node.js的環境可以讓電腦認得Javascript檔案並執行它(可當作後端語言) Java 和 JavaScript …",
+            "score": 9.486619083265992,
+            "bm25Score": null
+          },
+          {
+            "id": 23,
+            "title": "SE 總覽",
+            "excerpt": "資工系 先生 悠太翼 彭彭 布魯斯 📌 程式 Input → logic → Output 輸入 運算 輸出（輸入 → 程式 → 輸出） 資料 邏輯 UI 流程圖 寫程式的時候可以先想程式的流程怎麽走 可以畫圖思考 📌 程式語言 機器語言(Machine Language): 電…",
+            "score": 2.8574422491674807,
+            "bm25Score": null
+          },
+          {
+            "id": 42,
+            "title": "結構 Structure",
+            "excerpt": "Code ` 記錄學生的資料： 姓名 年紀 血型(選項固定用簡單的方式 用數字記錄 建立一張表) 國文成績 數學成績 英文成績 初始化人的資料 → 給值 用二維陣列 (血型表) 4種不同的血型 每個字串最多可以存5個字 超麻煩： #include <stdio.h> void p…",
+            "score": 2.559541980729333,
+            "bm25Score": null
+          },
+          {
+            "id": 171,
+            "title": "React Hook",
+            "excerpt": "http://localhost:3000/#/menu-list 2019年由React Team發表，用來簡化Class的寫法 目前沒有計畫廢除Class寫法，但Hook是未來(前端開發,大多都以Hook為主) 為什麽需要Hook 共用Class組件的狀態邏輯，需要抽離然後包…",
+            "score": 2.079535623137899,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N07",
+        "query": "HTML DOM",
+        "type": "en_term",
+        "note": "英文技術詞；150 為專題，目錄頁 134 與其他僅提及 DOM 的筆記未列為相關",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          150
+        ],
+        "topK": [
+          150,
+          131,
+          120,
+          122,
+          123
+        ],
+        "ranks": [
+          {
+            "id": 150,
+            "title": "HTML DOM",
+            "grade": 2,
+            "rank": 1
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 150,
+            "title": "HTML DOM",
+            "excerpt": "瀏覽器根據 HTML 標籤，建立的物件結構 每個 HTML 標籤在JavaScript 引擎中都有對應的標籤物件，稱為 HTML Element 把 HTML 標籤物件串接在一起，成為物件結構： HTML DOM (Document Object Model) 用 JavaScr…",
+            "score": 30.018752797164083,
+            "bm25Score": null
+          },
+          {
+            "id": 131,
+            "title": "HTML",
+            "excerpt": "HyperText Markup Language 超文字標示語言(超文本標記語言) 超文字：比文字更厲害，有圖片表格清單等 所有網頁技術的最基礎部分 是一份特殊格式的文件 The first rule of writing HTML code is to surround te…",
+            "score": 15.40596479177704,
+            "bm25Score": null
+          },
+          {
+            "id": 120,
+            "title": "解釋網頁的渲染過程（CRP路徑）",
+            "excerpt": "Explaining Web Rendering Process (CRP Path) 深入解析瀏覽器的關鍵渲染路徑（CRP），包含 DOM、CSSOM、渲染樹的構建過程，以及重排、重繪的優化策略和面試常見問題的完整解答。 In-depth analysis of the bro…",
+            "score": 8.379030817065868,
+            "bm25Score": null
+          },
+          {
+            "id": 122,
+            "title": "Script 位置(Placement)與 defer、async 屬性(Attributes)",
+            "excerpt": "深入解析 JavaScript Script 標籤的最佳放置位置，以及 defer 與 async 屬性的使用時機與效果，幫助你提升網頁效能與用戶體驗。 In-depth analysis of optimal JavaScript script tag placement an…",
+            "score": 8.136630529294827,
+            "bm25Score": null
+          },
+          {
+            "id": 123,
+            "title": "SSR vs SSG vs CSR",
+            "excerpt": "深入解析前端三大渲染方式：SSR、SSG、CSR 的運作原理、優缺點比較，以及 React Server Components 和 Hydration 機制的完整剖析。 In-depth analysis of the three major frontend rendering…",
+            "score": 7.776989280337696,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N08",
+        "query": "非同步處理",
+        "type": "zh_semantic",
+        "note": "中文語意；137 標題為非同步操作，內容涵蓋事件循環與非同步處理",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          137
+        ],
+        "topK": [
+          137,
+          107,
+          43,
+          143,
+          52
+        ],
+        "ranks": [
+          {
+            "id": 137,
+            "title": "非同步操作（Promise、Async、Await）",
+            "grade": 2,
+            "rank": 1
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 137,
+            "title": "非同步操作（Promise、Async、Await）",
+            "excerpt": "事件循環與非同步操作 Event Loop and Asynchronous Operations 完整解析 JavaScript 與 Node.js 的事件循環，包含 microtask/macrotask 差異、瀏覽器與 Node.js 執行順序、nextTick 與 Pro…",
+            "score": 31.969885360586304,
+            "bm25Score": null
+          },
+          {
+            "id": 107,
+            "title": "例外處理(錯誤處理)",
+            "excerpt": "在寫程式的時候，針對某些在執行中可能發生的錯誤，事先提供錯誤處理程式來應對。 使用者可能輸入格式不正確的資料 檔案可能因作業系統的設定而存取失敗 進行網路連線時可能受外部因素影響而中斷 📌 例外的類別結構 每一種可能的例外狀況，在 Java 都有對應的類別名稱，且都繼承自 jav…",
+            "score": 24.173183209279014,
+            "bm25Score": null
+          },
+          {
+            "id": 43,
+            "title": "檔案處理",
+            "excerpt": "Code 檔案處理三個步驟：開啟檔案 對檔案操作 關閉檔案 .txt：記事本預設儲存的檔案 可以用Dev C++做編輯 讀檔 FILE：C 語言内建的 Structure 用它提供的一些配合好的函式 可以在不知道裡面長什麽樣的情況下去做到想要的操作 需要一個指標存file所在的位…",
+            "score": 21.854029977602366,
+            "bm25Score": null
+          },
+          {
+            "id": 143,
+            "title": "事件處理 Event Handling",
+            "excerpt": "事件 在網頁上發生了一件事情 →跟使用者的互動 執行相對應的程式處理 常見的事件種類 不同的事件種類有不同的觸發時機 click：滑鼠點擊 mouseover：滑鼠移入 mouseout：滑鼠移出 mousedown：滑鼠按下 mouseup：滑鼠放開 事件處理的操作方式 事件處…",
+            "score": 19.552997385701158,
+            "bm25Score": null
+          },
+          {
+            "id": 52,
+            "title": "繼承（Inheritance）",
+            "excerpt": "物件導向設計的一種進階概念 物件導向設計有三大重要概念：封裝、繼承、多型 (OOP三大特性) 封裝：保護資料 資料包裝 繼承：復用基底類別的資料 引入子類別是什麼的概念 多型：只透過父類別的定義去使用子類別各自不同的實作 物件導向設計上也有問題(每一種設計都會有問題) 會想辦法用…",
+            "score": 11.498530621838977,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N09",
+        "query": "深拷貝與淺拷貝",
+        "type": "zh_semantic",
+        "note": "中文關鍵詞；142 為專題，125（物件的拷貝、複製）以子題方式說明，列部分相關",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          142,
+          125
+        ],
+        "topK": [
+          142,
+          125,
+          134,
+          25,
+          147
+        ],
+        "ranks": [
+          {
+            "id": 142,
+            "title": "深拷貝與淺拷貝",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 125,
+            "title": "物件的拷貝 複製",
+            "grade": 1,
+            "rank": 2
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 142,
+            "title": "深拷貝與淺拷貝",
+            "excerpt": "深入解析 JavaScript 中的深拷貝與淺拷貝機制，包含實作原理、效能考量、React 應用場景，以及面試常見問題的完整解答。 In-depth analysis of deep and shallow copy mechanisms in JavaScript, inclu…",
+            "score": 64.54055518239592,
+            "bm25Score": null
+          },
+          {
+            "id": 125,
+            "title": "物件的拷貝 複製",
+            "excerpt": "拷貝 / 複製物件或陣列 物件沒有被實際拷貝 / 複製的狀況 let a={x:3, y:4}; let b=a; // 沒有建立新物件，變數a跟b會參考到同一個物件實體 (不同名字) b.x=5; console.log(a.x); // 印出 5 物件的拷貝 / 複製 let…",
+            "score": 41.1565514762433,
+            "bm25Score": null
+          },
+          {
+            "id": 134,
+            "title": "Javascript程式語言",
+            "excerpt": "（簡稱JS） 製作動態網頁的基礎 動態網頁：跟使用者互動 主要用在網頁前端開發 前端(瀏覽器上)、後端(Node.js上)都能寫 一般只能執行在瀏覽器 後來有Node.js的環境可以讓電腦認得Javascript檔案並執行它(可當作後端語言) Java 和 JavaScript …",
+            "score": 22.400102210182993,
+            "bm25Score": null
+          },
+          {
+            "id": 25,
+            "title": "Javascript",
+            "excerpt": "網頁前端工程 需要三種程式語言去處理網頁： HTML、CSS是(靜態)網頁切板的核心 HTML：處理網頁主要結構 (內容的位置) CSS：處理網頁排版和樣式細節 (寬度高度大小等細節) JavaScript：讓網頁有動態的效果 Most websites are created …",
+            "score": 10.46556582135114,
+            "bm25Score": null
+          },
+          {
+            "id": 147,
+            "title": "運算符號 Operator",
+            "excerpt": "(運算子) 可以對資料進行某種操作的符號 對資料做一些運算會得到程式的結果 算術運算 基本的加減乘除、模運算 加法：+ 通常左邊跟右邊是數字，是字串的時候會把字串串在一起(連接在一起變成新的字串) let title = '提示訊息：'; let title1 = '錯誤'; l…",
+            "score": 10.23208799050619,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N10",
+        "query": "事件監聽",
+        "type": "zh_paraphrase",
+        "note": "中文改寫（事件處理／事件監聽器）；143 與 150 直接對應，135 以事件監聽說明閉包與記憶體，列部分相關",
+        "relevant": 3,
+        "precision": 0.6,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          143,
+          150,
+          135
+        ],
+        "topK": [
+          143,
+          150,
+          135,
+          171,
+          168
+        ],
+        "ranks": [
+          {
+            "id": 143,
+            "title": "事件處理 Event Handling",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 150,
+            "title": "HTML DOM",
+            "grade": 2,
+            "rank": 2
+          },
+          {
+            "id": 135,
+            "title": "閉包（Closure）",
+            "grade": 1,
+            "rank": 3
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 143,
+            "title": "事件處理 Event Handling",
+            "excerpt": "事件 在網頁上發生了一件事情 →跟使用者的互動 執行相對應的程式處理 常見的事件種類 不同的事件種類有不同的觸發時機 click：滑鼠點擊 mouseover：滑鼠移入 mouseout：滑鼠移出 mousedown：滑鼠按下 mouseup：滑鼠放開 事件處理的操作方式 事件處…",
+            "score": 14.053656965948827,
+            "bm25Score": null
+          },
+          {
+            "id": 150,
+            "title": "HTML DOM",
+            "excerpt": "瀏覽器根據 HTML 標籤，建立的物件結構 每個 HTML 標籤在JavaScript 引擎中都有對應的標籤物件，稱為 HTML Element 把 HTML 標籤物件串接在一起，成為物件結構： HTML DOM (Document Object Model) 用 JavaScr…",
+            "score": 13.55840467941782,
+            "bm25Score": null
+          },
+          {
+            "id": 135,
+            "title": "閉包（Closure）",
+            "excerpt": "從基礎理解 JavaScript 閉包（Closure）與 Lexical Scope，並搭配 useState 模型理解 React 如何記住 state，搭配記憶體洩漏案例與常見面試題，全面掌握閉包原理與陷阱。 Understand JavaScript Closure an…",
+            "score": 10.834654549153887,
+            "bm25Score": null
+          },
+          {
+            "id": 171,
+            "title": "React Hook",
+            "excerpt": "http://localhost:3000/#/menu-list 2019年由React Team發表，用來簡化Class的寫法 目前沒有計畫廢除Class寫法，但Hook是未來(前端開發,大多都以Hook為主) 為什麽需要Hook 共用Class組件的狀態邏輯，需要抽離然後包…",
+            "score": 9.306638554561635,
+            "bm25Score": null
+          },
+          {
+            "id": 168,
+            "title": "生命週期 Lifecycle",
+            "excerpt": "constructor ES6 語法糖 只有一開始會出現 用來初始化、建構物件 render 把JSX渲染到畫面 componentDidMount 只會在第一次 render 出現 之後即使重新渲染(同樣的元件)也不會再經歷（只會觸發一次） 用來串接API、綁定DOM 如果有綁…",
+            "score": 8.122897360083495,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N11",
+        "query": "閉包的用途與原理",
+        "type": "zh_paraphrase",
+        "note": "中文改寫問句，測試關鍵字整句比對與 BM25 分詞的差異",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          135
+        ],
+        "topK": [
+          135,
+          98,
+          151,
+          103,
+          146
+        ],
+        "ranks": [
+          {
+            "id": 135,
+            "title": "閉包（Closure）",
+            "grade": 2,
+            "rank": 1
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 135,
+            "title": "閉包（Closure）",
+            "excerpt": "從基礎理解 JavaScript 閉包（Closure）與 Lexical Scope，並搭配 useState 模型理解 React 如何記住 state，搭配記憶體洩漏案例與常見面試題，全面掌握閉包原理與陷阱。 Understand JavaScript Closure an…",
+            "score": 31.549465496127212,
+            "bm25Score": null
+          },
+          {
+            "id": 98,
+            "title": "封包 Package",
+            "excerpt": "多檔案、多類別專案的分群工具。將多個程式檔案分群處理 封包是 Java 系統用來對各種類別加上更多分類的工具 封包的分類結構必須與實際的作業系統目錄結構配合 執行程式時的當前目錄為預設封包，不需特別指定 多個程式檔案中的類別 程式寫得越多越複雜時，會把類別分成不同的程式檔案來管理…",
+            "score": 13.351411738053335,
+            "bm25Score": null
+          },
+          {
+            "id": 151,
+            "title": "Map與Set資料結構",
+            "excerpt": "Map and Set Data Structures 深入解析JavaScript中的Map與Set資料結構，比較Map與Object的差異，探討WeakMap與WeakSet的應用場景，以及面試常見問題解答。 In-depth analysis of Map and Set …",
+            "score": 9.561481911411844,
+            "bm25Score": null
+          },
+          {
+            "id": 103,
+            "title": "類別的方法 (Method)",
+            "excerpt": "用來包裝一段程式碼的結構 方法是一段可以執行的程式區塊 (Block)，並包含以下要素： 權限控制、回傳值資料型態、方法名稱、參數名稱列表 public void fight(int level){ this.health = this.health - level; } 在方法…",
+            "score": 8.640803640659371,
+            "bm25Score": null
+          },
+          {
+            "id": 146,
+            "title": "原型鏈",
+            "excerpt": "（類似其他語言的繼承） new、原型鏈與Class是什麼？ JS new, Prototype Chain and Class Implementation Analysis 深入講解JavaScript中的new關鍵字、原型鏈機制、Class語法，以及私有變數的實作原理與最佳實…",
+            "score": 8.412502361133011,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N12",
+        "query": "如何避免 N+1 查詢",
+        "type": "zh_paraphrase",
+        "note": "中文改寫問句；14 說明 N+1 成因與 EntityGraph／join fetch 解法。SQL 語法等周邊筆記是否列部分相關待人工確認",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          14
+        ],
+        "topK": [
+          14,
+          15,
+          163,
+          151,
+          159
+        ],
+        "ranks": [
+          {
+            "id": 14,
+            "title": "Spring Data JPA 的 N+1 查詢",
+            "grade": 2,
+            "rank": 1
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 14,
+            "title": "Spring Data JPA 的 N+1 查詢",
+            "excerpt": "用 @ManyToOne 取清單時，每筆關聯各發一次查詢，就是典型的 N+1。 解法 在 repository 用 @EntityGraph 一次抓回關聯。 或改用 JPQL 的 join fetch。 @EntityGraph(attributePaths = \"tags\") …",
+            "score": 36.650595455525114,
+            "bm25Score": null
+          },
+          {
+            "id": 15,
+            "title": "SQL JOIN 與索引的基本檢查",
+            "excerpt": "JOIN 效能取決於連結欄位有沒有索引，以及查詢是否用到複合索引的最左前綴。 實務檢查 用 EXPLAIN 確認是否走 index。 複合索引 (language, term) 只能從 language 開始使用。 EXPLAIN SELECT v.term, t.name FR…",
+            "score": 13.13476452716683,
+            "bm25Score": null
+          },
+          {
+            "id": 163,
+            "title": "SQL語法",
+            "excerpt": "- MySQL語法的關鍵字：藍色的 習慣用大寫 (小寫也可以) SQL語法結尾加分號代表語句結束(有些資料庫軟體允許省略分號) 自己命名的名稱用反引號 ` ` 作標注：避免名稱跟關鍵字衝突 是否用引號取決於使用的資料庫軟體，可省略，不影響SQL程式碼的執行 語法可以寫在同一行 提…",
+            "score": 11.89072404047208,
+            "bm25Score": null
+          },
+          {
+            "id": 151,
+            "title": "Map與Set資料結構",
+            "excerpt": "Map and Set Data Structures 深入解析JavaScript中的Map與Set資料結構，比較Map與Object的差異，探討WeakMap與WeakSet的應用場景，以及面試常見問題解答。 In-depth analysis of Map and Set …",
+            "score": 10.878440711492075,
+            "bm25Score": null
+          },
+          {
+            "id": 159,
+            "title": "Two Sum",
+            "excerpt": "作成日時: 2025年11月8日 下午9:50 選択: Easy 給一個整數陣列num 跟一個整數target 給兩個數字的索引值(index)要加起來等於target 假設每一個input只有一個解 不會用同一個元素兩次(不會有兩個index是一樣的) 回傳答案的時候不管你順序…",
+            "score": 9.142719306902688,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N13",
+        "query": "defer 與 async 的差別",
+        "type": "zh_paraphrase",
+        "note": "中文改寫問句；122 為專題，120（CRP 渲染路徑）提及 async／defer 改變執行時機，列部分相關",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          122,
+          120
+        ],
+        "topK": [
+          122,
+          137,
+          119,
+          120,
+          16
+        ],
+        "ranks": [
+          {
+            "id": 122,
+            "title": "Script 位置(Placement)與 defer、async 屬性(Attributes)",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 120,
+            "title": "解釋網頁的渲染過程（CRP路徑）",
+            "grade": 1,
+            "rank": 4
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 122,
+            "title": "Script 位置(Placement)與 defer、async 屬性(Attributes)",
+            "excerpt": "深入解析 JavaScript Script 標籤的最佳放置位置，以及 defer 與 async 屬性的使用時機與效果，幫助你提升網頁效能與用戶體驗。 In-depth analysis of optimal JavaScript script tag placement an…",
+            "score": 34.515888662578455,
+            "bm25Score": null
+          },
+          {
+            "id": 137,
+            "title": "非同步操作（Promise、Async、Await）",
+            "excerpt": "事件循環與非同步操作 Event Loop and Asynchronous Operations 完整解析 JavaScript 與 Node.js 的事件循環，包含 microtask/macrotask 差異、瀏覽器與 Node.js 執行順序、nextTick 與 Pro…",
+            "score": 16.573994538918253,
+            "bm25Score": null
+          },
+          {
+            "id": 119,
+            "title": "頁面載入 Page Loading",
+            "excerpt": "解釋網頁的渲染過程（CRP路徑） Script 位置(Placement)與 defer、async 屬性(Attributes) SSR vs SSG vs CSR Lazy Loading",
+            "score": 13.054543549321009,
+            "bm25Score": null
+          },
+          {
+            "id": 120,
+            "title": "解釋網頁的渲染過程（CRP路徑）",
+            "excerpt": "Explaining Web Rendering Process (CRP Path) 深入解析瀏覽器的關鍵渲染路徑（CRP），包含 DOM、CSSOM、渲染樹的構建過程，以及重排、重繪的優化策略和面試常見問題的完整解答。 In-depth analysis of the bro…",
+            "score": 12.685635514350862,
+            "bm25Score": null
+          },
+          {
+            "id": 16,
+            "title": "Git rebase 與 merge 的取捨",
+            "excerpt": "兩者差別在提交歷史的形狀：merge 保留分支事實，rebase 把提交重排成一直線。 共用分支：用 merge，不要改寫別人的歷史。 自己的 feature 分支：rebase 後再開 PR，歷史較乾淨。 git fetch origin git rebase origin/m…",
+            "score": 12.162608343230195,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N14",
+        "query": "SSR 與 CSR 差異",
+        "type": "zh_paraphrase",
+        "note": "中文改寫問句；123 為專題，119 為頁面載入主題目錄頁僅列出子題，列部分相關待人工確認",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          123,
+          119
+        ],
+        "topK": [
+          123,
+          119,
+          15,
+          122,
+          44
+        ],
+        "ranks": [
+          {
+            "id": 123,
+            "title": "SSR vs SSG vs CSR",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 119,
+            "title": "頁面載入 Page Loading",
+            "grade": 1,
+            "rank": 2
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 123,
+            "title": "SSR vs SSG vs CSR",
+            "excerpt": "深入解析前端三大渲染方式：SSR、SSG、CSR 的運作原理、優缺點比較，以及 React Server Components 和 Hydration 機制的完整剖析。 In-depth analysis of the three major frontend rendering…",
+            "score": 37.63353936043441,
+            "bm25Score": null
+          },
+          {
+            "id": 119,
+            "title": "頁面載入 Page Loading",
+            "excerpt": "解釋網頁的渲染過程（CRP路徑） Script 位置(Placement)與 defer、async 屬性(Attributes) SSR vs SSG vs CSR Lazy Loading",
+            "score": 14.26597023454344,
+            "bm25Score": null
+          },
+          {
+            "id": 15,
+            "title": "SQL JOIN 與索引的基本檢查",
+            "excerpt": "JOIN 效能取決於連結欄位有沒有索引，以及查詢是否用到複合索引的最左前綴。 實務檢查 用 EXPLAIN 確認是否走 index。 複合索引 (language, term) 只能從 language 開始使用。 EXPLAIN SELECT v.term, t.name FR…",
+            "score": 9.701224873408634,
+            "bm25Score": null
+          },
+          {
+            "id": 122,
+            "title": "Script 位置(Placement)與 defer、async 屬性(Attributes)",
+            "excerpt": "深入解析 JavaScript Script 標籤的最佳放置位置，以及 defer 與 async 屬性的使用時機與效果，幫助你提升網頁效能與用戶體驗。 In-depth analysis of optimal JavaScript script tag placement an…",
+            "score": 8.656823586692788,
+            "bm25Score": null
+          },
+          {
+            "id": 44,
+            "title": "巨集(Macro)",
+            "excerpt": "適合用來實作指令行數只有一到數行，比較單純的模組 與函式的差異 巨集沒有自己的區域變數 實際執行時，作業系統不會為巨集配置堆叠區(stack)記憶體 📌 定義與執行過程 📌 多參數與多行巨集",
+            "score": 8.06173735911997,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N15",
+        "query": "頁面載入效能優化",
+        "type": "zh_paraphrase",
+        "note": "中文改寫的綜合性查詢；120、121、122 為直接相關技術，119 為主題目錄、123 為渲染方式比較列部分相關；118 僅為 17 字頁面佔位，未列入，待人工確認",
+        "relevant": 5,
+        "precision": 0.8,
+        "recall": 0.8,
+        "reciprocalRank": 1,
+        "hits": [
+          119,
+          120,
+          121,
+          122
+        ],
+        "topK": [
+          119,
+          118,
+          120,
+          121,
+          122
+        ],
+        "ranks": [
+          {
+            "id": 121,
+            "title": "Lazy Loading",
+            "grade": 2,
+            "rank": 4
+          },
+          {
+            "id": 122,
+            "title": "Script 位置(Placement)與 defer、async 屬性(Attributes)",
+            "grade": 2,
+            "rank": 5
+          },
+          {
+            "id": 120,
+            "title": "解釋網頁的渲染過程（CRP路徑）",
+            "grade": 2,
+            "rank": 3
+          },
+          {
+            "id": 119,
+            "title": "頁面載入 Page Loading",
+            "grade": 1,
+            "rank": 1
+          },
+          {
+            "id": 123,
+            "title": "SSR vs SSG vs CSR",
+            "grade": 1,
+            "rank": 10
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 119,
+            "title": "頁面載入 Page Loading",
+            "excerpt": "解釋網頁的渲染過程（CRP路徑） Script 位置(Placement)與 defer、async 屬性(Attributes) SSR vs SSG vs CSR Lazy Loading",
+            "score": 30.085844222250447,
+            "bm25Score": null
+          },
+          {
+            "id": 118,
+            "title": "前端性能優化題目",
+            "excerpt": "頁面載入 Page Loading",
+            "score": 22.059487599921646,
+            "bm25Score": null
+          },
+          {
+            "id": 120,
+            "title": "解釋網頁的渲染過程（CRP路徑）",
+            "excerpt": "Explaining Web Rendering Process (CRP Path) 深入解析瀏覽器的關鍵渲染路徑（CRP），包含 DOM、CSSOM、渲染樹的構建過程，以及重排、重繪的優化策略和面試常見問題的完整解答。 In-depth analysis of the bro…",
+            "score": 18.720121006825167,
+            "bm25Score": null
+          },
+          {
+            "id": 121,
+            "title": "Lazy Loading",
+            "excerpt": "深入解析前端 Lazy Loading 優化技術：圖片 Lazy Loading 、組件 Lazy Loading 及 IntersectionObserver API 的原理實現，以及 Next.js 代碼分割技術的完整剖析。 In-depth analysis of fron…",
+            "score": 17.077691626449504,
+            "bm25Score": null
+          },
+          {
+            "id": 122,
+            "title": "Script 位置(Placement)與 defer、async 屬性(Attributes)",
+            "excerpt": "深入解析 JavaScript Script 標籤的最佳放置位置，以及 defer 與 async 屬性的使用時機與效果，幫助你提升網頁效能與用戶體驗。 In-depth analysis of optimal JavaScript script tag placement an…",
+            "score": 15.758107710525241,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N16",
+        "query": "CSS 盒模型",
+        "type": "zh_semantic",
+        "note": "中文同義詞（盒模型／區塊模型）；128 為專題，127（CSS 總覽）列出區塊模型子題，列部分相關",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          128,
+          127
+        ],
+        "topK": [
+          128,
+          127,
+          169,
+          129,
+          130
+        ],
+        "ranks": [
+          {
+            "id": 128,
+            "title": "CSS區塊模型 Box Model",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 127,
+            "title": "CSS",
+            "grade": 1,
+            "rank": 2
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 128,
+            "title": "CSS區塊模型 Box Model",
+            "excerpt": "開發人員工具 專門給開發人員使用的工具 Chrome開發人員工具 按F12打開 主選單中尋找 更多工具 > 開發人員工具 開發人員工具中的Elements： 可以觀察網頁的版面設計狀況和CSS設計狀況，了解網頁運作和配置 可以清楚看見區塊模型 📌 CSS區塊模型 每一個標籤在畫面…",
+            "score": 22.73494800805692,
+            "bm25Score": null
+          },
+          {
+            "id": 127,
+            "title": "CSS",
+            "excerpt": "CSS 用於裝飾網頁的外觀 可以選擇 HTML 當中的標籤，該標籤要顯示成什麼樣式 CSS is used to design a website. With CSS, you can change things like the color, size, and spacing…",
+            "score": 19.733981013875727,
+            "bm25Score": null
+          },
+          {
+            "id": 169,
+            "title": "引入css",
+            "excerpt": "src\\B.css 有很多 純：import \"./index.css\" style component：把css和JavaScript寫在同一個檔案 const app = { color: 'red' } const Home = () => { return <div st…",
+            "score": 12.72207168381347,
+            "bm25Score": null
+          },
+          {
+            "id": 129,
+            "title": "CSS選擇器",
+            "excerpt": "用來決定 CSS 樣式的適用標籤 切割 CSS 樣式和 HTML 標籤 實際操作步驟： 集中管理 CSS 樣式 使用選擇器決定 CSS 樣式的適用標籤 原始的程式碼 HTML 和 CSS 混在一起 (透過 style 標籤來套用 CSS) 程式碼分離 將 CSS 樣式統一放進 s…",
+            "score": 11.058017213283804,
+            "bm25Score": null
+          },
+          {
+            "id": 130,
+            "title": "CSS語法基礎",
+            "excerpt": "注解 CSS Comments /* */ 📌 CSS 屬性設定 標籤的樣式由 CSS 的屬性來決定 CSS Syntax It is necessary to add a colon : at the end of a CSS property and a semicolon …",
+            "score": 10.45664808117351,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N17",
+        "query": "SQL 索引查詢",
+        "type": "zh_semantic",
+        "note": "中文技術詞；15 直接對應。SQL 語法 163、MySQL 67 等是否列部分相關待人工確認",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          15
+        ],
+        "topK": [
+          15,
+          14,
+          163,
+          67,
+          116
+        ],
+        "ranks": [
+          {
+            "id": 15,
+            "title": "SQL JOIN 與索引的基本檢查",
+            "grade": 2,
+            "rank": 1
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 15,
+            "title": "SQL JOIN 與索引的基本檢查",
+            "excerpt": "JOIN 效能取決於連結欄位有沒有索引，以及查詢是否用到複合索引的最左前綴。 實務檢查 用 EXPLAIN 確認是否走 index。 複合索引 (language, term) 只能從 language 開始使用。 EXPLAIN SELECT v.term, t.name FR…",
+            "score": 31.30698552060177,
+            "bm25Score": null
+          },
+          {
+            "id": 14,
+            "title": "Spring Data JPA 的 N+1 查詢",
+            "excerpt": "用 @ManyToOne 取清單時，每筆關聯各發一次查詢，就是典型的 N+1。 解法 在 repository 用 @EntityGraph 一次抓回關聯。 或改用 JPQL 的 join fetch。 @EntityGraph(attributePaths = \"tags\") …",
+            "score": 20.659319685913843,
+            "bm25Score": null
+          },
+          {
+            "id": 163,
+            "title": "SQL語法",
+            "excerpt": "- MySQL語法的關鍵字：藍色的 習慣用大寫 (小寫也可以) SQL語法結尾加分號代表語句結束(有些資料庫軟體允許省略分號) 自己命名的名稱用反引號 ` ` 作標注：避免名稱跟關鍵字衝突 是否用引號取決於使用的資料庫軟體，可省略，不影響SQL程式碼的執行 語法可以寫在同一行 提…",
+            "score": 20.141343653574737,
+            "bm25Score": null
+          },
+          {
+            "id": 67,
+            "title": "MySQL",
+            "excerpt": "MySQL關聯式資料庫 MySQL伺服器 真正儲存資料的地方 MySQL客戶端 使用者用來連線管理資料的工具 MySQL Workbench MySQL Shell Command Line 我們是資料庫的使用者，打開客戶端的軟體工具 MySQL Workbench ，連綫到伺服…",
+            "score": 13.546005626225117,
+            "bm25Score": null
+          },
+          {
+            "id": 116,
+            "title": "Java動態資料結構（ Java Collection ）",
+            "excerpt": "📌 動態資料結構的使用時機 沒有辦法事先預測資料的數量時 輸入成績資料，但不預期使用者會輸入多少筆成績 需要特殊功能時 建立一個資料查詢的功能 📌 Linked List 創建 LinkedList 類別物件，並利用此物件來操作連結串列結構 <類別名稱> 型態的寫法 Linked…",
+            "score": 11.669617835038455,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N18",
+        "query": "Two Sum",
+        "type": "en_term",
+        "note": "英文題名；159 為專題，65（LeetCode 目錄）未列為相關，人工可決定是否補 grade 1",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          159
+        ],
+        "topK": [
+          159,
+          156,
+          158,
+          65,
+          36
+        ],
+        "ranks": [
+          {
+            "id": 159,
+            "title": "Two Sum",
+            "grade": 2,
+            "rank": 1
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 159,
+            "title": "Two Sum",
+            "excerpt": "作成日時: 2025年11月8日 下午9:50 選択: Easy 給一個整數陣列num 跟一個整數target 給兩個數字的索引值(index)要加起來等於target 假設每一個input只有一個解 不會用同一個元素兩次(不會有兩個index是一樣的) 回傳答案的時候不管你順序…",
+            "score": 21.774527131012455,
+            "bm25Score": null
+          },
+          {
+            "id": 156,
+            "title": "Add Two Numbers",
+            "excerpt": "作成日時: 2025年11月8日 下午10:43 選択: Easy You are given two non-empty linked lists representing two non-negative integers. The digits are stored in …",
+            "score": 17.60870476123335,
+            "bm25Score": null
+          },
+          {
+            "id": 158,
+            "title": "Median of Two Sorted Arrays",
+            "excerpt": "作成日時: 2026年5月5日 下午10:45 選択: Hard Given two sorted arrays nums1 and nums2 of size m and n respectively, return the median of the two sorted a…",
+            "score": 12.469725144931134,
+            "bm25Score": null
+          },
+          {
+            "id": 65,
+            "title": "LeetCode",
+            "excerpt": "名前 Two Sum Add Two Numbers Longest Substring Without Repeating Characters Median of Two Sorted Arrays 無標題",
+            "score": 10.618607525207983,
+            "bm25Score": null
+          },
+          {
+            "id": 36,
+            "title": "迴圈",
+            "excerpt": "程式需要來回重複執行某一段程式碼時 📌 While 用途 通常用在未知重複執行次數時 語法 while( 繼續執行迴圈的條件 ) (進來區塊的條件 做完後會回來再判斷有沒有成立) { 條件成立的話要做的程式碼; } 把條件變成不符合就可以控制迴圈怎麽執行 例 一直輸入數字 直到輸…",
+            "score": 6.141322521845166,
+            "bm25Score": null
+          }
+        ]
+      }
+    ]
+  },
+  "keyword": {
+    "overall": {
+      "queries": 18,
+      "precision": 0.15555555555555556,
+      "recall": 0.5092592592592592,
+      "mrr": 0.4166666666666667
+    },
+    "byType": {
+      "en_term": {
+        "queries": 7,
+        "precision": 0.2571428571428572,
+        "recall": 0.8571428571428571,
+        "mrr": 0.7142857142857143
+      },
+      "zh_semantic": {
+        "queries": 5,
+        "precision": 0.12000000000000002,
+        "recall": 0.5,
+        "mrr": 0.4
+      },
+      "zh_paraphrase": {
+        "queries": 6,
+        "precision": 0.06666666666666667,
+        "recall": 0.1111111111111111,
+        "mrr": 0.08333333333333333
+      }
+    },
+    "perQuery": [
+      {
+        "id": "N01",
+        "query": "Promise",
+        "type": "en_term",
+        "note": "英文技術詞，單一正解；目錄頁 134 與備忘錄 167 僅提及 Promise，未列為相關，人工可決定是否補 grade 1",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 0.5,
+        "hits": [
+          137
+        ],
+        "topK": [
+          134,
+          137,
+          167
+        ],
+        "ranks": [
+          {
+            "id": 137,
+            "title": "非同步操作（Promise、Async、Await）",
+            "grade": 2,
+            "rank": 2
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 134,
+            "title": "Javascript程式語言",
+            "excerpt": "（簡稱JS） 製作動態網頁的基礎 動態網頁：跟使用者互動 主要用在網頁前端開發 前端(瀏覽器上)、後端(Node.js上)都能寫 一般只能執行在瀏覽器 後來有Node.js的環境可以讓電腦認得Javascript檔案並執行它(可當作後端語言) Java 和 JavaScript …",
+            "score": null,
+            "bm25Score": null
+          },
+          {
+            "id": 137,
+            "title": "非同步操作（Promise、Async、Await）",
+            "excerpt": "事件循環與非同步操作 Event Loop and Asynchronous Operations 完整解析 JavaScript 與 Node.js 的事件循環，包含 microtask/macrotask 差異、瀏覽器與 Node.js 執行順序、nextTick 與 Pro…",
+            "score": null,
+            "bm25Score": null
+          },
+          {
+            "id": 167,
+            "title": "備忘錄",
+            "excerpt": "Home分成上下兩個區塊：編輯元件、顯示元件 Home頁面下面分成Edit元件 List元件，List(列表)還可以再分出Item元件(代表每一條同樣的component) const Edit = () => { return <div>Edit</div> } export …",
+            "score": null,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N02",
+        "query": "React Hook",
+        "type": "en_term",
+        "note": "英文技術詞；171 為專題，69（React 總覽）與 13（useEffect 子題）列部分相關",
+        "relevant": 3,
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "reciprocalRank": 1,
+        "hits": [
+          69,
+          171
+        ],
+        "topK": [
+          69,
+          171
+        ],
+        "ranks": [
+          {
+            "id": 171,
+            "title": "React Hook",
+            "grade": 2,
+            "rank": 2
+          },
+          {
+            "id": 69,
+            "title": "React",
+            "grade": 1,
+            "rank": 1
+          },
+          {
+            "id": 13,
+            "title": "React useEffect 的依賴陣列",
+            "grade": 1,
+            "rank": null
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 69,
+            "title": "React",
+            "excerpt": "官網 React is a JavaScript library that enables you to create the appearance of websites. Furthermore, by using the mobile version of React, R…",
+            "score": null,
+            "bm25Score": null
+          },
+          {
+            "id": 171,
+            "title": "React Hook",
+            "excerpt": "http://localhost:3000/#/menu-list 2019年由React Team發表，用來簡化Class的寫法 目前沒有計畫廢除Class寫法，但Hook是未來(前端開發,大多都以Hook為主) 為什麽需要Hook 共用Class組件的狀態邏輯，需要抽離然後包…",
+            "score": null,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N03",
+        "query": "useEffect",
+        "type": "en_term",
+        "note": "程式識別字；13 為專題，171（Hook 範例）與 168（生命週期對照）列部分相關",
+        "relevant": 3,
+        "precision": 0.2,
+        "recall": 0.3333333333333333,
+        "reciprocalRank": 1,
+        "hits": [
+          13
+        ],
+        "topK": [
+          13,
+          117,
+          123,
+          147,
+          167
+        ],
+        "ranks": [
+          {
+            "id": 13,
+            "title": "React useEffect 的依賴陣列",
+            "grade": 2,
+            "rank": 1
+          },
+          {
+            "id": 171,
+            "title": "React Hook",
+            "grade": 1,
+            "rank": 7
+          },
+          {
+            "id": 168,
+            "title": "生命週期 Lifecycle",
+            "grade": 1,
+            "rank": 6
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 13,
+            "title": "React useEffect 的依賴陣列",
+            "excerpt": "useEffect 的依賴陣列決定副作用何時重跑；漏寫會每次渲染都執行，多寫則容易造成無限迴圈。 基本規則 空陣列：只在掛載後執行一次。 有依賴：依賴值變更時重新執行。 不寫：每次渲染後都執行。 useEffect(() => { const controller = new A…",
+            "score": null,
+            "bm25Score": null
+          },
+          {
+            "id": 117,
+            "title": "模組 Module",
+            "excerpt": "單一程式切割為多個檔案，每個程式檔案稱之為模組 早期的前端 JavaScript 程式沒有良好的模組支援，可使用 Webpack 解決(第三方的工具) 現代的前端 JavaScript 擁有完整的模組能力，支援獨立的模組名稱空間以及 export/import 語法 JavaSc…",
+            "score": null,
+            "bm25Score": null
+          },
+          {
+            "id": 123,
+            "title": "SSR vs SSG vs CSR",
+            "excerpt": "深入解析前端三大渲染方式：SSR、SSG、CSR 的運作原理、優缺點比較，以及 React Server Components 和 Hydration 機制的完整剖析。 In-depth analysis of the three major frontend rendering…",
+            "score": null,
+            "bm25Score": null
+          },
+          {
+            "id": 147,
+            "title": "運算符號 Operator",
+            "excerpt": "(運算子) 可以對資料進行某種操作的符號 對資料做一些運算會得到程式的結果 算術運算 基本的加減乘除、模運算 加法：+ 通常左邊跟右邊是數字，是字串的時候會把字串串在一起(連接在一起變成新的字串) let title = '提示訊息：'; let title1 = '錯誤'; l…",
+            "score": null,
+            "bm25Score": null
+          },
+          {
+            "id": 167,
+            "title": "備忘錄",
+            "excerpt": "Home分成上下兩個區塊：編輯元件、顯示元件 Home頁面下面分成Edit元件 List元件，List(列表)還可以再分出Item元件(代表每一條同樣的component) const Edit = () => { return <div>Edit</div> } export …",
+            "score": null,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N04",
+        "query": "JSX",
+        "type": "en_term",
+        "note": "英文技術詞；170 為專題，69（React 總覽含 JSX 元件）列部分相關，是否保留待人工確認",
+        "relevant": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          69,
+          170
+        ],
+        "topK": [
+          69,
+          74,
+          168,
+          169,
+          170
+        ],
+        "ranks": [
+          {
+            "id": 170,
+            "title": "JSX",
+            "grade": 2,
+            "rank": 5
+          },
+          {
+            "id": 69,
+            "title": "React",
+            "grade": 1,
+            "rank": 1
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 69,
+            "title": "React",
+            "excerpt": "官網 React is a JavaScript library that enables you to create the appearance of websites. Furthermore, by using the mobile version of React, R…",
+            "score": null,
+            "bm25Score": null
+          },
+          {
+            "id": 74,
+            "title": "Webpack",
+            "excerpt": "官網 前端專案的管理器 幫你打包整個專案用到的所有工具 打包成瀏覽器真正看得懂的樣子 把所有檔案打包成HTML CSS JavaScript 譬如説箭頭函式在IE上面可能跑不起來 這個工具再搭配其他插件 可以把箭頭函式轉換成IE可以看得懂的樣子 開發的時候只需要顧開發時寫的cod…",
+            "score": null,
+            "bm25Score": null
+          },
+          {
+            "id": 168,
+            "title": "生命週期 Lifecycle",
+            "excerpt": "constructor ES6 語法糖 只有一開始會出現 用來初始化、建構物件 render 把JSX渲染到畫面 componentDidMount 只會在第一次 render 出現 之後即使重新渲染(同樣的元件)也不會再經歷（只會觸發一次） 用來串接API、綁定DOM 如果有綁…",
+            "score": null,
+            "bm25Score": null
+          },
+          {
+            "id": 169,
+            "title": "引入css",
+            "excerpt": "src\\B.css 有很多 純：import \"./index.css\" style component：把css和JavaScript寫在同一個檔案 const app = { color: 'red' } const Home = () => { return <div st…",
+            "score": null,
+            "bm25Score": null
+          },
+          {
+            "id": 170,
+            "title": "JSX",
+            "excerpt": "JSX 是一種 JS語法擴充、語法糖，用比較簡約的方式讓JS操控DOM 不是React必須要使用的 好處 寫起來比較簡單(像HTML的方式來撰寫) 可以實現聲明式寫法 React的架構以元件為基礎 不以html這些類別為基礎 元件的程式碼混雜了html css(長得像) 但都是j…",
+            "score": null,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N05",
+        "query": "Closure",
+        "type": "en_term",
+        "note": "英文技術詞，單一正解；目錄頁 134 僅列出連結，未列為相關",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 0.5,
+        "hits": [
+          135
+        ],
+        "topK": [
+          134,
+          135,
+          146
+        ],
+        "ranks": [
+          {
+            "id": 135,
+            "title": "閉包（Closure）",
+            "grade": 2,
+            "rank": 2
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 134,
+            "title": "Javascript程式語言",
+            "excerpt": "（簡稱JS） 製作動態網頁的基礎 動態網頁：跟使用者互動 主要用在網頁前端開發 前端(瀏覽器上)、後端(Node.js上)都能寫 一般只能執行在瀏覽器 後來有Node.js的環境可以讓電腦認得Javascript檔案並執行它(可當作後端語言) Java 和 JavaScript …",
+            "score": null,
+            "bm25Score": null
+          },
+          {
+            "id": 135,
+            "title": "閉包（Closure）",
+            "excerpt": "從基礎理解 JavaScript 閉包（Closure）與 Lexical Scope，並搭配 useState 模型理解 React 如何記住 state，搭配記憶體洩漏案例與常見面試題，全面掌握閉包原理與陷阱。 Understand JavaScript Closure an…",
+            "score": null,
+            "bm25Score": null
+          },
+          {
+            "id": 146,
+            "title": "原型鏈",
+            "excerpt": "（類似其他語言的繼承） new、原型鏈與Class是什麼？ JS new, Prototype Chain and Class Implementation Analysis 深入講解JavaScript中的new關鍵字、原型鏈機制、Class語法，以及私有變數的實作原理與最佳實…",
+            "score": null,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N06",
+        "query": "原型鏈",
+        "type": "zh_semantic",
+        "note": "中文技術術語，單一正解；目錄頁 134 僅列出連結，未列為相關",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 0.5,
+        "hits": [
+          146
+        ],
+        "topK": [
+          134,
+          146
+        ],
+        "ranks": [
+          {
+            "id": 146,
+            "title": "原型鏈",
+            "grade": 2,
+            "rank": 2
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 134,
+            "title": "Javascript程式語言",
+            "excerpt": "（簡稱JS） 製作動態網頁的基礎 動態網頁：跟使用者互動 主要用在網頁前端開發 前端(瀏覽器上)、後端(Node.js上)都能寫 一般只能執行在瀏覽器 後來有Node.js的環境可以讓電腦認得Javascript檔案並執行它(可當作後端語言) Java 和 JavaScript …",
+            "score": null,
+            "bm25Score": null
+          },
+          {
+            "id": 146,
+            "title": "原型鏈",
+            "excerpt": "（類似其他語言的繼承） new、原型鏈與Class是什麼？ JS new, Prototype Chain and Class Implementation Analysis 深入講解JavaScript中的new關鍵字、原型鏈機制、Class語法，以及私有變數的實作原理與最佳實…",
+            "score": null,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N07",
+        "query": "HTML DOM",
+        "type": "en_term",
+        "note": "英文技術詞；150 為專題，目錄頁 134 與其他僅提及 DOM 的筆記未列為相關",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 0.5,
+        "hits": [
+          150
+        ],
+        "topK": [
+          134,
+          150
+        ],
+        "ranks": [
+          {
+            "id": 150,
+            "title": "HTML DOM",
+            "grade": 2,
+            "rank": 2
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 134,
+            "title": "Javascript程式語言",
+            "excerpt": "（簡稱JS） 製作動態網頁的基礎 動態網頁：跟使用者互動 主要用在網頁前端開發 前端(瀏覽器上)、後端(Node.js上)都能寫 一般只能執行在瀏覽器 後來有Node.js的環境可以讓電腦認得Javascript檔案並執行它(可當作後端語言) Java 和 JavaScript …",
+            "score": null,
+            "bm25Score": null
+          },
+          {
+            "id": 150,
+            "title": "HTML DOM",
+            "excerpt": "瀏覽器根據 HTML 標籤，建立的物件結構 每個 HTML 標籤在JavaScript 引擎中都有對應的標籤物件，稱為 HTML Element 把 HTML 標籤物件串接在一起，成為物件結構： HTML DOM (Document Object Model) 用 JavaScr…",
+            "score": null,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N08",
+        "query": "非同步處理",
+        "type": "zh_semantic",
+        "note": "中文語意；137 標題為非同步操作，內容涵蓋事件循環與非同步處理",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1,
+        "hits": [
+          137
+        ],
+        "topK": [
+          137
+        ],
+        "ranks": [
+          {
+            "id": 137,
+            "title": "非同步操作（Promise、Async、Await）",
+            "grade": 2,
+            "rank": 1
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 137,
+            "title": "非同步操作（Promise、Async、Await）",
+            "excerpt": "事件循環與非同步操作 Event Loop and Asynchronous Operations 完整解析 JavaScript 與 Node.js 的事件循環，包含 microtask/macrotask 差異、瀏覽器與 Node.js 執行順序、nextTick 與 Pro…",
+            "score": null,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N09",
+        "query": "深拷貝與淺拷貝",
+        "type": "zh_semantic",
+        "note": "中文關鍵詞；142 為專題，125（物件的拷貝、複製）以子題方式說明，列部分相關",
+        "relevant": 2,
+        "precision": 0.2,
+        "recall": 0.5,
+        "reciprocalRank": 0.5,
+        "hits": [
+          142
+        ],
+        "topK": [
+          134,
+          142
+        ],
+        "ranks": [
+          {
+            "id": 142,
+            "title": "深拷貝與淺拷貝",
+            "grade": 2,
+            "rank": 2
+          },
+          {
+            "id": 125,
+            "title": "物件的拷貝 複製",
+            "grade": 1,
+            "rank": null
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 134,
+            "title": "Javascript程式語言",
+            "excerpt": "（簡稱JS） 製作動態網頁的基礎 動態網頁：跟使用者互動 主要用在網頁前端開發 前端(瀏覽器上)、後端(Node.js上)都能寫 一般只能執行在瀏覽器 後來有Node.js的環境可以讓電腦認得Javascript檔案並執行它(可當作後端語言) Java 和 JavaScript …",
+            "score": null,
+            "bm25Score": null
+          },
+          {
+            "id": 142,
+            "title": "深拷貝與淺拷貝",
+            "excerpt": "深入解析 JavaScript 中的深拷貝與淺拷貝機制，包含實作原理、效能考量、React 應用場景，以及面試常見問題的完整解答。 In-depth analysis of deep and shallow copy mechanisms in JavaScript, inclu…",
+            "score": null,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N10",
+        "query": "事件監聽",
+        "type": "zh_paraphrase",
+        "note": "中文改寫（事件處理／事件監聽器）；143 與 150 直接對應，135 以事件監聽說明閉包與記憶體，列部分相關",
+        "relevant": 3,
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "reciprocalRank": 0.5,
+        "hits": [
+          135,
+          150
+        ],
+        "topK": [
+          123,
+          135,
+          150
+        ],
+        "ranks": [
+          {
+            "id": 143,
+            "title": "事件處理 Event Handling",
+            "grade": 2,
+            "rank": null
+          },
+          {
+            "id": 150,
+            "title": "HTML DOM",
+            "grade": 2,
+            "rank": 3
+          },
+          {
+            "id": 135,
+            "title": "閉包（Closure）",
+            "grade": 1,
+            "rank": 2
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 123,
+            "title": "SSR vs SSG vs CSR",
+            "excerpt": "深入解析前端三大渲染方式：SSR、SSG、CSR 的運作原理、優缺點比較，以及 React Server Components 和 Hydration 機制的完整剖析。 In-depth analysis of the three major frontend rendering…",
+            "score": null,
+            "bm25Score": null
+          },
+          {
+            "id": 135,
+            "title": "閉包（Closure）",
+            "excerpt": "從基礎理解 JavaScript 閉包（Closure）與 Lexical Scope，並搭配 useState 模型理解 React 如何記住 state，搭配記憶體洩漏案例與常見面試題，全面掌握閉包原理與陷阱。 Understand JavaScript Closure an…",
+            "score": null,
+            "bm25Score": null
+          },
+          {
+            "id": 150,
+            "title": "HTML DOM",
+            "excerpt": "瀏覽器根據 HTML 標籤，建立的物件結構 每個 HTML 標籤在JavaScript 引擎中都有對應的標籤物件，稱為 HTML Element 把 HTML 標籤物件串接在一起，成為物件結構： HTML DOM (Document Object Model) 用 JavaScr…",
+            "score": null,
+            "bm25Score": null
+          }
+        ]
+      },
+      {
+        "id": "N11",
+        "query": "閉包的用途與原理",
+        "type": "zh_paraphrase",
+        "note": "中文改寫問句，測試關鍵字整句比對與 BM25 分詞的差異",
+        "relevant": 1,
+        "precision": 0,
+        "recall": 0,
+        "reciprocalRank": 0,
+        "hits": [],
+        "topK": [],
+        "ranks": [
+          {
+            "id": 135,
+            "title": "閉包（Closure）",
+            "grade": 2,
+            "rank": null
+          }
+        ],
+        "topKDetails": []
+      },
+      {
+        "id": "N12",
+        "query": "如何避免 N+1 查詢",
+        "type": "zh_paraphrase",
+        "note": "中文改寫問句；14 說明 N+1 成因與 EntityGraph／join fetch 解法。SQL 語法等周邊筆記是否列部分相關待人工確認",
+        "relevant": 1,
+        "precision": 0,
+        "recall": 0,
+        "reciprocalRank": 0,
+        "hits": [],
+        "topK": [],
+        "ranks": [
+          {
+            "id": 14,
+            "title": "Spring Data JPA 的 N+1 查詢",
+            "grade": 2,
+            "rank": null
+          }
+        ],
+        "topKDetails": []
+      },
+      {
+        "id": "N13",
+        "query": "defer 與 async 的差別",
+        "type": "zh_paraphrase",
+        "note": "中文改寫問句；122 為專題，120（CRP 渲染路徑）提及 async／defer 改變執行時機，列部分相關",
+        "relevant": 2,
+        "precision": 0,
+        "recall": 0,
+        "reciprocalRank": 0,
+        "hits": [],
+        "topK": [],
+        "ranks": [
+          {
+            "id": 122,
+            "title": "Script 位置(Placement)與 defer、async 屬性(Attributes)",
+            "grade": 2,
+            "rank": null
+          },
+          {
+            "id": 120,
+            "title": "解釋網頁的渲染過程（CRP路徑）",
+            "grade": 1,
+            "rank": null
+          }
+        ],
+        "topKDetails": []
+      },
+      {
+        "id": "N14",
+        "query": "SSR 與 CSR 差異",
+        "type": "zh_paraphrase",
+        "note": "中文改寫問句；123 為專題，119 為頁面載入主題目錄頁僅列出子題，列部分相關待人工確認",
+        "relevant": 2,
+        "precision": 0,
+        "recall": 0,
+        "reciprocalRank": 0,
+        "hits": [],
+        "topK": [],
+        "ranks": [
+          {
+            "id": 123,
+            "title": "SSR vs SSG vs CSR",
+            "grade": 2,
+            "rank": null
+          },
+          {
+            "id": 119,
+            "title": "頁面載入 Page Loading",
+            "grade": 1,
+            "rank": null
+          }
+        ],
+        "topKDetails": []
+      },
+      {
+        "id": "N15",
+        "query": "頁面載入效能優化",
+        "type": "zh_paraphrase",
+        "note": "中文改寫的綜合性查詢；120、121、122 為直接相關技術，119 為主題目錄、123 為渲染方式比較列部分相關；118 僅為 17 字頁面佔位，未列入，待人工確認",
+        "relevant": 5,
+        "precision": 0,
+        "recall": 0,
+        "reciprocalRank": 0,
+        "hits": [],
+        "topK": [],
+        "ranks": [
+          {
+            "id": 121,
+            "title": "Lazy Loading",
+            "grade": 2,
+            "rank": null
+          },
+          {
+            "id": 122,
+            "title": "Script 位置(Placement)與 defer、async 屬性(Attributes)",
+            "grade": 2,
+            "rank": null
+          },
+          {
+            "id": 120,
+            "title": "解釋網頁的渲染過程（CRP路徑）",
+            "grade": 2,
+            "rank": null
+          },
+          {
+            "id": 119,
+            "title": "頁面載入 Page Loading",
+            "grade": 1,
+            "rank": null
+          },
+          {
+            "id": 123,
+            "title": "SSR vs SSG vs CSR",
+            "grade": 1,
+            "rank": null
+          }
+        ],
+        "topKDetails": []
+      },
+      {
+        "id": "N16",
+        "query": "CSS 盒模型",
+        "type": "zh_semantic",
+        "note": "中文同義詞（盒模型／區塊模型）；128 為專題，127（CSS 總覽）列出區塊模型子題，列部分相關",
+        "relevant": 2,
+        "precision": 0,
+        "recall": 0,
+        "reciprocalRank": 0,
+        "hits": [],
+        "topK": [],
+        "ranks": [
+          {
+            "id": 128,
+            "title": "CSS區塊模型 Box Model",
+            "grade": 2,
+            "rank": null
+          },
+          {
+            "id": 127,
+            "title": "CSS",
+            "grade": 1,
+            "rank": null
+          }
+        ],
+        "topKDetails": []
+      },
+      {
+        "id": "N17",
+        "query": "SQL 索引查詢",
+        "type": "zh_semantic",
+        "note": "中文技術詞；15 直接對應。SQL 語法 163、MySQL 67 等是否列部分相關待人工確認",
+        "relevant": 1,
+        "precision": 0,
+        "recall": 0,
+        "reciprocalRank": 0,
+        "hits": [],
+        "topK": [],
+        "ranks": [
+          {
+            "id": 15,
+            "title": "SQL JOIN 與索引的基本檢查",
+            "grade": 2,
+            "rank": null
+          }
+        ],
+        "topKDetails": []
+      },
+      {
+        "id": "N18",
+        "query": "Two Sum",
+        "type": "en_term",
+        "note": "英文題名；159 為專題，65（LeetCode 目錄）未列為相關，人工可決定是否補 grade 1",
+        "relevant": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 0.5,
+        "hits": [
+          159
+        ],
+        "topK": [
+          65,
+          159
+        ],
+        "ranks": [
+          {
+            "id": 159,
+            "title": "Two Sum",
+            "grade": 2,
+            "rank": 2
+          }
+        ],
+        "topKDetails": [
+          {
+            "id": 65,
+            "title": "LeetCode",
+            "excerpt": "名前 Two Sum Add Two Numbers Longest Substring Without Repeating Characters Median of Two Sorted Arrays 無標題",
+            "score": null,
+            "bm25Score": null
+          },
+          {
+            "id": 159,
+            "title": "Two Sum",
+            "excerpt": "作成日時: 2025年11月8日 下午9:50 選択: Easy 給一個整數陣列num 跟一個整數target 給兩個數字的索引值(index)要加起來等於target 假設每一個input只有一個解 不會用同一個元素兩次(不會有兩個index是一樣的) 回傳答案的時候不管你順序…",
+            "score": null,
+            "bm25Score": null
+          }
+        ]
+      }
+    ]
+  }
+}

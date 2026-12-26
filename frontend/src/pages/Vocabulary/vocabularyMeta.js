@@ -63,6 +63,8 @@ export const partOfSpeechOptions = {
     { label: "五段動詞", value: "五段動詞" },
     { label: "一段動詞", value: "一段動詞" },
     { label: "不規則動詞", value: "不規則動詞" },
+    { label: "自動詞", value: "自動詞" },
+    { label: "他動詞", value: "他動詞" },
     { label: "い形容詞", value: "い形容詞" },
     { label: "な形容詞", value: "な形容詞" },
     { label: "副詞", value: "副詞" },

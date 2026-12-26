@@ -17,13 +17,10 @@ Currently implemented:
 - Vocabulary list in grouped and card views, with client-side keyword search
 - Rich-text note editor (Tiptap) with tables, highlights, links, callouts, foldable blocks, images, columns, and sub-notes
 - Grammar, programming, and general notes are stored in MySQL through `/api/notes`
-- Full-text vocabulary search with BM25 ranking and a keyword baseline (`/api/search`)
+- Full-text search over vocabulary entries and notes (`/api/search`), with keyword, BM25, and hybrid ranking modes
+- Hybrid ranking that min-max normalizes BM25 and TF-IDF cosine scores and fuses them with weight `alpha`
 - Cross-language relation recommendations (TF-IDF cosine similarity, with confirm / ignore)
-- Evaluation scripts and results in `evaluation/`
-
-Planned:
-
-- Hybrid ranking that combines BM25 scores with cross-language similarity
+- Evaluation scripts and results in `evaluation/` (vocabulary and programming-note retrieval, relation recommendations)
 
 ## Tech stack
 
@@ -33,8 +30,8 @@ Planned:
 | Database | MySQL 8.0 (`utf8mb4_unicode_ci`)                                       |
 | Frontend | React 19, Vite 8, React Router 7, Tiptap 3, lucide-react              |
 
-Search uses a self-implemented inverted index and BM25 scorer; Lucene 10 analyzers
-(Standard, Kuromoji, SmartChinese) are used for tokenization only.
+Search uses a self-implemented inverted index, BM25 scorer, and TF-IDF cosine scorer;
+Lucene 10 analyzers (Standard, Kuromoji, SmartChinese) are used for tokenization only.
 
 ## Database structure
 

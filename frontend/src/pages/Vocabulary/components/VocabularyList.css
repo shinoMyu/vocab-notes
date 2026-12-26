@@ -236,8 +236,13 @@
 }
 
 .vocab-group-row-meta {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
   color: var(--color-text-muted);
   font-size: 11px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 /* 列的主要點擊區用真正的 button，標籤按鈕才是它的兄弟節點 */
@@ -750,8 +755,17 @@
 }
 
 .vocab-card-pos {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
   color: var(--color-text-muted);
   font-size: 11px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.vocab-card-meta .vocab-card-freq {
+  flex-shrink: 0;
 }
 
 .vocab-card-meta-end {
