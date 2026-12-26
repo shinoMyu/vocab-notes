@@ -318,7 +318,7 @@ const reviewRows = querySet.queries.map((query) => {
     return [formatTopK(row), row.recall.toFixed(4)];
   });
 
-  return [...base, ...cells, ""];
+  return [...base, ...cells, querySet.annotationStatus === "confirmed" ? "已確認" : ""];
 });
 
 const reviewPath = path.join(scriptDir, `${outputPrefix}-review.csv`);

@@ -1,23 +1,23 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-25",
+  "version": 2,
+  "updatedAt": "2026-12-26",
   "k": 5,
   "corpus": "programming-note-corpus.json",
   "source": "note",
   "noteType": "PROGRAMMING",
-  "annotationStatus": "draft-pending-review",
+  "annotationStatus": "confirmed",
   "grading": {
     "2": "直接對應：該筆記以查詢主題為主要內容",
     "1": "部分相關：該筆記以子題、延伸應用或總覽方式涵蓋查詢主題",
     "0": "未標註視為不相關"
   },
-  "note": "程式筆記檢索評測候選查詢草稿：共 18 條，分為英文技術詞、中文關鍵詞與中文改寫三類，用以比較關鍵字比對與 BM25 的差異。相關性標註為初稿，待人工逐條確認與補標；grade >= 1 才算相關。與詞條評測的 queries.json（26 條）合計 44 條候選查詢。",
+  "note": "程式筆記檢索評測查詢：共 18 條，分為英文技術詞、中文關鍵詞與中文改寫三類，用以比較關鍵字比對與 BM25 的差異。相關性標註已於 2026-12-26 人工逐條確認；grade >= 1 才算相關。與詞條評測的 queries.json（26 條）合計 44 條查詢。",
   "queries": [
     {
       "id": "N01",
       "query": "Promise",
       "type": "en_term",
-      "note": "英文技術詞，單一正解；目錄頁 134 與備忘錄 167 僅提及 Promise，未列為相關，人工可決定是否補 grade 1",
+      "note": "英文技術詞，單一正解；目錄頁 134 與備忘錄 167 僅提及 Promise，未列為相關",
       "relevant": [{ "id": 137, "grade": 2 }]
     },
     {
@@ -46,7 +46,7 @@
       "id": "N04",
       "query": "JSX",
       "type": "en_term",
-      "note": "英文技術詞；170 為專題，69（React 總覽含 JSX 元件）列部分相關，是否保留待人工確認",
+      "note": "英文技術詞；170 為專題，69（React 總覽含 JSX 元件）列部分相關",
       "relevant": [
         { "id": 170, "grade": 2 },
         { "id": 69, "grade": 1 }
@@ -112,7 +112,7 @@
       "id": "N12",
       "query": "如何避免 N+1 查詢",
       "type": "zh_paraphrase",
-      "note": "中文改寫問句；14 說明 N+1 成因與 EntityGraph／join fetch 解法。SQL 語法等周邊筆記是否列部分相關待人工確認",
+      "note": "中文改寫問句；14 說明 N+1 成因與 EntityGraph／join fetch 解法。SQL 語法等周邊筆記未列為相關",
       "relevant": [{ "id": 14, "grade": 2 }]
     },
     {
@@ -129,7 +129,7 @@
       "id": "N14",
       "query": "SSR 與 CSR 差異",
       "type": "zh_paraphrase",
-      "note": "中文改寫問句；123 為專題，119 為頁面載入主題目錄頁僅列出子題，列部分相關待人工確認",
+      "note": "中文改寫問句；123 為專題，119 為頁面載入主題目錄頁僅列出子題，列部分相關",
       "relevant": [
         { "id": 123, "grade": 2 },
         { "id": 119, "grade": 1 }
@@ -139,7 +139,7 @@
       "id": "N15",
       "query": "頁面載入效能優化",
       "type": "zh_paraphrase",
-      "note": "中文改寫的綜合性查詢；120、121、122 為直接相關技術，119 為主題目錄、123 為渲染方式比較列部分相關；118 僅為 17 字頁面佔位，未列入，待人工確認",
+      "note": "中文改寫的綜合性查詢；120、121、122 為直接相關技術，119 為主題目錄、123 為渲染方式比較列部分相關；118 僅為 17 字頁面佔位，未列入",
       "relevant": [
         { "id": 121, "grade": 2 },
         { "id": 122, "grade": 2 },
@@ -162,14 +162,14 @@
       "id": "N17",
       "query": "SQL 索引查詢",
       "type": "zh_semantic",
-      "note": "中文技術詞；15 直接對應。SQL 語法 163、MySQL 67 等是否列部分相關待人工確認",
+      "note": "中文技術詞；15 直接對應。SQL 語法 163、MySQL 67 等周邊筆記未列為相關",
       "relevant": [{ "id": 15, "grade": 2 }]
     },
     {
       "id": "N18",
       "query": "Two Sum",
       "type": "en_term",
-      "note": "英文題名；159 為專題，65（LeetCode 目錄）未列為相關，人工可決定是否補 grade 1",
+      "note": "英文題名；159 為專題，65（LeetCode 目錄）未列為相關",
       "relevant": [{ "id": 159, "grade": 2 }]
     }
   ]
