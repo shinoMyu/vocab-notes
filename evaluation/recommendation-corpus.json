@@ -1,8 +1,117 @@
 {
-  "exportedAt": "2026-12-16T08:15:42.290Z",
-  "note": "關聯推薦評測語料快照：完整 150 筆詞條（51 英文 + 99 日文）與其手動對應詞對。評測時排除 translationPairs，只評跨語言（英↔日）詞條對。",
-  "size": 150,
-  "translationPairCount": 51,
+  "exportedAt": "2026-12-26T13:17:35.474Z",
+  "updatedAt": "2026-12-26",
+  "note": "關聯推薦評測語料快照：完整 970 筆詞條（518 英文 + 452 日文）與 430 組手動對應詞對，由 /api/vocabulary 匯出。評測時排除 translationPairs，只評跨語言（英↔日）詞條對；來源詞條以系統抽樣取英文 50 筆、日文 50 筆（各語言依 id 排序後等距取樣、取各等分段中點，method 為 systematic-by-id，記錄於 sample.sourceIds），只標註每個來源的前 5 名候選。",
+  "size": 970,
+  "translationPairCount": 430,
+  "sample": {
+    "method": "systematic-by-id",
+    "en": 50,
+    "ja": 50,
+    "sourceCount": 100,
+    "sourceIds": [
+      7,
+      21,
+      30,
+      39,
+      48,
+      57,
+      66,
+      76,
+      87,
+      100,
+      106,
+      116,
+      125,
+      134,
+      143,
+      152,
+      166,
+      176,
+      185,
+      195,
+      209,
+      220,
+      230,
+      241,
+      251,
+      261,
+      272,
+      282,
+      292,
+      303,
+      313,
+      323,
+      334,
+      344,
+      355,
+      365,
+      375,
+      386,
+      396,
+      406,
+      417,
+      427,
+      437,
+      448,
+      458,
+      468,
+      479,
+      489,
+      500,
+      510,
+      520,
+      531,
+      541,
+      551,
+      562,
+      572,
+      582,
+      593,
+      603,
+      614,
+      624,
+      634,
+      645,
+      655,
+      665,
+      669,
+      678,
+      687,
+      696,
+      705,
+      714,
+      723,
+      732,
+      741,
+      750,
+      759,
+      768,
+      777,
+      786,
+      795,
+      804,
+      813,
+      822,
+      831,
+      840,
+      849,
+      858,
+      868,
+      877,
+      886,
+      895,
+      905,
+      915,
+      924,
+      933,
+      942,
+      952,
+      961,
+      970,
+      979
+    ]
+  },
   "entries": [
     {
       "id": 2,
@@ -158,7 +267,7 @@
       "id": 28,
       "term": "外見",
       "language": "ja",
-      "chineseExplanation": "外表、外觀、表面上的樣子"
+      "chineseExplanation": "外表、外貌、外觀、表面上的樣子"
     },
     {
       "id": 29,
@@ -212,7 +321,7 @@
       "id": 37,
       "term": "斤量",
       "language": "ja",
-      "chineseExplanation": "重量、負重量；（賽馬）馬匹在比賽中被指定需要承擔的負重，包含騎師及相關裝備等重量。"
+      "chineseExplanation": "重量、負重量；（賽馬）馬匹在比賽中被指定需要承擔的負重，包含騎師及相關裝備等重量"
     },
     {
       "id": 38,
@@ -266,25 +375,25 @@
       "id": 46,
       "term": "禁物",
       "language": "ja",
-      "chineseExplanation": "禁忌、不可做的事、不可掉以輕心的事"
+      "chineseExplanation": "禁忌、不可做的事、不允許的事情、應該避免的事"
     },
     {
       "id": 47,
       "term": "不評",
       "language": "ja",
-      "chineseExplanation": "評價不好、負評、不受好評"
+      "chineseExplanation": "評價不好、負面評價、不受好評"
     },
     {
       "id": 48,
       "term": "思考",
       "language": "ja",
-      "chineseExplanation": "思考、思索、考慮"
+      "chineseExplanation": "思考、思索、考慮、思維"
     },
     {
       "id": 49,
       "term": "平静",
       "language": "ja",
-      "chineseExplanation": "平靜、冷靜、沉著"
+      "chineseExplanation": "平靜、冷靜、沉著、安定、心情不受動搖"
     },
     {
       "id": 50,
@@ -314,13 +423,13 @@
       "id": 54,
       "term": "因縁",
       "language": "ja",
-      "chineseExplanation": "因緣、宿命般的關係、糾葛、淵源"
+      "chineseExplanation": "因緣、淵源；糾葛、宿怨、宿命般的關係"
     },
     {
       "id": 55,
       "term": "苦情",
       "language": "ja",
-      "chineseExplanation": "抱怨、投訴、抗議、不滿"
+      "chineseExplanation": "抱怨、投訴、不滿、客訴"
     },
     {
       "id": 56,
@@ -338,7 +447,7 @@
       "id": 58,
       "term": "スキャンダル",
       "language": "ja",
-      "chineseExplanation": "醜聞、丑事、負面事件"
+      "chineseExplanation": "醜聞、醜事、負面事件、緋聞"
     },
     {
       "id": 59,
@@ -614,7 +723,7 @@
       "id": 108,
       "term": "障壁",
       "language": "ja",
-      "chineseExplanation": "障礙、阻礙、壁壘"
+      "chineseExplanation": "障礙、阻礙、壁壘、阻礙事物進展的因素"
     },
     {
       "id": 109,
@@ -644,7 +753,7 @@
       "id": 114,
       "term": "束",
       "language": "ja",
-      "chineseExplanation": "一束、一捆、一綑"
+      "chineseExplanation": "一束、一捆、一綑（ㄎㄨㄣˇ）"
     },
     {
       "id": 115,
@@ -674,7 +783,7 @@
       "id": 119,
       "term": "コテージ",
       "language": "ja",
-      "chineseExplanation": "小木屋、度假小屋"
+      "chineseExplanation": "小屋、度假小屋、鄉間小屋"
     },
     {
       "id": 120,
@@ -902,7 +1011,4927 @@
       "id": 158,
       "term": "気になる",
       "language": "ja",
-      "chineseExplanation": "在意、好奇、想知道、掛念、介意。"
+      "chineseExplanation": "在意、好奇、想知道、掛念、介意"
+    },
+    {
+      "id": 162,
+      "term": "影響",
+      "language": "ja",
+      "chineseExplanation": "影響、作用、影響力"
+    },
+    {
+      "id": 163,
+      "term": "与える",
+      "language": "ja",
+      "chineseExplanation": "給予、提供、造成、帶來"
+    },
+    {
+      "id": 164,
+      "term": "非常",
+      "language": "ja",
+      "chineseExplanation": "非常、極其、十分、緊急"
+    },
+    {
+      "id": 165,
+      "term": "霧",
+      "language": "ja",
+      "chineseExplanation": "霧、濃霧"
+    },
+    {
+      "id": 166,
+      "term": "禅",
+      "language": "ja",
+      "chineseExplanation": "禪、禪宗、禪修思想"
+    },
+    {
+      "id": 167,
+      "term": "鍛錬",
+      "language": "ja",
+      "chineseExplanation": "鍛鍊、磨練、訓練"
+    },
+    {
+      "id": 168,
+      "term": "作物",
+      "language": "ja",
+      "chineseExplanation": "農作物、栽培作物"
+    },
+    {
+      "id": 169,
+      "term": "多大",
+      "language": "ja",
+      "chineseExplanation": "巨大、極大、非常大、極大的"
+    },
+    {
+      "id": 170,
+      "term": "即ち",
+      "language": "ja",
+      "chineseExplanation": "也就是說、換言之、即"
+    },
+    {
+      "id": 171,
+      "term": "生き字引",
+      "language": "ja",
+      "chineseExplanation": "活字典、活百科全書、知識淵博的人"
+    },
+    {
+      "id": 172,
+      "term": "再三",
+      "language": "ja",
+      "chineseExplanation": "再三、屢次、三番兩次、多次"
+    },
+    {
+      "id": 173,
+      "term": "たちまち",
+      "language": "ja",
+      "chineseExplanation": "轉眼間、立刻、瞬間、一下子"
+    },
+    {
+      "id": 174,
+      "term": "断る",
+      "language": "ja",
+      "chineseExplanation": "拒絕、謝絕、回絕、事先告知"
+    },
+    {
+      "id": 175,
+      "term": "諦める",
+      "language": "ja",
+      "chineseExplanation": "放棄、死心、不再抱持希望"
+    },
+    {
+      "id": 176,
+      "term": "退屈",
+      "language": "ja",
+      "chineseExplanation": "無聊、乏味、令人厭倦"
+    },
+    {
+      "id": 177,
+      "term": "親しい",
+      "language": "ja",
+      "chineseExplanation": "親近、親密、熟悉、關係密切"
+    },
+    {
+      "id": 178,
+      "term": "規則",
+      "language": "ja",
+      "chineseExplanation": "規則、規定、規章"
+    },
+    {
+      "id": 179,
+      "term": "欠点",
+      "language": "ja",
+      "chineseExplanation": "缺點、缺陷、不足之處"
+    },
+    {
+      "id": 180,
+      "term": "早速",
+      "language": "ja",
+      "chineseExplanation": "立即、馬上、立刻、趕緊"
+    },
+    {
+      "id": 181,
+      "term": "きちんと",
+      "language": "ja",
+      "chineseExplanation": "好好地、妥善地、確實地、整整齊齊地、按規矩地"
+    },
+    {
+      "id": 182,
+      "term": "輸出",
+      "language": "ja",
+      "chineseExplanation": "出口、輸出"
+    },
+    {
+      "id": 183,
+      "term": "消去",
+      "language": "ja",
+      "chineseExplanation": "消除、刪除、抹去"
+    },
+    {
+      "id": 184,
+      "term": "緊迫",
+      "language": "ja",
+      "chineseExplanation": "緊迫、緊張、局勢危急"
+    },
+    {
+      "id": 185,
+      "term": "閑静",
+      "language": "ja",
+      "chineseExplanation": "清幽、安靜、寧靜、不喧鬧"
+    },
+    {
+      "id": 186,
+      "term": "たやすい",
+      "language": "ja",
+      "chineseExplanation": "容易、輕而易舉、不費力"
+    },
+    {
+      "id": 187,
+      "term": "察する",
+      "language": "ja",
+      "chineseExplanation": "察覺、察知、體察、理解他人的心情"
+    },
+    {
+      "id": 188,
+      "term": "内訳",
+      "language": "ja",
+      "chineseExplanation": "明細、細項、內部分類、詳細組成、詳細分類、構成明細"
+    },
+    {
+      "id": 189,
+      "term": "食い違う",
+      "language": "ja",
+      "chineseExplanation": "不一致、有出入、產生分歧、對不上、互相矛盾"
+    },
+    {
+      "id": 190,
+      "term": "過密",
+      "language": "ja",
+      "chineseExplanation": "過度密集、過於擁擠、過密"
+    },
+    {
+      "id": 191,
+      "term": "著しい",
+      "language": "ja",
+      "chineseExplanation": "顯著的、明顯的、非常突出的"
+    },
+    {
+      "id": 192,
+      "term": "めど",
+      "language": "ja",
+      "chineseExplanation": "可以預見的目標、預期、預定時間、頭緒、著落、完成的時間、事情有望完成的前景"
+    },
+    {
+      "id": 194,
+      "term": "冴える",
+      "language": "ja",
+      "chineseExplanation": "清晰、敏銳、頭腦清醒、精神好、色彩鮮明"
+    },
+    {
+      "id": 195,
+      "term": "向上",
+      "language": "ja",
+      "chineseExplanation": "提升、改善、進步、提高"
+    },
+    {
+      "id": 196,
+      "term": "ろく",
+      "language": "ja",
+      "chineseExplanation": "像樣、正常、妥當、充分、好好地"
+    },
+    {
+      "id": 197,
+      "term": "うっかり",
+      "language": "ja",
+      "chineseExplanation": "不小心、疏忽、無意間、粗心大意"
+    },
+    {
+      "id": 198,
+      "term": "本気",
+      "language": "ja",
+      "chineseExplanation": "認真、當真、真心、全力以赴"
+    },
+    {
+      "id": 199,
+      "term": "ぐったり",
+      "language": "ja",
+      "chineseExplanation": "筋疲力盡、精疲力竭、無精打采、虛脫"
+    },
+    {
+      "id": 200,
+      "term": "アンコール",
+      "language": "ja",
+      "chineseExplanation": "安可、返場、再次演出、再來一次"
+    },
+    {
+      "id": 201,
+      "term": "叶う",
+      "language": "ja",
+      "chineseExplanation": "實現、如願以償、願望成真"
+    },
+    {
+      "id": 202,
+      "term": "思い詰める",
+      "language": "ja",
+      "chineseExplanation": "鑽牛角尖、過度煩惱、想得太多、把自己逼得太緊"
+    },
+    {
+      "id": 203,
+      "term": "崩す",
+      "language": "ja",
+      "chineseExplanation": "弄亂、破壞、打破、拆散、改變原有形態"
+    },
+    {
+      "id": 204,
+      "term": "graph",
+      "language": "en",
+      "chineseExplanation": "圖表、圖形、曲線圖"
+    },
+    {
+      "id": 205,
+      "term": "essay",
+      "language": "en",
+      "chineseExplanation": "文章、短篇論文、作文、散文"
+    },
+    {
+      "id": 206,
+      "term": "celebration",
+      "language": "en",
+      "chineseExplanation": "慶祝、慶典、慶祝活動"
+    },
+    {
+      "id": 207,
+      "term": "apologize",
+      "language": "en",
+      "chineseExplanation": "道歉、認錯、賠不是"
+    },
+    {
+      "id": 208,
+      "term": "scenery",
+      "language": "en",
+      "chineseExplanation": "風景、景色、自然景觀"
+    },
+    {
+      "id": 209,
+      "term": "emphasize",
+      "language": "en",
+      "chineseExplanation": "強調、著重、特別指出"
+    },
+    {
+      "id": 210,
+      "term": "satisfaction",
+      "language": "en",
+      "chineseExplanation": "滿意、滿足、令人滿意的事物"
+    },
+    {
+      "id": 211,
+      "term": "theme",
+      "language": "en",
+      "chineseExplanation": "主題、主旨、主題思想、主題風格"
+    },
+    {
+      "id": 212,
+      "term": "advantage",
+      "language": "en",
+      "chineseExplanation": "優勢、好處、有利條件、利益"
+    },
+    {
+      "id": 213,
+      "term": "efficient",
+      "language": "en",
+      "chineseExplanation": "有效率的、高效的、效率高的"
+    },
+    {
+      "id": 214,
+      "term": "politics",
+      "language": "en",
+      "chineseExplanation": "政治、政治活動、政治手段、權力鬥爭"
+    },
+    {
+      "id": 215,
+      "term": "gaze",
+      "language": "en",
+      "chineseExplanation": "凝視、注視、盯著看"
+    },
+    {
+      "id": 216,
+      "term": "popularity",
+      "language": "en",
+      "chineseExplanation": "受歡迎程度、人氣、普及程度"
+    },
+    {
+      "id": 217,
+      "term": "elegant",
+      "language": "en",
+      "chineseExplanation": "優雅的、優美的、高雅的、精巧的"
+    },
+    {
+      "id": 218,
+      "term": "afford",
+      "language": "en",
+      "chineseExplanation": "負擔得起、買得起、有能力做某事、抽得出時間"
+    },
+    {
+      "id": 219,
+      "term": "neglect",
+      "language": "en",
+      "chineseExplanation": "忽視、疏忽、怠於照顧、忽略"
+    },
+    {
+      "id": 220,
+      "term": "proof",
+      "language": "en",
+      "chineseExplanation": "證據、證明、證明材料；校樣"
+    },
+    {
+      "id": 221,
+      "term": "shift",
+      "language": "en",
+      "chineseExplanation": "轉變、改變、移動；輪班、班次"
+    },
+    {
+      "id": 222,
+      "term": "appreciate",
+      "language": "en",
+      "chineseExplanation": "感謝、感激、欣賞、理解、體會；增值"
+    },
+    {
+      "id": 223,
+      "term": "eventual",
+      "language": "en",
+      "chineseExplanation": "最終的、最後發生的、終究的"
+    },
+    {
+      "id": 224,
+      "term": "dare",
+      "language": "en",
+      "chineseExplanation": "敢、敢於、膽敢、挑戰某人"
+    },
+    {
+      "id": 225,
+      "term": "criminal",
+      "language": "en",
+      "chineseExplanation": "罪犯、犯罪者、刑事上的、犯罪的"
+    },
+    {
+      "id": 226,
+      "term": "glance",
+      "language": "en",
+      "chineseExplanation": "瞥一眼、快速看一下、匆匆一看"
+    },
+    {
+      "id": 227,
+      "term": "campus",
+      "language": "en",
+      "chineseExplanation": "校園、大學校區"
+    },
+    {
+      "id": 228,
+      "term": "enable",
+      "language": "en",
+      "chineseExplanation": "使能夠、讓某人可以做某事、啟用"
+    },
+    {
+      "id": 229,
+      "term": "amazement",
+      "language": "en",
+      "chineseExplanation": "驚訝、驚奇、驚嘆"
+    },
+    {
+      "id": 230,
+      "term": "responsibility",
+      "language": "en",
+      "chineseExplanation": "責任、職責、義務、責任感"
+    },
+    {
+      "id": 231,
+      "term": "consist",
+      "language": "en",
+      "chineseExplanation": "由……組成、包含、在於"
+    },
+    {
+      "id": 232,
+      "term": "percentage",
+      "language": "en",
+      "chineseExplanation": "百分比、百分率、比例"
+    },
+    {
+      "id": 233,
+      "term": "input",
+      "language": "en",
+      "chineseExplanation": "輸入、輸入資料、意見、建議、投入"
+    },
+    {
+      "id": 234,
+      "term": "continuous",
+      "language": "en",
+      "chineseExplanation": "連續的、持續不斷的、不間斷的"
+    },
+    {
+      "id": 235,
+      "term": "grateful",
+      "language": "en",
+      "chineseExplanation": "感激的、感謝的、心懷感激的"
+    },
+    {
+      "id": 236,
+      "term": "tendency",
+      "language": "en",
+      "chineseExplanation": "傾向、習慣、趨勢、容易出現的行為模式"
+    },
+    {
+      "id": 237,
+      "term": "advertise",
+      "language": "en",
+      "chineseExplanation": "做廣告、宣傳、登廣告、推廣商品或服務"
+    },
+    {
+      "id": 238,
+      "term": "counter",
+      "language": "en",
+      "chineseExplanation": "櫃檯、料理台、計數器；反駁、對抗；相反的"
+    },
+    {
+      "id": 239,
+      "term": "territory",
+      "language": "en",
+      "chineseExplanation": "領土、領地、地盤、勢力範圍、活動範圍"
+    },
+    {
+      "id": 240,
+      "term": "budget",
+      "language": "en",
+      "chineseExplanation": "預算、經費、預算規劃、控制開銷、平價的"
+    },
+    {
+      "id": 241,
+      "term": "advise",
+      "language": "en",
+      "chineseExplanation": "建議、忠告、勸告、提供意見"
+    },
+    {
+      "id": 242,
+      "term": "electricity",
+      "language": "en",
+      "chineseExplanation": "電力、電、電流、電力供應"
+    },
+    {
+      "id": 243,
+      "term": "courageous",
+      "language": "en",
+      "chineseExplanation": "勇敢的、有勇氣的、無畏的"
+    },
+    {
+      "id": 244,
+      "term": "pollution",
+      "language": "en",
+      "chineseExplanation": "污染、環境污染"
+    },
+    {
+      "id": 245,
+      "term": "championship",
+      "language": "en",
+      "chineseExplanation": "錦標賽、冠軍賽、冠軍頭銜"
+    },
+    {
+      "id": 246,
+      "term": "examine",
+      "language": "en",
+      "chineseExplanation": "檢查、仔細查看、審查、考察"
+    },
+    {
+      "id": 247,
+      "term": "understanding",
+      "language": "en",
+      "chineseExplanation": "理解、了解、體諒、共識"
+    },
+    {
+      "id": 248,
+      "term": "database",
+      "language": "en",
+      "chineseExplanation": "資料庫、數據庫"
+    },
+    {
+      "id": 249,
+      "term": "greeting",
+      "language": "en",
+      "chineseExplanation": "問候、招呼、致意、問候語"
+    },
+    {
+      "id": 250,
+      "term": "parcel",
+      "language": "en",
+      "chineseExplanation": "包裹、郵件包裹；分配、分割（土地或財產）"
+    },
+    {
+      "id": 251,
+      "term": "digital",
+      "language": "en",
+      "chineseExplanation": "數位的、數位化的、電子化的"
+    },
+    {
+      "id": 252,
+      "term": "status",
+      "language": "en",
+      "chineseExplanation": "狀態、情況、地位、身分"
+    },
+    {
+      "id": 253,
+      "term": "renew",
+      "language": "en",
+      "chineseExplanation": "更新、續約、重新開始、恢復"
+    },
+    {
+      "id": 254,
+      "term": "battery",
+      "language": "en",
+      "chineseExplanation": "電池、蓄電池；（法律）毆打罪"
+    },
+    {
+      "id": 255,
+      "term": "idol",
+      "language": "en",
+      "chineseExplanation": "偶像、崇拜的對象、受崇拜的人或事物"
+    },
+    {
+      "id": 256,
+      "term": "convenience",
+      "language": "en",
+      "chineseExplanation": "便利、方便、便利性"
+    },
+    {
+      "id": 257,
+      "term": "characteristic",
+      "language": "en",
+      "chineseExplanation": "特徵、特色、特性；典型的、有代表性的"
+    },
+    {
+      "id": 258,
+      "term": "except",
+      "language": "en",
+      "chineseExplanation": "除了……之外、不包括、除非（依句型而定）"
+    },
+    {
+      "id": 259,
+      "term": "parade",
+      "language": "en",
+      "chineseExplanation": "遊行、隊伍行進、閱兵；炫耀、展示"
+    },
+    {
+      "id": 260,
+      "term": "identify",
+      "language": "en",
+      "chineseExplanation": "辨認、識別、確認、找出、確定身分"
+    },
+    {
+      "id": 261,
+      "term": "ambition",
+      "language": "en",
+      "chineseExplanation": "抱負、志向、雄心、野心"
+    },
+    {
+      "id": 262,
+      "term": "translate",
+      "language": "en",
+      "chineseExplanation": "翻譯、譯成另一種語言、轉化"
+    },
+    {
+      "id": 263,
+      "term": "prevent",
+      "language": "en",
+      "chineseExplanation": "預防、防止、阻止、避免某件事情發生"
+    },
+    {
+      "id": 264,
+      "term": "assist",
+      "language": "en",
+      "chineseExplanation": "協助、幫助、援助"
+    },
+    {
+      "id": 265,
+      "term": "promote",
+      "language": "en",
+      "chineseExplanation": "促進、推廣、宣傳、升遷"
+    },
+    {
+      "id": 266,
+      "term": "insist",
+      "language": "en",
+      "chineseExplanation": "堅持、堅決主張、堅持要求"
+    },
+    {
+      "id": 267,
+      "term": "information",
+      "language": "en",
+      "chineseExplanation": "資訊、資料、消息、情報"
+    },
+    {
+      "id": 268,
+      "term": "content",
+      "language": "en",
+      "chineseExplanation": "內容、內容物、資訊；（形容詞）滿足的、知足的"
+    },
+    {
+      "id": 269,
+      "term": "supposed",
+      "language": "en",
+      "chineseExplanation": "應該的、預期的、假定的、據說的"
+    },
+    {
+      "id": 270,
+      "term": "request",
+      "language": "en",
+      "chineseExplanation": "請求、要求、申請；請求某人做某事"
+    },
+    {
+      "id": 271,
+      "term": "confirm",
+      "language": "en",
+      "chineseExplanation": "確認、證實、證明、確定"
+    },
+    {
+      "id": 272,
+      "term": "previous",
+      "language": "en",
+      "chineseExplanation": "之前的、先前的、前一個的"
+    },
+    {
+      "id": 273,
+      "term": "refer",
+      "language": "en",
+      "chineseExplanation": "提及、參考、指的是、轉介、推薦"
+    },
+    {
+      "id": 274,
+      "term": "familiar",
+      "language": "en",
+      "chineseExplanation": "熟悉的、熟知的、似曾相識的"
+    },
+    {
+      "id": 275,
+      "term": "achievement",
+      "language": "en",
+      "chineseExplanation": "成就、成果、達成的事"
+    },
+    {
+      "id": 276,
+      "term": "intelligent",
+      "language": "en",
+      "chineseExplanation": "聰明的、有智慧的、智力高的"
+    },
+    {
+      "id": 277,
+      "term": "probable",
+      "language": "en",
+      "chineseExplanation": "很可能發生的、可能的、很有機會的"
+    },
+    {
+      "id": 278,
+      "term": "explanation",
+      "language": "en",
+      "chineseExplanation": "解釋、說明、理由、解釋方式"
+    },
+    {
+      "id": 279,
+      "term": "reflect",
+      "language": "en",
+      "chineseExplanation": "反射、反映、反思、仔細思考"
+    },
+    {
+      "id": 280,
+      "term": "locate",
+      "language": "en",
+      "chineseExplanation": "定位、找出位置、確定所在地、設置於某處"
+    },
+    {
+      "id": 281,
+      "term": "suspicion",
+      "language": "en",
+      "chineseExplanation": "懷疑、猜疑、疑心、嫌疑"
+    },
+    {
+      "id": 282,
+      "term": "evident",
+      "language": "en",
+      "chineseExplanation": "明顯的、顯而易見的、清楚的"
+    },
+    {
+      "id": 283,
+      "term": "unconscious",
+      "language": "en",
+      "chineseExplanation": "失去意識的、昏迷的、無意識的、不自覺的"
+    },
+    {
+      "id": 284,
+      "term": "dash",
+      "language": "en",
+      "chineseExplanation": "猛衝、飛奔、短距離快速移動；少量、破折號"
+    },
+    {
+      "id": 285,
+      "term": "drill",
+      "language": "en",
+      "chineseExplanation": "電鑽、鑽孔；反覆練習、訓練、演習"
+    },
+    {
+      "id": 286,
+      "term": "microwave",
+      "language": "en",
+      "chineseExplanation": "微波爐、微波；用微波爐加熱"
+    },
+    {
+      "id": 287,
+      "term": "grumpy",
+      "language": "en",
+      "chineseExplanation": "脾氣暴躁的、愛抱怨的、心情不好的、鬧脾氣的"
+    },
+    {
+      "id": 288,
+      "term": "cynical",
+      "language": "en",
+      "chineseExplanation": "憤世嫉俗的、對人性抱持懷疑態度的、不相信別人動機是善意的"
+    },
+    {
+      "id": 289,
+      "term": "judgmental",
+      "language": "en",
+      "chineseExplanation": "愛批判別人的、喜歡對別人妄下評價的、帶有偏見的"
+    },
+    {
+      "id": 290,
+      "term": "inflate",
+      "language": "en",
+      "chineseExplanation": "充氣、使膨脹、使價格上漲、誇大"
+    },
+    {
+      "id": 291,
+      "term": "dragonfly",
+      "language": "en",
+      "chineseExplanation": "蜻蜓"
+    },
+    {
+      "id": 292,
+      "term": "mere",
+      "language": "en",
+      "chineseExplanation": "僅僅的、只不過的、微不足道的、單純的"
+    },
+    {
+      "id": 293,
+      "term": "rainfall",
+      "language": "en",
+      "chineseExplanation": "降雨量、降雨、雨量"
+    },
+    {
+      "id": 294,
+      "term": "Christian",
+      "language": "en",
+      "chineseExplanation": "基督徒；基督教的；基督教徒的"
+    },
+    {
+      "id": 295,
+      "term": "hardship",
+      "language": "en",
+      "chineseExplanation": "困難；艱辛；苦難；困苦的處境"
+    },
+    {
+      "id": 296,
+      "term": "hive",
+      "language": "en",
+      "chineseExplanation": "蜂巢；蜂箱；忙碌而熱鬧的地方"
+    },
+    {
+      "id": 297,
+      "term": "fort",
+      "language": "en",
+      "chineseExplanation": "堡壘；要塞；防禦工事"
+    },
+    {
+      "id": 298,
+      "term": "soundtrack",
+      "language": "en",
+      "chineseExplanation": "電影原聲帶；電影配樂；影片音軌"
+    },
+    {
+      "id": 299,
+      "term": "superior",
+      "language": "en",
+      "chineseExplanation": "較優秀的；較高級的；優越的；上級；上司"
+    },
+    {
+      "id": 300,
+      "term": "mild",
+      "language": "en",
+      "chineseExplanation": "溫和的；輕微的；不嚴重的；清淡的；氣候溫暖的"
+    },
+    {
+      "id": 301,
+      "term": "droplet",
+      "language": "en",
+      "chineseExplanation": "小水滴；液滴"
+    },
+    {
+      "id": 302,
+      "term": "container",
+      "language": "en",
+      "chineseExplanation": "容器；收納盒；貨櫃"
+    },
+    {
+      "id": 303,
+      "term": "colony",
+      "language": "en",
+      "chineseExplanation": "殖民地；群體；聚居地；（動物或昆蟲的）群落"
+    },
+    {
+      "id": 304,
+      "term": "fame",
+      "language": "en",
+      "chineseExplanation": "名聲；名氣；聲望"
+    },
+    {
+      "id": 305,
+      "term": "victim",
+      "language": "en",
+      "chineseExplanation": "受害者；犧牲者；受騙者"
+    },
+    {
+      "id": 306,
+      "term": "fossil",
+      "language": "en",
+      "chineseExplanation": "化石；老古董（口語比喻）"
+    },
+    {
+      "id": 307,
+      "term": "durable",
+      "language": "en",
+      "chineseExplanation": "耐用的；持久的；經久耐用的"
+    },
+    {
+      "id": 308,
+      "term": "barrel",
+      "language": "en",
+      "chineseExplanation": "木桶；桶；槍管；一桶的容量"
+    },
+    {
+      "id": 309,
+      "term": "makeup",
+      "language": "en",
+      "chineseExplanation": "化妝品；化妝；組成；構成"
+    },
+    {
+      "id": 310,
+      "term": "reception",
+      "language": "en",
+      "chineseExplanation": "接待處；接待；招待會；接收訊號；反應"
+    },
+    {
+      "id": 311,
+      "term": "literary",
+      "language": "en",
+      "chineseExplanation": "文學的；文學上的；與文學有關的"
+    },
+    {
+      "id": 312,
+      "term": "so-called",
+      "language": "en",
+      "chineseExplanation": "所謂的；被稱為……的；號稱的"
+    },
+    {
+      "id": 313,
+      "term": "democratic",
+      "language": "en",
+      "chineseExplanation": "民主的；民主制度的；民主主義的"
+    },
+    {
+      "id": 314,
+      "term": "clumsy",
+      "language": "en",
+      "chineseExplanation": "笨拙的；不靈巧的；粗心的；不得體的"
+    },
+    {
+      "id": 315,
+      "term": "hawk",
+      "language": "en",
+      "chineseExplanation": "鷹；隼類猛禽；叫賣；強硬派（政治）"
+    },
+    {
+      "id": 316,
+      "term": "mine",
+      "language": "en",
+      "chineseExplanation": "我的；礦坑；礦場；開採；地雷"
+    },
+    {
+      "id": 317,
+      "term": "bold",
+      "language": "en",
+      "chineseExplanation": "大膽的；勇敢的；醒目的；粗體的"
+    },
+    {
+      "id": 318,
+      "term": "pint",
+      "language": "en",
+      "chineseExplanation": "品脫（容量單位）；一品脫的飲料"
+    },
+    {
+      "id": 319,
+      "term": "riddle",
+      "language": "en",
+      "chineseExplanation": "謎語；謎題；難解的問題；佈滿（孔洞等）"
+    },
+    {
+      "id": 320,
+      "term": "continent",
+      "language": "en",
+      "chineseExplanation": "大陸；洲"
+    },
+    {
+      "id": 321,
+      "term": "accidental",
+      "language": "en",
+      "chineseExplanation": "意外的；偶然的；非故意的"
+    },
+    {
+      "id": 322,
+      "term": "opera",
+      "language": "en",
+      "chineseExplanation": "歌劇；歌劇作品"
+    },
+    {
+      "id": 323,
+      "term": "authority",
+      "language": "en",
+      "chineseExplanation": "權威；權力；當局；主管機關；專家"
+    },
+    {
+      "id": 324,
+      "term": "pad",
+      "language": "en",
+      "chineseExplanation": "墊子；護墊；筆記本；軟墊；填充；加厚"
+    },
+    {
+      "id": 325,
+      "term": "weave",
+      "language": "en",
+      "chineseExplanation": "編織；交織；穿梭；編造故事"
+    },
+    {
+      "id": 326,
+      "term": "religious",
+      "language": "en",
+      "chineseExplanation": "宗教的；虔誠的；有宗教信仰的"
+    },
+    {
+      "id": 327,
+      "term": "squat",
+      "language": "en",
+      "chineseExplanation": "蹲下；深蹲；矮胖的；非法佔用房屋；毫無（口語）"
+    },
+    {
+      "id": 328,
+      "term": "humanity",
+      "language": "en",
+      "chineseExplanation": "人類；人性；人道精神；人類文明"
+    },
+    {
+      "id": 329,
+      "term": "feedback",
+      "language": "en",
+      "chineseExplanation": "回饋；意見；反饋；意見回覆"
+    },
+    {
+      "id": 330,
+      "term": "grave",
+      "language": "en",
+      "chineseExplanation": "墳墓；墓穴；嚴重的；重大的；莊重的"
+    },
+    {
+      "id": 331,
+      "term": "short-term",
+      "language": "en",
+      "chineseExplanation": "短期的；短期內的；暫時的"
+    },
+    {
+      "id": 332,
+      "term": "property",
+      "language": "en",
+      "chineseExplanation": "財產；房地產；所有物；特性；性質"
+    },
+    {
+      "id": 333,
+      "term": "lead",
+      "language": "en",
+      "chineseExplanation": "帶領；領導；引導；導致；領先；鉛"
+    },
+    {
+      "id": 334,
+      "term": "chamber",
+      "language": "en",
+      "chineseExplanation": "房間；密室；議會；腔室；室"
+    },
+    {
+      "id": 335,
+      "term": "shovel",
+      "language": "en",
+      "chineseExplanation": "鏟子；鐵鏟；用鏟子挖掘或鏟起"
+    },
+    {
+      "id": 336,
+      "term": "underlying",
+      "language": "en",
+      "chineseExplanation": "潛在的；根本的；深層的；基礎的；隱藏在表面之下的"
+    },
+    {
+      "id": 337,
+      "term": "greasy",
+      "language": "en",
+      "chineseExplanation": "油膩的；油油的；沾滿油脂的"
+    },
+    {
+      "id": 338,
+      "term": "hut",
+      "language": "en",
+      "chineseExplanation": "小屋；茅屋；簡陋的房屋"
+    },
+    {
+      "id": 339,
+      "term": "ferry",
+      "language": "en",
+      "chineseExplanation": "渡輪；渡船；運送；接送"
+    },
+    {
+      "id": 340,
+      "term": "paperwork",
+      "language": "en",
+      "chineseExplanation": "文書工作；行政文件；紙本手續；繁瑣的文件處理"
+    },
+    {
+      "id": 341,
+      "term": "squid",
+      "language": "en",
+      "chineseExplanation": "魷魚；烏賊"
+    },
+    {
+      "id": 342,
+      "term": "shave",
+      "language": "en",
+      "chineseExplanation": "刮鬍子；剃毛；刮除；削減"
+    },
+    {
+      "id": 343,
+      "term": "allowance",
+      "language": "en",
+      "chineseExplanation": "零用錢；津貼；補助金；限額；允許的範圍"
+    },
+    {
+      "id": 344,
+      "term": "pottery",
+      "language": "en",
+      "chineseExplanation": "陶器；陶藝；製陶技術"
+    },
+    {
+      "id": 345,
+      "term": "jealous",
+      "language": "en",
+      "chineseExplanation": "嫉妒的；吃醋的；忌妒的"
+    },
+    {
+      "id": 346,
+      "term": "crib",
+      "language": "en",
+      "chineseExplanation": "嬰兒床；嬰兒搖籃；抄襲；小房間（俚語）"
+    },
+    {
+      "id": 347,
+      "term": "mountainous",
+      "language": "en",
+      "chineseExplanation": "多山的；山地的；山巒起伏的"
+    },
+    {
+      "id": 348,
+      "term": "monitor",
+      "language": "en",
+      "chineseExplanation": "螢幕；監視器；監測設備；監控；追蹤；觀察"
+    },
+    {
+      "id": 349,
+      "term": "cradle",
+      "language": "en",
+      "chineseExplanation": "搖籃；嬰兒床；發源地；輕輕抱著、托著"
+    },
+    {
+      "id": 350,
+      "term": "element",
+      "language": "en",
+      "chineseExplanation": "元素；要素；成分；基本原理；自然力量"
+    },
+    {
+      "id": 351,
+      "term": "invisible",
+      "language": "en",
+      "chineseExplanation": "看不見的；無形的；隱形的；不易察覺的"
+    },
+    {
+      "id": 352,
+      "term": "gear",
+      "language": "en",
+      "chineseExplanation": "裝備；設備；齒輪；排檔；工具；使適合"
+    },
+    {
+      "id": 353,
+      "term": "portion",
+      "language": "en",
+      "chineseExplanation": "一份；一部分；份量；分配"
+    },
+    {
+      "id": 354,
+      "term": "organize",
+      "language": "en",
+      "chineseExplanation": "組織；安排；整理；籌辦"
+    },
+    {
+      "id": 355,
+      "term": "observe",
+      "language": "en",
+      "chineseExplanation": "觀察；注意到；遵守；慶祝（節日）"
+    },
+    {
+      "id": 356,
+      "term": "physical",
+      "language": "en",
+      "chineseExplanation": "身體的；肉體的；物理的；實際存在的"
+    },
+    {
+      "id": 357,
+      "term": "hesitate",
+      "language": "en",
+      "chineseExplanation": "猶豫；遲疑；躊躇"
+    },
+    {
+      "id": 358,
+      "term": "acceptable",
+      "language": "en",
+      "chineseExplanation": "可接受的；可以接受的；合格的；令人滿意的"
+    },
+    {
+      "id": 359,
+      "term": "awful",
+      "language": "en",
+      "chineseExplanation": "糟糕的；很差的；可怕的；令人不舒服的"
+    },
+    {
+      "id": 360,
+      "term": "inform",
+      "language": "en",
+      "chineseExplanation": "通知；告知；告訴；使了解"
+    },
+    {
+      "id": 361,
+      "term": "option",
+      "language": "en",
+      "chineseExplanation": "選項；選擇；可供選擇的事物"
+    },
+    {
+      "id": 362,
+      "term": "approve",
+      "language": "en",
+      "chineseExplanation": "批准；核准；贊成；認可"
+    },
+    {
+      "id": 363,
+      "term": "reveal",
+      "language": "en",
+      "chineseExplanation": "揭露；透露；揭示；展現"
+    },
+    {
+      "id": 364,
+      "term": "injury",
+      "language": "en",
+      "chineseExplanation": "受傷；傷害；損傷；傷勢"
+    },
+    {
+      "id": 365,
+      "term": "device",
+      "language": "en",
+      "chineseExplanation": "裝置；設備；器具；電子設備"
+    },
+    {
+      "id": 366,
+      "term": "appropriate",
+      "language": "en",
+      "chineseExplanation": "適當的；合適的；恰當的；挪用（動詞）"
+    },
+    {
+      "id": 367,
+      "term": "blog",
+      "language": "en",
+      "chineseExplanation": "部落格；網誌；撰寫部落格文章"
+    },
+    {
+      "id": 368,
+      "term": "academic",
+      "language": "en",
+      "chineseExplanation": "學術的；學業的；學院的；學者"
+    },
+    {
+      "id": 369,
+      "term": "indirect",
+      "language": "en",
+      "chineseExplanation": "間接的；不直接的；迂迴的"
+    },
+    {
+      "id": 370,
+      "term": "constant",
+      "language": "en",
+      "chineseExplanation": "持續的；不斷的；固定的；恆定的；常數"
+    },
+    {
+      "id": 371,
+      "term": "universal",
+      "language": "en",
+      "chineseExplanation": "普遍的；通用的；全世界適用的；宇宙的"
+    },
+    {
+      "id": 372,
+      "term": "sketch",
+      "language": "en",
+      "chineseExplanation": "素描；草圖；概述；簡單描述"
+    },
+    {
+      "id": 373,
+      "term": "librarian",
+      "language": "en",
+      "chineseExplanation": "圖書館員；圖書管理員"
+    },
+    {
+      "id": 374,
+      "term": "locker",
+      "language": "en",
+      "chineseExplanation": "置物櫃；寄物櫃；儲物櫃"
+    },
+    {
+      "id": 375,
+      "term": "voluntary",
+      "language": "en",
+      "chineseExplanation": "自願的；自發的；非強制的；義務性的（非受強迫）"
+    },
+    {
+      "id": 376,
+      "term": "comedy",
+      "language": "en",
+      "chineseExplanation": "喜劇；喜劇作品；幽默；喜劇表演"
+    },
+    {
+      "id": 377,
+      "term": "blossom",
+      "language": "en",
+      "chineseExplanation": "花朵；開花；蓬勃發展；茁壯成長"
+    },
+    {
+      "id": 378,
+      "term": "sort",
+      "language": "en",
+      "chineseExplanation": "種類；類型；分類；整理；解決"
+    },
+    {
+      "id": 379,
+      "term": "reduction",
+      "language": "en",
+      "chineseExplanation": "減少；降低；縮減；折扣"
+    },
+    {
+      "id": 380,
+      "term": "vanish",
+      "language": "en",
+      "chineseExplanation": "消失；突然不見；逐漸消逝"
+    },
+    {
+      "id": 381,
+      "term": "extreme",
+      "language": "en",
+      "chineseExplanation": "極端的；極度的；非常嚴重的；極端狀況"
+    },
+    {
+      "id": 382,
+      "term": "complex",
+      "language": "en",
+      "chineseExplanation": "複雜的；難懂的；綜合性的；建築群；情結"
+    },
+    {
+      "id": 383,
+      "term": "leak",
+      "language": "en",
+      "chineseExplanation": "漏水、漏氣、洩漏；漏洞、洩漏事件"
+    },
+    {
+      "id": 384,
+      "term": "nightmare",
+      "language": "en",
+      "chineseExplanation": "惡夢；令人頭痛的事、可怕的經歷"
+    },
+    {
+      "id": 385,
+      "term": "manual",
+      "language": "en",
+      "chineseExplanation": "手動的；手冊、使用說明書"
+    },
+    {
+      "id": 386,
+      "term": "cushion",
+      "language": "en",
+      "chineseExplanation": "坐墊、靠墊；緩衝、減輕衝擊"
+    },
+    {
+      "id": 387,
+      "term": "truthful",
+      "language": "en",
+      "chineseExplanation": "誠實的、真實的、如實的"
+    },
+    {
+      "id": 388,
+      "term": "gifted",
+      "language": "en",
+      "chineseExplanation": "有天賦的、有才華的"
+    },
+    {
+      "id": 389,
+      "term": "timing",
+      "language": "en",
+      "chineseExplanation": "時機、時機掌握；時間安排、計時"
+    },
+    {
+      "id": 390,
+      "term": "calculation",
+      "language": "en",
+      "chineseExplanation": "計算、計算結果、估算"
+    },
+    {
+      "id": 391,
+      "term": "affordable",
+      "language": "en",
+      "chineseExplanation": "負擔得起的、價格合理的"
+    },
+    {
+      "id": 392,
+      "term": "invent",
+      "language": "en",
+      "chineseExplanation": "發明、創造；編造（故事、藉口等）"
+    },
+    {
+      "id": 393,
+      "term": "frequent",
+      "language": "en",
+      "chineseExplanation": "頻繁的，經常發生的，屢次的"
+    },
+    {
+      "id": 394,
+      "term": "scold",
+      "language": "en",
+      "chineseExplanation": "責罵，斥責，訓斥"
+    },
+    {
+      "id": 395,
+      "term": "poverty",
+      "language": "en",
+      "chineseExplanation": "貧窮，貧困，缺乏"
+    },
+    {
+      "id": 396,
+      "term": "accountant",
+      "language": "en",
+      "chineseExplanation": "會計師，會計人員，會計"
+    },
+    {
+      "id": 397,
+      "term": "bounce",
+      "language": "en",
+      "chineseExplanation": "v. 彈跳、反彈；蹦蹦跳跳；將某人或某物彈開\nn. 彈跳、反彈力"
+    },
+    {
+      "id": 398,
+      "term": "inventor",
+      "language": "en",
+      "chineseExplanation": "發明家，發明者"
+    },
+    {
+      "id": 399,
+      "term": "elect",
+      "language": "en",
+      "chineseExplanation": "v. 選舉、推選、選出\nadj. 當選但尚未正式就任的"
+    },
+    {
+      "id": 400,
+      "term": "publisher",
+      "language": "en",
+      "chineseExplanation": "出版商，出版社，出版者，發行者"
+    },
+    {
+      "id": 401,
+      "term": "concerned",
+      "language": "en",
+      "chineseExplanation": "擔心的；憂慮的；關心的；有關的"
+    },
+    {
+      "id": 402,
+      "term": "brake",
+      "language": "en",
+      "chineseExplanation": "n. 煞車；煞車裝置\nv. 煞車；減速"
+    },
+    {
+      "id": 403,
+      "term": "achieve",
+      "language": "en",
+      "chineseExplanation": "達成、實現、取得（目標或成果）"
+    },
+    {
+      "id": 404,
+      "term": "romance",
+      "language": "en",
+      "chineseExplanation": "浪漫、愛情、戀愛故事；追求、與某人談戀愛"
+    },
+    {
+      "id": 405,
+      "term": "grief",
+      "language": "en",
+      "chineseExplanation": "悲傷、悲痛、哀傷（尤其是失去親人或重要的人所產生的悲痛）"
+    },
+    {
+      "id": 406,
+      "term": "remaining",
+      "language": "en",
+      "chineseExplanation": "剩餘的、剩下的、尚未使用的、尚未完成的"
+    },
+    {
+      "id": 407,
+      "term": "whereby",
+      "language": "en",
+      "chineseExplanation": "藉此、透過這種方式、憑藉某種方法、根據某種制度"
+    },
+    {
+      "id": 408,
+      "term": "sip",
+      "language": "en",
+      "chineseExplanation": "小口喝、啜飲；一小口飲料"
+    },
+    {
+      "id": 409,
+      "term": "apart",
+      "language": "en",
+      "chineseExplanation": "分開、分離、相隔、彼此不同"
+    },
+    {
+      "id": 410,
+      "term": "truly",
+      "language": "en",
+      "chineseExplanation": "真正地、確實地、真心地、非常地"
+    },
+    {
+      "id": 411,
+      "term": "contribute",
+      "language": "en",
+      "chineseExplanation": "貢獻、捐獻、提供、促成、導致"
+    },
+    {
+      "id": 412,
+      "term": "acceptance",
+      "language": "en",
+      "chineseExplanation": "接受、接納、認可、承認、錄取"
+    },
+    {
+      "id": 413,
+      "term": "reward",
+      "language": "en",
+      "chineseExplanation": "獎勵、報酬、回報、酬謝"
+    },
+    {
+      "id": 414,
+      "term": "physics",
+      "language": "en",
+      "chineseExplanation": "物理學"
+    },
+    {
+      "id": 415,
+      "term": "amaze",
+      "language": "en",
+      "chineseExplanation": "使驚訝、使震驚、使讚嘆"
+    },
+    {
+      "id": 416,
+      "term": "calorie",
+      "language": "en",
+      "chineseExplanation": "卡路里、食物熱量"
+    },
+    {
+      "id": 417,
+      "term": "maximum",
+      "language": "en",
+      "chineseExplanation": "最大值、最大限度、最高的"
+    },
+    {
+      "id": 418,
+      "term": "import",
+      "language": "en",
+      "chineseExplanation": "進口、輸入、進口商品"
+    },
+    {
+      "id": 419,
+      "term": "believable",
+      "language": "en",
+      "chineseExplanation": "可信的、令人相信的、令人信服的"
+    },
+    {
+      "id": 420,
+      "term": "capacity",
+      "language": "en",
+      "chineseExplanation": "容量、容納量、能力、承受能力"
+    },
+    {
+      "id": 421,
+      "term": "combination",
+      "language": "en",
+      "chineseExplanation": "組合、結合、搭配"
+    },
+    {
+      "id": 422,
+      "term": "visual",
+      "language": "en",
+      "chineseExplanation": "視覺的、視覺上的、影像"
+    },
+    {
+      "id": 423,
+      "term": "awkward",
+      "language": "en",
+      "chineseExplanation": "尷尬的、不自在的、笨拙的、不方便的"
+    },
+    {
+      "id": 424,
+      "term": "organic",
+      "language": "en",
+      "chineseExplanation": "有機的、天然的、自然形成的"
+    },
+    {
+      "id": 425,
+      "term": "eager",
+      "language": "en",
+      "chineseExplanation": "渴望的、熱切的、迫不及待的"
+    },
+    {
+      "id": 426,
+      "term": "miracle",
+      "language": "en",
+      "chineseExplanation": "奇蹟、不可思議的事情、奇蹟般的成果"
+    },
+    {
+      "id": 427,
+      "term": "puzzled",
+      "language": "en",
+      "chineseExplanation": "困惑的、疑惑的、不解的"
+    },
+    {
+      "id": 428,
+      "term": "union",
+      "language": "en",
+      "chineseExplanation": "聯盟、工會、聯合、結合"
+    },
+    {
+      "id": 429,
+      "term": "chemistry",
+      "language": "en",
+      "chineseExplanation": "化學、化學反應、兩人之間的吸引力或默契"
+    },
+    {
+      "id": 430,
+      "term": "legend",
+      "language": "en",
+      "chineseExplanation": "傳說、傳奇、傳奇人物、很厲害的人"
+    },
+    {
+      "id": 431,
+      "term": "goods",
+      "language": "en",
+      "chineseExplanation": "商品、貨物、物品"
+    },
+    {
+      "id": 432,
+      "term": "capture",
+      "language": "en",
+      "chineseExplanation": "捕捉、捕獲、俘虜、記錄、抓住"
+    },
+    {
+      "id": 433,
+      "term": "breathe",
+      "language": "en",
+      "chineseExplanation": "呼吸、吸氣、吐氣"
+    },
+    {
+      "id": 434,
+      "term": "attraction",
+      "language": "en",
+      "chineseExplanation": "吸引力、魅力、觀光景點、遊樂設施"
+    },
+    {
+      "id": 435,
+      "term": "recall",
+      "language": "en",
+      "chineseExplanation": "回想起、記得、召回商品；記憶力、召回"
+    },
+    {
+      "id": 436,
+      "term": "incident",
+      "language": "en",
+      "chineseExplanation": "事件、事故、突發事件"
+    },
+    {
+      "id": 437,
+      "term": "response",
+      "language": "en",
+      "chineseExplanation": "回應、答覆、反應"
+    },
+    {
+      "id": 438,
+      "term": "gender",
+      "language": "en",
+      "chineseExplanation": "性別、性別認同"
+    },
+    {
+      "id": 439,
+      "term": "involve",
+      "language": "en",
+      "chineseExplanation": "涉及、包含、牽涉、使某人參與"
+    },
+    {
+      "id": 440,
+      "term": "recipe",
+      "language": "en",
+      "chineseExplanation": "食譜、料理方法、成功的秘訣"
+    },
+    {
+      "id": 441,
+      "term": "software",
+      "language": "en",
+      "chineseExplanation": "軟體、電腦程式"
+    },
+    {
+      "id": 442,
+      "term": "operate",
+      "language": "en",
+      "chineseExplanation": "操作、運作、經營、動手術"
+    },
+    {
+      "id": 443,
+      "term": "flesh",
+      "language": "en",
+      "chineseExplanation": "肉體、血肉、果肉"
+    },
+    {
+      "id": 444,
+      "term": "robber",
+      "language": "en",
+      "chineseExplanation": "搶劫犯、強盜"
+    },
+    {
+      "id": 445,
+      "term": "pitch",
+      "language": "en",
+      "chineseExplanation": "音高、球場、投球、提案；投擲、推銷、提出想法"
+    },
+    {
+      "id": 446,
+      "term": "mineral",
+      "language": "en",
+      "chineseExplanation": "礦物、礦物質"
+    },
+    {
+      "id": 447,
+      "term": "march",
+      "language": "en",
+      "chineseExplanation": "行軍、遊行、邁步前進、三月"
+    },
+    {
+      "id": 448,
+      "term": "noble",
+      "language": "en",
+      "chineseExplanation": "高貴的、崇高的、正直的；貴族"
+    },
+    {
+      "id": 449,
+      "term": "rust",
+      "language": "en",
+      "chineseExplanation": "鐵鏽；生鏽"
+    },
+    {
+      "id": 450,
+      "term": "mob",
+      "language": "en",
+      "chineseExplanation": "暴民、失控的人群；圍攻、蜂擁而上"
+    },
+    {
+      "id": 451,
+      "term": "poll",
+      "language": "en",
+      "chineseExplanation": "民意調查、投票、意見調查"
+    },
+    {
+      "id": 452,
+      "term": "dusty",
+      "language": "en",
+      "chineseExplanation": "布滿灰塵的、積滿灰塵的、灰暗的"
+    },
+    {
+      "id": 453,
+      "term": "swift",
+      "language": "en",
+      "chineseExplanation": "迅速的、快速的、敏捷的；雨燕（一種鳥）"
+    },
+    {
+      "id": 454,
+      "term": "mist",
+      "language": "en",
+      "chineseExplanation": "薄霧、水霧、霧氣；噴霧、蒙上霧氣"
+    },
+    {
+      "id": 455,
+      "term": "brutal",
+      "language": "en",
+      "chineseExplanation": "殘酷的、殘忍的、野蠻的、極其嚴酷的"
+    },
+    {
+      "id": 456,
+      "term": "rural",
+      "language": "en",
+      "chineseExplanation": "鄉村的、農村的、鄉下的"
+    },
+    {
+      "id": 457,
+      "term": "furry",
+      "language": "en",
+      "chineseExplanation": "毛茸茸的、有毛皮的、覆蓋著毛的"
+    },
+    {
+      "id": 458,
+      "term": "gamble",
+      "language": "en",
+      "chineseExplanation": "賭博、冒險、孤注一擲"
+    },
+    {
+      "id": 459,
+      "term": "investigation",
+      "language": "en",
+      "chineseExplanation": "調查、調查工作、偵查"
+    },
+    {
+      "id": 460,
+      "term": "shrink",
+      "language": "en",
+      "chineseExplanation": "縮小、縮水、收縮；精神科醫師（口語俚語）"
+    },
+    {
+      "id": 461,
+      "term": "apron",
+      "language": "en",
+      "chineseExplanation": "圍裙"
+    },
+    {
+      "id": 462,
+      "term": "lean",
+      "language": "en",
+      "chineseExplanation": "傾斜、倚靠；瘦的、精瘦的"
+    },
+    {
+      "id": 463,
+      "term": "fierce",
+      "language": "en",
+      "chineseExplanation": "兇猛的、激烈的、猛烈的、強烈的"
+    },
+    {
+      "id": 464,
+      "term": "whip",
+      "language": "en",
+      "chineseExplanation": "鞭子；鞭打；快速攪拌；迅速移動"
+    },
+    {
+      "id": 465,
+      "term": "plot",
+      "language": "en",
+      "chineseExplanation": "情節、故事大綱；陰謀、密謀；繪製圖表"
+    },
+    {
+      "id": 466,
+      "term": "tailor",
+      "language": "en",
+      "chineseExplanation": "裁縫師、裁縫；量身訂製、根據需求調整"
+    },
+    {
+      "id": 467,
+      "term": "minor",
+      "language": "en",
+      "chineseExplanation": "較小的、輕微的、次要的；未成年人；輔修科目"
+    },
+    {
+      "id": 468,
+      "term": "fright",
+      "language": "en",
+      "chineseExplanation": "驚嚇、恐懼、害怕"
+    },
+    {
+      "id": 469,
+      "term": "inspect",
+      "language": "en",
+      "chineseExplanation": "檢查、視察、仔細檢驗"
+    },
+    {
+      "id": 470,
+      "term": "dynasty",
+      "language": "en",
+      "chineseExplanation": "王朝、朝代、世襲統治的家族"
+    },
+    {
+      "id": 471,
+      "term": "underwater",
+      "language": "en",
+      "chineseExplanation": "水下的、在水底下、水中的"
+    },
+    {
+      "id": 472,
+      "term": "nonsense",
+      "language": "en",
+      "chineseExplanation": "胡說八道、荒謬的話、毫無道理的事"
+    },
+    {
+      "id": 473,
+      "term": "pump",
+      "language": "en",
+      "chineseExplanation": "幫浦、泵；抽水、打氣、灌注"
+    },
+    {
+      "id": 474,
+      "term": "leap",
+      "language": "en",
+      "chineseExplanation": "跳躍；飛躍、劇增"
+    },
+    {
+      "id": 475,
+      "term": "daylight",
+      "language": "en",
+      "chineseExplanation": "日光、白天、日間"
+    },
+    {
+      "id": 476,
+      "term": "sightseeing",
+      "language": "en",
+      "chineseExplanation": "觀光、遊覽、參觀景點"
+    },
+    {
+      "id": 477,
+      "term": "aquarium",
+      "language": "en",
+      "chineseExplanation": "水族館；水族箱"
+    },
+    {
+      "id": 478,
+      "term": "stale",
+      "language": "en",
+      "chineseExplanation": "不新鮮的、變味的、走味的；陳舊的、過時的"
+    },
+    {
+      "id": 479,
+      "term": "marathon",
+      "language": "en",
+      "chineseExplanation": "馬拉松；長時間、持續不斷的活動"
+    },
+    {
+      "id": 480,
+      "term": "concentration",
+      "language": "en",
+      "chineseExplanation": "專注、集中；濃度、濃縮"
+    },
+    {
+      "id": 481,
+      "term": "fertile",
+      "language": "en",
+      "chineseExplanation": "肥沃的、多產的、能繁殖的；富有創造力的"
+    },
+    {
+      "id": 482,
+      "term": "bartender",
+      "language": "en",
+      "chineseExplanation": "酒保、調酒師"
+    },
+    {
+      "id": 483,
+      "term": "diagnose",
+      "language": "en",
+      "chineseExplanation": "診斷、判斷問題原因"
+    },
+    {
+      "id": 484,
+      "term": "judge",
+      "language": "en",
+      "chineseExplanation": "法官、裁判；判斷、評價、批評"
+    },
+    {
+      "id": 485,
+      "term": "glorious",
+      "language": "en",
+      "chineseExplanation": "壯麗的、輝煌的、燦爛的、極好的"
+    },
+    {
+      "id": 486,
+      "term": "murder",
+      "language": "en",
+      "chineseExplanation": "謀殺、殺人；謀殺某人"
+    },
+    {
+      "id": 487,
+      "term": "engage",
+      "language": "en",
+      "chineseExplanation": "參與、從事、吸引、聘用；使訂婚"
+    },
+    {
+      "id": 488,
+      "term": "screw",
+      "language": "en",
+      "chineseExplanation": "螺絲；鎖緊、旋緊；搞砸（口語）"
+    },
+    {
+      "id": 489,
+      "term": "experienced",
+      "language": "en",
+      "chineseExplanation": "有經驗的、經驗豐富的、老練的"
+    },
+    {
+      "id": 490,
+      "term": "lengthen",
+      "language": "en",
+      "chineseExplanation": "延長、加長、使變長"
+    },
+    {
+      "id": 491,
+      "term": "radar",
+      "language": "en",
+      "chineseExplanation": "雷達、雷達偵測系統"
+    },
+    {
+      "id": 492,
+      "term": "deed",
+      "language": "en",
+      "chineseExplanation": "行為、事蹟、契約文件、所有權契據"
+    },
+    {
+      "id": 493,
+      "term": "united",
+      "language": "en",
+      "chineseExplanation": "團結的、聯合的、一致的"
+    },
+    {
+      "id": 494,
+      "term": "chop",
+      "language": "en",
+      "chineseExplanation": "切碎、剁、砍；排骨、肉排"
+    },
+    {
+      "id": 495,
+      "term": "espresso",
+      "language": "en",
+      "chineseExplanation": "義式濃縮咖啡、義式特濃咖啡"
+    },
+    {
+      "id": 496,
+      "term": "curve",
+      "language": "en",
+      "chineseExplanation": "曲線、彎曲、轉彎；使彎曲"
+    },
+    {
+      "id": 497,
+      "term": "landscape",
+      "language": "en",
+      "chineseExplanation": "風景、景觀、地貌；整體局勢、環境"
+    },
+    {
+      "id": 498,
+      "term": "cattle",
+      "language": "en",
+      "chineseExplanation": "牛群、家畜（主要指牛）"
+    },
+    {
+      "id": 499,
+      "term": "navy",
+      "language": "en",
+      "chineseExplanation": "海軍、深藍色、藏青色"
+    },
+    {
+      "id": 500,
+      "term": "grammatical",
+      "language": "en",
+      "chineseExplanation": "文法上的、符合文法的、語法正確的"
+    },
+    {
+      "id": 501,
+      "term": "shallow",
+      "language": "en",
+      "chineseExplanation": "淺的、膚淺的、淺薄的"
+    },
+    {
+      "id": 502,
+      "term": "tablecloth",
+      "language": "en",
+      "chineseExplanation": "桌布、餐桌布"
+    },
+    {
+      "id": 503,
+      "term": "freshman",
+      "language": "en",
+      "chineseExplanation": "大一新生、大學一年級學生；新生"
+    },
+    {
+      "id": 504,
+      "term": "accurate",
+      "language": "en",
+      "chineseExplanation": "準確的、精確的、正確無誤的"
+    },
+    {
+      "id": 505,
+      "term": "bracelet",
+      "language": "en",
+      "chineseExplanation": "手環、手鍊、手鐲"
+    },
+    {
+      "id": 506,
+      "term": "pity",
+      "language": "en",
+      "chineseExplanation": "同情、憐憫、可惜、遺憾"
+    },
+    {
+      "id": 507,
+      "term": "dye",
+      "language": "en",
+      "chineseExplanation": "染料、染色、染髮、染色劑"
+    },
+    {
+      "id": 508,
+      "term": "minimum",
+      "language": "en",
+      "chineseExplanation": "最低限度、最小值、最低的"
+    },
+    {
+      "id": 509,
+      "term": "robe",
+      "language": "en",
+      "chineseExplanation": "長袍、浴袍、法袍、禮袍"
+    },
+    {
+      "id": 510,
+      "term": "mill",
+      "language": "en",
+      "chineseExplanation": "磨坊、工廠、磨粉機；研磨、碾碎"
+    },
+    {
+      "id": 511,
+      "term": "duck",
+      "language": "en",
+      "chineseExplanation": "鴨子；低頭閃避、迅速躲開"
+    },
+    {
+      "id": 512,
+      "term": "forth",
+      "language": "en",
+      "chineseExplanation": "向前、往外、向某個方向；來回地"
+    },
+    {
+      "id": 513,
+      "term": "blueberry",
+      "language": "en",
+      "chineseExplanation": "藍莓"
+    },
+    {
+      "id": 514,
+      "term": "ginger",
+      "language": "en",
+      "chineseExplanation": "薑；薑黃色的；薑紅色頭髮的"
+    },
+    {
+      "id": 515,
+      "term": "tomb",
+      "language": "en",
+      "chineseExplanation": "墳墓、墓穴、陵墓"
+    },
+    {
+      "id": 516,
+      "term": "scholar",
+      "language": "en",
+      "chineseExplanation": "學者、學術研究者；獎學金獲得者（依語境）"
+    },
+    {
+      "id": 517,
+      "term": "cricket",
+      "language": "en",
+      "chineseExplanation": "蟋蟀；板球"
+    },
+    {
+      "id": 518,
+      "term": "muddy",
+      "language": "en",
+      "chineseExplanation": "泥濘的、沾滿泥巴的、混濁的；使變得混亂或模糊"
+    },
+    {
+      "id": 519,
+      "term": "empire",
+      "language": "en",
+      "chineseExplanation": "帝國；企業王國；龐大的商業版圖"
+    },
+    {
+      "id": 520,
+      "term": "stroke",
+      "language": "en",
+      "chineseExplanation": "中風；一筆；划水動作；撫摸；擊打"
+    },
+    {
+      "id": 521,
+      "term": "pour",
+      "language": "en",
+      "chineseExplanation": "倒；傾倒；灌入；大量湧出；傾盆而下"
+    },
+    {
+      "id": 522,
+      "term": "party",
+      "language": "en",
+      "chineseExplanation": "派對；聚會；政黨；一方（契約或法律關係）；參與聚會"
+    },
+    {
+      "id": 523,
+      "term": "fingertip",
+      "language": "en",
+      "chineseExplanation": "指尖；手指末端"
+    },
+    {
+      "id": 524,
+      "term": "stocking",
+      "language": "en",
+      "chineseExplanation": "長筒襪；絲襪；聖誕襪"
+    },
+    {
+      "id": 525,
+      "term": "discouragement",
+      "language": "en",
+      "chineseExplanation": "沮喪；氣餒；挫折；勸阻"
+    },
+    {
+      "id": 526,
+      "term": "withdraw",
+      "language": "en",
+      "chineseExplanation": "撤回；退出；提款；撤退；收回"
+    },
+    {
+      "id": 527,
+      "term": "ambulance",
+      "language": "en",
+      "chineseExplanation": "救護車"
+    },
+    {
+      "id": 528,
+      "term": "translation",
+      "language": "en",
+      "chineseExplanation": "翻譯；譯文；轉換"
+    },
+    {
+      "id": 529,
+      "term": "sculpture",
+      "language": "en",
+      "chineseExplanation": "雕塑；雕刻作品；雕刻藝術"
+    },
+    {
+      "id": 530,
+      "term": "glow",
+      "language": "en",
+      "chineseExplanation": "發光；發亮；紅潤的光澤；容光煥發"
+    },
+    {
+      "id": 531,
+      "term": "kit",
+      "language": "en",
+      "chineseExplanation": "工具組；套件；裝備；急救包"
+    },
+    {
+      "id": 532,
+      "term": "murderer",
+      "language": "en",
+      "chineseExplanation": "殺人犯；謀殺者"
+    },
+    {
+      "id": 533,
+      "term": "engagement",
+      "language": "en",
+      "chineseExplanation": "訂婚；約定；參與度；互動；投入"
+    },
+    {
+      "id": 534,
+      "term": "cruel",
+      "language": "en",
+      "chineseExplanation": "殘忍的；殘酷的；無情的；刻薄的"
+    },
+    {
+      "id": 535,
+      "term": "hippo",
+      "language": "en",
+      "chineseExplanation": "河馬"
+    },
+    {
+      "id": 536,
+      "term": "sound",
+      "language": "en",
+      "chineseExplanation": "聲音；聽起來；發出聲音；健全的；可靠的"
+    },
+    {
+      "id": 537,
+      "term": "desirable",
+      "language": "en",
+      "chineseExplanation": "理想的；令人嚮往的；值得擁有的；受歡迎的"
+    },
+    {
+      "id": 538,
+      "term": "location",
+      "language": "en",
+      "chineseExplanation": "地點；位置；所在地；拍攝場地"
+    },
+    {
+      "id": 539,
+      "term": "brass",
+      "language": "en",
+      "chineseExplanation": "黃銅；銅管樂器；黃銅製的"
+    },
+    {
+      "id": 540,
+      "term": "rot",
+      "language": "en",
+      "chineseExplanation": "腐爛；腐敗；腐朽；腐爛的過程"
+    },
+    {
+      "id": 541,
+      "term": "tame",
+      "language": "en",
+      "chineseExplanation": "馴服的；溫馴的；使馴服；使變得溫和"
+    },
+    {
+      "id": 542,
+      "term": "inspector",
+      "language": "en",
+      "chineseExplanation": "檢查員；督察；稽查人員；警督"
+    },
+    {
+      "id": 543,
+      "term": "conversational",
+      "language": "en",
+      "chineseExplanation": "會話的；口語的；適合日常交談的；自然對話風格的"
+    },
+    {
+      "id": 544,
+      "term": "frighten",
+      "language": "en",
+      "chineseExplanation": "使害怕；嚇唬；使驚恐"
+    },
+    {
+      "id": 545,
+      "term": "plum",
+      "language": "en",
+      "chineseExplanation": "李子；梅子；深紫紅色的"
+    },
+    {
+      "id": 546,
+      "term": "silk",
+      "language": "en",
+      "chineseExplanation": "絲；絲綢；絲質的"
+    },
+    {
+      "id": 547,
+      "term": "expand",
+      "language": "en",
+      "chineseExplanation": "擴大；擴張；增加；展開；詳細說明"
+    },
+    {
+      "id": 548,
+      "term": "guardian",
+      "language": "en",
+      "chineseExplanation": "監護人；守護者；保護者"
+    },
+    {
+      "id": 549,
+      "term": "numerous",
+      "language": "en",
+      "chineseExplanation": "許多的；眾多的；數不清的"
+    },
+    {
+      "id": 550,
+      "term": "artistic",
+      "language": "en",
+      "chineseExplanation": "藝術的；有藝術天分的；富有美感的"
+    },
+    {
+      "id": 551,
+      "term": "decoration",
+      "language": "en",
+      "chineseExplanation": "裝飾；裝潢；裝飾品；佈置"
+    },
+    {
+      "id": 552,
+      "term": "economic",
+      "language": "en",
+      "chineseExplanation": "經濟的；經濟方面的；經濟學上的"
+    },
+    {
+      "id": 553,
+      "term": "frown",
+      "language": "en",
+      "chineseExplanation": "皺眉；蹙眉；不悅的表情"
+    },
+    {
+      "id": 554,
+      "term": "cope",
+      "language": "en",
+      "chineseExplanation": "應付；應對；處理；設法承受"
+    },
+    {
+      "id": 555,
+      "term": "poisonous",
+      "language": "en",
+      "chineseExplanation": "有毒的；含毒的；有害的"
+    },
+    {
+      "id": 556,
+      "term": "tattoo",
+      "language": "en",
+      "chineseExplanation": "刺青；紋身；刺青圖案"
+    },
+    {
+      "id": 557,
+      "term": "miserable",
+      "language": "en",
+      "chineseExplanation": "痛苦的；悲慘的；非常不舒服的；悽慘的"
+    },
+    {
+      "id": 558,
+      "term": "murmur",
+      "language": "en",
+      "chineseExplanation": "低聲說話；喃喃自語；低語聲；低沉的聲音"
+    },
+    {
+      "id": 559,
+      "term": "translator",
+      "language": "en",
+      "chineseExplanation": "翻譯者；翻譯軟體；翻譯工具"
+    },
+    {
+      "id": 560,
+      "term": "analysis",
+      "language": "en",
+      "chineseExplanation": "分析；解析；分析結果"
+    },
+    {
+      "id": 561,
+      "term": "kneel",
+      "language": "en",
+      "chineseExplanation": "跪下；跪著"
+    },
+    {
+      "id": 562,
+      "term": "cruelty",
+      "language": "en",
+      "chineseExplanation": "殘忍；殘酷；虐待；無情的行為"
+    },
+    {
+      "id": 563,
+      "term": "enormous",
+      "language": "en",
+      "chineseExplanation": "巨大的；龐大的；極大的；非常多的"
+    },
+    {
+      "id": 564,
+      "term": "activate",
+      "language": "en",
+      "chineseExplanation": "啟動；啟用；使活化；使運作"
+    },
+    {
+      "id": 565,
+      "term": "rough",
+      "language": "en",
+      "chineseExplanation": "粗糙的；不平順的；艱難的；粗略的；大概的"
+    },
+    {
+      "id": 566,
+      "term": "seal",
+      "language": "en",
+      "chineseExplanation": "海豹；封條；密封；封住；蓋章"
+    },
+    {
+      "id": 567,
+      "term": "nevertheless",
+      "language": "en",
+      "chineseExplanation": "然而；儘管如此；不過；仍然"
+    },
+    {
+      "id": 568,
+      "term": "extend",
+      "language": "en",
+      "chineseExplanation": "延長；延伸；擴大；提供；伸出"
+    },
+    {
+      "id": 569,
+      "term": "civil",
+      "language": "en",
+      "chineseExplanation": "公民的；民事的；國民的；文明有禮的；政府的"
+    },
+    {
+      "id": 570,
+      "term": "demanding",
+      "language": "en",
+      "chineseExplanation": "要求高的；費力的；需要大量時間或精力的"
+    },
+    {
+      "id": 571,
+      "term": "hatch",
+      "language": "en",
+      "chineseExplanation": "孵化；破殼而出；策劃；艙口；小門"
+    },
+    {
+      "id": 572,
+      "term": "ongoing",
+      "language": "en",
+      "chineseExplanation": "持續進行中的；正在進行的；尚未結束的"
+    },
+    {
+      "id": 573,
+      "term": "usage",
+      "language": "en",
+      "chineseExplanation": "使用方式；使用量；用法；用語習慣"
+    },
+    {
+      "id": 574,
+      "term": "lipstick",
+      "language": "en",
+      "chineseExplanation": "口紅；唇膏"
+    },
+    {
+      "id": 575,
+      "term": "slogan",
+      "language": "en",
+      "chineseExplanation": "口號；標語；宣傳語"
+    },
+    {
+      "id": 576,
+      "term": "biography",
+      "language": "en",
+      "chineseExplanation": "傳記；人物生平"
+    },
+    {
+      "id": 577,
+      "term": "submarine",
+      "language": "en",
+      "chineseExplanation": "潛水艇；水下的；海底的"
+    },
+    {
+      "id": 578,
+      "term": "flea",
+      "language": "en",
+      "chineseExplanation": "跳蚤"
+    },
+    {
+      "id": 579,
+      "term": "measurement",
+      "language": "en",
+      "chineseExplanation": "測量；尺寸；測量結果；度量"
+    },
+    {
+      "id": 580,
+      "term": "penny",
+      "language": "en",
+      "chineseExplanation": "便士；一分錢；小額金錢"
+    },
+    {
+      "id": 581,
+      "term": "considering",
+      "language": "en",
+      "chineseExplanation": "考慮到；鑑於；正在考慮"
+    },
+    {
+      "id": 582,
+      "term": "dodge",
+      "language": "en",
+      "chineseExplanation": "躲避；閃避；避開；推託；閃躲動作"
+    },
+    {
+      "id": 583,
+      "term": "bury",
+      "language": "en",
+      "chineseExplanation": "埋葬；掩埋；埋藏；隱藏；埋頭於"
+    },
+    {
+      "id": 584,
+      "term": "craft",
+      "language": "en",
+      "chineseExplanation": "工藝；手工藝；技巧；精心製作"
+    },
+    {
+      "id": 585,
+      "term": "saucepan",
+      "language": "en",
+      "chineseExplanation": "單柄小湯鍋；醬汁鍋"
+    },
+    {
+      "id": 586,
+      "term": "monk",
+      "language": "en",
+      "chineseExplanation": "僧侶；修士；和尚"
+    },
+    {
+      "id": 587,
+      "term": "portrait",
+      "language": "en",
+      "chineseExplanation": "肖像；人像畫；人物照片；人物描寫"
+    },
+    {
+      "id": 588,
+      "term": "elementary",
+      "language": "en",
+      "chineseExplanation": "基本的；初級的；基礎的；小學的"
+    },
+    {
+      "id": 589,
+      "term": "thoughtful",
+      "language": "en",
+      "chineseExplanation": "體貼的；周到的；深思熟慮的；認真思考的"
+    },
+    {
+      "id": 590,
+      "term": "agency",
+      "language": "en",
+      "chineseExplanation": "代理機構；仲介公司；機關；自主能力；能動性"
+    },
+    {
+      "id": 591,
+      "term": "worldwide",
+      "language": "en",
+      "chineseExplanation": "全世界的；遍及全球的；在世界各地"
+    },
+    {
+      "id": 592,
+      "term": "coastal",
+      "language": "en",
+      "chineseExplanation": "沿海的；海岸的；海濱的"
+    },
+    {
+      "id": 593,
+      "term": "literature",
+      "language": "en",
+      "chineseExplanation": "文學；文學作品；相關文獻；學術資料"
+    },
+    {
+      "id": 594,
+      "term": "facial",
+      "language": "en",
+      "chineseExplanation": "臉部的；面部的；臉部護理；臉部美容"
+    },
+    {
+      "id": 595,
+      "term": "depart",
+      "language": "en",
+      "chineseExplanation": "離開；出發；啟程；離去"
+    },
+    {
+      "id": 596,
+      "term": "automobile",
+      "language": "en",
+      "chineseExplanation": "汽車；自動汽車；汽車的"
+    },
+    {
+      "id": 597,
+      "term": "headquarters",
+      "language": "en",
+      "chineseExplanation": "總部；總公司；總指揮部"
+    },
+    {
+      "id": 598,
+      "term": "varied",
+      "language": "en",
+      "chineseExplanation": "多樣的；各式各樣的；不同的；變化過的"
+    },
+    {
+      "id": 599,
+      "term": "footage",
+      "language": "en",
+      "chineseExplanation": "影片片段；影像素材；錄影畫面；英尺長度"
+    },
+    {
+      "id": 600,
+      "term": "bleed",
+      "language": "en",
+      "chineseExplanation": "流血；出血；滲色；滲漏；使失血"
+    },
+    {
+      "id": 601,
+      "term": "darken",
+      "language": "en",
+      "chineseExplanation": "變暗；使變暗；使陰沉；使顏色加深"
+    },
+    {
+      "id": 602,
+      "term": "encore",
+      "language": "en",
+      "chineseExplanation": "安可、再演一次、再來一次"
+    },
+    {
+      "id": 603,
+      "term": "properly",
+      "language": "en",
+      "chineseExplanation": "正確地、妥善地、適當地、好好地"
+    },
+    {
+      "id": 604,
+      "term": "exhausted",
+      "language": "en",
+      "chineseExplanation": "筋疲力盡的、精疲力竭的、非常疲憊的"
+    },
+    {
+      "id": 605,
+      "term": "scandal",
+      "language": "en",
+      "chineseExplanation": "醜聞、醜事、丟臉的事件、重大醜聞"
+    },
+    {
+      "id": 606,
+      "term": "immediately",
+      "language": "en",
+      "chineseExplanation": "立即、馬上、立刻、即刻"
+    },
+    {
+      "id": 607,
+      "term": "easy",
+      "language": "en",
+      "chineseExplanation": "容易的、簡單的、不費力的、輕鬆的"
+    },
+    {
+      "id": 608,
+      "term": "chance",
+      "language": "en",
+      "chineseExplanation": "機會、可能性、運氣、偶然"
+    },
+    {
+      "id": 609,
+      "term": "news",
+      "language": "en",
+      "chineseExplanation": "新聞、消息、新聞報導、消息資訊"
+    },
+    {
+      "id": 610,
+      "term": "fragile",
+      "language": "en",
+      "chineseExplanation": "易碎的、脆弱的、容易損壞的、不堅固的"
+    },
+    {
+      "id": 611,
+      "term": "give",
+      "language": "en",
+      "chineseExplanation": "給予、提供、交給、給予某人某物"
+    },
+    {
+      "id": 612,
+      "term": "scarce",
+      "language": "en",
+      "chineseExplanation": "稀少的、缺乏的、不足的、供應有限的"
+    },
+    {
+      "id": 613,
+      "term": "accompany",
+      "language": "en",
+      "chineseExplanation": "陪伴、陪同、伴隨、隨同發生"
+    },
+    {
+      "id": 614,
+      "term": "crop",
+      "language": "en",
+      "chineseExplanation": "農作物、莊稼、收成、一批產物"
+    },
+    {
+      "id": 615,
+      "term": "sign",
+      "language": "en",
+      "chineseExplanation": "跡象、徵兆、標誌、符號、招牌、簽名"
+    },
+    {
+      "id": 616,
+      "term": "breakdown",
+      "language": "en",
+      "chineseExplanation": "明細、細項、分類明細、故障、崩潰、瓦解"
+    },
+    {
+      "id": 617,
+      "term": "repeatedly",
+      "language": "en",
+      "chineseExplanation": "反覆地、一再地、屢次、再三地"
+    },
+    {
+      "id": 618,
+      "term": "encourage",
+      "language": "en",
+      "chineseExplanation": "鼓勵、激勵、支持、促使"
+    },
+    {
+      "id": 619,
+      "term": "agitation",
+      "language": "en",
+      "chineseExplanation": "焦躁、不安、激動、情緒不穩、騷動"
+    },
+    {
+      "id": 620,
+      "term": "namely",
+      "language": "en",
+      "chineseExplanation": "也就是、即、換句話說"
+    },
+    {
+      "id": 621,
+      "term": "come true",
+      "language": "en",
+      "chineseExplanation": "實現、成真、夢想成真、願望實現"
+    },
+    {
+      "id": 622,
+      "term": "disturbance",
+      "language": "en",
+      "chineseExplanation": "騷亂、騷動、干擾、擾亂、不安"
+    },
+    {
+      "id": 623,
+      "term": "upset",
+      "language": "en",
+      "chineseExplanation": "心煩的、不高興的、難過的、使心煩、使不安"
+    },
+    {
+      "id": 624,
+      "term": "discomposure",
+      "language": "en",
+      "chineseExplanation": "失去鎮定、慌亂、心緒不寧、動搖"
+    },
+    {
+      "id": 625,
+      "term": "unrest",
+      "language": "en",
+      "chineseExplanation": "不安、動盪、騷動、不得安寧"
+    },
+    {
+      "id": 626,
+      "term": "turmoil",
+      "language": "en",
+      "chineseExplanation": "混亂、動盪、內心紛亂、情緒激盪"
+    },
+    {
+      "id": 627,
+      "term": "uneasiness",
+      "language": "en",
+      "chineseExplanation": "不安、忐忑、心神不寧、惴惴不安"
+    },
+    {
+      "id": 628,
+      "term": "flustered",
+      "language": "en",
+      "chineseExplanation": "慌亂的、不知所措的、心慌意亂的"
+    },
+    {
+      "id": 629,
+      "term": "improvement",
+      "language": "en",
+      "chineseExplanation": "改善、進步、提升、改良"
+    },
+    {
+      "id": 630,
+      "term": "corridor",
+      "language": "en",
+      "chineseExplanation": "走廊、通道、狹長的通道"
+    },
+    {
+      "id": 631,
+      "term": "vertical",
+      "language": "en",
+      "chineseExplanation": "垂直的、直立的、縱向的"
+    },
+    {
+      "id": 632,
+      "term": "revenge",
+      "language": "en",
+      "chineseExplanation": "報復、復仇、報仇"
+    },
+    {
+      "id": 633,
+      "term": "appearance",
+      "language": "en",
+      "chineseExplanation": "外表、外貌、外觀、出現"
+    },
+    {
+      "id": 634,
+      "term": "calm",
+      "language": "en",
+      "chineseExplanation": "平靜的、冷靜的、鎮定的"
+    },
+    {
+      "id": 635,
+      "term": "obsolete",
+      "language": "en",
+      "chineseExplanation": "過時的、淘汰的、廢棄的、不再使用的"
+    },
+    {
+      "id": 636,
+      "term": "influence",
+      "language": "en",
+      "chineseExplanation": "影響、作用、影響力"
+    },
+    {
+      "id": 637,
+      "term": "aftereffect",
+      "language": "en",
+      "chineseExplanation": "後遺症、後續影響、後果"
+    },
+    {
+      "id": 638,
+      "term": "thought",
+      "language": "en",
+      "chineseExplanation": "思想、想法、思考、念頭"
+    },
+    {
+      "id": 639,
+      "term": "indignant",
+      "language": "en",
+      "chineseExplanation": "憤慨的、義憤填膺的、因不公平而生氣的"
+    },
+    {
+      "id": 640,
+      "term": "progress",
+      "language": "en",
+      "chineseExplanation": "進展、進步、進度"
+    },
+    {
+      "id": 641,
+      "term": "weight",
+      "language": "en",
+      "chineseExplanation": "重量、體重、重量負擔"
+    },
+    {
+      "id": 642,
+      "term": "refuse",
+      "language": "en",
+      "chineseExplanation": "拒絕、謝絕、不接受"
+    },
+    {
+      "id": 643,
+      "term": "promptly",
+      "language": "en",
+      "chineseExplanation": "迅速地、立即地、準時地"
+    },
+    {
+      "id": 644,
+      "term": "deletion",
+      "language": "en",
+      "chineseExplanation": "刪除、刪除動作、刪除內容"
+    },
+    {
+      "id": 645,
+      "term": "astringent",
+      "language": "en",
+      "chineseExplanation": "澀的、收斂性的、具有收斂作用的"
+    },
+    {
+      "id": 646,
+      "term": "encyclopedia",
+      "language": "en",
+      "chineseExplanation": "百科全書、百科大全"
+    },
+    {
+      "id": 647,
+      "term": "plague",
+      "language": "en",
+      "chineseExplanation": "瘟疫、疫病、災禍、困擾"
+    },
+    {
+      "id": 648,
+      "term": "market price",
+      "language": "en",
+      "chineseExplanation": "市場價格、市價"
+    },
+    {
+      "id": 649,
+      "term": "taboo",
+      "language": "en",
+      "chineseExplanation": "禁忌、禁忌事項、忌諱、禁止的事情"
+    },
+    {
+      "id": 650,
+      "term": "zen",
+      "language": "en",
+      "chineseExplanation": "禪、禪宗、禪意、平靜的心境"
+    },
+    {
+      "id": 651,
+      "term": "compete",
+      "language": "en",
+      "chineseExplanation": "競爭、比賽、較量"
+    },
+    {
+      "id": 652,
+      "term": "ending",
+      "language": "en",
+      "chineseExplanation": "結尾、結局、結束、結局的結果"
+    },
+    {
+      "id": 653,
+      "term": "tension",
+      "language": "en",
+      "chineseExplanation": "緊張、緊迫、張力、對立"
+    },
+    {
+      "id": 654,
+      "term": "unbearable",
+      "language": "en",
+      "chineseExplanation": "難以忍受的、無法承受的、令人受不了的"
+    },
+    {
+      "id": 655,
+      "term": "color blindness",
+      "language": "en",
+      "chineseExplanation": "色盲、色覺缺陷"
+    },
+    {
+      "id": 656,
+      "term": "complaint",
+      "language": "en",
+      "chineseExplanation": "抱怨、投訴、申訴、牢騷"
+    },
+    {
+      "id": 657,
+      "term": "remarkable",
+      "language": "en",
+      "chineseExplanation": "顯著的、非凡的、值得注意的、令人驚豔的"
+    },
+    {
+      "id": 658,
+      "term": "whereabouts",
+      "language": "en",
+      "chineseExplanation": "下落、所在、行蹤"
+    },
+    {
+      "id": 659,
+      "term": "rule",
+      "language": "en",
+      "chineseExplanation": "規則、規矩、規定、法則"
+    },
+    {
+      "id": 660,
+      "term": "movement",
+      "language": "en",
+      "chineseExplanation": "移動、動作、活動、運動"
+    },
+    {
+      "id": 661,
+      "term": "export",
+      "language": "en",
+      "chineseExplanation": "出口、輸出、出口貨物"
+    },
+    {
+      "id": 662,
+      "term": "boredom",
+      "language": "en",
+      "chineseExplanation": "無聊、厭倦、乏味"
+    },
+    {
+      "id": 663,
+      "term": "overcrowding",
+      "language": "en",
+      "chineseExplanation": "過度擁擠、人口過密、超額容納"
+    },
+    {
+      "id": 664,
+      "term": "sharp",
+      "language": "en",
+      "chineseExplanation": "鋒利的、尖銳的、敏銳的、急劇的、清晰的"
+    },
+    {
+      "id": 665,
+      "term": "prospect",
+      "language": "en",
+      "chineseExplanation": "前景、展望、可能性、機會、潛在客戶"
+    },
+    {
+      "id": 666,
+      "term": "unpopularity",
+      "language": "en",
+      "chineseExplanation": "不受歡迎、不受大眾支持、人氣低落"
+    },
+    {
+      "id": 667,
+      "term": "calmness",
+      "language": "en",
+      "chineseExplanation": "平靜、冷靜、沉著、安定"
+    },
+    {
+      "id": 668,
+      "term": "some",
+      "language": "en",
+      "chineseExplanation": "一些、某些、某個、某種、大約"
+    },
+    {
+      "id": 669,
+      "term": "学術的",
+      "language": "ja",
+      "chineseExplanation": "學術性的、學術上的"
+    },
+    {
+      "id": 670,
+      "term": "受け入れられる",
+      "language": "ja",
+      "chineseExplanation": "被接受、能夠接受、接納"
+    },
+    {
+      "id": 671,
+      "term": "受け入れ",
+      "language": "ja",
+      "chineseExplanation": "接受、接納、收容、接收"
+    },
+    {
+      "id": 672,
+      "term": "偶然",
+      "language": "ja",
+      "chineseExplanation": "偶然、碰巧、意外"
+    },
+    {
+      "id": 673,
+      "term": "会計士",
+      "language": "ja",
+      "chineseExplanation": "會計師"
+    },
+    {
+      "id": 674,
+      "term": "正確",
+      "language": "ja",
+      "chineseExplanation": "正確、準確、精確"
+    },
+    {
+      "id": 675,
+      "term": "達成する",
+      "language": "ja",
+      "chineseExplanation": "達成、實現、完成（目標）"
+    },
+    {
+      "id": 676,
+      "term": "達成",
+      "language": "ja",
+      "chineseExplanation": "達成、實現、完成"
+    },
+    {
+      "id": 677,
+      "term": "起動する",
+      "language": "ja",
+      "chineseExplanation": "啟動、開啟（電腦、系統、程式等）"
+    },
+    {
+      "id": 678,
+      "term": "利点",
+      "language": "ja",
+      "chineseExplanation": "優點、好處、有利之處"
+    },
+    {
+      "id": 679,
+      "term": "宣伝する",
+      "language": "ja",
+      "chineseExplanation": "宣傳、推廣、廣告宣傳"
+    },
+    {
+      "id": 680,
+      "term": "助言する",
+      "language": "ja",
+      "chineseExplanation": "給予建議、提供忠告"
+    },
+    {
+      "id": 681,
+      "term": "余裕がある",
+      "language": "ja",
+      "chineseExplanation": "有餘裕、有空、有時間、有經濟能力、游刃有餘"
+    },
+    {
+      "id": 682,
+      "term": "手頃な",
+      "language": "ja",
+      "chineseExplanation": "價格適中的、合適的、容易入手的、恰到好處的"
+    },
+    {
+      "id": 683,
+      "term": "代理店",
+      "language": "ja",
+      "chineseExplanation": "代理商、代理店、經銷商"
+    },
+    {
+      "id": 684,
+      "term": "お小遣い",
+      "language": "ja",
+      "chineseExplanation": "零用錢、零花錢"
+    },
+    {
+      "id": 685,
+      "term": "驚かせる",
+      "language": "ja",
+      "chineseExplanation": "使某人驚訝、嚇到某人、讓某人吃驚"
+    },
+    {
+      "id": 686,
+      "term": "驚き",
+      "language": "ja",
+      "chineseExplanation": "驚訝、吃驚、震驚"
+    },
+    {
+      "id": 687,
+      "term": "野心",
+      "language": "ja",
+      "chineseExplanation": "野心、雄心、企圖心"
+    },
+    {
+      "id": 688,
+      "term": "救急車",
+      "language": "ja",
+      "chineseExplanation": "救護車"
+    },
+    {
+      "id": 689,
+      "term": "分析",
+      "language": "ja",
+      "chineseExplanation": "分析、解析"
+    },
+    {
+      "id": 690,
+      "term": "離れて",
+      "language": "ja",
+      "chineseExplanation": "分開、離開、相隔"
+    },
+    {
+      "id": 691,
+      "term": "謝る",
+      "language": "ja",
+      "chineseExplanation": "道歉、認錯"
+    },
+    {
+      "id": 692,
+      "term": "感謝する",
+      "language": "ja",
+      "chineseExplanation": "感謝、感激、感謝某人"
+    },
+    {
+      "id": 693,
+      "term": "適切",
+      "language": "ja",
+      "chineseExplanation": "適當的、恰當的、合適的"
+    },
+    {
+      "id": 694,
+      "term": "承認する",
+      "language": "ja",
+      "chineseExplanation": "批准、認可、承認、同意"
+    },
+    {
+      "id": 695,
+      "term": "エプロン",
+      "language": "ja",
+      "chineseExplanation": "圍裙"
+    },
+    {
+      "id": 696,
+      "term": "芸術的",
+      "language": "ja",
+      "chineseExplanation": "藝術性的、有藝術氣息的、藝術的"
+    },
+    {
+      "id": 697,
+      "term": "手伝う",
+      "language": "ja",
+      "chineseExplanation": "幫忙、協助、幫助"
+    },
+    {
+      "id": 698,
+      "term": "魅力",
+      "language": "ja",
+      "chineseExplanation": "魅力、吸引力"
+    },
+    {
+      "id": 699,
+      "term": "権威",
+      "language": "ja",
+      "chineseExplanation": "權威、威望、權威人士"
+    },
+    {
+      "id": 700,
+      "term": "ひどい",
+      "language": "ja",
+      "chineseExplanation": "糟糕的、嚴重的、過分的、惡劣的"
+    },
+    {
+      "id": 701,
+      "term": "気まずい",
+      "language": "ja",
+      "chineseExplanation": "尷尬的、不自在的、難為情的"
+    },
+    {
+      "id": 702,
+      "term": "サポート",
+      "language": "ja",
+      "chineseExplanation": "支援、協助、幫助、支援服務"
+    },
+    {
+      "id": 703,
+      "term": "樽",
+      "language": "ja",
+      "chineseExplanation": "木桶、桶"
+    },
+    {
+      "id": 704,
+      "term": "バーテンダー",
+      "language": "ja",
+      "chineseExplanation": "調酒師、酒吧服務人員"
+    },
+    {
+      "id": 705,
+      "term": "水族館",
+      "language": "ja",
+      "chineseExplanation": "水族館"
+    },
+    {
+      "id": 706,
+      "term": "予算",
+      "language": "ja",
+      "chineseExplanation": "預算、經費"
+    },
+    {
+      "id": 707,
+      "term": "埋める",
+      "language": "ja",
+      "chineseExplanation": "埋起來、填補、填滿"
+    },
+    {
+      "id": 708,
+      "term": "計算",
+      "language": "ja",
+      "chineseExplanation": "計算、運算"
+    },
+    {
+      "id": 709,
+      "term": "落ち着いた",
+      "language": "ja",
+      "chineseExplanation": "冷靜的、沉穩的、平靜的、安定下來的"
+    },
+    {
+      "id": 710,
+      "term": "カロリー",
+      "language": "ja",
+      "chineseExplanation": "卡路里、熱量"
+    },
+    {
+      "id": 711,
+      "term": "キャンパス",
+      "language": "ja",
+      "chineseExplanation": "校園、大學校園"
+    },
+    {
+      "id": 712,
+      "term": "容量",
+      "language": "ja",
+      "chineseExplanation": "容量、容納量、儲存空間"
+    },
+    {
+      "id": 713,
+      "term": "捕らえる",
+      "language": "ja",
+      "chineseExplanation": "捕捉、抓住、逮捕、掌握"
+    },
+    {
+      "id": 714,
+      "term": "牛",
+      "language": "ja",
+      "chineseExplanation": "牛、牛隻"
+    },
+    {
+      "id": 715,
+      "term": "お祝い",
+      "language": "ja",
+      "chineseExplanation": "慶祝、祝賀、賀禮、祝福"
+    },
+    {
+      "id": 716,
+      "term": "部屋",
+      "language": "ja",
+      "chineseExplanation": "房間、室內空間"
+    },
+    {
+      "id": 717,
+      "term": "選手権",
+      "language": "ja",
+      "chineseExplanation": "錦標賽、冠軍賽、選手權賽"
+    },
+    {
+      "id": 718,
+      "term": "特徴",
+      "language": "ja",
+      "chineseExplanation": "特徵、特色、特點"
+    },
+    {
+      "id": 719,
+      "term": "化学",
+      "language": "ja",
+      "chineseExplanation": "化學"
+    },
+    {
+      "id": 720,
+      "term": "切る",
+      "language": "ja",
+      "chineseExplanation": "切、剪、切斷、掛斷"
+    },
+    {
+      "id": 721,
+      "term": "植民地",
+      "language": "ja",
+      "chineseExplanation": "殖民地"
+    },
+    {
+      "id": 722,
+      "term": "組み合わせ",
+      "language": "ja",
+      "chineseExplanation": "組合、搭配、組合方式"
+    },
+    {
+      "id": 723,
+      "term": "コメディ",
+      "language": "ja",
+      "chineseExplanation": "喜劇、喜劇類型、搞笑作品"
+    },
+    {
+      "id": 724,
+      "term": "複雑",
+      "language": "ja",
+      "chineseExplanation": "複雜的、錯綜複雜的"
+    },
+    {
+      "id": 725,
+      "term": "コンプレックス",
+      "language": "ja",
+      "chineseExplanation": "自卑感、自卑情結、心理上的心結"
+    },
+    {
+      "id": 726,
+      "term": "出血する",
+      "language": "ja",
+      "chineseExplanation": "出血、流血"
+    },
+    {
+      "id": 727,
+      "term": "自動車",
+      "language": "ja",
+      "chineseExplanation": "汽車、汽車（泛指汽動車輛）"
+    },
+    {
+      "id": 728,
+      "term": "バッテリー",
+      "language": "ja",
+      "chineseExplanation": "電池、蓄電池"
+    },
+    {
+      "id": 729,
+      "term": "信じられる",
+      "language": "ja",
+      "chineseExplanation": "能相信、值得相信、令人難以置信（依上下文而定）"
+    },
+    {
+      "id": 730,
+      "term": "伝記",
+      "language": "ja",
+      "chineseExplanation": "傳記、人物生平記錄"
+    },
+    {
+      "id": 731,
+      "term": "ブログ",
+      "language": "ja",
+      "chineseExplanation": "部落格、網誌"
+    },
+    {
+      "id": 732,
+      "term": "花",
+      "language": "ja",
+      "chineseExplanation": "花、花朵"
+    },
+    {
+      "id": 733,
+      "term": "ブルーベリー",
+      "language": "ja",
+      "chineseExplanation": "藍莓"
+    },
+    {
+      "id": 734,
+      "term": "大胆",
+      "language": "ja",
+      "chineseExplanation": "大膽的、勇敢的、不拘小節的"
+    },
+    {
+      "id": 735,
+      "term": "跳ねる",
+      "language": "ja",
+      "chineseExplanation": "跳躍、彈跳、飛濺、濺起"
+    },
+    {
+      "id": 736,
+      "term": "ブレスレット",
+      "language": "ja",
+      "chineseExplanation": "手鍊、手環"
+    },
+    {
+      "id": 737,
+      "term": "ブレーキ",
+      "language": "ja",
+      "chineseExplanation": "煞車、制動器；抑制、制止"
+    },
+    {
+      "id": 738,
+      "term": "真鍮",
+      "language": "ja",
+      "chineseExplanation": "黃銅（銅與鋅組成的合金）"
+    },
+    {
+      "id": 739,
+      "term": "呼吸する",
+      "language": "ja",
+      "chineseExplanation": "呼吸、吸氣與吐氣"
+    },
+    {
+      "id": 740,
+      "term": "残酷",
+      "language": "ja",
+      "chineseExplanation": "殘酷、殘忍、冷酷無情"
+    },
+    {
+      "id": 741,
+      "term": "キリスト教徒",
+      "language": "ja",
+      "chineseExplanation": "基督徒、信仰基督教的人"
+    },
+    {
+      "id": 742,
+      "term": "市民",
+      "language": "ja",
+      "chineseExplanation": "市民、一般市民、城市居民"
+    },
+    {
+      "id": 743,
+      "term": "不器用",
+      "language": "ja",
+      "chineseExplanation": "笨拙、不靈巧、不擅長處理某些事情（也形容不善於表達感情）"
+    },
+    {
+      "id": 744,
+      "term": "沿岸",
+      "language": "ja",
+      "chineseExplanation": "沿岸、海岸附近的地區"
+    },
+    {
+      "id": 745,
+      "term": "集中",
+      "language": "ja",
+      "chineseExplanation": "集中、專注、聚集"
+    },
+    {
+      "id": 746,
+      "term": "心配している",
+      "language": "ja",
+      "chineseExplanation": "正在擔心、感到不安、掛念"
+    },
+    {
+      "id": 747,
+      "term": "確認する",
+      "language": "ja",
+      "chineseExplanation": "確認、查證、核對"
+    },
+    {
+      "id": 748,
+      "term": "考慮する",
+      "language": "ja",
+      "chineseExplanation": "考慮、考量、顧及、斟酌（綜合各種因素後做出判斷）"
+    },
+    {
+      "id": 749,
+      "term": "成り立つ",
+      "language": "ja",
+      "chineseExplanation": "成立、構成、維持運作、說得通"
+    },
+    {
+      "id": 750,
+      "term": "絶え間ない",
+      "language": "ja",
+      "chineseExplanation": "不間斷的、持續不斷的、接連不斷的"
+    },
+    {
+      "id": 751,
+      "term": "容器",
+      "language": "ja",
+      "chineseExplanation": "容器、盛裝物品的器皿"
+    },
+    {
+      "id": 752,
+      "term": "内容",
+      "language": "ja",
+      "chineseExplanation": "內容、內文、實際所包含的資訊或事情"
+    },
+    {
+      "id": 753,
+      "term": "大陸",
+      "language": "ja",
+      "chineseExplanation": "大陸、洲、廣大的陸地"
+    },
+    {
+      "id": 754,
+      "term": "継続的",
+      "language": "ja",
+      "chineseExplanation": "持續性的、連續性的、長期不間斷的"
+    },
+    {
+      "id": 755,
+      "term": "貢献する",
+      "language": "ja",
+      "chineseExplanation": "貢獻、做出貢獻、對某件事有所助益"
+    },
+    {
+      "id": 756,
+      "term": "便利さ",
+      "language": "ja",
+      "chineseExplanation": "便利性、方便程度、便利之處"
+    },
+    {
+      "id": 757,
+      "term": "会話的",
+      "language": "ja",
+      "chineseExplanation": "會話式的、具有對話性質的"
+    },
+    {
+      "id": 758,
+      "term": "対処する",
+      "language": "ja",
+      "chineseExplanation": "處理、應對、設法解決問題或狀況"
+    },
+    {
+      "id": 759,
+      "term": "カウンター",
+      "language": "ja",
+      "chineseExplanation": "櫃檯、吧檯、計數器（依情境而定）"
+    },
+    {
+      "id": 760,
+      "term": "勇敢",
+      "language": "ja",
+      "chineseExplanation": "勇敢、英勇、無所畏懼"
+    },
+    {
+      "id": 761,
+      "term": "ゆりかご",
+      "language": "ja",
+      "chineseExplanation": "搖籃、嬰兒搖籃"
+    },
+    {
+      "id": 762,
+      "term": "工芸",
+      "language": "ja",
+      "chineseExplanation": "工藝、手工藝、具有藝術性的手工製作技術"
+    },
+    {
+      "id": 763,
+      "term": "ベビーベッド",
+      "language": "ja",
+      "chineseExplanation": "嬰兒床、嬰兒專用的小床"
+    },
+    {
+      "id": 764,
+      "term": "クリケット",
+      "language": "ja",
+      "chineseExplanation": "板球（一種使用球棒與球進行的團隊運動）"
+    },
+    {
+      "id": 765,
+      "term": "犯罪者",
+      "language": "ja",
+      "chineseExplanation": "犯罪者、罪犯、犯下犯罪的人"
+    },
+    {
+      "id": 766,
+      "term": "残酷さ",
+      "language": "ja",
+      "chineseExplanation": "殘酷性、殘忍程度、殘酷的本質"
+    },
+    {
+      "id": 767,
+      "term": "曲線",
+      "language": "ja",
+      "chineseExplanation": "曲線、彎曲的線條"
+    },
+    {
+      "id": 768,
+      "term": "クッション",
+      "language": "ja",
+      "chineseExplanation": "抱枕、靠墊、緩衝物、緩衝作用"
+    },
+    {
+      "id": 769,
+      "term": "シニカル",
+      "language": "ja",
+      "chineseExplanation": "憤世嫉俗、冷嘲熱諷、帶有諷刺意味的"
+    },
+    {
+      "id": 770,
+      "term": "あえてする",
+      "language": "ja",
+      "chineseExplanation": "刻意去做、特意去做、明知困難仍然去做"
+    },
+    {
+      "id": 771,
+      "term": "暗くする",
+      "language": "ja",
+      "chineseExplanation": "使……變暗、調暗、讓……昏暗"
+    },
+    {
+      "id": 772,
+      "term": "データベース",
+      "language": "ja",
+      "chineseExplanation": "資料庫、數據庫"
+    },
+    {
+      "id": 773,
+      "term": "日光",
+      "language": "ja",
+      "chineseExplanation": "陽光、日光、太陽光線"
+    },
+    {
+      "id": 774,
+      "term": "装飾",
+      "language": "ja",
+      "chineseExplanation": "裝飾、裝潢、裝飾品"
+    },
+    {
+      "id": 775,
+      "term": "行為",
+      "language": "ja",
+      "chineseExplanation": "行為、舉動、作為"
+    },
+    {
+      "id": 776,
+      "term": "厳しい",
+      "language": "ja",
+      "chineseExplanation": "嚴格的、嚴厲的、艱難的、嚴峻的、苛刻的"
+    },
+    {
+      "id": 777,
+      "term": "民主的",
+      "language": "ja",
+      "chineseExplanation": "民主的、民主主義的"
+    },
+    {
+      "id": 778,
+      "term": "出発する",
+      "language": "ja",
+      "chineseExplanation": "出發、啟程"
+    },
+    {
+      "id": 779,
+      "term": "望ましい",
+      "language": "ja",
+      "chineseExplanation": "理想的、值得期望的、較好的、令人期待的"
+    },
+    {
+      "id": 780,
+      "term": "装置",
+      "language": "ja",
+      "chineseExplanation": "裝置、設備、器具、機械設備"
+    },
+    {
+      "id": 781,
+      "term": "診断する",
+      "language": "ja",
+      "chineseExplanation": "診斷、判斷病情、分析問題"
+    },
+    {
+      "id": 782,
+      "term": "デジタル",
+      "language": "ja",
+      "chineseExplanation": "數位、數位化、數位的"
+    },
+    {
+      "id": 783,
+      "term": "落胆",
+      "language": "ja",
+      "chineseExplanation": "失望、沮喪、灰心、氣餒"
+    },
+    {
+      "id": 784,
+      "term": "妨害",
+      "language": "ja",
+      "chineseExplanation": "妨害、阻礙、干擾、破壞正常進行"
+    },
+    {
+      "id": 785,
+      "term": "避ける",
+      "language": "ja",
+      "chineseExplanation": "避開、避免、躲避、迴避"
+    },
+    {
+      "id": 786,
+      "term": "トンボ",
+      "language": "ja",
+      "chineseExplanation": "蜻蜓"
+    },
+    {
+      "id": 787,
+      "term": "ドリル",
+      "language": "ja",
+      "chineseExplanation": "鑽頭、電鑽、練習題、反覆練習"
+    },
+    {
+      "id": 788,
+      "term": "水滴",
+      "language": "ja",
+      "chineseExplanation": "水滴、水珠"
+    },
+    {
+      "id": 789,
+      "term": "アヒル",
+      "language": "ja",
+      "chineseExplanation": "鴨子、家鴨"
+    },
+    {
+      "id": 790,
+      "term": "丈夫",
+      "language": "ja",
+      "chineseExplanation": "堅固的、結實的、耐用的、強壯的、健康的"
+    },
+    {
+      "id": 791,
+      "term": "ほこりっぽい",
+      "language": "ja",
+      "chineseExplanation": "灰塵很多的、灰濛濛的、充滿灰塵的"
+    },
+    {
+      "id": 792,
+      "term": "染料",
+      "language": "ja",
+      "chineseExplanation": "染料、染色用的顏料"
+    },
+    {
+      "id": 793,
+      "term": "王朝",
+      "language": "ja",
+      "chineseExplanation": "王朝、朝代、世襲統治的王室政權"
+    },
+    {
+      "id": 794,
+      "term": "熱心",
+      "language": "ja",
+      "chineseExplanation": "熱心、積極、認真投入、充滿熱忱"
+    },
+    {
+      "id": 795,
+      "term": "経済的",
+      "language": "ja",
+      "chineseExplanation": "經濟上的、經濟性的、划算的、省錢的"
+    },
+    {
+      "id": 796,
+      "term": "効率的",
+      "language": "ja",
+      "chineseExplanation": "有效率的、高效率的"
+    },
+    {
+      "id": 797,
+      "term": "電気",
+      "language": "ja",
+      "chineseExplanation": "電、電力、電氣、電燈"
+    },
+    {
+      "id": 798,
+      "term": "優雅",
+      "language": "ja",
+      "chineseExplanation": "優雅、高雅、典雅、從容不迫"
+    },
+    {
+      "id": 799,
+      "term": "要素",
+      "language": "ja",
+      "chineseExplanation": "要素、構成部分、因素"
+    },
+    {
+      "id": 800,
+      "term": "初歩的",
+      "language": "ja",
+      "chineseExplanation": "初步的、基礎的、入門的"
+    },
+    {
+      "id": 801,
+      "term": "強調する",
+      "language": "ja",
+      "chineseExplanation": "強調、特別指出"
+    },
+    {
+      "id": 802,
+      "term": "帝国",
+      "language": "ja",
+      "chineseExplanation": "帝國"
+    },
+    {
+      "id": 803,
+      "term": "可能にする",
+      "language": "ja",
+      "chineseExplanation": "使……成為可能、讓……得以實現"
+    },
+    {
+      "id": 804,
+      "term": "婚約",
+      "language": "ja",
+      "chineseExplanation": "訂婚、婚約"
+    },
+    {
+      "id": 805,
+      "term": "エッセイ",
+      "language": "ja",
+      "chineseExplanation": "隨筆、散文、短篇論說文章"
+    },
+    {
+      "id": 806,
+      "term": "エスプレッソ",
+      "language": "ja",
+      "chineseExplanation": "義式濃縮咖啡"
+    },
+    {
+      "id": 807,
+      "term": "最終的",
+      "language": "ja",
+      "chineseExplanation": "最終的、最後的"
+    },
+    {
+      "id": 808,
+      "term": "明らか",
+      "language": "ja",
+      "chineseExplanation": "明顯的、清楚的、顯而易見的"
+    },
+    {
+      "id": 809,
+      "term": "調べる",
+      "language": "ja",
+      "chineseExplanation": "調查、查詢、檢查"
+    },
+    {
+      "id": 810,
+      "term": "除く",
+      "language": "ja",
+      "chineseExplanation": "排除、除去、剔除；除了、不包括"
+    },
+    {
+      "id": 811,
+      "term": "拡大する",
+      "language": "ja",
+      "chineseExplanation": "擴大、擴張、放大"
+    },
+    {
+      "id": 812,
+      "term": "経験豊富",
+      "language": "ja",
+      "chineseExplanation": "經驗豐富的"
+    },
+    {
+      "id": 813,
+      "term": "説明",
+      "language": "ja",
+      "chineseExplanation": "說明、解釋"
+    },
+    {
+      "id": 814,
+      "term": "延長する",
+      "language": "ja",
+      "chineseExplanation": "延長、延續"
+    },
+    {
+      "id": 815,
+      "term": "極端",
+      "language": "ja",
+      "chineseExplanation": "極端、過度、走向兩個極端的"
+    },
+    {
+      "id": 816,
+      "term": "顔面",
+      "language": "ja",
+      "chineseExplanation": "臉部、面部"
+    },
+    {
+      "id": 817,
+      "term": "名声",
+      "language": "ja",
+      "chineseExplanation": "名聲、聲望"
+    },
+    {
+      "id": 818,
+      "term": "フェリー",
+      "language": "ja",
+      "chineseExplanation": "渡輪、客貨船"
+    },
+    {
+      "id": 819,
+      "term": "肥沃",
+      "language": "ja",
+      "chineseExplanation": "肥沃的、土壤肥沃"
+    },
+    {
+      "id": 820,
+      "term": "激しい",
+      "language": "ja",
+      "chineseExplanation": "激烈的、劇烈的、猛烈的、強烈的"
+    },
+    {
+      "id": 821,
+      "term": "指先",
+      "language": "ja",
+      "chineseExplanation": "指尖、手指前端"
+    },
+    {
+      "id": 822,
+      "term": "ノミ",
+      "language": "ja",
+      "chineseExplanation": "跳蚤"
+    },
+    {
+      "id": 823,
+      "term": "肉",
+      "language": "ja",
+      "chineseExplanation": "肉"
+    },
+    {
+      "id": 824,
+      "term": "慌てる",
+      "language": "ja",
+      "chineseExplanation": "慌張、慌亂、驚慌失措、手忙腳亂"
+    },
+    {
+      "id": 825,
+      "term": "映像",
+      "language": "ja",
+      "chineseExplanation": "影像、畫面、影片"
+    },
+    {
+      "id": 826,
+      "term": "要塞",
+      "language": "ja",
+      "chineseExplanation": "要塞、軍事防禦據點"
+    },
+    {
+      "id": 827,
+      "term": "前へ",
+      "language": "ja",
+      "chineseExplanation": "往前、向前、朝前方"
+    },
+    {
+      "id": 828,
+      "term": "化石",
+      "language": "ja",
+      "chineseExplanation": "化石"
+    },
+    {
+      "id": 829,
+      "term": "頻繁",
+      "language": "ja",
+      "chineseExplanation": "頻繁、經常、屢次"
+    },
+    {
+      "id": 830,
+      "term": "新入生",
+      "language": "ja",
+      "chineseExplanation": "新生、新入學的學生"
+    },
+    {
+      "id": 831,
+      "term": "恐怖",
+      "language": "ja",
+      "chineseExplanation": "恐懼、害怕、恐怖"
+    },
+    {
+      "id": 832,
+      "term": "怖がらせる",
+      "language": "ja",
+      "chineseExplanation": "嚇唬、使某人害怕、讓某人感到恐懼"
+    },
+    {
+      "id": 833,
+      "term": "しかめ面",
+      "language": "ja",
+      "chineseExplanation": "皺眉、愁眉苦臉、皺著臉的表情"
+    },
+    {
+      "id": 834,
+      "term": "毛むくじゃら",
+      "language": "ja",
+      "chineseExplanation": "毛茸茸的、滿身是毛的、毛很多的"
+    },
+    {
+      "id": 835,
+      "term": "賭ける",
+      "language": "ja",
+      "chineseExplanation": "賭博、下注、打賭、賭上"
+    },
+    {
+      "id": 836,
+      "term": "性別",
+      "language": "ja",
+      "chineseExplanation": "性別"
+    },
+    {
+      "id": 837,
+      "term": "生姜",
+      "language": "ja",
+      "chineseExplanation": "薑"
+    },
+    {
+      "id": 838,
+      "term": "才能のある",
+      "language": "ja",
+      "chineseExplanation": "有才能的、有天賦的、有才華的"
+    },
+    {
+      "id": 839,
+      "term": "輝かしい",
+      "language": "ja",
+      "chineseExplanation": "輝煌的、燦爛的、光輝耀眼的、卓越的"
+    },
+    {
+      "id": 840,
+      "term": "商品",
+      "language": "ja",
+      "chineseExplanation": "商品、貨品、產品"
+    },
+    {
+      "id": 841,
+      "term": "文法的",
+      "language": "ja",
+      "chineseExplanation": "文法上的、語法上的、從文法角度來看"
+    },
+    {
+      "id": 842,
+      "term": "グラフ",
+      "language": "ja",
+      "chineseExplanation": "圖表、統計圖、曲線圖"
+    },
+    {
+      "id": 843,
+      "term": "感謝している",
+      "language": "ja",
+      "chineseExplanation": "心懷感謝、感激、對某人心存感激"
+    },
+    {
+      "id": 844,
+      "term": "墓",
+      "language": "ja",
+      "chineseExplanation": "墓、墳墓"
+    },
+    {
+      "id": 845,
+      "term": "挨拶",
+      "language": "ja",
+      "chineseExplanation": "打招呼、問候、致意、致詞"
+    },
+    {
+      "id": 846,
+      "term": "悲しみ",
+      "language": "ja",
+      "chineseExplanation": "悲傷、悲痛、哀傷"
+    },
+    {
+      "id": 847,
+      "term": "不機嫌",
+      "language": "ja",
+      "chineseExplanation": "心情不好、不高興、不悅、鬧脾氣"
+    },
+    {
+      "id": 848,
+      "term": "保護者",
+      "language": "ja",
+      "chineseExplanation": "監護人、家長、法定代理人、負責照顧孩子的人"
+    },
+    {
+      "id": 849,
+      "term": "苦難",
+      "language": "ja",
+      "chineseExplanation": "苦難、困境、艱辛、磨難"
+    },
+    {
+      "id": 850,
+      "term": "ダッシュ",
+      "language": "ja",
+      "chineseExplanation": "衝刺、猛衝、快速奔跑（也指英文的破折號）"
+    },
+    {
+      "id": 851,
+      "term": "選出する",
+      "language": "ja",
+      "chineseExplanation": "選出、遴選、從候選者或群體中挑選出來"
+    },
+    {
+      "id": 852,
+      "term": "フィードバック",
+      "language": "ja",
+      "chineseExplanation": "回饋、反饋、意見回饋"
+    },
+    {
+      "id": 853,
+      "term": "よく知られた",
+      "language": "ja",
+      "chineseExplanation": "廣為人知的、眾所周知的、有名的"
+    },
+    {
+      "id": 854,
+      "term": "ギア",
+      "language": "ja",
+      "chineseExplanation": "齒輪、排檔檔位（也指裝備、器材）"
+    },
+    {
+      "id": 855,
+      "term": "見つめる",
+      "language": "ja",
+      "chineseExplanation": "凝視、注視、盯著看、專注地看著"
+    },
+    {
+      "id": 856,
+      "term": "ちらっと見る",
+      "language": "ja",
+      "chineseExplanation": "瞄一眼、偷瞄一下、快速看一下"
+    },
+    {
+      "id": 857,
+      "term": "輝く",
+      "language": "ja",
+      "chineseExplanation": "閃耀、閃閃發光、光彩奪目（也比喻大放異彩）"
+    },
+    {
+      "id": 858,
+      "term": "孵化する",
+      "language": "ja",
+      "chineseExplanation": "孵化、孵出（蛋孵出幼體）"
+    },
+    {
+      "id": 859,
+      "term": "タカ",
+      "language": "ja",
+      "chineseExplanation": "鷹、老鷹"
+    },
+    {
+      "id": 860,
+      "term": "本部",
+      "language": "ja",
+      "chineseExplanation": "總部、本部、總機構"
+    },
+    {
+      "id": 861,
+      "term": "ためらう",
+      "language": "ja",
+      "chineseExplanation": "猶豫、躊躇、遲疑、不敢做某事"
+    },
+    {
+      "id": 862,
+      "term": "カバ",
+      "language": "ja",
+      "chineseExplanation": "河馬"
+    },
+    {
+      "id": 863,
+      "term": "ハチの巣",
+      "language": "ja",
+      "chineseExplanation": "蜂巢、蜂窩"
+    },
+    {
+      "id": 864,
+      "term": "人類",
+      "language": "ja",
+      "chineseExplanation": "人類、人類整體"
+    },
+    {
+      "id": 865,
+      "term": "小屋",
+      "language": "ja",
+      "chineseExplanation": "小屋、簡陋的小房子、棚屋"
+    },
+    {
+      "id": 866,
+      "term": "特定する",
+      "language": "ja",
+      "chineseExplanation": "特定、確定、確認出具體對象或身分"
+    },
+    {
+      "id": 867,
+      "term": "アイドル",
+      "language": "ja",
+      "chineseExplanation": "偶像、偶像藝人"
+    },
+    {
+      "id": 868,
+      "term": "輸入する",
+      "language": "ja",
+      "chineseExplanation": "進口、輸入（從國外引進商品或物品）"
+    },
+    {
+      "id": 869,
+      "term": "事件",
+      "language": "ja",
+      "chineseExplanation": "事件、案件（也指引起關注的事情）"
+    },
+    {
+      "id": 870,
+      "term": "間接的",
+      "language": "ja",
+      "chineseExplanation": "間接的、非直接的（透過其他人或事物而產生）"
+    },
+    {
+      "id": 871,
+      "term": "膨らませる",
+      "language": "ja",
+      "chineseExplanation": "使膨脹、吹大（也指擴大想像）"
+    },
+    {
+      "id": 872,
+      "term": "知らせる",
+      "language": "ja",
+      "chineseExplanation": "通知、告知、告訴、讓某人知道"
+    },
+    {
+      "id": 873,
+      "term": "情報",
+      "language": "ja",
+      "chineseExplanation": "資訊、情報、消息、資料"
+    },
+    {
+      "id": 874,
+      "term": "怪我",
+      "language": "ja",
+      "chineseExplanation": "受傷、傷害、外傷"
+    },
+    {
+      "id": 875,
+      "term": "輸入",
+      "language": "ja",
+      "chineseExplanation": "進口、輸入"
+    },
+    {
+      "id": 876,
+      "term": "主張する",
+      "language": "ja",
+      "chineseExplanation": "主張、堅持自己的立場或意見"
+    },
+    {
+      "id": 877,
+      "term": "検査する",
+      "language": "ja",
+      "chineseExplanation": "檢查、檢驗、檢測"
+    },
+    {
+      "id": 878,
+      "term": "検査官",
+      "language": "ja",
+      "chineseExplanation": "檢查官、檢查人員、檢驗員"
+    },
+    {
+      "id": 879,
+      "term": "発明する",
+      "language": "ja",
+      "chineseExplanation": "發明、創造出新的事物"
+    },
+    {
+      "id": 880,
+      "term": "発明家",
+      "language": "ja",
+      "chineseExplanation": "發明家"
+    },
+    {
+      "id": 881,
+      "term": "調査",
+      "language": "ja",
+      "chineseExplanation": "調查、研究、查明"
+    },
+    {
+      "id": 882,
+      "term": "目に見えない",
+      "language": "ja",
+      "chineseExplanation": "看不見的、肉眼無法看見的、無形的"
+    },
+    {
+      "id": 883,
+      "term": "関わる",
+      "language": "ja",
+      "chineseExplanation": "涉及、牽涉、有關、參與"
+    },
+    {
+      "id": 884,
+      "term": "嫉妬深い",
+      "language": "ja",
+      "chineseExplanation": "善妒的、嫉妒心強的、容易吃醋的"
+    },
+    {
+      "id": 885,
+      "term": "裁判官",
+      "language": "ja",
+      "chineseExplanation": "法官、審判官"
+    },
+    {
+      "id": 886,
+      "term": "批判的",
+      "language": "ja",
+      "chineseExplanation": "批判性的、批評性的、帶有批判態度的"
+    },
+    {
+      "id": 887,
+      "term": "キット",
+      "language": "ja",
+      "chineseExplanation": "套件、組合工具、材料包、組裝套組"
+    },
+    {
+      "id": 888,
+      "term": "ひざまずく",
+      "language": "ja",
+      "chineseExplanation": "跪下、跪地、雙膝跪地"
+    },
+    {
+      "id": 889,
+      "term": "風景",
+      "language": "ja",
+      "chineseExplanation": "風景、景色、景觀、景象"
+    },
+    {
+      "id": 890,
+      "term": "導く",
+      "language": "ja",
+      "chineseExplanation": "引導、帶領、導向（也指推導出結論）"
+    },
+    {
+      "id": 891,
+      "term": "漏れる",
+      "language": "ja",
+      "chineseExplanation": "洩漏、漏出、外洩（也指遺漏、被排除在外）"
+    },
+    {
+      "id": 892,
+      "term": "跳ぶ",
+      "language": "ja",
+      "chineseExplanation": "跳躍、跳起、飛躍"
+    },
+    {
+      "id": 893,
+      "term": "長くする",
+      "language": "ja",
+      "chineseExplanation": "使變長、延長、拉長"
+    },
+    {
+      "id": 894,
+      "term": "伝説",
+      "language": "ja",
+      "chineseExplanation": "傳說、傳奇、傳奇故事"
+    },
+    {
+      "id": 895,
+      "term": "司書",
+      "language": "ja",
+      "chineseExplanation": "圖書館員、圖書管理員"
+    },
+    {
+      "id": 896,
+      "term": "口紅",
+      "language": "ja",
+      "chineseExplanation": "口紅、唇膏"
+    },
+    {
+      "id": 897,
+      "term": "文学的",
+      "language": "ja",
+      "chineseExplanation": "文學性的、具有文學氣息的、富有文學色彩的"
+    },
+    {
+      "id": 898,
+      "term": "文学",
+      "language": "ja",
+      "chineseExplanation": "文學"
+    },
+    {
+      "id": 899,
+      "term": "見つける",
+      "language": "ja",
+      "chineseExplanation": "找到、發現、尋得"
+    },
+    {
+      "id": 900,
+      "term": "場所",
+      "language": "ja",
+      "chineseExplanation": "地方、場所、地點、位置"
+    },
+    {
+      "id": 901,
+      "term": "ロッカー",
+      "language": "ja",
+      "chineseExplanation": "置物櫃、寄物櫃、儲物櫃"
+    },
+    {
+      "id": 902,
+      "term": "support",
+      "language": "en",
+      "chineseExplanation": "支持、支援、協助、援助、供養、支撐"
+    },
+    {
+      "id": 903,
+      "term": "バックアップ",
+      "language": "ja",
+      "chineseExplanation": "備份、支援、後援、提供協助"
+    },
+    {
+      "id": 904,
+      "term": "一定",
+      "language": "ja",
+      "chineseExplanation": "一定的、固定的、某種程度的、統一的"
+    },
+    {
+      "id": 905,
+      "term": "機関",
+      "language": "ja",
+      "chineseExplanation": "機構、機關、機關單位（也指機械裝置）"
+    },
+    {
+      "id": 906,
+      "term": "手当",
+      "language": "ja",
+      "chineseExplanation": "津貼、補助金、補貼（也指醫療處置、應急處理）"
+    },
+    {
+      "id": 907,
+      "term": "fall out of use",
+      "language": "en",
+      "chineseExplanation": "逐漸不再使用、變得過時、漸漸被淘汰、失去使用價值"
+    },
+    {
+      "id": 908,
+      "term": "時代遅れ",
+      "language": "ja",
+      "chineseExplanation": "過時的、落伍的、不合時代的、跟不上時代的"
+    },
+    {
+      "id": 909,
+      "term": "化粧",
+      "language": "ja",
+      "chineseExplanation": "化妝、打扮（也指化妝品）"
+    },
+    {
+      "id": 910,
+      "term": "説明書",
+      "language": "ja",
+      "chineseExplanation": "說明書、使用手冊、操作指南"
+    },
+    {
+      "id": 911,
+      "term": "手動",
+      "language": "ja",
+      "chineseExplanation": "手動、人工操作"
+    },
+    {
+      "id": 912,
+      "term": "マラソン",
+      "language": "ja",
+      "chineseExplanation": "馬拉松"
+    },
+    {
+      "id": 913,
+      "term": "行進",
+      "language": "ja",
+      "chineseExplanation": "行進、遊行、列隊前進"
+    },
+    {
+      "id": 914,
+      "term": "最大",
+      "language": "ja",
+      "chineseExplanation": "最大、最大的、最高限度"
+    },
+    {
+      "id": 915,
+      "term": "測定",
+      "language": "ja",
+      "chineseExplanation": "測量、測定"
+    },
+    {
+      "id": 916,
+      "term": "単なる",
+      "language": "ja",
+      "chineseExplanation": "單純的、只不過是、僅僅是"
+    },
+    {
+      "id": 917,
+      "term": "電子レンジ",
+      "language": "ja",
+      "chineseExplanation": "微波爐"
+    },
+    {
+      "id": 918,
+      "term": "穏やか",
+      "language": "ja",
+      "chineseExplanation": "平靜的、溫和的、平穩的、安詳的"
+    },
+    {
+      "id": 919,
+      "term": "製粉所",
+      "language": "ja",
+      "chineseExplanation": "製粉廠、磨粉工廠"
+    },
+    {
+      "id": 920,
+      "term": "鉱山",
+      "language": "ja",
+      "chineseExplanation": "礦山、礦場"
+    },
+    {
+      "id": 921,
+      "term": "私のもの",
+      "language": "ja",
+      "chineseExplanation": "我的東西、屬於我的東西"
+    },
+    {
+      "id": 922,
+      "term": "鉱物",
+      "language": "ja",
+      "chineseExplanation": "礦物、天然礦物"
+    },
+    {
+      "id": 923,
+      "term": "最小",
+      "language": "ja",
+      "chineseExplanation": "最小、最小的、最低限度"
+    },
+    {
+      "id": 924,
+      "term": "些細",
+      "language": "ja",
+      "chineseExplanation": "微不足道的、瑣碎的、細小的"
+    },
+    {
+      "id": 925,
+      "term": "奇跡",
+      "language": "ja",
+      "chineseExplanation": "奇蹟、奇蹟般的事情"
+    },
+    {
+      "id": 926,
+      "term": "惨め",
+      "language": "ja",
+      "chineseExplanation": "悲慘的、淒慘的、可憐的、狼狽的"
+    },
+    {
+      "id": 927,
+      "term": "もや",
+      "language": "ja",
+      "chineseExplanation": "薄霧、霧氣、朦朧的霧狀物"
+    },
+    {
+      "id": 928,
+      "term": "モブ",
+      "language": "ja",
+      "chineseExplanation": "路人、背景角色、無名群眾"
+    },
+    {
+      "id": 929,
+      "term": "群衆",
+      "language": "ja",
+      "chineseExplanation": "群眾、人群、大批人群"
+    },
+    {
+      "id": 930,
+      "term": "監視する",
+      "language": "ja",
+      "chineseExplanation": "監視、監控、監察"
+    },
+    {
+      "id": 931,
+      "term": "僧侶",
+      "language": "ja",
+      "chineseExplanation": "僧侶、和尚、出家修行者"
+    },
+    {
+      "id": 932,
+      "term": "山岳",
+      "language": "ja",
+      "chineseExplanation": "山岳、山區、群山"
+    },
+    {
+      "id": 933,
+      "term": "泥だらけ",
+      "language": "ja",
+      "chineseExplanation": "滿是泥巴、沾滿泥土、全身都是泥"
+    },
+    {
+      "id": 934,
+      "term": "殺人",
+      "language": "ja",
+      "chineseExplanation": "殺人、殺害他人"
+    },
+    {
+      "id": 935,
+      "term": "殺人犯",
+      "language": "ja",
+      "chineseExplanation": "殺人犯、殺害他人的犯人"
+    },
+    {
+      "id": 936,
+      "term": "つぶやく",
+      "language": "ja",
+      "chineseExplanation": "喃喃自語、低聲嘟囔、小聲說（也指在社群媒體發短文）"
+    },
+    {
+      "id": 937,
+      "term": "海軍",
+      "language": "ja",
+      "chineseExplanation": "海軍"
+    },
+    {
+      "id": 938,
+      "term": "怠る",
+      "language": "ja",
+      "chineseExplanation": "怠忽、疏忽、懈怠、沒有做好應做的事情"
+    },
+    {
+      "id": 939,
+      "term": "それにもかかわらず",
+      "language": "ja",
+      "chineseExplanation": "儘管如此、即便如此、即使那樣還是"
+    },
+    {
+      "id": 940,
+      "term": "悪夢",
+      "language": "ja",
+      "chineseExplanation": "惡夢、噩夢"
+    },
+    {
+      "id": 941,
+      "term": "高貴",
+      "language": "ja",
+      "chineseExplanation": "高貴、尊貴、崇高"
+    },
+    {
+      "id": 942,
+      "term": "でたらめ",
+      "language": "ja",
+      "chineseExplanation": "胡說八道、荒唐、亂來、毫無根據"
+    },
+    {
+      "id": 943,
+      "term": "多数",
+      "language": "ja",
+      "chineseExplanation": "多數、大部分、許多"
+    },
+    {
+      "id": 944,
+      "term": "観察する",
+      "language": "ja",
+      "chineseExplanation": "觀察、仔細觀察"
+    },
+    {
+      "id": 945,
+      "term": "継続中",
+      "language": "ja",
+      "chineseExplanation": "持續中、進行中、尚未結束"
+    },
+    {
+      "id": 946,
+      "term": "オペラ",
+      "language": "ja",
+      "chineseExplanation": "歌劇、歌劇表演"
+    },
+    {
+      "id": 947,
+      "term": "操作する",
+      "language": "ja",
+      "chineseExplanation": "操作、操控、運作"
+    },
+    {
+      "id": 948,
+      "term": "選択肢",
+      "language": "ja",
+      "chineseExplanation": "選項、可供選擇的方案、選擇範圍"
+    },
+    {
+      "id": 949,
+      "term": "有機",
+      "language": "ja",
+      "chineseExplanation": "有機的、有機物（農業、化學領域用法）"
+    },
+    {
+      "id": 950,
+      "term": "整理する",
+      "language": "ja",
+      "chineseExplanation": "整理、收拾、分類、梳理"
+    },
+    {
+      "id": 952,
+      "term": "パッド",
+      "language": "ja",
+      "chineseExplanation": "墊子、護墊、襯墊（依語境也指觸控板、滑鼠墊）"
+    },
+    {
+      "id": 953,
+      "term": "書類",
+      "language": "ja",
+      "chineseExplanation": "文件、資料、書面文件"
+    },
+    {
+      "id": 954,
+      "term": "パレード",
+      "language": "ja",
+      "chineseExplanation": "遊行、遊行隊伍、閱兵遊行"
+    },
+    {
+      "id": 955,
+      "term": "小包",
+      "language": "ja",
+      "chineseExplanation": "小包裹、小包"
+    },
+    {
+      "id": 956,
+      "term": "パーティー",
+      "language": "ja",
+      "chineseExplanation": "派對、聚會"
+    },
+    {
+      "id": 957,
+      "term": "ペニー",
+      "language": "ja",
+      "chineseExplanation": "便士（英國貨幣單位）、美分（美國一分錢硬幣）"
+    },
+    {
+      "id": 958,
+      "term": "割合",
+      "language": "ja",
+      "chineseExplanation": "比例、比率（作副詞時表示相對而言、還算）"
+    },
+    {
+      "id": 959,
+      "term": "身体的",
+      "language": "ja",
+      "chineseExplanation": "身體上的、生理上的、肉體上的"
+    },
+    {
+      "id": 960,
+      "term": "物理学",
+      "language": "ja",
+      "chineseExplanation": "物理學"
+    },
+    {
+      "id": 961,
+      "term": "パイント",
+      "language": "ja",
+      "chineseExplanation": "品脫（容量單位）"
+    },
+    {
+      "id": 962,
+      "term": "投げる",
+      "language": "ja",
+      "chineseExplanation": "丟、投、拋、扔"
+    },
+    {
+      "id": 963,
+      "term": "哀れみ",
+      "language": "ja",
+      "chineseExplanation": "憐憫、同情、憐恤"
+    },
+    {
+      "id": 964,
+      "term": "筋書き",
+      "language": "ja",
+      "chineseExplanation": "劇情大綱、故事情節、劇本安排"
+    },
+    {
+      "id": 965,
+      "term": "すもも",
+      "language": "ja",
+      "chineseExplanation": "李子"
+    },
+    {
+      "id": 966,
+      "term": "毒",
+      "language": "ja",
+      "chineseExplanation": "毒、毒藥、有害物質"
+    },
+    {
+      "id": 967,
+      "term": "政治",
+      "language": "ja",
+      "chineseExplanation": "政治"
+    },
+    {
+      "id": 968,
+      "term": "世論調査",
+      "language": "ja",
+      "chineseExplanation": "民意調查、輿論調查"
+    },
+    {
+      "id": 969,
+      "term": "汚染",
+      "language": "ja",
+      "chineseExplanation": "污染"
+    },
+    {
+      "id": 970,
+      "term": "人気",
+      "language": "ja",
+      "chineseExplanation": "人氣、受歡迎程度"
+    },
+    {
+      "id": 971,
+      "term": "部分",
+      "language": "ja",
+      "chineseExplanation": "部分、部位、局部"
+    },
+    {
+      "id": 972,
+      "term": "肖像画",
+      "language": "ja",
+      "chineseExplanation": "肖像畫、人物肖像畫"
+    },
+    {
+      "id": 973,
+      "term": "陶芸",
+      "language": "ja",
+      "chineseExplanation": "陶藝、陶瓷藝術"
+    },
+    {
+      "id": 974,
+      "term": "注ぐ",
+      "language": "ja",
+      "chineseExplanation": "倒入、注入、傾注、灌注"
+    },
+    {
+      "id": 975,
+      "term": "貧困",
+      "language": "ja",
+      "chineseExplanation": "貧困、貧窮、生活困苦"
+    },
+    {
+      "id": 976,
+      "term": "防ぐ",
+      "language": "ja",
+      "chineseExplanation": "防止、防禦、阻止、預防"
+    },
+    {
+      "id": 977,
+      "term": "以前",
+      "language": "ja",
+      "chineseExplanation": "以前、過去、從前"
+    },
+    {
+      "id": 978,
+      "term": "促進する",
+      "language": "ja",
+      "chineseExplanation": "促進、推動、加速"
+    },
+    {
+      "id": 979,
+      "term": "証拠",
+      "language": "ja",
+      "chineseExplanation": "證據、證明"
+    },
+    {
+      "id": 980,
+      "term": "財産",
+      "language": "ja",
+      "chineseExplanation": "財產、資產"
+    },
+    {
+      "id": 981,
+      "term": "出版社",
+      "language": "ja",
+      "chineseExplanation": "出版社"
+    },
+    {
+      "id": 982,
+      "term": "ポンプ",
+      "language": "ja",
+      "chineseExplanation": "幫浦、泵浦、抽水機"
+    },
+    {
+      "id": 983,
+      "term": "困惑",
+      "language": "ja",
+      "chineseExplanation": "困惑、迷惘、不知所措"
     }
   ],
   "translationPairs": [
@@ -965,6 +5994,162 @@
     {
       "a": 15,
       "b": 122
+    },
+    {
+      "a": 17,
+      "b": 652
+    },
+    {
+      "a": 18,
+      "b": 615
+    },
+    {
+      "a": 19,
+      "b": 668
+    },
+    {
+      "a": 21,
+      "b": 462
+    },
+    {
+      "a": 22,
+      "b": 639
+    },
+    {
+      "a": 23,
+      "b": 651
+    },
+    {
+      "a": 24,
+      "b": 460
+    },
+    {
+      "a": 25,
+      "b": 664
+    },
+    {
+      "a": 26,
+      "b": 612
+    },
+    {
+      "a": 27,
+      "b": 631
+    },
+    {
+      "a": 28,
+      "b": 633
+    },
+    {
+      "a": 30,
+      "b": 276
+    },
+    {
+      "a": 33,
+      "b": 907
+    },
+    {
+      "a": 34,
+      "b": 648
+    },
+    {
+      "a": 35,
+      "b": 655
+    },
+    {
+      "a": 36,
+      "b": 618
+    },
+    {
+      "a": 37,
+      "b": 641
+    },
+    {
+      "a": 38,
+      "b": 615
+    },
+    {
+      "a": 39,
+      "b": 630
+    },
+    {
+      "a": 40,
+      "b": 647
+    },
+    {
+      "a": 41,
+      "b": 487
+    },
+    {
+      "a": 43,
+      "b": 613
+    },
+    {
+      "a": 44,
+      "b": 637
+    },
+    {
+      "a": 45,
+      "b": 658
+    },
+    {
+      "a": 46,
+      "b": 649
+    },
+    {
+      "a": 47,
+      "b": 666
+    },
+    {
+      "a": 48,
+      "b": 638
+    },
+    {
+      "a": 49,
+      "b": 667
+    },
+    {
+      "a": 51,
+      "b": 645
+    },
+    {
+      "a": 53,
+      "b": 632
+    },
+    {
+      "a": 55,
+      "b": 656
+    },
+    {
+      "a": 56,
+      "b": 608
+    },
+    {
+      "a": 57,
+      "b": 609
+    },
+    {
+      "a": 58,
+      "b": 605
+    },
+    {
+      "a": 59,
+      "b": 619
+    },
+    {
+      "a": 59,
+      "b": 624
+    },
+    {
+      "a": 60,
+      "b": 654
+    },
+    {
+      "a": 61,
+      "b": 640
+    },
+    {
+      "a": 64,
+      "b": 610
     },
     {
       "a": 65,
@@ -1063,6 +6248,10 @@
       "b": 136
     },
     {
+      "a": 89,
+      "b": 660
+    },
+    {
       "a": 91,
       "b": 126
     },
@@ -1107,8 +6296,1364 @@
       "b": 141
     },
     {
+      "a": 103,
+      "b": 903
+    },
+    {
       "a": 131,
       "b": 156
+    },
+    {
+      "a": 162,
+      "b": 636
+    },
+    {
+      "a": 163,
+      "b": 611
+    },
+    {
+      "a": 166,
+      "b": 650
+    },
+    {
+      "a": 168,
+      "b": 614
+    },
+    {
+      "a": 169,
+      "b": 563
+    },
+    {
+      "a": 170,
+      "b": 620
+    },
+    {
+      "a": 171,
+      "b": 646
+    },
+    {
+      "a": 172,
+      "b": 617
+    },
+    {
+      "a": 173,
+      "b": 606
+    },
+    {
+      "a": 174,
+      "b": 642
+    },
+    {
+      "a": 176,
+      "b": 662
+    },
+    {
+      "a": 178,
+      "b": 659
+    },
+    {
+      "a": 180,
+      "b": 643
+    },
+    {
+      "a": 181,
+      "b": 603
+    },
+    {
+      "a": 182,
+      "b": 661
+    },
+    {
+      "a": 183,
+      "b": 644
+    },
+    {
+      "a": 184,
+      "b": 653
+    },
+    {
+      "a": 186,
+      "b": 607
+    },
+    {
+      "a": 188,
+      "b": 616
+    },
+    {
+      "a": 190,
+      "b": 663
+    },
+    {
+      "a": 191,
+      "b": 657
+    },
+    {
+      "a": 192,
+      "b": 665
+    },
+    {
+      "a": 195,
+      "b": 629
+    },
+    {
+      "a": 199,
+      "b": 604
+    },
+    {
+      "a": 200,
+      "b": 602
+    },
+    {
+      "a": 201,
+      "b": 621
+    },
+    {
+      "a": 204,
+      "b": 842
+    },
+    {
+      "a": 205,
+      "b": 805
+    },
+    {
+      "a": 206,
+      "b": 715
+    },
+    {
+      "a": 207,
+      "b": 691
+    },
+    {
+      "a": 209,
+      "b": 801
+    },
+    {
+      "a": 212,
+      "b": 678
+    },
+    {
+      "a": 213,
+      "b": 796
+    },
+    {
+      "a": 214,
+      "b": 967
+    },
+    {
+      "a": 215,
+      "b": 855
+    },
+    {
+      "a": 216,
+      "b": 970
+    },
+    {
+      "a": 217,
+      "b": 798
+    },
+    {
+      "a": 218,
+      "b": 681
+    },
+    {
+      "a": 219,
+      "b": 938
+    },
+    {
+      "a": 220,
+      "b": 979
+    },
+    {
+      "a": 222,
+      "b": 692
+    },
+    {
+      "a": 223,
+      "b": 807
+    },
+    {
+      "a": 224,
+      "b": 770
+    },
+    {
+      "a": 225,
+      "b": 765
+    },
+    {
+      "a": 226,
+      "b": 856
+    },
+    {
+      "a": 227,
+      "b": 711
+    },
+    {
+      "a": 228,
+      "b": 803
+    },
+    {
+      "a": 229,
+      "b": 686
+    },
+    {
+      "a": 231,
+      "b": 749
+    },
+    {
+      "a": 232,
+      "b": 958
+    },
+    {
+      "a": 233,
+      "b": 875
+    },
+    {
+      "a": 234,
+      "b": 750
+    },
+    {
+      "a": 234,
+      "b": 754
+    },
+    {
+      "a": 235,
+      "b": 843
+    },
+    {
+      "a": 237,
+      "b": 679
+    },
+    {
+      "a": 238,
+      "b": 759
+    },
+    {
+      "a": 240,
+      "b": 706
+    },
+    {
+      "a": 241,
+      "b": 680
+    },
+    {
+      "a": 242,
+      "b": 797
+    },
+    {
+      "a": 243,
+      "b": 760
+    },
+    {
+      "a": 244,
+      "b": 969
+    },
+    {
+      "a": 245,
+      "b": 717
+    },
+    {
+      "a": 246,
+      "b": 809
+    },
+    {
+      "a": 248,
+      "b": 772
+    },
+    {
+      "a": 249,
+      "b": 845
+    },
+    {
+      "a": 250,
+      "b": 955
+    },
+    {
+      "a": 251,
+      "b": 782
+    },
+    {
+      "a": 254,
+      "b": 728
+    },
+    {
+      "a": 255,
+      "b": 867
+    },
+    {
+      "a": 256,
+      "b": 756
+    },
+    {
+      "a": 257,
+      "b": 718
+    },
+    {
+      "a": 258,
+      "b": 810
+    },
+    {
+      "a": 259,
+      "b": 954
+    },
+    {
+      "a": 260,
+      "b": 866
+    },
+    {
+      "a": 261,
+      "b": 687
+    },
+    {
+      "a": 263,
+      "b": 976
+    },
+    {
+      "a": 264,
+      "b": 697
+    },
+    {
+      "a": 265,
+      "b": 978
+    },
+    {
+      "a": 266,
+      "b": 876
+    },
+    {
+      "a": 267,
+      "b": 873
+    },
+    {
+      "a": 268,
+      "b": 752
+    },
+    {
+      "a": 271,
+      "b": 747
+    },
+    {
+      "a": 272,
+      "b": 977
+    },
+    {
+      "a": 274,
+      "b": 853
+    },
+    {
+      "a": 275,
+      "b": 676
+    },
+    {
+      "a": 278,
+      "b": 813
+    },
+    {
+      "a": 280,
+      "b": 899
+    },
+    {
+      "a": 282,
+      "b": 808
+    },
+    {
+      "a": 284,
+      "b": 850
+    },
+    {
+      "a": 285,
+      "b": 787
+    },
+    {
+      "a": 286,
+      "b": 917
+    },
+    {
+      "a": 287,
+      "b": 847
+    },
+    {
+      "a": 288,
+      "b": 769
+    },
+    {
+      "a": 289,
+      "b": 886
+    },
+    {
+      "a": 290,
+      "b": 871
+    },
+    {
+      "a": 291,
+      "b": 786
+    },
+    {
+      "a": 292,
+      "b": 916
+    },
+    {
+      "a": 294,
+      "b": 741
+    },
+    {
+      "a": 295,
+      "b": 849
+    },
+    {
+      "a": 296,
+      "b": 863
+    },
+    {
+      "a": 297,
+      "b": 826
+    },
+    {
+      "a": 300,
+      "b": 918
+    },
+    {
+      "a": 301,
+      "b": 788
+    },
+    {
+      "a": 302,
+      "b": 751
+    },
+    {
+      "a": 303,
+      "b": 721
+    },
+    {
+      "a": 304,
+      "b": 817
+    },
+    {
+      "a": 306,
+      "b": 828
+    },
+    {
+      "a": 307,
+      "b": 790
+    },
+    {
+      "a": 308,
+      "b": 703
+    },
+    {
+      "a": 309,
+      "b": 909
+    },
+    {
+      "a": 311,
+      "b": 897
+    },
+    {
+      "a": 313,
+      "b": 777
+    },
+    {
+      "a": 314,
+      "b": 743
+    },
+    {
+      "a": 315,
+      "b": 859
+    },
+    {
+      "a": 316,
+      "b": 920
+    },
+    {
+      "a": 316,
+      "b": 921
+    },
+    {
+      "a": 317,
+      "b": 734
+    },
+    {
+      "a": 318,
+      "b": 961
+    },
+    {
+      "a": 320,
+      "b": 753
+    },
+    {
+      "a": 321,
+      "b": 672
+    },
+    {
+      "a": 322,
+      "b": 946
+    },
+    {
+      "a": 323,
+      "b": 699
+    },
+    {
+      "a": 324,
+      "b": 952
+    },
+    {
+      "a": 328,
+      "b": 864
+    },
+    {
+      "a": 329,
+      "b": 852
+    },
+    {
+      "a": 330,
+      "b": 844
+    },
+    {
+      "a": 332,
+      "b": 980
+    },
+    {
+      "a": 333,
+      "b": 890
+    },
+    {
+      "a": 334,
+      "b": 716
+    },
+    {
+      "a": 338,
+      "b": 865
+    },
+    {
+      "a": 339,
+      "b": 818
+    },
+    {
+      "a": 340,
+      "b": 953
+    },
+    {
+      "a": 343,
+      "b": 684
+    },
+    {
+      "a": 343,
+      "b": 906
+    },
+    {
+      "a": 344,
+      "b": 973
+    },
+    {
+      "a": 345,
+      "b": 884
+    },
+    {
+      "a": 346,
+      "b": 763
+    },
+    {
+      "a": 347,
+      "b": 932
+    },
+    {
+      "a": 348,
+      "b": 930
+    },
+    {
+      "a": 349,
+      "b": 761
+    },
+    {
+      "a": 350,
+      "b": 799
+    },
+    {
+      "a": 351,
+      "b": 882
+    },
+    {
+      "a": 352,
+      "b": 854
+    },
+    {
+      "a": 353,
+      "b": 971
+    },
+    {
+      "a": 354,
+      "b": 950
+    },
+    {
+      "a": 355,
+      "b": 944
+    },
+    {
+      "a": 356,
+      "b": 959
+    },
+    {
+      "a": 357,
+      "b": 861
+    },
+    {
+      "a": 358,
+      "b": 670
+    },
+    {
+      "a": 359,
+      "b": 700
+    },
+    {
+      "a": 360,
+      "b": 872
+    },
+    {
+      "a": 361,
+      "b": 948
+    },
+    {
+      "a": 362,
+      "b": 694
+    },
+    {
+      "a": 364,
+      "b": 874
+    },
+    {
+      "a": 365,
+      "b": 780
+    },
+    {
+      "a": 366,
+      "b": 693
+    },
+    {
+      "a": 367,
+      "b": 731
+    },
+    {
+      "a": 368,
+      "b": 669
+    },
+    {
+      "a": 369,
+      "b": 870
+    },
+    {
+      "a": 370,
+      "b": 904
+    },
+    {
+      "a": 373,
+      "b": 895
+    },
+    {
+      "a": 374,
+      "b": 901
+    },
+    {
+      "a": 376,
+      "b": 723
+    },
+    {
+      "a": 377,
+      "b": 732
+    },
+    {
+      "a": 381,
+      "b": 815
+    },
+    {
+      "a": 382,
+      "b": 724
+    },
+    {
+      "a": 382,
+      "b": 725
+    },
+    {
+      "a": 383,
+      "b": 891
+    },
+    {
+      "a": 384,
+      "b": 940
+    },
+    {
+      "a": 385,
+      "b": 910
+    },
+    {
+      "a": 385,
+      "b": 911
+    },
+    {
+      "a": 386,
+      "b": 768
+    },
+    {
+      "a": 388,
+      "b": 838
+    },
+    {
+      "a": 390,
+      "b": 708
+    },
+    {
+      "a": 391,
+      "b": 682
+    },
+    {
+      "a": 392,
+      "b": 879
+    },
+    {
+      "a": 393,
+      "b": 829
+    },
+    {
+      "a": 395,
+      "b": 975
+    },
+    {
+      "a": 396,
+      "b": 673
+    },
+    {
+      "a": 397,
+      "b": 735
+    },
+    {
+      "a": 398,
+      "b": 880
+    },
+    {
+      "a": 399,
+      "b": 851
+    },
+    {
+      "a": 400,
+      "b": 981
+    },
+    {
+      "a": 401,
+      "b": 746
+    },
+    {
+      "a": 402,
+      "b": 737
+    },
+    {
+      "a": 403,
+      "b": 675
+    },
+    {
+      "a": 405,
+      "b": 846
+    },
+    {
+      "a": 409,
+      "b": 690
+    },
+    {
+      "a": 411,
+      "b": 755
+    },
+    {
+      "a": 412,
+      "b": 671
+    },
+    {
+      "a": 414,
+      "b": 960
+    },
+    {
+      "a": 415,
+      "b": 685
+    },
+    {
+      "a": 416,
+      "b": 710
+    },
+    {
+      "a": 417,
+      "b": 914
+    },
+    {
+      "a": 418,
+      "b": 868
+    },
+    {
+      "a": 419,
+      "b": 729
+    },
+    {
+      "a": 420,
+      "b": 712
+    },
+    {
+      "a": 421,
+      "b": 722
+    },
+    {
+      "a": 423,
+      "b": 701
+    },
+    {
+      "a": 424,
+      "b": 949
+    },
+    {
+      "a": 425,
+      "b": 794
+    },
+    {
+      "a": 426,
+      "b": 925
+    },
+    {
+      "a": 427,
+      "b": 983
+    },
+    {
+      "a": 429,
+      "b": 719
+    },
+    {
+      "a": 430,
+      "b": 894
+    },
+    {
+      "a": 431,
+      "b": 840
+    },
+    {
+      "a": 432,
+      "b": 713
+    },
+    {
+      "a": 433,
+      "b": 739
+    },
+    {
+      "a": 434,
+      "b": 698
+    },
+    {
+      "a": 436,
+      "b": 869
+    },
+    {
+      "a": 438,
+      "b": 836
+    },
+    {
+      "a": 439,
+      "b": 883
+    },
+    {
+      "a": 442,
+      "b": 947
+    },
+    {
+      "a": 443,
+      "b": 823
+    },
+    {
+      "a": 445,
+      "b": 962
+    },
+    {
+      "a": 446,
+      "b": 922
+    },
+    {
+      "a": 447,
+      "b": 913
+    },
+    {
+      "a": 448,
+      "b": 941
+    },
+    {
+      "a": 450,
+      "b": 928
+    },
+    {
+      "a": 450,
+      "b": 929
+    },
+    {
+      "a": 451,
+      "b": 968
+    },
+    {
+      "a": 452,
+      "b": 791
+    },
+    {
+      "a": 454,
+      "b": 927
+    },
+    {
+      "a": 455,
+      "b": 740
+    },
+    {
+      "a": 457,
+      "b": 834
+    },
+    {
+      "a": 458,
+      "b": 835
+    },
+    {
+      "a": 459,
+      "b": 881
+    },
+    {
+      "a": 461,
+      "b": 695
+    },
+    {
+      "a": 463,
+      "b": 820
+    },
+    {
+      "a": 465,
+      "b": 964
+    },
+    {
+      "a": 467,
+      "b": 924
+    },
+    {
+      "a": 468,
+      "b": 831
+    },
+    {
+      "a": 469,
+      "b": 877
+    },
+    {
+      "a": 470,
+      "b": 793
+    },
+    {
+      "a": 472,
+      "b": 942
+    },
+    {
+      "a": 473,
+      "b": 982
+    },
+    {
+      "a": 474,
+      "b": 892
+    },
+    {
+      "a": 475,
+      "b": 773
+    },
+    {
+      "a": 477,
+      "b": 705
+    },
+    {
+      "a": 479,
+      "b": 912
+    },
+    {
+      "a": 480,
+      "b": 745
+    },
+    {
+      "a": 481,
+      "b": 819
+    },
+    {
+      "a": 482,
+      "b": 704
+    },
+    {
+      "a": 483,
+      "b": 781
+    },
+    {
+      "a": 484,
+      "b": 885
+    },
+    {
+      "a": 485,
+      "b": 839
+    },
+    {
+      "a": 486,
+      "b": 934
+    },
+    {
+      "a": 489,
+      "b": 812
+    },
+    {
+      "a": 490,
+      "b": 893
+    },
+    {
+      "a": 492,
+      "b": 775
+    },
+    {
+      "a": 494,
+      "b": 720
+    },
+    {
+      "a": 495,
+      "b": 806
+    },
+    {
+      "a": 496,
+      "b": 767
+    },
+    {
+      "a": 497,
+      "b": 889
+    },
+    {
+      "a": 498,
+      "b": 714
+    },
+    {
+      "a": 499,
+      "b": 937
+    },
+    {
+      "a": 500,
+      "b": 841
+    },
+    {
+      "a": 503,
+      "b": 830
+    },
+    {
+      "a": 504,
+      "b": 674
+    },
+    {
+      "a": 505,
+      "b": 736
+    },
+    {
+      "a": 506,
+      "b": 963
+    },
+    {
+      "a": 507,
+      "b": 792
+    },
+    {
+      "a": 508,
+      "b": 923
+    },
+    {
+      "a": 510,
+      "b": 919
+    },
+    {
+      "a": 511,
+      "b": 789
+    },
+    {
+      "a": 512,
+      "b": 827
+    },
+    {
+      "a": 513,
+      "b": 733
+    },
+    {
+      "a": 514,
+      "b": 837
+    },
+    {
+      "a": 517,
+      "b": 764
+    },
+    {
+      "a": 518,
+      "b": 933
+    },
+    {
+      "a": 519,
+      "b": 802
+    },
+    {
+      "a": 521,
+      "b": 974
+    },
+    {
+      "a": 522,
+      "b": 956
+    },
+    {
+      "a": 523,
+      "b": 821
+    },
+    {
+      "a": 525,
+      "b": 783
+    },
+    {
+      "a": 527,
+      "b": 688
+    },
+    {
+      "a": 530,
+      "b": 857
+    },
+    {
+      "a": 531,
+      "b": 887
+    },
+    {
+      "a": 532,
+      "b": 935
+    },
+    {
+      "a": 533,
+      "b": 804
+    },
+    {
+      "a": 534,
+      "b": 740
+    },
+    {
+      "a": 535,
+      "b": 862
+    },
+    {
+      "a": 537,
+      "b": 779
+    },
+    {
+      "a": 538,
+      "b": 900
+    },
+    {
+      "a": 539,
+      "b": 738
+    },
+    {
+      "a": 542,
+      "b": 878
+    },
+    {
+      "a": 543,
+      "b": 757
+    },
+    {
+      "a": 544,
+      "b": 832
+    },
+    {
+      "a": 545,
+      "b": 965
+    },
+    {
+      "a": 547,
+      "b": 811
+    },
+    {
+      "a": 548,
+      "b": 848
+    },
+    {
+      "a": 549,
+      "b": 943
+    },
+    {
+      "a": 550,
+      "b": 696
+    },
+    {
+      "a": 551,
+      "b": 774
+    },
+    {
+      "a": 552,
+      "b": 795
+    },
+    {
+      "a": 553,
+      "b": 833
+    },
+    {
+      "a": 554,
+      "b": 758
+    },
+    {
+      "a": 555,
+      "b": 966
+    },
+    {
+      "a": 557,
+      "b": 926
+    },
+    {
+      "a": 558,
+      "b": 936
+    },
+    {
+      "a": 560,
+      "b": 689
+    },
+    {
+      "a": 561,
+      "b": 888
+    },
+    {
+      "a": 562,
+      "b": 766
+    },
+    {
+      "a": 564,
+      "b": 677
+    },
+    {
+      "a": 567,
+      "b": 939
+    },
+    {
+      "a": 568,
+      "b": 814
+    },
+    {
+      "a": 569,
+      "b": 742
+    },
+    {
+      "a": 570,
+      "b": 776
+    },
+    {
+      "a": 571,
+      "b": 858
+    },
+    {
+      "a": 572,
+      "b": 945
+    },
+    {
+      "a": 574,
+      "b": 896
+    },
+    {
+      "a": 576,
+      "b": 730
+    },
+    {
+      "a": 578,
+      "b": 822
+    },
+    {
+      "a": 579,
+      "b": 915
+    },
+    {
+      "a": 580,
+      "b": 957
+    },
+    {
+      "a": 581,
+      "b": 748
+    },
+    {
+      "a": 582,
+      "b": 785
+    },
+    {
+      "a": 583,
+      "b": 707
+    },
+    {
+      "a": 584,
+      "b": 762
+    },
+    {
+      "a": 586,
+      "b": 931
+    },
+    {
+      "a": 587,
+      "b": 972
+    },
+    {
+      "a": 588,
+      "b": 800
+    },
+    {
+      "a": 590,
+      "b": 683
+    },
+    {
+      "a": 590,
+      "b": 905
+    },
+    {
+      "a": 592,
+      "b": 744
+    },
+    {
+      "a": 593,
+      "b": 898
+    },
+    {
+      "a": 594,
+      "b": 816
+    },
+    {
+      "a": 595,
+      "b": 778
+    },
+    {
+      "a": 596,
+      "b": 727
+    },
+    {
+      "a": 597,
+      "b": 860
+    },
+    {
+      "a": 599,
+      "b": 825
+    },
+    {
+      "a": 600,
+      "b": 726
+    },
+    {
+      "a": 601,
+      "b": 771
+    },
+    {
+      "a": 622,
+      "b": 784
+    },
+    {
+      "a": 628,
+      "b": 824
+    },
+    {
+      "a": 634,
+      "b": 709
+    },
+    {
+      "a": 635,
+      "b": 908
+    },
+    {
+      "a": 702,
+      "b": 902
     }
   ]
 }

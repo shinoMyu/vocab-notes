@@ -40,7 +40,7 @@ import static com.vocabnotes.constant.RelationTypes.*;
 public class RelationRecommendationService {
 
     // 與 evaluation/recommendation-lib.mjs 的同名常數互為對照，修改時兩邊一起改
-    private static final double SIMILARITY_THRESHOLD = 0.08;
+    private static final double SIMILARITY_THRESHOLD = 0.05;
     private static final int MAX_RECOMMENDATIONS = 5;
 
     private record EntryVector(

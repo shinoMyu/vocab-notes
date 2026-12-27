@@ -7,7 +7,7 @@ const evaluationDir = path.dirname(fileURLToPath(import.meta.url));
 export const STUB_EXPLANATION = "（待補）";
 
 // 與後端 RelationRecommendationService 的同名常數互為對照，修改時兩邊一起改
-export const SIMILARITY_THRESHOLD = 0.08;
+export const SIMILARITY_THRESHOLD = 0.05;
 export const MAX_RECOMMENDATIONS = 5;
 
 // 與後端 TextTokenizer.tokenizeChineseBigrams 相同：連續漢字切相鄰兩字
@@ -51,6 +51,12 @@ export function loadRecommendationCorpus(
       (corpus.translationPairs ?? []).map(({ a, b }) => pairKey(a, b))
     ),
   };
+}
+
+export function sampleSourceIds(corpus) {
+  return corpus.sample?.sourceIds?.length
+    ? corpus.sample.sourceIds
+    : corpus.entries.map((entry) => entry.id);
 }
 
 // 與 RelationRecommendationService.buildVectors 相同的 TF-IDF 與餘弦相似度

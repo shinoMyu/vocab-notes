@@ -1,6 +1,8 @@
-// 關聯推薦評測：讀取 recommendation-review.csv 的人工標註，對每條詞條的
+// 關聯推薦評測：讀取 recommendation-review.csv 的人工標註，對抽樣來源詞條的
 // 跨語言推薦清單計算 Precision@5、Recall@5、MRR@5、nDCG@5 與覆蓋率，
-// 並掃描不同相似度門檻。
+// 並掃描不同相似度門檻。標註只需涵蓋每個抽樣來源的前 5 名候選
+// （由 build-recommendation-review.mjs 產生）；較高門檻的推薦清單一定是
+// 最低門檻前 5 名的前綴，因此其餘候選詞條對不影響任何門檻的排序。
 //
 // 用法：
 //   node evaluation/run-recommendation-eval.mjs
@@ -18,6 +20,7 @@ import {
   pairKey,
   parseCsv,
   readCsvText,
+  sampleSourceIds,
   scoreAllCandidatePairs,
 } from "./recommendation-lib.mjs";
 import { parseArgs, writeCsv } from "./eval-helpers.mjs";
@@ -35,7 +38,7 @@ const reviewPath = path.isAbsolute(reviewArg)
   : path.join(scriptDir, reviewArg);
 
 const corpus = loadRecommendationCorpus();
-const entryIds = corpus.entries.map((entry) => entry.id);
+const sourceIds = sampleSourceIds(corpus);
 const languageById = new Map(
   corpus.entries.map((entry) => [entry.id, entry.language])
 );
@@ -68,11 +71,13 @@ const indexNo = columnIndex("編號");
 const indexFirstId = columnIndex("詞條1_ID");
 const indexSecondId = columnIndex("詞條2_ID");
 const indexLabel = columnIndex("標註");
+const indexConfirm = header.indexOf("人工確認");
 
 const goldByPair = new Map();
 const emptyLabels = [];
 const invalidLabels = [];
 const labelCounts = { 0: 0, 1: 0, 2: 0 };
+let confirmedCount = 0;
 
 for (const [offset, row] of rows.slice(1).entries()) {
   const label = (row[indexLabel] ?? "").trim();
@@ -86,6 +91,8 @@ for (const [offset, row] of rows.slice(1).entries()) {
     invalidLabels.push(`${rowLabel}(${label})`);
     continue;
   }
+
+  if ((row[indexConfirm] ?? "").trim() === "已確認") confirmedCount += 1;
 
   const firstId = Number(row[indexFirstId]);
   const secondId = Number(row[indexSecondId]);
@@ -114,18 +121,39 @@ if (emptyLabels.length > 0 || invalidLabels.length > 0) {
   throw new Error(messages.join("\n"));
 }
 
-const unlabeledCandidates = candidatePairs.filter(
-  (pair) => !goldByPair.has(pairKey(pair.aId, pair.bId))
-);
+const poolKeys = new Set();
 
-if (unlabeledCandidates.length > 0) {
+for (const sourceId of sourceIds) {
+  const candidates = [];
+
+  for (const pair of candidatePairs) {
+    if (pair.aId === sourceId) candidates.push({ other: pair.bId, pair });
+    else if (pair.bId === sourceId) candidates.push({ other: pair.aId, pair });
+  }
+
+  candidates.sort(
+    (first, second) =>
+      second.pair.score - first.pair.score || first.other - second.other
+  );
+
+  for (const { pair } of candidates.slice(0, k)) {
+    poolKeys.add(pairKey(pair.aId, pair.bId));
+  }
+}
+
+const unlabeledPool = [...poolKeys].filter((key) => !goldByPair.has(key));
+
+if (unlabeledPool.length > 0) {
   throw new Error(
-    `有 ${unlabeledCandidates.length} 對候選詞條對不在標註檔中：` +
-      unlabeledCandidates
-        .map((pair) => `${pair.aId}-${pair.bId}`)
-        .join("、")
+    `有 ${unlabeledPool.length} 對抽樣候選詞條對不在標註檔中：` +
+      unlabeledPool.join("、")
   );
 }
+
+const annotationStatus =
+  goldByPair.size > 0 && confirmedCount === goldByPair.size
+    ? "confirmed"
+    : null;
 
 const relevantBySource = new Map();
 
@@ -210,7 +238,7 @@ function aggregate(sourceIds, rankedBySource) {
 
 function rankedLists(threshold) {
   const rankedBySource = new Map(
-    entryIds.map((entryId) => [entryId, []])
+    sourceIds.map((sourceId) => [sourceId, []])
   );
 
   for (const pair of candidatePairs) {
@@ -244,13 +272,13 @@ const evaluationRows = thresholds.map((threshold) => {
 
   return {
     threshold,
-    all: aggregate(entryIds, ranked),
+    all: aggregate(sourceIds, ranked),
     enToJa: aggregate(
-      entryIds.filter((entryId) => languageById.get(entryId) === "en"),
+      sourceIds.filter((sourceId) => languageById.get(sourceId) === "en"),
       ranked
     ),
     jaToEn: aggregate(
-      entryIds.filter((entryId) => languageById.get(entryId) === "ja"),
+      sourceIds.filter((sourceId) => languageById.get(sourceId) === "ja"),
       ranked
     ),
   };
@@ -261,8 +289,9 @@ const fixed = (value) => (value === null ? "-" : value.toFixed(3));
 const pad = (text, width) => String(text).padEnd(width, " ");
 
 console.log(
-  `\n推薦評測  corpus=${corpus.entries.length} 筆  k=${k}  候選詞條對=${candidatePairs.length}  已標註=${goldByPair.size}` +
-    `（2:${labelCounts[2]} / 1:${labelCounts[1]} / 0:${labelCounts[0]}）`
+  `\n推薦評測  corpus=${corpus.entries.length} 筆  抽樣來源=${sourceIds.length}  k=${k}  候選詞條對(全語料)=${candidatePairs.length}  標註詞條對=${goldByPair.size}` +
+    `（2:${labelCounts[2]} / 1:${labelCounts[1]} / 0:${labelCounts[0]}）` +
+    `  人工確認=${annotationStatus === "confirmed" ? `已確認 ${confirmedCount}/${goldByPair.size}` : `未確認 ${confirmedCount}/${goldByPair.size}`}`
 );
 console.log(
   `\n${pad("門檻", 8)}${pad("覆蓋率", 10)}${pad("平均推薦", 10)}${pad("P@5", 10)}${pad("R@5", 10)}${pad("MRR@5", 10)}${pad("nDCG@5", 10)}相關詞條來源數`
@@ -341,9 +370,12 @@ fs.writeFileSync(
     {
       generatedAt: new Date().toISOString(),
       corpusSize: corpus.entries.length,
+      sampledSourceCount: sourceIds.length,
       candidatePairs: candidatePairs.length,
+      poolPairs: poolKeys.size,
       labeledPairs: goldByPair.size,
       labelCounts,
+      annotationStatus,
       k,
       thresholds: evaluationRows,
     },
