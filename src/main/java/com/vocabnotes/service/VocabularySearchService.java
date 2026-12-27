@@ -1,5 +1,6 @@
 package com.vocabnotes.service;
 
+import com.vocabnotes.constant.NoteCategories;
 import com.vocabnotes.dto.SearchIndexStatus;
 import com.vocabnotes.dto.SearchResponse;
 import com.vocabnotes.dto.VocabularySearchResult;
@@ -31,12 +32,10 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
@@ -59,8 +58,6 @@ public class VocabularySearchService {
     // 「令人」會被中文分詞器拆成「令」「人」，單字查「人」時要排除這種非指人的用法
     private static final String REN = "人";
     private static final String NON_PERSON_REN_COMPOUND = "令人";
-    private static final Set<String> NOTE_TYPES =
-            Set.of("GRAMMAR", "PROGRAMMING", "GENERAL");
 
     private final VocabularyEntryRepository vocabularyRepository;
     private final KnowledgeNoteRepository noteRepository;
@@ -320,8 +317,8 @@ public class VocabularySearchService {
         queryTokens.put(SearchField.NOTE_TITLE, noteQueryTokens);
         queryTokens.put(SearchField.NOTE_CONTENT, noteQueryTokens);
 
-        Set<String> queryBigrams = new HashSet<>(
-                tokenizer.tokenizeChineseBigrams(query));
+        RelevanceGate.QueryContext relevanceQuery =
+                RelevanceGate.QueryContext.from(index, query, tokenizer);
 
         List<Bm25Scorer.ScoredDocument> filtered = new ArrayList<>();
         boolean isSingleRenQuery = REN.equals(query);
@@ -344,7 +341,7 @@ public class VocabularySearchService {
             }
 
             if (!RelevanceGate.passes(
-                    index, document, queryTokens, queryBigrams, tokenizer)) {
+                    index, document, queryTokens, relevanceQuery)) {
                 continue;
             }
 
@@ -575,7 +572,7 @@ public class VocabularySearchService {
 
         String normalized = noteType.trim().toUpperCase(Locale.ROOT);
 
-        if (!NOTE_TYPES.contains(normalized)) {
+        if (!NoteCategories.NOTE_TYPES.contains(normalized)) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "筆記型別必須是 GRAMMAR、PROGRAMMING 或 GENERAL");

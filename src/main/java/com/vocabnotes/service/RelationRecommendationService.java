@@ -131,6 +131,8 @@ public class RelationRecommendationService {
                 VOCABULARY, RELATED);
 
         int limit = Math.min(MAX_RECOMMENDATIONS, candidates.size());
+        List<KnowledgeRelation> newRelations = new ArrayList<>();
+
         for (int index = 0; index < limit; index++) {
             ScoredCandidate candidate = candidates.get(index);
             KnowledgeRelation relation = new KnowledgeRelation();
@@ -141,8 +143,10 @@ public class RelationRecommendationService {
             relation.setRelationType(RELATED);
             relation.setSimilarityScore(roundScore(candidate.score()));
             relation.setConfirmed(false);
-            relationRepository.save(relation);
+            newRelations.add(relation);
         }
+
+        relationRepository.saveAll(newRelations);
 
         return buildSummary(entryId);
     }

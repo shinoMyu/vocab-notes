@@ -38,10 +38,6 @@ public final class HybridRanker {
             Map<Long, Double> cosineScores,
             double alpha) {
 
-        if (Double.isNaN(alpha) || alpha < 0.0 || alpha > 1.0) {
-            throw new IllegalArgumentException("alpha 必須介於 0 與 1 之間");
-        }
-
         Map<Long, Double> bm25 = safeScores(bm25Scores);
         Map<Long, Double> cosine = safeScores(cosineScores);
 

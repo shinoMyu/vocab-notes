@@ -24,19 +24,30 @@ public final class InvertedIndex {
     private final Map<SearchField, Double> avgFieldLengths;
     private final Map<SearchField, Integer> fieldDocCounts;
     private final Map<Long, SearchDocument> documents;
+    private final Map<Long, DocumentTerms> documentTerms;
+
+    public record DocumentTerms(
+            Set<String> chineseBigrams,
+            Set<Integer> hanCharacters) {
+    }
+
+    private static final DocumentTerms EMPTY_TERMS =
+            new DocumentTerms(Set.of(), Set.of());
 
     private InvertedIndex(
             Map<Long, SearchDocument> documents,
             Map<SearchField, Map<String, Map<Long, Integer>>> postings,
             Map<SearchField, Map<Long, Integer>> fieldLengths,
             Map<SearchField, Double> avgFieldLengths,
-            Map<SearchField, Integer> fieldDocCounts) {
+            Map<SearchField, Integer> fieldDocCounts,
+            Map<Long, DocumentTerms> documentTerms) {
 
         this.documents = documents;
         this.postings = postings;
         this.fieldLengths = fieldLengths;
         this.avgFieldLengths = avgFieldLengths;
         this.fieldDocCounts = fieldDocCounts;
+        this.documentTerms = documentTerms;
     }
 
     public static InvertedIndex empty() {
@@ -61,7 +72,8 @@ public final class InvertedIndex {
                 Collections.unmodifiableMap(postings),
                 Collections.unmodifiableMap(fieldLengths),
                 Collections.unmodifiableMap(avgFieldLengths),
-                Collections.unmodifiableMap(fieldDocCounts)
+                Collections.unmodifiableMap(fieldDocCounts),
+                Map.of()
         );
     }
 
@@ -77,6 +89,7 @@ public final class InvertedIndex {
         Map<SearchField, Long> totalLengths = new EnumMap<>(SearchField.class);
         Map<SearchField, Integer> fieldDocCounts =
                 new EnumMap<>(SearchField.class);
+        Map<Long, DocumentTerms> documentTerms = new HashMap<>();
 
         for (SearchField field : SearchField.values()) {
             postings.put(field, new HashMap<>());
@@ -87,6 +100,8 @@ public final class InvertedIndex {
 
         for (SearchDocument document : documents) {
             documentMap.put(document.key(), document);
+            documentTerms.put(
+                    document.key(), analyzeDocument(document, tokenizer));
 
             for (SearchField field : SearchField.values()) {
                 List<String> tokens = tokensForField(tokenizer, field, document);
@@ -136,7 +151,8 @@ public final class InvertedIndex {
                 Collections.unmodifiableMap(postings),
                 Collections.unmodifiableMap(fieldLengths),
                 Collections.unmodifiableMap(avgFieldLengths),
-                Collections.unmodifiableMap(fieldDocCounts)
+                Collections.unmodifiableMap(fieldDocCounts),
+                Collections.unmodifiableMap(documentTerms)
         );
     }
 
@@ -154,13 +170,19 @@ public final class InvertedIndex {
 
         Map<Long, SearchDocument> updatedDocuments =
                 new LinkedHashMap<>(documents);
+        Map<Long, DocumentTerms> updatedTerms =
+                new HashMap<>(documentTerms);
 
         for (Map.Entry<Long, SearchDocument> change :
                 replacements.entrySet()) {
             if (change.getValue() == null) {
                 updatedDocuments.remove(change.getKey());
+                updatedTerms.remove(change.getKey());
             } else {
                 updatedDocuments.put(change.getKey(), change.getValue());
+                updatedTerms.put(
+                        change.getKey(),
+                        analyzeDocument(change.getValue(), tokenizer));
             }
         }
 
@@ -228,7 +250,8 @@ public final class InvertedIndex {
                 Collections.unmodifiableMap(updatedPostings),
                 Collections.unmodifiableMap(updatedFieldLengths),
                 Collections.unmodifiableMap(updatedAvgFieldLengths),
-                Collections.unmodifiableMap(updatedFieldDocCounts)
+                Collections.unmodifiableMap(updatedFieldDocCounts),
+                Collections.unmodifiableMap(updatedTerms)
         );
     }
 
@@ -335,6 +358,30 @@ public final class InvertedIndex {
         return "ja".equals(document.language())
                 ? tokenizer.tokenizeJapanese(text)
                 : tokenizer.tokenizeChinese(text);
+    }
+
+    private static DocumentTerms analyzeDocument(
+            SearchDocument document,
+            TextTokenizer tokenizer) {
+
+        String text = document.title() + "\n" + document.body();
+        Set<String> bigrams = new HashSet<>(
+                tokenizer.tokenizeChineseBigrams(text));
+        Set<Integer> hanCharacters = new HashSet<>();
+
+        text.codePoints()
+                .filter(codePoint ->
+                        Character.UnicodeScript.of(codePoint)
+                                == Character.UnicodeScript.HAN)
+                .forEach(hanCharacters::add);
+
+        return new DocumentTerms(
+                Collections.unmodifiableSet(bigrams),
+                Collections.unmodifiableSet(hanCharacters));
+    }
+
+    public DocumentTerms documentTerms(long documentId) {
+        return documentTerms.getOrDefault(documentId, EMPTY_TERMS);
     }
 
     public Collection<SearchDocument> documents() {

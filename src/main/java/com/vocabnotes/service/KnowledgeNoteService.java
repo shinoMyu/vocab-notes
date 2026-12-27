@@ -36,9 +36,6 @@ import java.util.stream.Collectors;
 @Service
 public class KnowledgeNoteService {
 
-    private static final Set<String> NOTE_TYPES =
-            Set.of("GRAMMAR", "PROGRAMMING", "GENERAL");
-
     private final KnowledgeNoteRepository noteRepository;
     private final KnowledgeRelationRepository relationRepository;
     private final VocabularyEntryRepository vocabularyRepository;
@@ -438,7 +435,7 @@ public class KnowledgeNoteService {
                 ? null
                 : value.trim().toUpperCase(Locale.ROOT);
 
-        if (type == null || !NOTE_TYPES.contains(type)) {
+        if (type == null || !NoteCategories.NOTE_TYPES.contains(type)) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "筆記類型必須是 GRAMMAR、PROGRAMMING 或 GENERAL");

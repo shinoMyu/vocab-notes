@@ -2,6 +2,7 @@ package com.vocabnotes.search;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -21,6 +22,14 @@ class RelevanceGateTest {
     private final InvertedIndex index = InvertedIndex.build(
             List.of(vocabulary, note, englishNote), tokenizer);
 
+    private RelevanceGate.QueryContext context(
+            InvertedIndex target,
+            Set<String> bigrams) {
+
+        return RelevanceGate.QueryContext.from(
+                target, String.join(" ", bigrams), tokenizer);
+    }
+
     @Test
     void vocabularyPassesThroughSharedBigram() {
 
@@ -28,8 +37,7 @@ class RelevanceGateTest {
                 index,
                 vocabulary,
                 Map.of(SearchField.EXPLANATION, List.of("對", "某")),
-                Set.of("某件"),
-                tokenizer));
+                context(index, Set.of("某件"))));
     }
 
     @Test
@@ -39,8 +47,7 @@ class RelevanceGateTest {
                 index,
                 vocabulary,
                 Map.of(SearchField.EXPLANATION, List.of("感")),
-                Set.of("感疑", "惑對", "某事"),
-                tokenizer));
+                context(index, Set.of("感疑", "惑對", "疑感"))));
     }
 
     @Test
@@ -50,8 +57,7 @@ class RelevanceGateTest {
                 index,
                 vocabulary,
                 Map.of(SearchField.EXPLANATION, List.of("對")),
-                Set.of("好奇", "奇想"),
-                tokenizer));
+                context(index, Set.of("好奇", "奇想"))));
     }
 
     @Test
@@ -61,8 +67,7 @@ class RelevanceGateTest {
                 index,
                 note,
                 Map.of(SearchField.NOTE_CONTENT, List.of("條件")),
-                Set.of(),
-                tokenizer));
+                context(index, Set.of())));
     }
 
     @Test
@@ -72,8 +77,7 @@ class RelevanceGateTest {
                 index,
                 englishNote,
                 Map.of(SearchField.NOTE_TITLE, List.of("hook")),
-                Set.of("好奇", "奇想"),
-                tokenizer));
+                context(index, Set.of("好奇", "奇想"))));
     }
 
     @Test
@@ -83,8 +87,7 @@ class RelevanceGateTest {
                 index,
                 note,
                 Map.of(SearchField.NOTE_CONTENT, List.of("感到")),
-                Set.of("滿意"),
-                tokenizer));
+                context(index, Set.of("滿意"))));
     }
 
     @Test
@@ -94,31 +97,64 @@ class RelevanceGateTest {
                 index,
                 note,
                 Map.of(SearchField.NOTE_CONTENT, List.of("感到")),
-                Set.of("感到", "好奇", "奇想", "想到"),
-                tokenizer));
+                context(index, Set.of("感到", "好奇", "奇想", "想到"))));
         assertTrue(RelevanceGate.passes(
                 index,
                 note,
                 Map.of(SearchField.NOTE_CONTENT, List.of("感到")),
-                Set.of("感到", "滿意", "好奇", "奇想"),
-                tokenizer));
+                context(index, Set.of("感到", "滿意", "好奇", "奇想"))));
     }
 
     @Test
-    void noteMustShareAtLeastOneThirdOfQueryBigrams() {
+    void longNoteQueryRequiresIdfWeightedCoverage() {
 
         assertFalse(RelevanceGate.passes(
                 index,
                 note,
                 Map.of(SearchField.NOTE_CONTENT, List.of("感到")),
-                Set.of("滿意", "感到", "另外", "別的", "文字", "詞語", "測試"),
-                tokenizer));
+                context(index, Set.of(
+                        "感到", "滿意", "好奇", "奇想", "另外", "別的"))));
+    }
+
+    @Test
+    void longNoteQueryRejectsOnlyCommonBigrams() {
+
+        List<SearchDocument> documents = new ArrayList<>();
+        for (int id = 10; id < 23; id++) {
+            documents.add(SearchDocument.note(
+                    id, "PROGRAMMING", null,
+                    "筆記" + id, "東西 回到 原本 狀態"));
+        }
+
+        InvertedIndex commonIndex = InvertedIndex.build(documents, tokenizer);
+
+        assertFalse(RelevanceGate.passes(
+                commonIndex,
+                documents.get(0),
+                Map.of(),
+                context(commonIndex, Set.of("東西", "回到", "原本", "狀態"))));
+    }
+
+    @Test
+    void longNoteQueryPassesWithRareBigram() {
+
+        List<SearchDocument> documents = new ArrayList<>();
+        for (int id = 10; id < 22; id++) {
+            documents.add(SearchDocument.note(
+                    id, "PROGRAMMING", null,
+                    "筆記" + id, "東西 回到 原本 狀態"));
+        }
+
+        SearchDocument rareNote = SearchDocument.note(
+                22, "PROGRAMMING", null, "還原", "東西 回到 原本 狀態 詞語");
+        documents.add(rareNote);
+        InvertedIndex rareIndex = InvertedIndex.build(documents, tokenizer);
+
         assertTrue(RelevanceGate.passes(
-                index,
-                note,
-                Map.of(SearchField.NOTE_CONTENT, List.of("感到")),
-                Set.of("滿意", "感到", "另外", "別的", "文字", "詞語"),
-                tokenizer));
+                rareIndex,
+                rareNote,
+                Map.of(),
+                context(rareIndex, Set.of("東西", "回到", "原本", "狀態", "詞語"))));
     }
 
     @Test
@@ -128,7 +164,6 @@ class RelevanceGateTest {
                 index,
                 note,
                 Map.of(SearchField.NOTE_CONTENT, List.of("感到")),
-                Set.of("好奇"),
-                tokenizer));
+                context(index, Set.of("好奇"))));
     }
 }

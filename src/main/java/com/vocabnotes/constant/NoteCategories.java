@@ -17,6 +17,9 @@ public final class NoteCategories {
     public static final List<String> PROGRAMMING = List.of(
             "程式語言", "資料結構", "演算法", "前端", "後端", "資料庫", "工具", "架構");
 
+    public static final Set<String> NOTE_TYPES =
+            Set.of("GRAMMAR", "PROGRAMMING", "GENERAL");
+
     // GENERAL 目前沒有分類欄位，只接受空清單
     private static final Map<String, Set<String>> ALLOWED_BY_TYPE = Map.of(
             "GRAMMAR", Set.copyOf(GRAMMAR),

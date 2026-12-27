@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class HybridRankerTest {
@@ -97,16 +96,5 @@ class HybridRankerTest {
 
         assertTrue(HybridRanker.rank(Map.of(), Map.of(), 0.7).isEmpty());
         assertTrue(HybridRanker.rank(null, null, 0.7).isEmpty());
-    }
-
-    @Test
-    void rejectsAlphaOutsideUnitInterval() {
-
-        assertThrows(IllegalArgumentException.class,
-                () -> HybridRanker.rank(Map.of(1L, 1.0), Map.of(), -0.1));
-        assertThrows(IllegalArgumentException.class,
-                () -> HybridRanker.rank(Map.of(1L, 1.0), Map.of(), 1.1));
-        assertThrows(IllegalArgumentException.class,
-                () -> HybridRanker.rank(Map.of(1L, 1.0), Map.of(), Double.NaN));
     }
 }

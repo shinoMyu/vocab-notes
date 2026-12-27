@@ -4,10 +4,10 @@ export const NOTE_SORT_OPTIONS = [
   { value: "title", label: "標題" },
 ];
 
-export const NOTE_GROUP_PREVIEW_COUNT = 2;
+const NOTE_GROUP_PREVIEW_COUNT = 2;
 
 // 每組先挑查看次數最多的前兩篇，其餘維持原本排序
-export function orderGroupNotes(notes) {
+function orderGroupNotes(notes) {
   if (notes.length <= NOTE_GROUP_PREVIEW_COUNT) return notes;
 
   const pinned = notes

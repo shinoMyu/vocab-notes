@@ -1,4 +1,4 @@
-export const LANGUAGES = {
+const LANGUAGES = {
   en: {
     code: "en",
     name: "英文",
@@ -45,7 +45,7 @@ export function getLanguageMeta(language) {
   return LANGUAGES[language] ?? LANGUAGES.en;
 }
 
-export const partOfSpeechOptions = {
+const partOfSpeechOptions = {
   en: [
     { label: "名詞", value: "n." },
     { label: "動詞", value: "v." },
@@ -137,7 +137,7 @@ export const inflectionLabels = {
 };
 
 // 依詞性決定要顯示哪些詞形變化
-export const inflectionLabelsByPartOfSpeech = {
+const inflectionLabelsByPartOfSpeech = {
   en: {
     "n.": ["名詞複數"],
     "v.": ["第三人稱單數", "過去式", "過去分詞", "現在分詞"],
@@ -228,7 +228,7 @@ export const inflectionLabelsByPartOfSpeech = {
 };
 
 // 尚未選詞性時顯示全部，選了之後只留對應詞性的欄位
-export function getInflectionLabels(language, partOfSpeech) {
+function getInflectionLabels(language, partOfSpeech) {
   const all = inflectionLabels[language] ?? [];
 
   if (!partOfSpeech || partOfSpeech.length === 0) return all;

@@ -397,6 +397,8 @@ public class VocabularyEntryService {
     private void saveChildren(Long entryId, VocabularyRequest request) {
 
         if (request.collocations() != null) {
+            List<VocabularyCollocation> collocations = new ArrayList<>();
+
             for (int i = 0; i < request.collocations().size(); i++) {
 
                 CollocationRequest item = request.collocations().get(i);
@@ -409,11 +411,15 @@ public class VocabularyEntryService {
                 collocation.setExplanation(item.explanation());
                 collocation.setSortOrder(i);
 
-                collocationRepository.save(collocation);
+                collocations.add(collocation);
             }
+
+            collocationRepository.saveAll(collocations);
         }
 
         if (request.examples() != null) {
+            List<VocabularyExample> examples = new ArrayList<>();
+
             for (int i = 0; i < request.examples().size(); i++) {
 
                 ExampleRequest item = request.examples().get(i);
@@ -426,8 +432,10 @@ public class VocabularyEntryService {
                 example.setTranslation(item.translation());
                 example.setSortOrder(i);
 
-                exampleRepository.save(example);
+                examples.add(example);
             }
+
+            exampleRepository.saveAll(examples);
         }
     }
 
@@ -455,19 +463,36 @@ public class VocabularyEntryService {
         Map<Long, VocabularyEntry> targets = new LinkedHashMap<>();
         List<String> missing = new ArrayList<>();
 
-        for (String term : terms) {
-            VocabularyEntry target = vocabularyRepository
-                    .findByLanguageAndTermIgnoreCase(targetLanguage, term)
-                    .orElse(null);
+        if (!terms.isEmpty()) {
+            Map<String, VocabularyEntry> targetsByLowerTerm =
+                    vocabularyRepository
+                            .findByLanguageAndLowerTerms(
+                                    targetLanguage,
+                                    terms.stream()
+                                            .map(term -> term.toLowerCase(
+                                                    Locale.ROOT))
+                                            .distinct()
+                                            .toList())
+                            .stream()
+                            .collect(Collectors.toMap(
+                                    target -> target.getTerm().toLowerCase(
+                                            Locale.ROOT),
+                                    Function.identity(),
+                                    (first, second) -> first));
 
-            if (target == null) {
-                if (explicitList && !missing.contains(term)) {
-                    missing.add(term);
+            for (String term : terms) {
+                VocabularyEntry target = targetsByLowerTerm.get(
+                        term.toLowerCase(Locale.ROOT));
+
+                if (target == null) {
+                    if (explicitList && !missing.contains(term)) {
+                        missing.add(term);
+                    }
+                    continue;
                 }
-                continue;
-            }
 
-            targets.putIfAbsent(target.getId(), target);
+                targets.putIfAbsent(target.getId(), target);
+            }
         }
 
         if (!missing.isEmpty()) {

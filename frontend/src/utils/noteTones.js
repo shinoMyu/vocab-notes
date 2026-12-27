@@ -1,5 +1,5 @@
 // 分類色調只影響前端顯示，分類本身不帶顏色欄位
-export const CATEGORY_TONES = {
+const CATEGORY_TONES = {
   時態: "blue",
   語態: "indigo",
   詞類: "teal",

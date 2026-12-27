@@ -1,5 +1,6 @@
 package com.vocabnotes.search;
 
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -14,19 +15,72 @@ import java.util.stream.Collectors;
  * 詞條需共享足夠的查詢漢字 bigram（長查詢至少 2 個、短查詢至少 1 個），
  * 或與查詢共享至少 3 個相異實字（供改寫查詢仍能找回語意相近的詞條，如
  * 「回到原本的狀態」對應「恢復原狀」）；筆記篇幅長、偶發重疊多，
- * 另要求共享 bigram 覆蓋查詢至少三分之一，且不接受實字重疊的放寬。
- * 兩者皆可藉命中查詢中的非漢字詞項（英文、假名）通過。
- * 英文、日文查詢沒有漢字 bigram，不過濾。
+ * 除共享 bigram 覆蓋查詢至少三分之一外，長查詢另要求 IDF 加權覆蓋率
+ * 至少三分之一，且至少命中一個稀有 bigram（文件頻率不超過筆記總數的
+ * 十二分之一），避免筆記僅因「東西」「回到」「狀態」等常見詞重疊而入選，
+ * 筆記也不接受實字重疊的放寬。兩者皆可藉命中查詢中的非漢字詞項
+ * （英文、假名）通過。英文、日文查詢沒有漢字 bigram，不過濾。
  */
 public final class RelevanceGate {
 
     private static final int LONG_QUERY_BIGRAMS = 4;
     private static final int NOTE_COVERAGE_DENOMINATOR = 3;
+    private static final double NOTE_MIN_IDF_COVERAGE = 0.33;
+    private static final int NOTE_RARE_DF_DIVISOR = 12;
     private static final int MIN_SHARED_HAN_CHARS = 3;
     private static final String STOP_CHARS =
             "的了在是有和與或一不個這那其之也就都很會能可要把將被讓上下中時後前裡外到";
     private static final Set<Integer> STOP_CODE_POINTS =
             STOP_CHARS.codePoints().boxed().collect(Collectors.toSet());
+
+    public record QueryContext(
+            Set<String> bigrams,
+            Set<Integer> hanCharacters,
+            int noteCount,
+            Map<String, Integer> noteBigramDf) {
+
+        public static QueryContext from(
+                InvertedIndex index,
+                String query,
+                TextTokenizer tokenizer) {
+
+            Set<String> bigrams = new HashSet<>(
+                    tokenizer.tokenizeChineseBigrams(query));
+            Set<Integer> hanCharacters = new HashSet<>();
+            Map<String, Integer> noteBigramDf = new HashMap<>();
+            int noteCount = 0;
+
+            for (String bigram : bigrams) {
+                bigram.codePoints().forEach(hanCharacters::add);
+                noteBigramDf.put(bigram, 0);
+            }
+
+            if (!bigrams.isEmpty()) {
+                for (SearchDocument document : index.documents()) {
+                    if (!document.isNote()) {
+                        continue;
+                    }
+
+                    noteCount++;
+                    Set<String> documentBigrams = index
+                            .documentTerms(document.key())
+                            .chineseBigrams();
+
+                    for (String bigram : bigrams) {
+                        if (documentBigrams.contains(bigram)) {
+                            noteBigramDf.merge(bigram, 1, Integer::sum);
+                        }
+                    }
+                }
+            }
+
+            return new QueryContext(
+                    Set.copyOf(bigrams),
+                    Set.copyOf(hanCharacters),
+                    noteCount,
+                    Map.copyOf(noteBigramDf));
+        }
+    }
 
     private RelevanceGate() {
     }
@@ -35,34 +89,44 @@ public final class RelevanceGate {
             InvertedIndex index,
             SearchDocument document,
             Map<SearchField, List<String>> queryTokensByField,
-            Set<String> queryBigrams,
-            TextTokenizer tokenizer) {
+            QueryContext query) {
 
-        if (queryBigrams == null || queryBigrams.isEmpty()) {
+        if (query == null || query.bigrams().isEmpty()) {
             return true;
         }
 
+        Set<String> queryBigrams = query.bigrams();
         int bigramCount = queryBigrams.size();
         int required = bigramCount >= LONG_QUERY_BIGRAMS ? 2 : 1;
 
-        String text = document.title() + "\n" + document.body();
-        Set<String> documentBigrams = new HashSet<>(
-                tokenizer.tokenizeChineseBigrams(text));
+        InvertedIndex.DocumentTerms documentTerms =
+                index.documentTerms(document.key());
 
         int shared = 0;
         for (String bigram : queryBigrams) {
-            if (documentBigrams.contains(bigram)) {
+            if (documentTerms.chineseBigrams().contains(bigram)) {
                 shared++;
             }
         }
 
-        if (shared >= required
-                && (!document.isNote()
-                || shared * NOTE_COVERAGE_DENOMINATOR >= bigramCount)) {
+        boolean sharedEnough = shared >= required;
+
+        if (document.isNote()) {
+            sharedEnough = sharedEnough
+                    && shared * NOTE_COVERAGE_DENOMINATOR >= bigramCount;
+
+            if (sharedEnough && bigramCount >= LONG_QUERY_BIGRAMS) {
+                sharedEnough = passesLongNoteGate(
+                        query, documentTerms.chineseBigrams());
+            }
+        }
+
+        if (sharedEnough) {
             return true;
         }
 
-        if (!document.isNote() && sharesEnoughHanCharacters(queryBigrams, text)) {
+        if (!document.isNote() && sharesEnoughHanCharacters(
+                query.hanCharacters(), documentTerms.hanCharacters())) {
             return true;
         }
 
@@ -89,20 +153,37 @@ public final class RelevanceGate {
         return false;
     }
 
-    private static boolean sharesEnoughHanCharacters(
-            Set<String> queryBigrams,
-            String documentText) {
+    private static boolean passesLongNoteGate(
+            QueryContext query,
+            Set<String> documentBigrams) {
 
-        Set<Integer> queryChars = new HashSet<>();
-        for (String bigram : queryBigrams) {
-            bigram.codePoints().forEach(queryChars::add);
+        int rareDfLimit = Math.max(1, query.noteCount() / NOTE_RARE_DF_DIVISOR);
+        double matchedIdf = 0;
+        double totalIdf = 0;
+        boolean hasRareBigram = false;
+
+        for (String bigram : query.bigrams()) {
+            int df = query.noteBigramDf().getOrDefault(bigram, 0);
+            double idf = Math.log((query.noteCount() + 1.0) / (df + 1.0)) + 1.0;
+            totalIdf += idf;
+
+            if (documentBigrams.contains(bigram)) {
+                matchedIdf += idf;
+
+                if (df <= rareDfLimit) {
+                    hasRareBigram = true;
+                }
+            }
         }
 
-        Set<Integer> documentChars = new HashSet<>();
-        documentText.codePoints()
-                .filter(codePoint -> Character.UnicodeScript.of(codePoint)
-                        == Character.UnicodeScript.HAN)
-                .forEach(documentChars::add);
+        return hasRareBigram
+                && totalIdf > 0
+                && matchedIdf / totalIdf >= NOTE_MIN_IDF_COVERAGE;
+    }
+
+    private static boolean sharesEnoughHanCharacters(
+            Set<Integer> queryChars,
+            Set<Integer> documentChars) {
 
         int matched = 0;
         for (int codePoint : queryChars) {

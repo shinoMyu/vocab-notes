@@ -85,9 +85,9 @@ const TAG_COLOR_MAP = Object.fromEntries(
   TAG_COLORS.map((color) => [color.id, color])
 );
 
-export const TAG_COLOR_TAGS = ["必須", "超使える", "使える", "未標籤"];
+const TAG_COLOR_TAGS = ["必須", "超使える", "使える", "未標籤"];
 
-export const DEFAULT_TAG_COLORS = {
+const DEFAULT_TAG_COLORS = {
   必須: "orange",
   超使える: "green",
   使える: "blue",

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useBlocker, useLocation, useNavigate } from "react-router-dom";
 
 import { createNote, deleteNote, getNote, updateNote } from "../../api/notes";
@@ -64,9 +64,11 @@ export default function useNotePageState({
   const [isDiscardEditOpen, setIsDiscardEditOpen] = useState(false);
   const [confirmMode, setConfirmMode] = useState("leave");
 
-  const isDirty = draft
-    ? JSON.stringify(toPayload(draft)) !== baseline
-    : false;
+  const draftPayload = useMemo(
+    () => (draft ? JSON.stringify(toPayload(draft)) : null),
+    [draft, toPayload]
+  );
+  const isDirty = draftPayload !== null && draftPayload !== baseline;
 
   useEffect(() => {
     dirtyRef.current = isDirty;

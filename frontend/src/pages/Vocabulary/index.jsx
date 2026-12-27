@@ -221,12 +221,10 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
     [entries, sortKey, language, sortDirection]
   );
 
-  const selectedEntry =
-    sortedEntries.find((entry) => entry.id === selectedId) || null;
-
-  const selectedIndex = selectedEntry
-    ? sortedEntries.findIndex((entry) => entry.id === selectedEntry.id)
-    : -1;
+  const selectedIndex = sortedEntries.findIndex(
+    (entry) => entry.id === selectedId
+  );
+  const selectedEntry = selectedIndex >= 0 ? sortedEntries[selectedIndex] : null;
 
   const prevEntry = selectedIndex > 0 ? sortedEntries[selectedIndex - 1] : null;
   const nextEntry =
