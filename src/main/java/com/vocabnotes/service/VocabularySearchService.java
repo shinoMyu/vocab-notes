@@ -11,6 +11,7 @@ import com.vocabnotes.search.Bm25Scorer;
 import com.vocabnotes.search.HtmlTextExtractor;
 import com.vocabnotes.search.HybridRanker;
 import com.vocabnotes.search.InvertedIndex;
+import com.vocabnotes.search.RelevanceGate;
 import com.vocabnotes.search.SearchDocument;
 import com.vocabnotes.search.SearchField;
 import com.vocabnotes.search.StubExplanation;
@@ -30,6 +31,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -318,6 +320,9 @@ public class VocabularySearchService {
         queryTokens.put(SearchField.NOTE_TITLE, noteQueryTokens);
         queryTokens.put(SearchField.NOTE_CONTENT, noteQueryTokens);
 
+        Set<String> queryBigrams = new HashSet<>(
+                tokenizer.tokenizeChineseBigrams(query));
+
         List<Bm25Scorer.ScoredDocument> filtered = new ArrayList<>();
         boolean isSingleRenQuery = REN.equals(query);
 
@@ -335,6 +340,11 @@ public class VocabularySearchService {
             }
 
             if (isSingleRenQuery && !matchesSingleRenQuery(document)) {
+                continue;
+            }
+
+            if (!RelevanceGate.passes(
+                    index, document, queryTokens, queryBigrams, tokenizer)) {
                 continue;
             }
 

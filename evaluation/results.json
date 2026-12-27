@@ -60,7 +60,7 @@
       "alpha": 0.9
     }
   ],
-  "generatedAt": "2026-12-26T12:51:53.083Z",
+  "generatedAt": "2026-12-27T08:51:50.822Z",
   "keyword": {
     "overall": {
       "queries": 26,
@@ -1031,8 +1031,8 @@
   "bm25": {
     "overall": {
       "queries": 26,
-      "precision": 0.28461538461538466,
-      "recall": 0.9294871794871795,
+      "precision": 0.2923076923076924,
+      "recall": 0.9487179487179488,
       "mrr": 0.9807692307692307
     },
     "byType": {
@@ -1056,8 +1056,8 @@
       },
       "zh_paraphrase": {
         "queries": 6,
-        "precision": 0.26666666666666666,
-        "recall": 0.75,
+        "precision": 0.3,
+        "recall": 0.8333333333333334,
         "mrr": 0.9166666666666666
       }
     },
@@ -1636,9 +1636,7 @@
         ],
         "topK": [
           140,
-          3,
-          77,
-          4
+          3
         ],
         "ranks": [
           {
@@ -1665,20 +1663,6 @@
           {
             "id": 3,
             "score": 8.381161438165972,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 77,
-            "score": 2.4788742329662816,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 4,
-            "score": 2.289862255005012,
             "bm25Score": null,
             "cosineScore": null,
             "hybridScore": null
@@ -1746,10 +1730,7 @@
         ],
         "topK": [
           130,
-          84,
-          118,
-          78,
-          106
+          84
         ],
         "ranks": [
           {
@@ -1776,27 +1757,6 @@
           {
             "id": 84,
             "score": 19.37102240822821,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 118,
-            "score": 12.715001103059548,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 78,
-            "score": 4.991368450637539,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 106,
-            "score": 4.795586127820327,
             "bm25Score": null,
             "cosineScore": null,
             "hybridScore": null
@@ -1913,9 +1873,7 @@
         "topK": [
           131,
           68,
-          156,
-          151,
-          29
+          156
         ],
         "ranks": [
           {
@@ -1958,20 +1916,6 @@
             "bm25Score": null,
             "cosineScore": null,
             "hybridScore": null
-          },
-          {
-            "id": 151,
-            "score": 11.883656962240066,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 29,
-            "score": 4.321797378708233,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
           }
         ]
       },
@@ -1989,10 +1933,7 @@
         ],
         "topK": [
           145,
-          79,
-          57,
-          58,
-          74
+          79
         ],
         "ranks": [
           {
@@ -2019,27 +1960,6 @@
           {
             "id": 79,
             "score": 11.263518257095527,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 57,
-            "score": 7.3677442404499685,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 58,
-            "score": 6.912062371123794,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 74,
-            "score": 2.394656352859102,
             "bm25Score": null,
             "cosineScore": null,
             "hybridScore": null
@@ -2113,10 +2033,7 @@
         ],
         "topK": [
           5,
-          144,
-          77,
-          74,
-          113
+          144
         ],
         "ranks": [
           {
@@ -2146,27 +2063,6 @@
             "bm25Score": null,
             "cosineScore": null,
             "hybridScore": null
-          },
-          {
-            "id": 77,
-            "score": 8.497750459313956,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 74,
-            "score": 5.934287995725872,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 113,
-            "score": 4.874201370257959,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
           }
         ]
       },
@@ -2182,11 +2078,7 @@
           3
         ],
         "topK": [
-          3,
-          8,
-          139,
-          142,
-          102
+          3
         ],
         "ranks": [
           {
@@ -2209,34 +2101,6 @@
             "bm25Score": null,
             "cosineScore": null,
             "hybridScore": null
-          },
-          {
-            "id": 8,
-            "score": 6.43614254066065,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 139,
-            "score": 6.150954000626596,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 142,
-            "score": 5.253359640647226,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 102,
-            "score": 4.359705094195263,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
           }
         ]
       },
@@ -2253,10 +2117,7 @@
         ],
         "topK": [
           4,
-          131,
-          151,
-          77,
-          140
+          77
         ],
         "ranks": [
           {
@@ -2281,29 +2142,8 @@
             "hybridScore": null
           },
           {
-            "id": 131,
-            "score": 11.883656962240066,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 151,
-            "score": 11.883656962240066,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
             "id": 77,
             "score": 9.700770845250311,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 140,
-            "score": 7.738175058094489,
             "bm25Score": null,
             "cosineScore": null,
             "hybridScore": null
@@ -2322,11 +2162,7 @@
           10
         ],
         "topK": [
-          10,
-          85,
-          154,
-          144,
-          58
+          10
         ],
         "ranks": [
           {
@@ -2343,34 +2179,6 @@
             "bm25Score": null,
             "cosineScore": null,
             "hybridScore": null
-          },
-          {
-            "id": 85,
-            "score": 7.527966168143399,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 154,
-            "score": 6.383753745677014,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 144,
-            "score": 4.979927586571196,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 58,
-            "score": 3.8329317226964204,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
           }
         ]
       },
@@ -2379,25 +2187,26 @@
         "query": "對某件事感到好奇想知道",
         "type": "zh_paraphrase",
         "relevant": 2,
-        "precision": 0.2,
-        "recall": 0.5,
+        "precision": 0.4,
+        "recall": 1,
         "reciprocalRank": 0.5,
         "hits": [
-          158
+          158,
+          6
         ],
         "topK": [
           154,
           158,
-          85,
           10,
-          146
+          6,
+          14
         ],
         "ranks": [
           {
             "id": 6,
             "term": "wonder",
             "grade": 2,
-            "rank": 8
+            "rank": 4
           },
           {
             "id": 158,
@@ -2422,13 +2231,6 @@
             "hybridScore": null
           },
           {
-            "id": 85,
-            "score": 7.527966168143399,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
             "id": 10,
             "score": 6.040293136831181,
             "bm25Score": null,
@@ -2436,8 +2238,15 @@
             "hybridScore": null
           },
           {
-            "id": 146,
-            "score": 5.077307928844946,
+            "id": 6,
+            "score": 3.5877716574514413,
+            "bm25Score": null,
+            "cosineScore": null,
+            "hybridScore": null
+          },
+          {
+            "id": 14,
+            "score": 1.8042238390586869,
             "bm25Score": null,
             "cosineScore": null,
             "hybridScore": null
@@ -2458,10 +2267,7 @@
         ],
         "topK": [
           79,
-          145,
-          57,
-          58,
-          156
+          145
         ],
         "ranks": [
           {
@@ -2488,27 +2294,6 @@
           {
             "id": 145,
             "score": 25.21419248047002,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 57,
-            "score": 7.3677442404499685,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 58,
-            "score": 6.912062371123794,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 156,
-            "score": 4.196166140370011,
             "bm25Score": null,
             "cosineScore": null,
             "hybridScore": null
@@ -3125,9 +2910,7 @@
         ],
         "topK": [
           140,
-          3,
-          77,
-          4
+          3
         ],
         "ranks": [
           {
@@ -3153,22 +2936,8 @@
           },
           {
             "id": 3,
-            "score": 0.1725381079243749,
-            "bm25Score": 8.381161438165972,
-            "cosineScore": 0,
-            "hybridScore": 0.1725381079243749
-          },
-          {
-            "id": 77,
-            "score": 0.0053538281525613496,
-            "bm25Score": 2.4788742329662816,
-            "cosineScore": 0,
-            "hybridScore": 0.0053538281525613496
-          },
-          {
-            "id": 4,
             "score": 0,
-            "bm25Score": 2.289862255005012,
+            "bm25Score": 8.381161438165972,
             "cosineScore": 0,
             "hybridScore": 0
           }
@@ -3214,10 +2983,10 @@
           },
           {
             "id": 15,
-            "score": 0.16073861603261852,
+            "score": 0,
             "bm25Score": 14.897404408920627,
             "cosineScore": 0,
-            "hybridScore": 0.16073861603261852
+            "hybridScore": 0
           }
         ]
       },
@@ -3235,10 +3004,7 @@
         ],
         "topK": [
           130,
-          84,
-          118,
-          78,
-          106
+          84
         ],
         "ranks": [
           {
@@ -3264,31 +3030,10 @@
           },
           {
             "id": 84,
-            "score": 0.2142912291673282,
+            "score": 0,
             "bm25Score": 19.37102240822821,
             "cosineScore": 0,
-            "hybridScore": 0.2142912291673282
-          },
-          {
-            "id": 118,
-            "score": 0.13600452583437012,
-            "bm25Score": 12.715001103059548,
-            "cosineScore": 0,
-            "hybridScore": 0.13600452583437012
-          },
-          {
-            "id": 78,
-            "score": 0.045160805480985854,
-            "bm25Score": 4.991368450637539,
-            "cosineScore": 0,
-            "hybridScore": 0.045160805480985854
-          },
-          {
-            "id": 106,
-            "score": 0.04285805554652781,
-            "bm25Score": 4.795586127820327,
-            "cosineScore": 0,
-            "hybridScore": 0.04285805554652781
+            "hybridScore": 0
           }
         ]
       },
@@ -3402,9 +3147,7 @@
         "topK": [
           131,
           68,
-          156,
-          151,
-          29
+          156
         ],
         "ranks": [
           {
@@ -3436,31 +3179,17 @@
           },
           {
             "id": 68,
-            "score": 0.2146305715405173,
+            "score": 0.09546943732533525,
             "bm25Score": 18.90801870487127,
             "cosineScore": 0,
-            "hybridScore": 0.2146305715405173
+            "hybridScore": 0.09546943732533525
           },
           {
             "id": 156,
-            "score": 0.17478238849524652,
+            "score": 0,
             "bm25Score": 15.635326303043255,
             "cosineScore": 0,
-            "hybridScore": 0.17478238849524652
-          },
-          {
-            "id": 151,
-            "score": 0.12910219975091114,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.12910219975091114
-          },
-          {
-            "id": 29,
-            "score": 0.03702927389973703,
-            "bm25Score": 4.321797378708233,
-            "cosineScore": 0,
-            "hybridScore": 0.03702927389973703
+            "hybridScore": 0
           }
         ]
       },
@@ -3478,10 +3207,7 @@
         ],
         "topK": [
           145,
-          79,
-          57,
-          58,
-          74
+          79
         ],
         "ranks": [
           {
@@ -3507,31 +3233,10 @@
           },
           {
             "id": 79,
-            "score": 0.2987698220382161,
+            "score": 0,
             "bm25Score": 11.263518257095527,
             "cosineScore": 0,
-            "hybridScore": 0.2987698220382161
-          },
-          {
-            "id": 57,
-            "score": 0.17705806128462312,
-            "bm25Score": 7.3677442404499685,
-            "cosineScore": 0,
-            "hybridScore": 0.17705806128462312
-          },
-          {
-            "id": 58,
-            "score": 0.1628216496184935,
-            "bm25Score": 6.912062371123794,
-            "cosineScore": 0,
-            "hybridScore": 0.1628216496184935
-          },
-          {
-            "id": 74,
-            "score": 0.021688863637417715,
-            "bm25Score": 2.394656352859102,
-            "cosineScore": 0,
-            "hybridScore": 0.021688863637417715
+            "hybridScore": 0
           }
         ]
       },
@@ -3602,10 +3307,7 @@
         ],
         "topK": [
           5,
-          144,
-          77,
-          74,
-          113
+          144
         ],
         "ranks": [
           {
@@ -3631,31 +3333,10 @@
           },
           {
             "id": 144,
-            "score": 0.14099314361577778,
+            "score": 0,
             "bm25Score": 9.038886127334091,
             "cosineScore": 0,
-            "hybridScore": 0.14099314361577778
-          },
-          {
-            "id": 77,
-            "score": 0.13194827384695199,
-            "bm25Score": 8.497750459313956,
-            "cosineScore": 0,
-            "hybridScore": 0.13194827384695199
-          },
-          {
-            "id": 74,
-            "score": 0.08910100742066132,
-            "bm25Score": 5.934287995725872,
-            "cosineScore": 0,
-            "hybridScore": 0.08910100742066132
-          },
-          {
-            "id": 113,
-            "score": 0.071382076591148,
-            "bm25Score": 4.874201370257959,
-            "cosineScore": 0,
-            "hybridScore": 0.071382076591148
+            "hybridScore": 0
           }
         ]
       },
@@ -3671,11 +3352,7 @@
           3
         ],
         "topK": [
-          3,
-          8,
-          139,
-          142,
-          102
+          3
         ],
         "ranks": [
           {
@@ -3698,34 +3375,6 @@
             "bm25Score": 11.457098976817111,
             "cosineScore": 0,
             "hybridScore": 0.3
-          },
-          {
-            "id": 8,
-            "score": 0.16413106711828,
-            "bm25Score": 6.43614254066065,
-            "cosineScore": 0,
-            "hybridScore": 0.16413106711828
-          },
-          {
-            "id": 139,
-            "score": 0.15641376004795923,
-            "bm25Score": 6.150954000626596,
-            "cosineScore": 0,
-            "hybridScore": 0.15641376004795923
-          },
-          {
-            "id": 142,
-            "score": 0.13212452563579932,
-            "bm25Score": 5.253359640647226,
-            "cosineScore": 0,
-            "hybridScore": 0.13212452563579932
-          },
-          {
-            "id": 102,
-            "score": 0.10794190403068685,
-            "bm25Score": 4.359705094195263,
-            "cosineScore": 0,
-            "hybridScore": 0.10794190403068685
           }
         ]
       },
@@ -3742,10 +3391,7 @@
         ],
         "topK": [
           4,
-          77,
-          131,
-          151,
-          140
+          77
         ],
         "ranks": [
           {
@@ -3771,31 +3417,10 @@
           },
           {
             "id": 77,
-            "score": 0.3832096179612597,
+            "score": 0.38718728315570494,
             "bm25Score": 9.700770845250311,
             "cosineScore": 0.17666041449220948,
-            "hybridScore": 0.3832096179612597
-          },
-          {
-            "id": 131,
-            "score": 0.1663519696744579,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.1663519696744579
-          },
-          {
-            "id": 151,
-            "score": 0.1663519696744579,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.1663519696744579
-          },
-          {
-            "id": 140,
-            "score": 0.10574574786176312,
-            "bm25Score": 7.738175058094489,
-            "cosineScore": 0,
-            "hybridScore": 0.10574574786176312
+            "hybridScore": 0.38718728315570494
           }
         ]
       },
@@ -3811,11 +3436,7 @@
           10
         ],
         "topK": [
-          10,
-          85,
-          154,
-          144,
-          58
+          10
         ],
         "ranks": [
           {
@@ -3832,34 +3453,6 @@
             "bm25Score": 26.326140841072792,
             "cosineScore": 0.1707870616320258,
             "hybridScore": 0.6178156315793417
-          },
-          {
-            "id": 85,
-            "score": 0.07364854954720287,
-            "bm25Score": 7.527966168143399,
-            "cosineScore": 0,
-            "hybridScore": 0.07364854954720287
-          },
-          {
-            "id": 154,
-            "score": 0.05987092773244532,
-            "bm25Score": 6.383753745677014,
-            "cosineScore": 0,
-            "hybridScore": 0.05987092773244532
-          },
-          {
-            "id": 144,
-            "score": 0.04296726060380789,
-            "bm25Score": 4.979927586571196,
-            "cosineScore": 0,
-            "hybridScore": 0.04296726060380789
-          },
-          {
-            "id": 58,
-            "score": 0.02915612298174449,
-            "bm25Score": 3.8329317226964204,
-            "cosineScore": 0,
-            "hybridScore": 0.02915612298174449
           }
         ]
       },
@@ -3879,8 +3472,8 @@
           154,
           158,
           6,
-          85,
-          10
+          10,
+          14
         ],
         "ranks": [
           {
@@ -3906,31 +3499,31 @@
           },
           {
             "id": 158,
-            "score": 0.7369230762384447,
+            "score": 0.7481569843144098,
             "bm25Score": 9.821106940381831,
             "cosineScore": 0.20822220438949865,
-            "hybridScore": 0.7369230762384447
+            "hybridScore": 0.7481569843144098
           },
           {
             "id": 6,
-            "score": 0.7247770569712341,
+            "score": 0.7472152102454436,
             "bm25Score": 3.5877716574514413,
             "cosineScore": 0.25077075603995697,
-            "hybridScore": 0.7247770569712341
-          },
-          {
-            "id": 85,
-            "score": 0.12517050111986683,
-            "bm25Score": 7.527966168143399,
-            "cosineScore": 0,
-            "hybridScore": 0.12517050111986683
+            "hybridScore": 0.7472152102454436
           },
           {
             "id": 10,
-            "score": 0.09472571804616443,
+            "score": 0.1127555328046871,
             "bm25Score": 6.040293136831181,
             "cosineScore": 0,
-            "hybridScore": 0.09472571804616443
+            "hybridScore": 0.1127555328046871
+          },
+          {
+            "id": 14,
+            "score": 0.03367985885180163,
+            "bm25Score": 1.8042238390586869,
+            "cosineScore": 0,
+            "hybridScore": 0.03367985885180163
           }
         ]
       },
@@ -3948,10 +3541,7 @@
         ],
         "topK": [
           79,
-          145,
-          57,
-          58,
-          156
+          145
         ],
         "ranks": [
           {
@@ -3977,31 +3567,10 @@
           },
           {
             "id": 145,
-            "score": 0.29753658884478856,
+            "score": 0,
             "bm25Score": 25.21419248047002,
             "cosineScore": 0,
-            "hybridScore": 0.29753658884478856
-          },
-          {
-            "id": 57,
-            "score": 0.08263677512238733,
-            "bm25Score": 7.3677442404499685,
-            "cosineScore": 0,
-            "hybridScore": 0.08263677512238733
-          },
-          {
-            "id": 58,
-            "score": 0.07714963574777077,
-            "bm25Score": 6.912062371123794,
-            "cosineScore": 0,
-            "hybridScore": 0.07714963574777077
-          },
-          {
-            "id": 156,
-            "score": 0.04444589625693167,
-            "bm25Score": 4.196166140370011,
-            "cosineScore": 0,
-            "hybridScore": 0.04444589625693167
+            "hybridScore": 0
           }
         ]
       }
@@ -4615,9 +4184,7 @@
         ],
         "topK": [
           140,
-          3,
-          77,
-          4
+          3
         ],
         "ranks": [
           {
@@ -4643,22 +4210,8 @@
           },
           {
             "id": 3,
-            "score": 0.2300508105658332,
-            "bm25Score": 8.381161438165972,
-            "cosineScore": 0,
-            "hybridScore": 0.2300508105658332
-          },
-          {
-            "id": 77,
-            "score": 0.007138437536748467,
-            "bm25Score": 2.4788742329662816,
-            "cosineScore": 0,
-            "hybridScore": 0.007138437536748467
-          },
-          {
-            "id": 4,
             "score": 0,
-            "bm25Score": 2.289862255005012,
+            "bm25Score": 8.381161438165972,
             "cosineScore": 0,
             "hybridScore": 0
           }
@@ -4704,10 +4257,10 @@
           },
           {
             "id": 15,
-            "score": 0.21431815471015803,
+            "score": 0,
             "bm25Score": 14.897404408920627,
             "cosineScore": 0,
-            "hybridScore": 0.21431815471015803
+            "hybridScore": 0
           }
         ]
       },
@@ -4725,10 +4278,7 @@
         ],
         "topK": [
           130,
-          84,
-          118,
-          78,
-          106
+          84
         ],
         "ranks": [
           {
@@ -4754,31 +4304,10 @@
           },
           {
             "id": 84,
-            "score": 0.2857216388897709,
+            "score": 0,
             "bm25Score": 19.37102240822821,
             "cosineScore": 0,
-            "hybridScore": 0.2857216388897709
-          },
-          {
-            "id": 118,
-            "score": 0.18133936777916015,
-            "bm25Score": 12.715001103059548,
-            "cosineScore": 0,
-            "hybridScore": 0.18133936777916015
-          },
-          {
-            "id": 78,
-            "score": 0.060214407307981145,
-            "bm25Score": 4.991368450637539,
-            "cosineScore": 0,
-            "hybridScore": 0.060214407307981145
-          },
-          {
-            "id": 106,
-            "score": 0.05714407406203708,
-            "bm25Score": 4.795586127820327,
-            "cosineScore": 0,
-            "hybridScore": 0.05714407406203708
+            "hybridScore": 0
           }
         ]
       },
@@ -4892,9 +4421,7 @@
         "topK": [
           131,
           68,
-          156,
-          151,
-          29
+          156
         ],
         "ranks": [
           {
@@ -4926,31 +4453,17 @@
           },
           {
             "id": 68,
-            "score": 0.2861740953873564,
+            "score": 0.127292583100447,
             "bm25Score": 18.90801870487127,
             "cosineScore": 0,
-            "hybridScore": 0.2861740953873564
+            "hybridScore": 0.127292583100447
           },
           {
             "id": 156,
-            "score": 0.2330431846603287,
+            "score": 0,
             "bm25Score": 15.635326303043255,
             "cosineScore": 0,
-            "hybridScore": 0.2330431846603287
-          },
-          {
-            "id": 151,
-            "score": 0.1721362663345482,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.1721362663345482
-          },
-          {
-            "id": 29,
-            "score": 0.04937236519964938,
-            "bm25Score": 4.321797378708233,
-            "cosineScore": 0,
-            "hybridScore": 0.04937236519964938
+            "hybridScore": 0
           }
         ]
       },
@@ -4968,10 +4481,7 @@
         ],
         "topK": [
           145,
-          79,
-          57,
-          58,
-          74
+          79
         ],
         "ranks": [
           {
@@ -4997,31 +4507,10 @@
           },
           {
             "id": 79,
-            "score": 0.3983597627176215,
+            "score": 0,
             "bm25Score": 11.263518257095527,
             "cosineScore": 0,
-            "hybridScore": 0.3983597627176215
-          },
-          {
-            "id": 57,
-            "score": 0.23607741504616417,
-            "bm25Score": 7.3677442404499685,
-            "cosineScore": 0,
-            "hybridScore": 0.23607741504616417
-          },
-          {
-            "id": 58,
-            "score": 0.217095532824658,
-            "bm25Score": 6.912062371123794,
-            "cosineScore": 0,
-            "hybridScore": 0.217095532824658
-          },
-          {
-            "id": 74,
-            "score": 0.028918484849890288,
-            "bm25Score": 2.394656352859102,
-            "cosineScore": 0,
-            "hybridScore": 0.028918484849890288
+            "hybridScore": 0
           }
         ]
       },
@@ -5092,10 +4581,7 @@
         ],
         "topK": [
           5,
-          144,
-          77,
-          74,
-          113
+          144
         ],
         "ranks": [
           {
@@ -5121,31 +4607,10 @@
           },
           {
             "id": 144,
-            "score": 0.1879908581543704,
+            "score": 0,
             "bm25Score": 9.038886127334091,
             "cosineScore": 0,
-            "hybridScore": 0.1879908581543704
-          },
-          {
-            "id": 77,
-            "score": 0.175931031795936,
-            "bm25Score": 8.497750459313956,
-            "cosineScore": 0,
-            "hybridScore": 0.175931031795936
-          },
-          {
-            "id": 74,
-            "score": 0.11880134322754843,
-            "bm25Score": 5.934287995725872,
-            "cosineScore": 0,
-            "hybridScore": 0.11880134322754843
-          },
-          {
-            "id": 113,
-            "score": 0.09517610212153067,
-            "bm25Score": 4.874201370257959,
-            "cosineScore": 0,
-            "hybridScore": 0.09517610212153067
+            "hybridScore": 0
           }
         ]
       },
@@ -5161,11 +4626,7 @@
           3
         ],
         "topK": [
-          3,
-          8,
-          139,
-          142,
-          102
+          3
         ],
         "ranks": [
           {
@@ -5188,34 +4649,6 @@
             "bm25Score": 11.457098976817111,
             "cosineScore": 0,
             "hybridScore": 0.4
-          },
-          {
-            "id": 8,
-            "score": 0.21884142282437333,
-            "bm25Score": 6.43614254066065,
-            "cosineScore": 0,
-            "hybridScore": 0.21884142282437333
-          },
-          {
-            "id": 139,
-            "score": 0.20855168006394567,
-            "bm25Score": 6.150954000626596,
-            "cosineScore": 0,
-            "hybridScore": 0.20855168006394567
-          },
-          {
-            "id": 142,
-            "score": 0.17616603418106577,
-            "bm25Score": 5.253359640647226,
-            "cosineScore": 0,
-            "hybridScore": 0.17616603418106577
-          },
-          {
-            "id": 102,
-            "score": 0.14392253870758248,
-            "bm25Score": 4.359705094195263,
-            "cosineScore": 0,
-            "hybridScore": 0.14392253870758248
           }
         ]
       },
@@ -5232,10 +4665,7 @@
         ],
         "topK": [
           4,
-          77,
-          131,
-          151,
-          140
+          77
         ],
         "ranks": [
           {
@@ -5261,31 +4691,10 @@
           },
           {
             "id": 77,
-            "score": 0.39248374667332475,
+            "score": 0.3977873002659184,
             "bm25Score": 9.700770845250311,
             "cosineScore": 0.17666041449220948,
-            "hybridScore": 0.39248374667332475
-          },
-          {
-            "id": 131,
-            "score": 0.22180262623261054,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.22180262623261054
-          },
-          {
-            "id": 151,
-            "score": 0.22180262623261054,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.22180262623261054
-          },
-          {
-            "id": 140,
-            "score": 0.14099433048235085,
-            "bm25Score": 7.738175058094489,
-            "cosineScore": 0,
-            "hybridScore": 0.14099433048235085
+            "hybridScore": 0.3977873002659184
           }
         ]
       },
@@ -5301,11 +4710,7 @@
           10
         ],
         "topK": [
-          10,
-          85,
-          154,
-          144,
-          58
+          10
         ],
         "ranks": [
           {
@@ -5322,34 +4727,6 @@
             "bm25Score": 26.326140841072792,
             "cosineScore": 0.1707870616320258,
             "hybridScore": 0.6724133984965787
-          },
-          {
-            "id": 85,
-            "score": 0.09819806606293717,
-            "bm25Score": 7.527966168143399,
-            "cosineScore": 0,
-            "hybridScore": 0.09819806606293717
-          },
-          {
-            "id": 154,
-            "score": 0.07982790364326042,
-            "bm25Score": 6.383753745677014,
-            "cosineScore": 0,
-            "hybridScore": 0.07982790364326042
-          },
-          {
-            "id": 144,
-            "score": 0.057289680805077195,
-            "bm25Score": 4.979927586571196,
-            "cosineScore": 0,
-            "hybridScore": 0.057289680805077195
-          },
-          {
-            "id": 58,
-            "score": 0.038874830642326,
-            "bm25Score": 3.8329317226964204,
-            "cosineScore": 0,
-            "hybridScore": 0.038874830642326
           }
         ]
       },
@@ -5369,8 +4746,8 @@
           154,
           158,
           6,
-          85,
-          10
+          10,
+          14
         ],
         "ranks": [
           {
@@ -5396,31 +4773,31 @@
           },
           {
             "id": 158,
-            "score": 0.7136002273943458,
+            "score": 0.7285787714956325,
             "bm25Score": 9.821106940381831,
             "cosineScore": 0.20822220438949865,
-            "hybridScore": 0.7136002273943458
+            "hybridScore": 0.7285787714956325
           },
           {
             "id": 6,
-            "score": 0.6424449061777509,
+            "score": 0.672362443876697,
             "bm25Score": 3.5877716574514413,
             "cosineScore": 0.25077075603995697,
-            "hybridScore": 0.6424449061777509
-          },
-          {
-            "id": 85,
-            "score": 0.1668940014931558,
-            "bm25Score": 7.527966168143399,
-            "cosineScore": 0,
-            "hybridScore": 0.1668940014931558
+            "hybridScore": 0.672362443876697
           },
           {
             "id": 10,
-            "score": 0.12630095739488592,
+            "score": 0.1503407104062495,
             "bm25Score": 6.040293136831181,
             "cosineScore": 0,
-            "hybridScore": 0.12630095739488592
+            "hybridScore": 0.1503407104062495
+          },
+          {
+            "id": 14,
+            "score": 0.04490647846906884,
+            "bm25Score": 1.8042238390586869,
+            "cosineScore": 0,
+            "hybridScore": 0.04490647846906884
           }
         ]
       },
@@ -5438,10 +4815,7 @@
         ],
         "topK": [
           79,
-          145,
-          57,
-          58,
-          156
+          145
         ],
         "ranks": [
           {
@@ -5467,31 +4841,10 @@
           },
           {
             "id": 145,
-            "score": 0.39671545179305145,
+            "score": 0,
             "bm25Score": 25.21419248047002,
             "cosineScore": 0,
-            "hybridScore": 0.39671545179305145
-          },
-          {
-            "id": 57,
-            "score": 0.11018236682984979,
-            "bm25Score": 7.3677442404499685,
-            "cosineScore": 0,
-            "hybridScore": 0.11018236682984979
-          },
-          {
-            "id": 58,
-            "score": 0.1028661809970277,
-            "bm25Score": 6.912062371123794,
-            "cosineScore": 0,
-            "hybridScore": 0.1028661809970277
-          },
-          {
-            "id": 156,
-            "score": 0.059261195009242235,
-            "bm25Score": 4.196166140370011,
-            "cosineScore": 0,
-            "hybridScore": 0.059261195009242235
+            "hybridScore": 0
           }
         ]
       }
@@ -6105,9 +5458,7 @@
         ],
         "topK": [
           140,
-          3,
-          77,
-          4
+          3
         ],
         "ranks": [
           {
@@ -6133,22 +5484,8 @@
           },
           {
             "id": 3,
-            "score": 0.2875635132072915,
-            "bm25Score": 8.381161438165972,
-            "cosineScore": 0,
-            "hybridScore": 0.2875635132072915
-          },
-          {
-            "id": 77,
-            "score": 0.008923046920935583,
-            "bm25Score": 2.4788742329662816,
-            "cosineScore": 0,
-            "hybridScore": 0.008923046920935583
-          },
-          {
-            "id": 4,
             "score": 0,
-            "bm25Score": 2.289862255005012,
+            "bm25Score": 8.381161438165972,
             "cosineScore": 0,
             "hybridScore": 0
           }
@@ -6194,10 +5531,10 @@
           },
           {
             "id": 15,
-            "score": 0.26789769338769753,
+            "score": 0,
             "bm25Score": 14.897404408920627,
             "cosineScore": 0,
-            "hybridScore": 0.26789769338769753
+            "hybridScore": 0
           }
         ]
       },
@@ -6215,10 +5552,7 @@
         ],
         "topK": [
           130,
-          84,
-          118,
-          78,
-          106
+          84
         ],
         "ranks": [
           {
@@ -6244,31 +5578,10 @@
           },
           {
             "id": 84,
-            "score": 0.35715204861221367,
+            "score": 0,
             "bm25Score": 19.37102240822821,
             "cosineScore": 0,
-            "hybridScore": 0.35715204861221367
-          },
-          {
-            "id": 118,
-            "score": 0.2266742097239502,
-            "bm25Score": 12.715001103059548,
-            "cosineScore": 0,
-            "hybridScore": 0.2266742097239502
-          },
-          {
-            "id": 78,
-            "score": 0.07526800913497643,
-            "bm25Score": 4.991368450637539,
-            "cosineScore": 0,
-            "hybridScore": 0.07526800913497643
-          },
-          {
-            "id": 106,
-            "score": 0.07143009257754634,
-            "bm25Score": 4.795586127820327,
-            "cosineScore": 0,
-            "hybridScore": 0.07143009257754634
+            "hybridScore": 0
           }
         ]
       },
@@ -6382,9 +5695,7 @@
         "topK": [
           131,
           68,
-          156,
-          151,
-          29
+          156
         ],
         "ranks": [
           {
@@ -6416,31 +5727,17 @@
           },
           {
             "id": 68,
-            "score": 0.3577176192341955,
+            "score": 0.15911572887555875,
             "bm25Score": 18.90801870487127,
             "cosineScore": 0,
-            "hybridScore": 0.3577176192341955
+            "hybridScore": 0.15911572887555875
           },
           {
             "id": 156,
-            "score": 0.29130398082541087,
+            "score": 0,
             "bm25Score": 15.635326303043255,
             "cosineScore": 0,
-            "hybridScore": 0.29130398082541087
-          },
-          {
-            "id": 151,
-            "score": 0.21517033291818524,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.21517033291818524
-          },
-          {
-            "id": 29,
-            "score": 0.06171545649956172,
-            "bm25Score": 4.321797378708233,
-            "cosineScore": 0,
-            "hybridScore": 0.06171545649956172
+            "hybridScore": 0
           }
         ]
       },
@@ -6458,10 +5755,7 @@
         ],
         "topK": [
           145,
-          79,
-          57,
-          58,
-          74
+          79
         ],
         "ranks": [
           {
@@ -6487,31 +5781,10 @@
           },
           {
             "id": 79,
-            "score": 0.4979497033970269,
+            "score": 0,
             "bm25Score": 11.263518257095527,
             "cosineScore": 0,
-            "hybridScore": 0.4979497033970269
-          },
-          {
-            "id": 57,
-            "score": 0.2950967688077052,
-            "bm25Score": 7.3677442404499685,
-            "cosineScore": 0,
-            "hybridScore": 0.2950967688077052
-          },
-          {
-            "id": 58,
-            "score": 0.2713694160308225,
-            "bm25Score": 6.912062371123794,
-            "cosineScore": 0,
-            "hybridScore": 0.2713694160308225
-          },
-          {
-            "id": 74,
-            "score": 0.03614810606236286,
-            "bm25Score": 2.394656352859102,
-            "cosineScore": 0,
-            "hybridScore": 0.03614810606236286
+            "hybridScore": 0
           }
         ]
       },
@@ -6582,10 +5855,7 @@
         ],
         "topK": [
           5,
-          144,
-          77,
-          74,
-          113
+          144
         ],
         "ranks": [
           {
@@ -6611,31 +5881,10 @@
           },
           {
             "id": 144,
-            "score": 0.23498857269296297,
+            "score": 0,
             "bm25Score": 9.038886127334091,
             "cosineScore": 0,
-            "hybridScore": 0.23498857269296297
-          },
-          {
-            "id": 77,
-            "score": 0.21991378974491999,
-            "bm25Score": 8.497750459313956,
-            "cosineScore": 0,
-            "hybridScore": 0.21991378974491999
-          },
-          {
-            "id": 74,
-            "score": 0.14850167903443554,
-            "bm25Score": 5.934287995725872,
-            "cosineScore": 0,
-            "hybridScore": 0.14850167903443554
-          },
-          {
-            "id": 113,
-            "score": 0.11897012765191334,
-            "bm25Score": 4.874201370257959,
-            "cosineScore": 0,
-            "hybridScore": 0.11897012765191334
+            "hybridScore": 0
           }
         ]
       },
@@ -6651,11 +5900,7 @@
           3
         ],
         "topK": [
-          3,
-          8,
-          139,
-          142,
-          102
+          3
         ],
         "ranks": [
           {
@@ -6678,34 +5923,6 @@
             "bm25Score": 11.457098976817111,
             "cosineScore": 0,
             "hybridScore": 0.5
-          },
-          {
-            "id": 8,
-            "score": 0.27355177853046664,
-            "bm25Score": 6.43614254066065,
-            "cosineScore": 0,
-            "hybridScore": 0.27355177853046664
-          },
-          {
-            "id": 139,
-            "score": 0.2606896000799321,
-            "bm25Score": 6.150954000626596,
-            "cosineScore": 0,
-            "hybridScore": 0.2606896000799321
-          },
-          {
-            "id": 142,
-            "score": 0.2202075427263322,
-            "bm25Score": 5.253359640647226,
-            "cosineScore": 0,
-            "hybridScore": 0.2202075427263322
-          },
-          {
-            "id": 102,
-            "score": 0.1799031733844781,
-            "bm25Score": 4.359705094195263,
-            "cosineScore": 0,
-            "hybridScore": 0.1799031733844781
           }
         ]
       },
@@ -6722,10 +5939,7 @@
         ],
         "topK": [
           4,
-          77,
-          131,
-          151,
-          140
+          77
         ],
         "ranks": [
           {
@@ -6751,31 +5965,10 @@
           },
           {
             "id": 77,
-            "score": 0.40175787538538976,
+            "score": 0.4083873173761319,
             "bm25Score": 9.700770845250311,
             "cosineScore": 0.17666041449220948,
-            "hybridScore": 0.40175787538538976
-          },
-          {
-            "id": 131,
-            "score": 0.27725328279076317,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.27725328279076317
-          },
-          {
-            "id": 151,
-            "score": 0.27725328279076317,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.27725328279076317
-          },
-          {
-            "id": 140,
-            "score": 0.17624291310293855,
-            "bm25Score": 7.738175058094489,
-            "cosineScore": 0,
-            "hybridScore": 0.17624291310293855
+            "hybridScore": 0.4083873173761319
           }
         ]
       },
@@ -6791,11 +5984,7 @@
           10
         ],
         "topK": [
-          10,
-          85,
-          154,
-          144,
-          58
+          10
         ],
         "ranks": [
           {
@@ -6812,34 +6001,6 @@
             "bm25Score": 26.326140841072792,
             "cosineScore": 0.1707870616320258,
             "hybridScore": 0.7270111654138156
-          },
-          {
-            "id": 85,
-            "score": 0.12274758257867145,
-            "bm25Score": 7.527966168143399,
-            "cosineScore": 0,
-            "hybridScore": 0.12274758257867145
-          },
-          {
-            "id": 154,
-            "score": 0.09978487955407553,
-            "bm25Score": 6.383753745677014,
-            "cosineScore": 0,
-            "hybridScore": 0.09978487955407553
-          },
-          {
-            "id": 144,
-            "score": 0.07161210100634649,
-            "bm25Score": 4.979927586571196,
-            "cosineScore": 0,
-            "hybridScore": 0.07161210100634649
-          },
-          {
-            "id": 58,
-            "score": 0.04859353830290749,
-            "bm25Score": 3.8329317226964204,
-            "cosineScore": 0,
-            "hybridScore": 0.04859353830290749
           }
         ]
       },
@@ -6859,8 +6020,8 @@
           154,
           158,
           6,
-          85,
-          10
+          10,
+          14
         ],
         "ranks": [
           {
@@ -6886,31 +6047,31 @@
           },
           {
             "id": 158,
-            "score": 0.690277378550247,
+            "score": 0.7090005586768553,
             "bm25Score": 9.821106940381831,
             "cosineScore": 0.20822220438949865,
-            "hybridScore": 0.690277378550247
+            "hybridScore": 0.7090005586768553
           },
           {
             "id": 6,
-            "score": 0.5601127553842676,
+            "score": 0.5975096775079503,
             "bm25Score": 3.5877716574514413,
             "cosineScore": 0.25077075603995697,
-            "hybridScore": 0.5601127553842676
-          },
-          {
-            "id": 85,
-            "score": 0.20861750186644473,
-            "bm25Score": 7.527966168143399,
-            "cosineScore": 0,
-            "hybridScore": 0.20861750186644473
+            "hybridScore": 0.5975096775079503
           },
           {
             "id": 10,
-            "score": 0.1578761967436074,
+            "score": 0.18792588800781185,
             "bm25Score": 6.040293136831181,
             "cosineScore": 0,
-            "hybridScore": 0.1578761967436074
+            "hybridScore": 0.18792588800781185
+          },
+          {
+            "id": 14,
+            "score": 0.05613309808633605,
+            "bm25Score": 1.8042238390586869,
+            "cosineScore": 0,
+            "hybridScore": 0.05613309808633605
           }
         ]
       },
@@ -6928,10 +6089,7 @@
         ],
         "topK": [
           79,
-          145,
-          57,
-          58,
-          156
+          145
         ],
         "ranks": [
           {
@@ -6957,31 +6115,10 @@
           },
           {
             "id": 145,
-            "score": 0.4958943147413143,
+            "score": 0,
             "bm25Score": 25.21419248047002,
             "cosineScore": 0,
-            "hybridScore": 0.4958943147413143
-          },
-          {
-            "id": 57,
-            "score": 0.13772795853731223,
-            "bm25Score": 7.3677442404499685,
-            "cosineScore": 0,
-            "hybridScore": 0.13772795853731223
-          },
-          {
-            "id": 58,
-            "score": 0.1285827262462846,
-            "bm25Score": 6.912062371123794,
-            "cosineScore": 0,
-            "hybridScore": 0.1285827262462846
-          },
-          {
-            "id": 156,
-            "score": 0.07407649376155279,
-            "bm25Score": 4.196166140370011,
-            "cosineScore": 0,
-            "hybridScore": 0.07407649376155279
+            "hybridScore": 0
           }
         ]
       }
@@ -7595,9 +6732,7 @@
         ],
         "topK": [
           140,
-          3,
-          77,
-          4
+          3
         ],
         "ranks": [
           {
@@ -7623,22 +6758,8 @@
           },
           {
             "id": 3,
-            "score": 0.3450762158487498,
-            "bm25Score": 8.381161438165972,
-            "cosineScore": 0,
-            "hybridScore": 0.3450762158487498
-          },
-          {
-            "id": 77,
-            "score": 0.010707656305122699,
-            "bm25Score": 2.4788742329662816,
-            "cosineScore": 0,
-            "hybridScore": 0.010707656305122699
-          },
-          {
-            "id": 4,
             "score": 0,
-            "bm25Score": 2.289862255005012,
+            "bm25Score": 8.381161438165972,
             "cosineScore": 0,
             "hybridScore": 0
           }
@@ -7684,10 +6805,10 @@
           },
           {
             "id": 15,
-            "score": 0.32147723206523704,
+            "score": 0,
             "bm25Score": 14.897404408920627,
             "cosineScore": 0,
-            "hybridScore": 0.32147723206523704
+            "hybridScore": 0
           }
         ]
       },
@@ -7705,10 +6826,7 @@
         ],
         "topK": [
           130,
-          84,
-          118,
-          78,
-          106
+          84
         ],
         "ranks": [
           {
@@ -7734,31 +6852,10 @@
           },
           {
             "id": 84,
-            "score": 0.4285824583346564,
+            "score": 0,
             "bm25Score": 19.37102240822821,
             "cosineScore": 0,
-            "hybridScore": 0.4285824583346564
-          },
-          {
-            "id": 118,
-            "score": 0.27200905166874023,
-            "bm25Score": 12.715001103059548,
-            "cosineScore": 0,
-            "hybridScore": 0.27200905166874023
-          },
-          {
-            "id": 78,
-            "score": 0.09032161096197171,
-            "bm25Score": 4.991368450637539,
-            "cosineScore": 0,
-            "hybridScore": 0.09032161096197171
-          },
-          {
-            "id": 106,
-            "score": 0.08571611109305562,
-            "bm25Score": 4.795586127820327,
-            "cosineScore": 0,
-            "hybridScore": 0.08571611109305562
+            "hybridScore": 0
           }
         ]
       },
@@ -7872,9 +6969,7 @@
         "topK": [
           131,
           68,
-          156,
-          151,
-          29
+          156
         ],
         "ranks": [
           {
@@ -7906,31 +7001,17 @@
           },
           {
             "id": 68,
-            "score": 0.4292611430810346,
+            "score": 0.1909388746506705,
             "bm25Score": 18.90801870487127,
             "cosineScore": 0,
-            "hybridScore": 0.4292611430810346
+            "hybridScore": 0.1909388746506705
           },
           {
             "id": 156,
-            "score": 0.34956477699049304,
+            "score": 0,
             "bm25Score": 15.635326303043255,
             "cosineScore": 0,
-            "hybridScore": 0.34956477699049304
-          },
-          {
-            "id": 151,
-            "score": 0.2582043995018223,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.2582043995018223
-          },
-          {
-            "id": 29,
-            "score": 0.07405854779947406,
-            "bm25Score": 4.321797378708233,
-            "cosineScore": 0,
-            "hybridScore": 0.07405854779947406
+            "hybridScore": 0
           }
         ]
       },
@@ -7948,10 +7029,7 @@
         ],
         "topK": [
           145,
-          79,
-          57,
-          58,
-          74
+          79
         ],
         "ranks": [
           {
@@ -7977,31 +7055,10 @@
           },
           {
             "id": 79,
-            "score": 0.5975396440764322,
+            "score": 0,
             "bm25Score": 11.263518257095527,
             "cosineScore": 0,
-            "hybridScore": 0.5975396440764322
-          },
-          {
-            "id": 57,
-            "score": 0.35411612256924624,
-            "bm25Score": 7.3677442404499685,
-            "cosineScore": 0,
-            "hybridScore": 0.35411612256924624
-          },
-          {
-            "id": 58,
-            "score": 0.325643299236987,
-            "bm25Score": 6.912062371123794,
-            "cosineScore": 0,
-            "hybridScore": 0.325643299236987
-          },
-          {
-            "id": 74,
-            "score": 0.04337772727483543,
-            "bm25Score": 2.394656352859102,
-            "cosineScore": 0,
-            "hybridScore": 0.04337772727483543
+            "hybridScore": 0
           }
         ]
       },
@@ -8072,10 +7129,7 @@
         ],
         "topK": [
           5,
-          144,
-          77,
-          74,
-          113
+          144
         ],
         "ranks": [
           {
@@ -8101,31 +7155,10 @@
           },
           {
             "id": 144,
-            "score": 0.28198628723155555,
+            "score": 0,
             "bm25Score": 9.038886127334091,
             "cosineScore": 0,
-            "hybridScore": 0.28198628723155555
-          },
-          {
-            "id": 77,
-            "score": 0.26389654769390397,
-            "bm25Score": 8.497750459313956,
-            "cosineScore": 0,
-            "hybridScore": 0.26389654769390397
-          },
-          {
-            "id": 74,
-            "score": 0.17820201484132264,
-            "bm25Score": 5.934287995725872,
-            "cosineScore": 0,
-            "hybridScore": 0.17820201484132264
-          },
-          {
-            "id": 113,
-            "score": 0.142764153182296,
-            "bm25Score": 4.874201370257959,
-            "cosineScore": 0,
-            "hybridScore": 0.142764153182296
+            "hybridScore": 0
           }
         ]
       },
@@ -8141,11 +7174,7 @@
           3
         ],
         "topK": [
-          3,
-          8,
-          139,
-          142,
-          102
+          3
         ],
         "ranks": [
           {
@@ -8168,34 +7197,6 @@
             "bm25Score": 11.457098976817111,
             "cosineScore": 0,
             "hybridScore": 0.6
-          },
-          {
-            "id": 8,
-            "score": 0.32826213423656,
-            "bm25Score": 6.43614254066065,
-            "cosineScore": 0,
-            "hybridScore": 0.32826213423656
-          },
-          {
-            "id": 139,
-            "score": 0.31282752009591847,
-            "bm25Score": 6.150954000626596,
-            "cosineScore": 0,
-            "hybridScore": 0.31282752009591847
-          },
-          {
-            "id": 142,
-            "score": 0.26424905127159865,
-            "bm25Score": 5.253359640647226,
-            "cosineScore": 0,
-            "hybridScore": 0.26424905127159865
-          },
-          {
-            "id": 102,
-            "score": 0.2158838080613737,
-            "bm25Score": 4.359705094195263,
-            "cosineScore": 0,
-            "hybridScore": 0.2158838080613737
           }
         ]
       },
@@ -8212,10 +7213,7 @@
         ],
         "topK": [
           4,
-          77,
-          131,
-          151,
-          140
+          77
         ],
         "ranks": [
           {
@@ -8241,31 +7239,10 @@
           },
           {
             "id": 77,
-            "score": 0.41103200409745483,
+            "score": 0.41898733448634534,
             "bm25Score": 9.700770845250311,
             "cosineScore": 0.17666041449220948,
-            "hybridScore": 0.41103200409745483
-          },
-          {
-            "id": 131,
-            "score": 0.3327039393489158,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.3327039393489158
-          },
-          {
-            "id": 151,
-            "score": 0.3327039393489158,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.3327039393489158
-          },
-          {
-            "id": 140,
-            "score": 0.21149149572352624,
-            "bm25Score": 7.738175058094489,
-            "cosineScore": 0,
-            "hybridScore": 0.21149149572352624
+            "hybridScore": 0.41898733448634534
           }
         ]
       },
@@ -8281,11 +7258,7 @@
           10
         ],
         "topK": [
-          10,
-          85,
-          154,
-          144,
-          58
+          10
         ],
         "ranks": [
           {
@@ -8302,34 +7275,6 @@
             "bm25Score": 26.326140841072792,
             "cosineScore": 0.1707870616320258,
             "hybridScore": 0.7816089323310524
-          },
-          {
-            "id": 85,
-            "score": 0.14729709909440575,
-            "bm25Score": 7.527966168143399,
-            "cosineScore": 0,
-            "hybridScore": 0.14729709909440575
-          },
-          {
-            "id": 154,
-            "score": 0.11974185546489063,
-            "bm25Score": 6.383753745677014,
-            "cosineScore": 0,
-            "hybridScore": 0.11974185546489063
-          },
-          {
-            "id": 144,
-            "score": 0.08593452120761579,
-            "bm25Score": 4.979927586571196,
-            "cosineScore": 0,
-            "hybridScore": 0.08593452120761579
-          },
-          {
-            "id": 58,
-            "score": 0.05831224596348898,
-            "bm25Score": 3.8329317226964204,
-            "cosineScore": 0,
-            "hybridScore": 0.05831224596348898
           }
         ]
       },
@@ -8349,8 +7294,8 @@
           154,
           158,
           6,
-          85,
-          10
+          10,
+          14
         ],
         "ranks": [
           {
@@ -8376,31 +7321,31 @@
           },
           {
             "id": 158,
-            "score": 0.666954529706148,
+            "score": 0.689422345858078,
             "bm25Score": 9.821106940381831,
             "cosineScore": 0.20822220438949865,
-            "hybridScore": 0.666954529706148
+            "hybridScore": 0.689422345858078
           },
           {
             "id": 6,
-            "score": 0.47778060459078453,
+            "score": 0.5226569111392035,
             "bm25Score": 3.5877716574514413,
             "cosineScore": 0.25077075603995697,
-            "hybridScore": 0.47778060459078453
-          },
-          {
-            "id": 85,
-            "score": 0.25034100223973366,
-            "bm25Score": 7.527966168143399,
-            "cosineScore": 0,
-            "hybridScore": 0.25034100223973366
+            "hybridScore": 0.5226569111392035
           },
           {
             "id": 10,
-            "score": 0.18945143609232887,
+            "score": 0.2255110656093742,
             "bm25Score": 6.040293136831181,
             "cosineScore": 0,
-            "hybridScore": 0.18945143609232887
+            "hybridScore": 0.2255110656093742
+          },
+          {
+            "id": 14,
+            "score": 0.06735971770360326,
+            "bm25Score": 1.8042238390586869,
+            "cosineScore": 0,
+            "hybridScore": 0.06735971770360326
           }
         ]
       },
@@ -8418,10 +7363,7 @@
         ],
         "topK": [
           79,
-          145,
-          57,
-          58,
-          156
+          145
         ],
         "ranks": [
           {
@@ -8447,31 +7389,10 @@
           },
           {
             "id": 145,
-            "score": 0.5950731776895771,
+            "score": 0,
             "bm25Score": 25.21419248047002,
             "cosineScore": 0,
-            "hybridScore": 0.5950731776895771
-          },
-          {
-            "id": 57,
-            "score": 0.16527355024477466,
-            "bm25Score": 7.3677442404499685,
-            "cosineScore": 0,
-            "hybridScore": 0.16527355024477466
-          },
-          {
-            "id": 58,
-            "score": 0.15429927149554154,
-            "bm25Score": 6.912062371123794,
-            "cosineScore": 0,
-            "hybridScore": 0.15429927149554154
-          },
-          {
-            "id": 156,
-            "score": 0.08889179251386334,
-            "bm25Score": 4.196166140370011,
-            "cosineScore": 0,
-            "hybridScore": 0.08889179251386334
+            "hybridScore": 0
           }
         ]
       }
@@ -9085,9 +8006,7 @@
         ],
         "topK": [
           140,
-          3,
-          77,
-          4
+          3
         ],
         "ranks": [
           {
@@ -9113,22 +8032,8 @@
           },
           {
             "id": 3,
-            "score": 0.4025889184902081,
-            "bm25Score": 8.381161438165972,
-            "cosineScore": 0,
-            "hybridScore": 0.4025889184902081
-          },
-          {
-            "id": 77,
-            "score": 0.012492265689309816,
-            "bm25Score": 2.4788742329662816,
-            "cosineScore": 0,
-            "hybridScore": 0.012492265689309816
-          },
-          {
-            "id": 4,
             "score": 0,
-            "bm25Score": 2.289862255005012,
+            "bm25Score": 8.381161438165972,
             "cosineScore": 0,
             "hybridScore": 0
           }
@@ -9174,10 +8079,10 @@
           },
           {
             "id": 15,
-            "score": 0.37505677074277655,
+            "score": 0,
             "bm25Score": 14.897404408920627,
             "cosineScore": 0,
-            "hybridScore": 0.37505677074277655
+            "hybridScore": 0
           }
         ]
       },
@@ -9195,10 +8100,7 @@
         ],
         "topK": [
           130,
-          84,
-          118,
-          78,
-          106
+          84
         ],
         "ranks": [
           {
@@ -9224,31 +8126,10 @@
           },
           {
             "id": 84,
-            "score": 0.5000128680570991,
+            "score": 0,
             "bm25Score": 19.37102240822821,
             "cosineScore": 0,
-            "hybridScore": 0.5000128680570991
-          },
-          {
-            "id": 118,
-            "score": 0.31734389361353027,
-            "bm25Score": 12.715001103059548,
-            "cosineScore": 0,
-            "hybridScore": 0.31734389361353027
-          },
-          {
-            "id": 78,
-            "score": 0.105375212788967,
-            "bm25Score": 4.991368450637539,
-            "cosineScore": 0,
-            "hybridScore": 0.105375212788967
-          },
-          {
-            "id": 106,
-            "score": 0.10000212960856487,
-            "bm25Score": 4.795586127820327,
-            "cosineScore": 0,
-            "hybridScore": 0.10000212960856487
+            "hybridScore": 0
           }
         ]
       },
@@ -9362,9 +8243,7 @@
         "topK": [
           131,
           68,
-          156,
-          151,
-          29
+          156
         ],
         "ranks": [
           {
@@ -9396,31 +8275,17 @@
           },
           {
             "id": 68,
-            "score": 0.5008046669278736,
+            "score": 0.22276202042578222,
             "bm25Score": 18.90801870487127,
             "cosineScore": 0,
-            "hybridScore": 0.5008046669278736
+            "hybridScore": 0.22276202042578222
           },
           {
             "id": 156,
-            "score": 0.4078255731555752,
+            "score": 0,
             "bm25Score": 15.635326303043255,
             "cosineScore": 0,
-            "hybridScore": 0.4078255731555752
-          },
-          {
-            "id": 151,
-            "score": 0.30123846608545934,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.30123846608545934
-          },
-          {
-            "id": 29,
-            "score": 0.0864016390993864,
-            "bm25Score": 4.321797378708233,
-            "cosineScore": 0,
-            "hybridScore": 0.0864016390993864
+            "hybridScore": 0
           }
         ]
       },
@@ -9438,10 +8303,7 @@
         ],
         "topK": [
           145,
-          79,
-          57,
-          58,
-          74
+          79
         ],
         "ranks": [
           {
@@ -9467,31 +8329,10 @@
           },
           {
             "id": 79,
-            "score": 0.6971295847558376,
+            "score": 0,
             "bm25Score": 11.263518257095527,
             "cosineScore": 0,
-            "hybridScore": 0.6971295847558376
-          },
-          {
-            "id": 57,
-            "score": 0.41313547633078723,
-            "bm25Score": 7.3677442404499685,
-            "cosineScore": 0,
-            "hybridScore": 0.41313547633078723
-          },
-          {
-            "id": 58,
-            "score": 0.3799171824431515,
-            "bm25Score": 6.912062371123794,
-            "cosineScore": 0,
-            "hybridScore": 0.3799171824431515
-          },
-          {
-            "id": 74,
-            "score": 0.050607348487307996,
-            "bm25Score": 2.394656352859102,
-            "cosineScore": 0,
-            "hybridScore": 0.050607348487307996
+            "hybridScore": 0
           }
         ]
       },
@@ -9562,10 +8403,7 @@
         ],
         "topK": [
           5,
-          144,
-          77,
-          74,
-          113
+          144
         ],
         "ranks": [
           {
@@ -9591,31 +8429,10 @@
           },
           {
             "id": 144,
-            "score": 0.32898400177014814,
+            "score": 0,
             "bm25Score": 9.038886127334091,
             "cosineScore": 0,
-            "hybridScore": 0.32898400177014814
-          },
-          {
-            "id": 77,
-            "score": 0.30787930564288796,
-            "bm25Score": 8.497750459313956,
-            "cosineScore": 0,
-            "hybridScore": 0.30787930564288796
-          },
-          {
-            "id": 74,
-            "score": 0.20790235064820975,
-            "bm25Score": 5.934287995725872,
-            "cosineScore": 0,
-            "hybridScore": 0.20790235064820975
-          },
-          {
-            "id": 113,
-            "score": 0.16655817871267867,
-            "bm25Score": 4.874201370257959,
-            "cosineScore": 0,
-            "hybridScore": 0.16655817871267867
+            "hybridScore": 0
           }
         ]
       },
@@ -9631,11 +8448,7 @@
           3
         ],
         "topK": [
-          3,
-          8,
-          139,
-          142,
-          102
+          3
         ],
         "ranks": [
           {
@@ -9658,34 +8471,6 @@
             "bm25Score": 11.457098976817111,
             "cosineScore": 0,
             "hybridScore": 0.7
-          },
-          {
-            "id": 8,
-            "score": 0.38297248994265326,
-            "bm25Score": 6.43614254066065,
-            "cosineScore": 0,
-            "hybridScore": 0.38297248994265326
-          },
-          {
-            "id": 139,
-            "score": 0.3649654401119049,
-            "bm25Score": 6.150954000626596,
-            "cosineScore": 0,
-            "hybridScore": 0.3649654401119049
-          },
-          {
-            "id": 142,
-            "score": 0.30829055981686504,
-            "bm25Score": 5.253359640647226,
-            "cosineScore": 0,
-            "hybridScore": 0.30829055981686504
-          },
-          {
-            "id": 102,
-            "score": 0.2518644427382693,
-            "bm25Score": 4.359705094195263,
-            "cosineScore": 0,
-            "hybridScore": 0.2518644427382693
           }
         ]
       },
@@ -9702,10 +8487,7 @@
         ],
         "topK": [
           4,
-          77,
-          131,
-          151,
-          140
+          77
         ],
         "ranks": [
           {
@@ -9731,31 +8513,10 @@
           },
           {
             "id": 77,
-            "score": 0.4203061328095199,
+            "score": 0.4295873515965588,
             "bm25Score": 9.700770845250311,
             "cosineScore": 0.17666041449220948,
-            "hybridScore": 0.4203061328095199
-          },
-          {
-            "id": 131,
-            "score": 0.3881545959070684,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.3881545959070684
-          },
-          {
-            "id": 151,
-            "score": 0.3881545959070684,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.3881545959070684
-          },
-          {
-            "id": 140,
-            "score": 0.24674007834411396,
-            "bm25Score": 7.738175058094489,
-            "cosineScore": 0,
-            "hybridScore": 0.24674007834411396
+            "hybridScore": 0.4295873515965588
           }
         ]
       },
@@ -9771,11 +8532,7 @@
           10
         ],
         "topK": [
-          10,
-          85,
-          154,
-          144,
-          58
+          10
         ],
         "ranks": [
           {
@@ -9792,34 +8549,6 @@
             "bm25Score": 26.326140841072792,
             "cosineScore": 0.1707870616320258,
             "hybridScore": 0.8362066992482893
-          },
-          {
-            "id": 85,
-            "score": 0.17184661561014003,
-            "bm25Score": 7.527966168143399,
-            "cosineScore": 0,
-            "hybridScore": 0.17184661561014003
-          },
-          {
-            "id": 154,
-            "score": 0.13969883137570574,
-            "bm25Score": 6.383753745677014,
-            "cosineScore": 0,
-            "hybridScore": 0.13969883137570574
-          },
-          {
-            "id": 144,
-            "score": 0.10025694140888508,
-            "bm25Score": 4.979927586571196,
-            "cosineScore": 0,
-            "hybridScore": 0.10025694140888508
-          },
-          {
-            "id": 58,
-            "score": 0.06803095362407048,
-            "bm25Score": 3.8329317226964204,
-            "cosineScore": 0,
-            "hybridScore": 0.06803095362407048
           }
         ]
       },
@@ -9839,8 +8568,8 @@
           154,
           158,
           6,
-          85,
-          10
+          10,
+          14
         ],
         "ranks": [
           {
@@ -9866,31 +8595,31 @@
           },
           {
             "id": 158,
-            "score": 0.643631680862049,
+            "score": 0.6698441330393008,
             "bm25Score": 9.821106940381831,
             "cosineScore": 0.20822220438949865,
-            "hybridScore": 0.643631680862049
+            "hybridScore": 0.6698441330393008
           },
           {
             "id": 6,
-            "score": 0.39544845379730137,
+            "score": 0.44780414477045694,
             "bm25Score": 3.5877716574514413,
             "cosineScore": 0.25077075603995697,
-            "hybridScore": 0.39544845379730137
-          },
-          {
-            "id": 85,
-            "score": 0.2920645026130226,
-            "bm25Score": 7.527966168143399,
-            "cosineScore": 0,
-            "hybridScore": 0.2920645026130226
+            "hybridScore": 0.44780414477045694
           },
           {
             "id": 10,
-            "score": 0.22102667544105034,
+            "score": 0.26309624321093655,
             "bm25Score": 6.040293136831181,
             "cosineScore": 0,
-            "hybridScore": 0.22102667544105034
+            "hybridScore": 0.26309624321093655
+          },
+          {
+            "id": 14,
+            "score": 0.07858633732087046,
+            "bm25Score": 1.8042238390586869,
+            "cosineScore": 0,
+            "hybridScore": 0.07858633732087046
           }
         ]
       },
@@ -9908,10 +8637,7 @@
         ],
         "topK": [
           79,
-          145,
-          57,
-          58,
-          156
+          145
         ],
         "ranks": [
           {
@@ -9937,31 +8663,10 @@
           },
           {
             "id": 145,
-            "score": 0.69425204063784,
+            "score": 0,
             "bm25Score": 25.21419248047002,
             "cosineScore": 0,
-            "hybridScore": 0.69425204063784
-          },
-          {
-            "id": 57,
-            "score": 0.19281914195223712,
-            "bm25Score": 7.3677442404499685,
-            "cosineScore": 0,
-            "hybridScore": 0.19281914195223712
-          },
-          {
-            "id": 58,
-            "score": 0.18001581674479844,
-            "bm25Score": 6.912062371123794,
-            "cosineScore": 0,
-            "hybridScore": 0.18001581674479844
-          },
-          {
-            "id": 156,
-            "score": 0.10370709126617389,
-            "bm25Score": 4.196166140370011,
-            "cosineScore": 0,
-            "hybridScore": 0.10370709126617389
+            "hybridScore": 0
           }
         ]
       }
@@ -10575,9 +9280,7 @@
         ],
         "topK": [
           140,
-          3,
-          77,
-          4
+          3
         ],
         "ranks": [
           {
@@ -10603,22 +9306,8 @@
           },
           {
             "id": 3,
-            "score": 0.4601016211316664,
-            "bm25Score": 8.381161438165972,
-            "cosineScore": 0,
-            "hybridScore": 0.4601016211316664
-          },
-          {
-            "id": 77,
-            "score": 0.014276875073496934,
-            "bm25Score": 2.4788742329662816,
-            "cosineScore": 0,
-            "hybridScore": 0.014276875073496934
-          },
-          {
-            "id": 4,
             "score": 0,
-            "bm25Score": 2.289862255005012,
+            "bm25Score": 8.381161438165972,
             "cosineScore": 0,
             "hybridScore": 0
           }
@@ -10664,10 +9353,10 @@
           },
           {
             "id": 15,
-            "score": 0.42863630942031605,
+            "score": 0,
             "bm25Score": 14.897404408920627,
             "cosineScore": 0,
-            "hybridScore": 0.42863630942031605
+            "hybridScore": 0
           }
         ]
       },
@@ -10685,10 +9374,7 @@
         ],
         "topK": [
           130,
-          84,
-          118,
-          78,
-          106
+          84
         ],
         "ranks": [
           {
@@ -10714,31 +9400,10 @@
           },
           {
             "id": 84,
-            "score": 0.5714432777795418,
+            "score": 0,
             "bm25Score": 19.37102240822821,
             "cosineScore": 0,
-            "hybridScore": 0.5714432777795418
-          },
-          {
-            "id": 118,
-            "score": 0.3626787355583203,
-            "bm25Score": 12.715001103059548,
-            "cosineScore": 0,
-            "hybridScore": 0.3626787355583203
-          },
-          {
-            "id": 78,
-            "score": 0.12042881461596229,
-            "bm25Score": 4.991368450637539,
-            "cosineScore": 0,
-            "hybridScore": 0.12042881461596229
-          },
-          {
-            "id": 106,
-            "score": 0.11428814812407416,
-            "bm25Score": 4.795586127820327,
-            "cosineScore": 0,
-            "hybridScore": 0.11428814812407416
+            "hybridScore": 0
           }
         ]
       },
@@ -10852,9 +9517,7 @@
         "topK": [
           131,
           68,
-          156,
-          151,
-          29
+          156
         ],
         "ranks": [
           {
@@ -10886,31 +9549,17 @@
           },
           {
             "id": 68,
-            "score": 0.5723481907747128,
+            "score": 0.254585166200894,
             "bm25Score": 18.90801870487127,
             "cosineScore": 0,
-            "hybridScore": 0.5723481907747128
+            "hybridScore": 0.254585166200894
           },
           {
             "id": 156,
-            "score": 0.4660863693206574,
+            "score": 0,
             "bm25Score": 15.635326303043255,
             "cosineScore": 0,
-            "hybridScore": 0.4660863693206574
-          },
-          {
-            "id": 151,
-            "score": 0.3442725326690964,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.3442725326690964
-          },
-          {
-            "id": 29,
-            "score": 0.09874473039929876,
-            "bm25Score": 4.321797378708233,
-            "cosineScore": 0,
-            "hybridScore": 0.09874473039929876
+            "hybridScore": 0
           }
         ]
       },
@@ -10928,10 +9577,7 @@
         ],
         "topK": [
           145,
-          79,
-          57,
-          58,
-          74
+          79
         ],
         "ranks": [
           {
@@ -10957,31 +9603,10 @@
           },
           {
             "id": 79,
-            "score": 0.796719525435243,
+            "score": 0,
             "bm25Score": 11.263518257095527,
             "cosineScore": 0,
-            "hybridScore": 0.796719525435243
-          },
-          {
-            "id": 57,
-            "score": 0.47215483009232834,
-            "bm25Score": 7.3677442404499685,
-            "cosineScore": 0,
-            "hybridScore": 0.47215483009232834
-          },
-          {
-            "id": 58,
-            "score": 0.434191065649316,
-            "bm25Score": 6.912062371123794,
-            "cosineScore": 0,
-            "hybridScore": 0.434191065649316
-          },
-          {
-            "id": 74,
-            "score": 0.057836969699780576,
-            "bm25Score": 2.394656352859102,
-            "cosineScore": 0,
-            "hybridScore": 0.057836969699780576
+            "hybridScore": 0
           }
         ]
       },
@@ -11052,10 +9677,7 @@
         ],
         "topK": [
           5,
-          144,
-          77,
-          74,
-          113
+          144
         ],
         "ranks": [
           {
@@ -11081,31 +9703,10 @@
           },
           {
             "id": 144,
-            "score": 0.3759817163087408,
+            "score": 0,
             "bm25Score": 9.038886127334091,
             "cosineScore": 0,
-            "hybridScore": 0.3759817163087408
-          },
-          {
-            "id": 77,
-            "score": 0.351862063591872,
-            "bm25Score": 8.497750459313956,
-            "cosineScore": 0,
-            "hybridScore": 0.351862063591872
-          },
-          {
-            "id": 74,
-            "score": 0.23760268645509686,
-            "bm25Score": 5.934287995725872,
-            "cosineScore": 0,
-            "hybridScore": 0.23760268645509686
-          },
-          {
-            "id": 113,
-            "score": 0.19035220424306135,
-            "bm25Score": 4.874201370257959,
-            "cosineScore": 0,
-            "hybridScore": 0.19035220424306135
+            "hybridScore": 0
           }
         ]
       },
@@ -11121,11 +9722,7 @@
           3
         ],
         "topK": [
-          3,
-          8,
-          139,
-          142,
-          102
+          3
         ],
         "ranks": [
           {
@@ -11148,34 +9745,6 @@
             "bm25Score": 11.457098976817111,
             "cosineScore": 0,
             "hybridScore": 0.8
-          },
-          {
-            "id": 8,
-            "score": 0.43768284564874665,
-            "bm25Score": 6.43614254066065,
-            "cosineScore": 0,
-            "hybridScore": 0.43768284564874665
-          },
-          {
-            "id": 139,
-            "score": 0.41710336012789134,
-            "bm25Score": 6.150954000626596,
-            "cosineScore": 0,
-            "hybridScore": 0.41710336012789134
-          },
-          {
-            "id": 142,
-            "score": 0.35233206836213155,
-            "bm25Score": 5.253359640647226,
-            "cosineScore": 0,
-            "hybridScore": 0.35233206836213155
-          },
-          {
-            "id": 102,
-            "score": 0.28784507741516496,
-            "bm25Score": 4.359705094195263,
-            "cosineScore": 0,
-            "hybridScore": 0.28784507741516496
           }
         ]
       },
@@ -11192,10 +9761,7 @@
         ],
         "topK": [
           4,
-          131,
-          151,
-          77,
-          140
+          77
         ],
         "ranks": [
           {
@@ -11220,32 +9786,11 @@
             "hybridScore": 0.906328815638376
           },
           {
-            "id": 131,
-            "score": 0.4436052524652211,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.4436052524652211
-          },
-          {
-            "id": 151,
-            "score": 0.4436052524652211,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.4436052524652211
-          },
-          {
             "id": 77,
-            "score": 0.4295802615215849,
+            "score": 0.4401873687067722,
             "bm25Score": 9.700770845250311,
             "cosineScore": 0.17666041449220948,
-            "hybridScore": 0.4295802615215849
-          },
-          {
-            "id": 140,
-            "score": 0.2819886609647017,
-            "bm25Score": 7.738175058094489,
-            "cosineScore": 0,
-            "hybridScore": 0.2819886609647017
+            "hybridScore": 0.4401873687067722
           }
         ]
       },
@@ -11261,11 +9806,7 @@
           10
         ],
         "topK": [
-          10,
-          85,
-          154,
-          144,
-          58
+          10
         ],
         "ranks": [
           {
@@ -11282,34 +9823,6 @@
             "bm25Score": 26.326140841072792,
             "cosineScore": 0.1707870616320258,
             "hybridScore": 0.8908044661655262
-          },
-          {
-            "id": 85,
-            "score": 0.19639613212587434,
-            "bm25Score": 7.527966168143399,
-            "cosineScore": 0,
-            "hybridScore": 0.19639613212587434
-          },
-          {
-            "id": 154,
-            "score": 0.15965580728652085,
-            "bm25Score": 6.383753745677014,
-            "cosineScore": 0,
-            "hybridScore": 0.15965580728652085
-          },
-          {
-            "id": 144,
-            "score": 0.11457936161015439,
-            "bm25Score": 4.979927586571196,
-            "cosineScore": 0,
-            "hybridScore": 0.11457936161015439
-          },
-          {
-            "id": 58,
-            "score": 0.077749661284652,
-            "bm25Score": 3.8329317226964204,
-            "cosineScore": 0,
-            "hybridScore": 0.077749661284652
           }
         ]
       },
@@ -11328,16 +9841,16 @@
         "topK": [
           154,
           158,
-          85,
           6,
-          10
+          10,
+          14
         ],
         "ranks": [
           {
             "id": 6,
             "term": "wonder",
             "grade": 2,
-            "rank": 4
+            "rank": 3
           },
           {
             "id": 158,
@@ -11356,31 +9869,31 @@
           },
           {
             "id": 158,
-            "score": 0.62030883201795,
+            "score": 0.6502659202205234,
             "bm25Score": 9.821106940381831,
             "cosineScore": 0.20822220438949865,
-            "hybridScore": 0.62030883201795
-          },
-          {
-            "id": 85,
-            "score": 0.3337880029863116,
-            "bm25Score": 7.527966168143399,
-            "cosineScore": 0,
-            "hybridScore": 0.3337880029863116
+            "hybridScore": 0.6502659202205234
           },
           {
             "id": 6,
-            "score": 0.3131163030038181,
+            "score": 0.37295137840171017,
             "bm25Score": 3.5877716574514413,
             "cosineScore": 0.25077075603995697,
-            "hybridScore": 0.3131163030038181
+            "hybridScore": 0.37295137840171017
           },
           {
             "id": 10,
-            "score": 0.25260191478977184,
+            "score": 0.300681420812499,
             "bm25Score": 6.040293136831181,
             "cosineScore": 0,
-            "hybridScore": 0.25260191478977184
+            "hybridScore": 0.300681420812499
+          },
+          {
+            "id": 14,
+            "score": 0.08981295693813768,
+            "bm25Score": 1.8042238390586869,
+            "cosineScore": 0,
+            "hybridScore": 0.08981295693813768
           }
         ]
       },
@@ -11398,10 +9911,7 @@
         ],
         "topK": [
           79,
-          145,
-          57,
-          58,
-          156
+          145
         ],
         "ranks": [
           {
@@ -11427,31 +9937,10 @@
           },
           {
             "id": 145,
-            "score": 0.7934309035861029,
+            "score": 0,
             "bm25Score": 25.21419248047002,
             "cosineScore": 0,
-            "hybridScore": 0.7934309035861029
-          },
-          {
-            "id": 57,
-            "score": 0.22036473365969958,
-            "bm25Score": 7.3677442404499685,
-            "cosineScore": 0,
-            "hybridScore": 0.22036473365969958
-          },
-          {
-            "id": 58,
-            "score": 0.2057323619940554,
-            "bm25Score": 6.912062371123794,
-            "cosineScore": 0,
-            "hybridScore": 0.2057323619940554
-          },
-          {
-            "id": 156,
-            "score": 0.11852239001848447,
-            "bm25Score": 4.196166140370011,
-            "cosineScore": 0,
-            "hybridScore": 0.11852239001848447
+            "hybridScore": 0
           }
         ]
       }
@@ -12065,9 +10554,7 @@
         ],
         "topK": [
           140,
-          3,
-          77,
-          4
+          3
         ],
         "ranks": [
           {
@@ -12093,22 +10580,8 @@
           },
           {
             "id": 3,
-            "score": 0.5176143237731248,
-            "bm25Score": 8.381161438165972,
-            "cosineScore": 0,
-            "hybridScore": 0.5176143237731248
-          },
-          {
-            "id": 77,
-            "score": 0.01606148445768405,
-            "bm25Score": 2.4788742329662816,
-            "cosineScore": 0,
-            "hybridScore": 0.01606148445768405
-          },
-          {
-            "id": 4,
             "score": 0,
-            "bm25Score": 2.289862255005012,
+            "bm25Score": 8.381161438165972,
             "cosineScore": 0,
             "hybridScore": 0
           }
@@ -12154,10 +10627,10 @@
           },
           {
             "id": 15,
-            "score": 0.48221584809785556,
+            "score": 0,
             "bm25Score": 14.897404408920627,
             "cosineScore": 0,
-            "hybridScore": 0.48221584809785556
+            "hybridScore": 0
           }
         ]
       },
@@ -12175,10 +10648,7 @@
         ],
         "topK": [
           130,
-          84,
-          118,
-          78,
-          106
+          84
         ],
         "ranks": [
           {
@@ -12204,31 +10674,10 @@
           },
           {
             "id": 84,
-            "score": 0.6428736875019846,
+            "score": 0,
             "bm25Score": 19.37102240822821,
             "cosineScore": 0,
-            "hybridScore": 0.6428736875019846
-          },
-          {
-            "id": 118,
-            "score": 0.40801357750311035,
-            "bm25Score": 12.715001103059548,
-            "cosineScore": 0,
-            "hybridScore": 0.40801357750311035
-          },
-          {
-            "id": 78,
-            "score": 0.13548241644295758,
-            "bm25Score": 4.991368450637539,
-            "cosineScore": 0,
-            "hybridScore": 0.13548241644295758
-          },
-          {
-            "id": 106,
-            "score": 0.12857416663958343,
-            "bm25Score": 4.795586127820327,
-            "cosineScore": 0,
-            "hybridScore": 0.12857416663958343
+            "hybridScore": 0
           }
         ]
       },
@@ -12342,9 +10791,7 @@
         "topK": [
           131,
           68,
-          156,
-          151,
-          29
+          156
         ],
         "ranks": [
           {
@@ -12376,31 +10823,17 @@
           },
           {
             "id": 68,
-            "score": 0.6438917146215519,
+            "score": 0.28640831197600575,
             "bm25Score": 18.90801870487127,
             "cosineScore": 0,
-            "hybridScore": 0.6438917146215519
+            "hybridScore": 0.28640831197600575
           },
           {
             "id": 156,
-            "score": 0.5243471654857396,
+            "score": 0,
             "bm25Score": 15.635326303043255,
             "cosineScore": 0,
-            "hybridScore": 0.5243471654857396
-          },
-          {
-            "id": 151,
-            "score": 0.3873065992527334,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.3873065992527334
-          },
-          {
-            "id": 29,
-            "score": 0.1110878216992111,
-            "bm25Score": 4.321797378708233,
-            "cosineScore": 0,
-            "hybridScore": 0.1110878216992111
+            "hybridScore": 0
           }
         ]
       },
@@ -12418,10 +10851,7 @@
         ],
         "topK": [
           145,
-          79,
-          57,
-          58,
-          74
+          79
         ],
         "ranks": [
           {
@@ -12447,31 +10877,10 @@
           },
           {
             "id": 79,
-            "score": 0.8963094661146483,
+            "score": 0,
             "bm25Score": 11.263518257095527,
             "cosineScore": 0,
-            "hybridScore": 0.8963094661146483
-          },
-          {
-            "id": 57,
-            "score": 0.5311741838538694,
-            "bm25Score": 7.3677442404499685,
-            "cosineScore": 0,
-            "hybridScore": 0.5311741838538694
-          },
-          {
-            "id": 58,
-            "score": 0.4884649488554805,
-            "bm25Score": 6.912062371123794,
-            "cosineScore": 0,
-            "hybridScore": 0.4884649488554805
-          },
-          {
-            "id": 74,
-            "score": 0.06506659091225314,
-            "bm25Score": 2.394656352859102,
-            "cosineScore": 0,
-            "hybridScore": 0.06506659091225314
+            "hybridScore": 0
           }
         ]
       },
@@ -12542,10 +10951,7 @@
         ],
         "topK": [
           5,
-          144,
-          77,
-          74,
-          113
+          144
         ],
         "ranks": [
           {
@@ -12571,31 +10977,10 @@
           },
           {
             "id": 144,
-            "score": 0.42297943084733336,
+            "score": 0,
             "bm25Score": 9.038886127334091,
             "cosineScore": 0,
-            "hybridScore": 0.42297943084733336
-          },
-          {
-            "id": 77,
-            "score": 0.395844821540856,
-            "bm25Score": 8.497750459313956,
-            "cosineScore": 0,
-            "hybridScore": 0.395844821540856
-          },
-          {
-            "id": 74,
-            "score": 0.267303022261984,
-            "bm25Score": 5.934287995725872,
-            "cosineScore": 0,
-            "hybridScore": 0.267303022261984
-          },
-          {
-            "id": 113,
-            "score": 0.21414622977344402,
-            "bm25Score": 4.874201370257959,
-            "cosineScore": 0,
-            "hybridScore": 0.21414622977344402
+            "hybridScore": 0
           }
         ]
       },
@@ -12611,11 +10996,7 @@
           3
         ],
         "topK": [
-          3,
-          8,
-          139,
-          142,
-          102
+          3
         ],
         "ranks": [
           {
@@ -12638,34 +11019,6 @@
             "bm25Score": 11.457098976817111,
             "cosineScore": 0,
             "hybridScore": 0.9
-          },
-          {
-            "id": 8,
-            "score": 0.49239320135483994,
-            "bm25Score": 6.43614254066065,
-            "cosineScore": 0,
-            "hybridScore": 0.49239320135483994
-          },
-          {
-            "id": 139,
-            "score": 0.4692412801438778,
-            "bm25Score": 6.150954000626596,
-            "cosineScore": 0,
-            "hybridScore": 0.4692412801438778
-          },
-          {
-            "id": 142,
-            "score": 0.39637357690739794,
-            "bm25Score": 5.253359640647226,
-            "cosineScore": 0,
-            "hybridScore": 0.39637357690739794
-          },
-          {
-            "id": 102,
-            "score": 0.32382571209206057,
-            "bm25Score": 4.359705094195263,
-            "cosineScore": 0,
-            "hybridScore": 0.32382571209206057
           }
         ]
       },
@@ -12682,10 +11035,7 @@
         ],
         "topK": [
           4,
-          131,
-          151,
-          77,
-          140
+          77
         ],
         "ranks": [
           {
@@ -12710,32 +11060,11 @@
             "hybridScore": 0.953164407819188
           },
           {
-            "id": 131,
-            "score": 0.4990559090233737,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.4990559090233737
-          },
-          {
-            "id": 151,
-            "score": 0.4990559090233737,
-            "bm25Score": 11.883656962240066,
-            "cosineScore": 0,
-            "hybridScore": 0.4990559090233737
-          },
-          {
             "id": 77,
-            "score": 0.4388543902336499,
+            "score": 0.4507873858169857,
             "bm25Score": 9.700770845250311,
             "cosineScore": 0.17666041449220948,
-            "hybridScore": 0.4388543902336499
-          },
-          {
-            "id": 140,
-            "score": 0.3172372435852894,
-            "bm25Score": 7.738175058094489,
-            "cosineScore": 0,
-            "hybridScore": 0.3172372435852894
+            "hybridScore": 0.4507873858169857
           }
         ]
       },
@@ -12751,11 +11080,7 @@
           10
         ],
         "topK": [
-          10,
-          85,
-          154,
-          144,
-          58
+          10
         ],
         "ranks": [
           {
@@ -12772,34 +11097,6 @@
             "bm25Score": 26.326140841072792,
             "cosineScore": 0.1707870616320258,
             "hybridScore": 0.9454022330827632
-          },
-          {
-            "id": 85,
-            "score": 0.22094564864160862,
-            "bm25Score": 7.527966168143399,
-            "cosineScore": 0,
-            "hybridScore": 0.22094564864160862
-          },
-          {
-            "id": 154,
-            "score": 0.17961278319733595,
-            "bm25Score": 6.383753745677014,
-            "cosineScore": 0,
-            "hybridScore": 0.17961278319733595
-          },
-          {
-            "id": 144,
-            "score": 0.1289017818114237,
-            "bm25Score": 4.979927586571196,
-            "cosineScore": 0,
-            "hybridScore": 0.1289017818114237
-          },
-          {
-            "id": 58,
-            "score": 0.08746836894523348,
-            "bm25Score": 3.8329317226964204,
-            "cosineScore": 0,
-            "hybridScore": 0.08746836894523348
           }
         ]
       },
@@ -12818,16 +11115,16 @@
         "topK": [
           154,
           158,
-          85,
           10,
-          6
+          6,
+          14
         ],
         "ranks": [
           {
             "id": 6,
             "term": "wonder",
             "grade": 2,
-            "rank": 5
+            "rank": 4
           },
           {
             "id": 158,
@@ -12846,31 +11143,31 @@
           },
           {
             "id": 158,
-            "score": 0.5969859831738511,
+            "score": 0.6306877074017462,
             "bm25Score": 9.821106940381831,
             "cosineScore": 0.20822220438949865,
-            "hybridScore": 0.5969859831738511
-          },
-          {
-            "id": 85,
-            "score": 0.37551150335960054,
-            "bm25Score": 7.527966168143399,
-            "cosineScore": 0,
-            "hybridScore": 0.37551150335960054
+            "hybridScore": 0.6306877074017462
           },
           {
             "id": 10,
-            "score": 0.2841771541384933,
+            "score": 0.3382665984140613,
             "bm25Score": 6.040293136831181,
             "cosineScore": 0,
-            "hybridScore": 0.2841771541384933
+            "hybridScore": 0.3382665984140613
           },
           {
             "id": 6,
-            "score": 0.23078415221033494,
+            "score": 0.2980986120329635,
             "bm25Score": 3.5877716574514413,
             "cosineScore": 0.25077075603995697,
-            "hybridScore": 0.23078415221033494
+            "hybridScore": 0.2980986120329635
+          },
+          {
+            "id": 14,
+            "score": 0.1010395765554049,
+            "bm25Score": 1.8042238390586869,
+            "cosineScore": 0,
+            "hybridScore": 0.1010395765554049
           }
         ]
       },
@@ -12888,10 +11185,7 @@
         ],
         "topK": [
           79,
-          145,
-          57,
-          58,
-          156
+          145
         ],
         "ranks": [
           {
@@ -12917,31 +11211,10 @@
           },
           {
             "id": 145,
-            "score": 0.8926097665343657,
+            "score": 0,
             "bm25Score": 25.21419248047002,
             "cosineScore": 0,
-            "hybridScore": 0.8926097665343657
-          },
-          {
-            "id": 57,
-            "score": 0.24791032536716204,
-            "bm25Score": 7.3677442404499685,
-            "cosineScore": 0,
-            "hybridScore": 0.24791032536716204
-          },
-          {
-            "id": 58,
-            "score": 0.2314489072433123,
-            "bm25Score": 6.912062371123794,
-            "cosineScore": 0,
-            "hybridScore": 0.2314489072433123
-          },
-          {
-            "id": 156,
-            "score": 0.13333768877079502,
-            "bm25Score": 4.196166140370011,
-            "cosineScore": 0,
-            "hybridScore": 0.13333768877079502
+            "hybridScore": 0
           }
         ]
       }

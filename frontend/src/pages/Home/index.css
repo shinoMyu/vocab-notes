@@ -41,11 +41,29 @@
   gap: var(--spacing-3);
 }
 
+.home-filter-groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-3) var(--spacing-5);
+}
+
+.home-scope,
 .home-mode {
   display: flex;
+  align-items: center;
   gap: var(--spacing-2);
 }
 
+.home-filter-label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 1px;
+  margin-right: var(--spacing-1);
+}
+
+.home-scope button,
 .home-mode button,
 .home-search-state button {
   padding: 6px 12px;
@@ -57,6 +75,7 @@
   cursor: pointer;
 }
 
+.home-scope button.is-active,
 .home-mode button.is-active {
   background: var(--color-button-primary);
   border-color: var(--color-button-primary);

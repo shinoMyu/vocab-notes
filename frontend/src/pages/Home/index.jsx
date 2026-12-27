@@ -18,6 +18,18 @@ const NOTE_TYPE_LABELS = {
   GENERAL: "一般筆記",
 };
 
+const SEARCH_SOURCES = [
+  { value: "vocabulary", label: "詞條" },
+  { value: "note", label: "筆記" },
+  { value: "all", label: "全部" },
+];
+
+const SOURCE_EMPTY_LABELS = {
+  vocabulary: "詞條",
+  note: "筆記",
+  all: "詞條或筆記",
+};
+
 function formatScore(score) {
   if (score == null || Number.isNaN(Number(score))) {
     return null;
@@ -26,8 +38,8 @@ function formatScore(score) {
   return Number(score).toFixed(3);
 }
 
-function searchRequestKey(query, mode, reloadToken) {
-  return `${query}\u0000${mode}\u0000${reloadToken}`;
+function searchRequestKey(query, mode, source, reloadToken) {
+  return `${query}\u0000${mode}\u0000${source}\u0000${reloadToken}`;
 }
 
 function Home() {
@@ -37,6 +49,9 @@ function Home() {
   const modeParam = searchParams.get("mode");
   const mode =
     modeParam === "keyword" || modeParam === "hybrid" ? modeParam : "bm25";
+  const sourceParam = searchParams.get("source");
+  const source =
+    sourceParam === "note" || sourceParam === "all" ? sourceParam : "vocabulary";
 
   const [draft, setDraft] = useState(query);
   const [isComposing, setIsComposing] = useState(false);
@@ -59,7 +74,7 @@ function Home() {
     }
   }
 
-  const requestKey = searchRequestKey(query, mode, reloadToken);
+  const requestKey = searchRequestKey(query, mode, source, reloadToken);
 
   useEffect(() => {
     if (!query) return undefined;
@@ -67,7 +82,12 @@ function Home() {
     let cancelled = false;
 
     // limit 20 對應後端 VocabularySearchService.DEFAULT_LIMIT
-    searchVocabulary({ q: query, mode, limit: 20 })
+    searchVocabulary({
+      q: query,
+      mode,
+      source: source === "all" ? undefined : source,
+      limit: 20,
+    })
       .then((data) => {
         if (cancelled) return;
 
@@ -92,10 +112,10 @@ function Home() {
     return () => {
       cancelled = true;
     };
-  }, [query, mode, requestKey]);
+  }, [query, mode, source, requestKey]);
 
   const updateSearch = useCallback(
-    (nextQuery, nextMode = mode, { replace = false } = {}) => {
+    (nextQuery, nextMode = mode, nextSource = source, { replace = false } = {}) => {
       const keyword = nextQuery.trim();
 
       if (!keyword) {
@@ -105,16 +125,17 @@ function Home() {
         return;
       }
 
-      if (keyword === query && nextMode === mode) {
+      if (keyword === query && nextMode === mode && nextSource === source) {
         return;
       }
 
       const next = new URLSearchParams();
       next.set("q", keyword);
       next.set("mode", nextMode);
+      next.set("source", nextSource);
       setSearchParams(next, { replace });
     },
-    [mode, query, setSearchParams]
+    [mode, query, setSearchParams, source]
   );
 
   // 打字時延遲送出查詢；輸入法組字期間先不查，避免送出半成品拼音或假名
@@ -126,11 +147,11 @@ function Home() {
     }
 
     const timer = window.setTimeout(() => {
-      updateSearch(keyword, mode, { replace: true });
+      updateSearch(keyword, mode, source, { replace: true });
     }, SEARCH_DEBOUNCE_MS);
 
     return () => window.clearTimeout(timer);
-  }, [draft, isComposing, mode, query, updateSearch]);
+  }, [draft, isComposing, mode, query, source, updateSearch]);
 
   function openResult(item) {
     if (item.source === "note") {
@@ -176,7 +197,7 @@ function Home() {
           setDraft(value);
 
           if (!value.trim() && !isComposing) {
-            updateSearch("", mode, { replace: true });
+            updateSearch("", mode, source, { replace: true });
           }
         }}
         onCompositionStart={() => setIsComposing(true)}
@@ -185,34 +206,51 @@ function Home() {
         ariaLabel="搜尋詞條與筆記"
         onSubmit={(keyword) => {
           if (isComposing) return;
-          updateSearch(keyword, mode);
+          updateSearch(keyword, mode, source);
         }}
       />
 
       {hasQuery && (
         <div className="home-search-tools">
-          <div className="home-mode" role="group" aria-label="排序方式">
-            <button
-              type="button"
-              className={mode === "keyword" ? "is-active" : ""}
-              onClick={() => updateSearch(query, "keyword")}
-            >
-              關鍵字比對
-            </button>
-            <button
-              type="button"
-              className={mode === "bm25" ? "is-active" : ""}
-              onClick={() => updateSearch(query, "bm25")}
-            >
-              BM25 相關度
-            </button>
-            <button
-              type="button"
-              className={mode === "hybrid" ? "is-active" : ""}
-              onClick={() => updateSearch(query, "hybrid")}
-            >
-              混合排序
-            </button>
+          <div className="home-filter-groups">
+            <div className="home-scope" role="group" aria-label="搜尋範圍">
+              <span className="home-filter-label">範圍</span>
+              {SEARCH_SOURCES.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  className={source === option.value ? "is-active" : ""}
+                  onClick={() => updateSearch(query, mode, option.value)}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="home-mode" role="group" aria-label="排序方式">
+              <span className="home-filter-label">排序</span>
+              <button
+                type="button"
+                className={mode === "keyword" ? "is-active" : ""}
+                onClick={() => updateSearch(query, "keyword", source)}
+              >
+                關鍵字比對
+              </button>
+              <button
+                type="button"
+                className={mode === "bm25" ? "is-active" : ""}
+                onClick={() => updateSearch(query, "bm25", source)}
+              >
+                BM25 相關度
+              </button>
+              <button
+                type="button"
+                className={mode === "hybrid" ? "is-active" : ""}
+                onClick={() => updateSearch(query, "hybrid", source)}
+              >
+                混合排序
+              </button>
+            </div>
           </div>
 
           {!error && (
@@ -233,7 +271,9 @@ function Home() {
       )}
 
       {hasQuery && !isLoading && !error && results.length === 0 && (
-        <p className="home-search-state">沒有找到與「{query}」相關的詞條或筆記。</p>
+        <p className="home-search-state">
+          沒有找到與「{query}」相關的{SOURCE_EMPTY_LABELS[source]}。
+        </p>
       )}
 
       {hasQuery && !error && results.length > 0 && (
