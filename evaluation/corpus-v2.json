@@ -1,0 +1,3827 @@
+{
+  "exportedAt": "2026-12-28T03:38:12.169Z",
+  "updatedAt": "2026-12-28",
+  "note": "詞條檢索評測語料快照 v2：保留 v1 的 101 筆（50 英、51 日），再從其餘 869 筆中依語言分層、按 id 排序後等距取樣（英文 120 筆、日文 119 筆），合計 340 筆（170 英、170 日）；由 /api/vocabulary 匯出，與 2026-12-26 的 970 筆快照一致。",
+  "size": 340,
+  "entries": [
+    {
+      "id": 2,
+      "term": "summarize",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/ˈsʌməraɪz/",
+      "chineseExplanation": "總結、摘要、將重要內容整理成簡短版本\n概述；作總結；作概括\nまとめる"
+    },
+    {
+      "id": 3,
+      "term": "persuade",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/pərˈsweɪd/",
+      "chineseExplanation": "說服；勸說；勸服、使某人相信或採取某個行動\n納得させる、促す"
+    },
+    {
+      "id": 4,
+      "term": "consumer",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/kənˈsuːmər/",
+      "chineseExplanation": "消費者；消耗者；用戶；顧客。購買或使用商品及服務的人\n商品やサービスを購入・利用する人"
+    },
+    {
+      "id": 5,
+      "term": "restore",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/rɪˈstɔːr/",
+      "chineseExplanation": "恢復、修復；使某物回到原本的狀態\n修復する、回復させる"
+    },
+    {
+      "id": 6,
+      "term": "wonder",
+      "language": "en",
+      "partOfSpeech": [
+        "v.",
+        "n.",
+        "adj."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/ˈwʌndər/",
+      "chineseExplanation": "v. 想知道；感到好奇；納悶；驚奇；懷疑；驚訝；\n疑問に思う、知りたいと思う\n\nn. 驚嘆；奇觀(令人驚奇的事物)；奇蹟；驚奇；驚愕；奇才(厲害的人)\nadj. 奇妙的；非凡的  =>（少見）"
+    },
+    {
+      "id": 7,
+      "term": "definite",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/ˈdefɪnət/",
+      "chineseExplanation": "明確的、確定的、肯定的、確切的、一定的\n明確な、確定した、確実な、決定的な"
+    },
+    {
+      "id": 8,
+      "term": "perform",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/pərˈfɔːrm/",
+      "chineseExplanation": "執行、進行；表演、演奏；運作、表現\n做；履行；運行；完成；行動；運轉\n実行する、演じる、演奏する、機能する"
+    },
+    {
+      "id": 9,
+      "term": "suffer",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/ˈsʌfər/",
+      "chineseExplanation": "遭受、承受痛苦；患病；受到損害\n受苦；變差；變糟；忍受；容忍；經歷\n悩む、被害を受ける"
+    },
+    {
+      "id": 10,
+      "term": "abandon",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/əˈbændən/",
+      "chineseExplanation": "放棄、遺棄、拋棄；丟棄；不再繼續某件事\n放棄する、見捨てる、断念する\n\nn.放縱；放任；狂熱（？）"
+    },
+    {
+      "id": 11,
+      "term": "assistant",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "adj."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/əˈsɪstənt/",
+      "chineseExplanation": "n. 助理、助手\n店員；助教；助劑；起輔助作用的事物\n助手、補佐役\n\nadj. 助理的、輔助的。"
+    },
+    {
+      "id": 13,
+      "term": "desire",
+      "language": "en",
+      "partOfSpeech": [
+        "v.",
+        "n."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/dɪˈzaɪər/",
+      "chineseExplanation": "v. 渴望、想要；要求；請求\nn. 渴望、慾望、強烈的願望；欲望；要求\n\n強く望むこと、欲望、願望"
+    },
+    {
+      "id": 14,
+      "term": "fantastic",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "/fænˈtæstɪk/",
+      "chineseExplanation": "極好的、棒極了；令人驚嘆的\n奇異的；空想的；異想天開的；古怪的；不切實際的；奇妙的；稀奇的。\n\n最高の、驚くべき"
+    },
+    {
+      "id": 15,
+      "term": "depression",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/dɪˈpreʃən/",
+      "chineseExplanation": "憂鬱、憂鬱症、情緒低落；也可指經濟蕭條\n沮喪；不景氣；消沈\n\n憂鬱、落ち込み、不況"
+    },
+    {
+      "id": 18,
+      "term": "兆し",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 3,
+      "pronunciation": "きざし",
+      "chineseExplanation": "徵兆、預兆、跡象、苗頭"
+    },
+    {
+      "id": 20,
+      "term": "てっきり",
+      "language": "ja",
+      "partOfSpeech": [
+        "副詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "てっきり",
+      "chineseExplanation": "原以為、一直以為、想當然地以為（結果卻不是如此）"
+    },
+    {
+      "id": 23,
+      "term": "競う",
+      "language": "ja",
+      "partOfSpeech": [
+        "五段動詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "きそう",
+      "chineseExplanation": "競爭、較量、比拼"
+    },
+    {
+      "id": 26,
+      "term": "乏しい",
+      "language": "ja",
+      "partOfSpeech": [
+        "い形容詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "とぼしい",
+      "chineseExplanation": "缺乏、不足、稀少、貧乏"
+    },
+    {
+      "id": 29,
+      "term": "人脈",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "じんみゃく",
+      "chineseExplanation": "人脈、人際關係網"
+    },
+    {
+      "id": 30,
+      "term": "賢い",
+      "language": "ja",
+      "partOfSpeech": [
+        "い形容詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "かしこい",
+      "chineseExplanation": "聰明、明智、精明、懂得做出好選擇"
+    },
+    {
+      "id": 34,
+      "term": "相場",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "そうば",
+      "chineseExplanation": "行情、市價、一般價格、通常的水準"
+    },
+    {
+      "id": 37,
+      "term": "斤量",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 1,
+      "pronunciation": "きんりょう",
+      "chineseExplanation": "重量、負重量；（賽馬）馬匹在比賽中被指定需要承擔的負重，包含騎師及相關裝備等重量"
+    },
+    {
+      "id": 39,
+      "term": "回廊",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "かいろう",
+      "chineseExplanation": "走廊、迴廊、環繞式廊道"
+    },
+    {
+      "id": 41,
+      "term": "携わる",
+      "language": "ja",
+      "partOfSpeech": [
+        "五段動詞"
+      ],
+      "frequencyRating": 3,
+      "pronunciation": "たずさわる",
+      "chineseExplanation": "參與、從事、涉足、投入某項工作"
+    },
+    {
+      "id": 45,
+      "term": "行方",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "ゆくえ",
+      "chineseExplanation": "去向、下落、行蹤、未來發展"
+    },
+    {
+      "id": 48,
+      "term": "思考",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "しこう",
+      "chineseExplanation": "思考、思索、考慮、思維"
+    },
+    {
+      "id": 52,
+      "term": "臨む",
+      "language": "ja",
+      "partOfSpeech": [
+        "五段動詞"
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "のぞむ",
+      "chineseExplanation": "面對、迎接某場合或局面時的姿態；參與、應對"
+    },
+    {
+      "id": 54,
+      "term": "因縁",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "いんねん",
+      "chineseExplanation": "因緣、淵源；糾葛、宿怨、宿命般的關係"
+    },
+    {
+      "id": 56,
+      "term": "チャンス",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "",
+      "chineseExplanation": "機會、良機"
+    },
+    {
+      "id": 57,
+      "term": "ニュース",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "",
+      "chineseExplanation": "新聞、消息、新聞報導"
+    },
+    {
+      "id": 58,
+      "term": "スキャンダル",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "",
+      "chineseExplanation": "醜聞、醜事、負面事件、緋聞"
+    },
+    {
+      "id": 59,
+      "term": "動揺",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞",
+        "サ変動詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "どうよう",
+      "chineseExplanation": "動搖、慌亂、不安、受到打擊而失去平靜"
+    },
+    {
+      "id": 60,
+      "term": "耐えがたい",
+      "language": "ja",
+      "partOfSpeech": [
+        "い形容詞"
+      ],
+      "frequencyRating": 3,
+      "pronunciation": "たえがたい",
+      "chineseExplanation": "難以忍受、難以承受、難以容忍"
+    },
+    {
+      "id": 63,
+      "term": "肝心",
+      "language": "ja",
+      "partOfSpeech": [
+        "な形容詞",
+        "名詞"
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "かんじん",
+      "chineseExplanation": "最重要、關鍵、要緊"
+    },
+    {
+      "id": 65,
+      "term": "Thai",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "adj."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/taɪ/",
+      "chineseExplanation": "n.泰國人；泰語\nadj.泰國(人)的;泰文的"
+    },
+    {
+      "id": 66,
+      "term": "cello",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "/ˈtʃel.oʊ/",
+      "chineseExplanation": "大提琴"
+    },
+    {
+      "id": 67,
+      "term": "lawn",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/lɔːn/",
+      "chineseExplanation": "草坪；庭院中的草地\n屋外草地"
+    },
+    {
+      "id": 68,
+      "term": "Jew",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "/dʒuː/",
+      "chineseExplanation": "猶太人；猶太教徒"
+    },
+    {
+      "id": 69,
+      "term": "mule",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "/mjuːl/",
+      "chineseExplanation": "騾子（公驢與母馬交配所生的動物）；頑固的人（比喻）\n毒品走私犯"
+    },
+    {
+      "id": 70,
+      "term": "tortoise",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "/ˈtɔːr.təs/",
+      "chineseExplanation": "陸龜"
+    },
+    {
+      "id": 71,
+      "term": "mend",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 3,
+      "pronunciation": "/mend/",
+      "chineseExplanation": "修補；修理；改善（關係、健康等）"
+    },
+    {
+      "id": 72,
+      "term": "yawn",
+      "language": "en",
+      "partOfSpeech": [
+        "v.",
+        "n."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/jɔːn/",
+      "chineseExplanation": "v. 打哈欠\nn. 哈欠"
+    },
+    {
+      "id": 73,
+      "term": "substance",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/ˈsʌb.stəns/",
+      "chineseExplanation": "物質；材料；實質；本質"
+    },
+    {
+      "id": 74,
+      "term": "incoming",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/ˈɪnˌkʌm.ɪŋ/",
+      "chineseExplanation": "即將到來的；進入中的；傳入的；接收中的；新任的\n\n到着する、次期の、新任の"
+    },
+    {
+      "id": 75,
+      "term": "dose",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/doʊs/",
+      "chineseExplanation": "n. 劑量；藥量\n一次用量；一劑\n一份（某種事物）\n\nv. 給予藥物；投藥\n使攝取某種物質\n\n薬の量、服用量、一回分、投与する"
+    },
+    {
+      "id": 76,
+      "term": "biology",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/baɪˈɑː.lə.dʒi/",
+      "chineseExplanation": "生物學；生物特性；生理構造；生物"
+    },
+    {
+      "id": 77,
+      "term": "bundle",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/ˈbʌn.dəl/",
+      "chineseExplanation": "n. 一捆；一束（綑在一起的東西）\n一包；一堆（一包東西）\n一組；一套（組合商品或服務）\n\nv. 捆綁；束在一起\n把東西匆忙塞在一起\n組合販售（商品或服務）\n\nひとまとめ、束ねる、まとめる"
+    },
+    {
+      "id": 78,
+      "term": "missile",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "/ˈmɪs.əl/",
+      "chineseExplanation": "飛彈；投射物\n導彈；投擲物"
+    },
+    {
+      "id": 79,
+      "term": "rumor",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/ˈruː.mɚ/",
+      "chineseExplanation": "n. 謠言；傳聞\nv. 謠傳"
+    },
+    {
+      "id": 80,
+      "term": "telescope",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "/ˈtel.ə.skoʊp/",
+      "chineseExplanation": "望遠鏡；（時間、事物）縮短、壓縮"
+    },
+    {
+      "id": 81,
+      "term": "broom",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/bruːm/",
+      "chineseExplanation": "n. 掃帚；掃把；掃帚草；金雀花\nv. 掃除；用掃帚掃；樁頂開花或開裂"
+    },
+    {
+      "id": 82,
+      "term": "funeral",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/ˈfjuː.nɚ.əl/",
+      "chineseExplanation": "葬禮；喪禮\n\n葬儀、告別式"
+    },
+    {
+      "id": 83,
+      "term": "cottage",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 3,
+      "pronunciation": "/ˈkɑː.tɪdʒ/",
+      "chineseExplanation": "小屋；鄉間小屋；鄉村別墅；度假小屋\n\n小さな家、田舎の家、別荘"
+    },
+    {
+      "id": 84,
+      "term": "investor",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/ɪnˈves.tɚ/",
+      "chineseExplanation": "投資者；投資人；出資者\n\n投資者"
+    },
+    {
+      "id": 85,
+      "term": "sake",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/seɪk/",
+      "chineseExplanation": "為了；為某事的利益；為某人的緣故\n利益"
+    },
+    {
+      "id": 86,
+      "term": "bump",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/bʌmp/",
+      "chineseExplanation": "n. 碰撞；撞擊\n腫包；腫塊；隆起物\n顛簸；路面上的凸起\n\nv. 碰撞；撞到\n（數量、價格、薪水等）增加；提高\n偶然遇見（常用 bump into）\n\n衝突、こぶ、偶然会う"
+    },
+    {
+      "id": 87,
+      "term": "crack",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v.",
+        "adj."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/kræk/",
+      "chineseExplanation": "v.破裂；裂開；崩潰；稍微打開；破解；強行進入\n使……發出爆裂聲；使……劈啪作響；使某物破裂\n\nn.裂縫；裂痕；爆裂聲；\nadj.訓練有素的；精銳的；頂尖的"
+    },
+    {
+      "id": 88,
+      "term": "moisture",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/ˈmɔɪs.tʃɚ/",
+      "chineseExplanation": "水分；濕氣；潮濕\n水氣"
+    },
+    {
+      "id": 91,
+      "term": "examination",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/ɪɡˌzæmɪˈneɪʃən/",
+      "chineseExplanation": "檢查；檢驗；詳細調查；審查；考試；測驗\n\n検査、調査。"
+    },
+    {
+      "id": 92,
+      "term": "champion",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v.",
+        "adj."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/ˈtʃæmpiən/",
+      "chineseExplanation": "n. 冠軍、優勝者；擁護者、支持者；捍衛者；倡導者\nv. 擁護；支持；保衛；積極倡導；為……發聲\nadj. 優秀的；一流的（較口語，尤其英式英文）\n\n優勝者、支持者。支持する"
+    },
+    {
+      "id": 93,
+      "term": "publish",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/ˈpʌblɪʃ/",
+      "chineseExplanation": "出版、發行（書籍、雜誌等）\n發表、刊登（文章、研究、報告等）\n公布、發布（資訊、消息等）\n\n発表する、公開する。"
+    },
+    {
+      "id": 95,
+      "term": "barrier",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/ˈbæriər/",
+      "chineseExplanation": "屏障；障礙物；隔離物\n柵欄；圍欄\n障礙；阻礙；阻礙因素\n\nバリア、妨げ。"
+    },
+    {
+      "id": 96,
+      "term": "concentrate",
+      "language": "en",
+      "partOfSpeech": [
+        "v.",
+        "n."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ˈkɑːnsəntreɪt/",
+      "chineseExplanation": "v.\n集中；聚集；集中注意力；專心；全神貫注\n濃縮（液體或物質）\n全力以赴（依語境）\n\n専念する、濃縮する。\n\nn.\n濃縮物；濃縮液；濃縮品"
+    },
+    {
+      "id": 97,
+      "term": "devote",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 3,
+      "pronunciation": "/dɪˈvoʊt/",
+      "chineseExplanation": "奉獻、奉獻給\n投入（時間、精力、心力）\n致力於、專心從事\n獻身\n\n専念する、充てる。"
+    },
+    {
+      "id": 98,
+      "term": "weep",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "/wiːp/",
+      "chineseExplanation": "v.\n哭泣；流淚\n（因悲傷、痛苦或感動而）落淚\n哭著使……滴下（較少見，通常出現在特定用法中）\n\nn.\n哭泣；哭聲（較少見）\n\n涙を流す。"
+    },
+    {
+      "id": 99,
+      "term": "rely",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/rɪˈlaɪ/",
+      "chineseExplanation": "依賴、依靠；信賴、信任；依仗、指望\n依存する、信頼する。"
+    },
+    {
+      "id": 100,
+      "term": "necessity",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/nəˈsesəti/",
+      "chineseExplanation": "必要性\n必需品、生活必需品\n必要條件、不可或缺的事物\n不得已的需要（視語境而定）\n\n必需品、必要なもの。"
+    },
+    {
+      "id": 101,
+      "term": "largely",
+      "language": "en",
+      "partOfSpeech": [
+        "adv."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/ˈlɑːrdʒli/",
+      "chineseExplanation": "主要地、大部分地\n在很大程度上\n基本上、大致上\n\n大部分は、大いに"
+    },
+    {
+      "id": 102,
+      "term": "promotion",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/prəˈmoʊʃən/",
+      "chineseExplanation": "升職、晉升、升遷（職場）\n促銷、優惠活動（商業）\n宣傳、推廣（行銷）\n促進、推動、提倡（某種活動、理念或事業）\n\n販売促進、宣伝、普及。"
+    },
+    {
+      "id": 103,
+      "term": "back up",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": null,
+      "pronunciation": "",
+      "chineseExplanation": "倒退、倒車\n支持、聲援\n備份\n堵塞、阻塞"
+    },
+    {
+      "id": 106,
+      "term": "アシスタント",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "あしすたんと",
+      "chineseExplanation": "助理、助手、協助者"
+    },
+    {
+      "id": 108,
+      "term": "障壁",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "しょうへき",
+      "chineseExplanation": "障礙、阻礙、壁壘、阻礙事物進展的因素"
+    },
+    {
+      "id": 111,
+      "term": "生物学",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 3,
+      "pronunciation": "せいぶつがく",
+      "chineseExplanation": "生物學"
+    },
+    {
+      "id": 112,
+      "term": "ほうき",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "ほうき",
+      "chineseExplanation": "掃把"
+    },
+    {
+      "id": 113,
+      "term": "ぶつかる",
+      "language": "ja",
+      "partOfSpeech": [
+        "五段動詞",
+        "自動詞"
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "ぶつかる",
+      "chineseExplanation": "撞到、碰撞、衝突、遇到困難"
+    },
+    {
+      "id": 114,
+      "term": "束",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "たば",
+      "chineseExplanation": "一束、一捆、一綑（ㄎㄨㄣˇ）"
+    },
+    {
+      "id": 115,
+      "term": "チェロ",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "ちぇろ",
+      "chineseExplanation": "大提琴"
+    },
+    {
+      "id": 116,
+      "term": "チャンピオン",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "ちゃんぴおん",
+      "chineseExplanation": "冠軍、優勝者、霸主"
+    },
+    {
+      "id": 117,
+      "term": "集中する",
+      "language": "ja",
+      "partOfSpeech": [
+        "サ変動詞",
+        "自動詞"
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "しゅうちゅうする",
+      "chineseExplanation": "集中、專注、聚集"
+    },
+    {
+      "id": 118,
+      "term": "消費者",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "しょうひしゃ",
+      "chineseExplanation": "消費者"
+    },
+    {
+      "id": 119,
+      "term": "コテージ",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "こてーじ",
+      "chineseExplanation": "小屋、度假小屋、鄉間小屋"
+    },
+    {
+      "id": 121,
+      "term": "確か",
+      "language": "ja",
+      "partOfSpeech": [
+        "な形容詞",
+        "副詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "たしか",
+      "chineseExplanation": "確實的、可靠的；我記得、好像"
+    },
+    {
+      "id": 122,
+      "term": "うつ病",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "うつびょう",
+      "chineseExplanation": "憂鬱症、抑鬱症"
+    },
+    {
+      "id": 123,
+      "term": "望む",
+      "language": "ja",
+      "partOfSpeech": [
+        "五段動詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "のぞむ",
+      "chineseExplanation": "希望、期望、渴望"
+    },
+    {
+      "id": 125,
+      "term": "用量",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "ようりょう",
+      "chineseExplanation": "用量、使用量、服用量"
+    },
+    {
+      "id": 126,
+      "term": "試験",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "しけん",
+      "chineseExplanation": "考試、測試、試驗"
+    },
+    {
+      "id": 127,
+      "term": "素晴らしい",
+      "language": "ja",
+      "partOfSpeech": [
+        "い形容詞"
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "すばらしい",
+      "chineseExplanation": "極好的、精彩的、出色的、令人讚嘆的"
+    },
+    {
+      "id": 128,
+      "term": "葬式",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 3,
+      "pronunciation": "そうしき",
+      "chineseExplanation": "葬禮、喪禮"
+    },
+    {
+      "id": 130,
+      "term": "投資家",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 3,
+      "pronunciation": "とうしか",
+      "chineseExplanation": "投資者、投資人"
+    },
+    {
+      "id": 131,
+      "term": "ユダヤ人",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "ゆだやじん",
+      "chineseExplanation": "猶太人"
+    },
+    {
+      "id": 132,
+      "term": "主に",
+      "language": "ja",
+      "partOfSpeech": [
+        "副詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "おもに",
+      "chineseExplanation": "主要、主要地、大多"
+    },
+    {
+      "id": 133,
+      "term": "芝生",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "しばふ",
+      "chineseExplanation": "草坪、草地"
+    },
+    {
+      "id": 134,
+      "term": "修理する",
+      "language": "ja",
+      "partOfSpeech": [
+        "サ変動詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "しゅうりする",
+      "chineseExplanation": "修理、修復"
+    },
+    {
+      "id": 135,
+      "term": "ミサイル",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 3,
+      "pronunciation": "みさいる",
+      "chineseExplanation": "飛彈、導彈"
+    },
+    {
+      "id": 136,
+      "term": "水分",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "すいぶん",
+      "chineseExplanation": "水分、含水量"
+    },
+    {
+      "id": 137,
+      "term": "ラバ",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 1,
+      "pronunciation": "らば",
+      "chineseExplanation": "騾子"
+    },
+    {
+      "id": 138,
+      "term": "必要性",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "ひつようせい",
+      "chineseExplanation": "必要性"
+    },
+    {
+      "id": 139,
+      "term": "行う",
+      "language": "ja",
+      "partOfSpeech": [
+        "五段動詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "おこなう",
+      "chineseExplanation": "進行、實施、舉行、執行"
+    },
+    {
+      "id": 140,
+      "term": "説得する",
+      "language": "ja",
+      "partOfSpeech": [
+        "サ変動詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "せっとくする",
+      "chineseExplanation": "說服、勸服"
+    },
+    {
+      "id": 141,
+      "term": "昇進",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "しょうしん",
+      "chineseExplanation": "升職、晉升"
+    },
+    {
+      "id": 142,
+      "term": "出版する",
+      "language": "ja",
+      "partOfSpeech": [
+        "サ変動詞"
+      ],
+      "frequencyRating": 3,
+      "pronunciation": "しゅっぱんする",
+      "chineseExplanation": "出版、發行"
+    },
+    {
+      "id": 143,
+      "term": "頼る",
+      "language": "ja",
+      "partOfSpeech": [
+        "五段動詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "たよる",
+      "chineseExplanation": "依靠、依賴、仰賴"
+    },
+    {
+      "id": 144,
+      "term": "元に戻す",
+      "language": "ja",
+      "partOfSpeech": [],
+      "frequencyRating": 7,
+      "pronunciation": "もとにもどす",
+      "chineseExplanation": "恢復原狀、放回原處、還原"
+    },
+    {
+      "id": 145,
+      "term": "噂",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "うわさ",
+      "chineseExplanation": "傳聞、謠言、八卦"
+    },
+    {
+      "id": 146,
+      "term": "ため",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 10,
+      "pronunciation": "ため",
+      "chineseExplanation": "利益、好處、目的、原因"
+    },
+    {
+      "id": 147,
+      "term": "物質",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 3,
+      "pronunciation": "ぶっしつ",
+      "chineseExplanation": "物質、物質材料"
+    },
+    {
+      "id": 148,
+      "term": "苦しむ",
+      "language": "ja",
+      "partOfSpeech": [
+        "五段動詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "くるしむ",
+      "chineseExplanation": "痛苦、受苦、苦惱、遭受折磨"
+    },
+    {
+      "id": 149,
+      "term": "要約する",
+      "language": "ja",
+      "partOfSpeech": [
+        "サ変動詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "ようやくする",
+      "chineseExplanation": "摘要、概括、總結"
+    },
+    {
+      "id": 150,
+      "term": "望遠鏡",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "ぼうえんきょう",
+      "chineseExplanation": "望遠鏡"
+    },
+    {
+      "id": 151,
+      "term": "タイ人",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "たいじん",
+      "chineseExplanation": "泰國人"
+    },
+    {
+      "id": 152,
+      "term": "リクガメ",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 1,
+      "pronunciation": "りくがめ",
+      "chineseExplanation": "陸龜"
+    },
+    {
+      "id": 153,
+      "term": "泣く",
+      "language": "ja",
+      "partOfSpeech": [
+        "五段動詞"
+      ],
+      "frequencyRating": 10,
+      "pronunciation": "なく",
+      "chineseExplanation": "哭泣、流淚"
+    },
+    {
+      "id": 154,
+      "term": "不思議に思う",
+      "language": "ja",
+      "partOfSpeech": [],
+      "frequencyRating": 5,
+      "pronunciation": "ふしぎにおもう",
+      "chineseExplanation": "覺得不可思議、感到奇怪、對某事感到疑惑"
+    },
+    {
+      "id": 155,
+      "term": "あくびをする",
+      "language": "ja",
+      "partOfSpeech": [],
+      "frequencyRating": 4,
+      "pronunciation": "あくびをする",
+      "chineseExplanation": "打哈欠"
+    },
+    {
+      "id": 156,
+      "term": "Jewish",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ˈdʒuːɪʃ/",
+      "chineseExplanation": "猶太人的；猶太教的；猶太文化的；與猶太人、猶太教或猶太文化有關的\nユダヤ人の、ユダヤ教の、ユダヤ文化の"
+    },
+    {
+      "id": 158,
+      "term": "気になる",
+      "language": "ja",
+      "partOfSpeech": [],
+      "frequencyRating": 9,
+      "pronunciation": "きになる",
+      "chineseExplanation": "在意、好奇、想知道、掛念、介意"
+    },
+    {
+      "id": 162,
+      "term": "影響",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞",
+        "サ変動詞"
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "えいきょう",
+      "chineseExplanation": "影響、作用、影響力"
+    },
+    {
+      "id": 166,
+      "term": "禅",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 3,
+      "pronunciation": "ぜん",
+      "chineseExplanation": "禪、禪宗、禪修思想"
+    },
+    {
+      "id": 169,
+      "term": "多大",
+      "language": "ja",
+      "partOfSpeech": [
+        "な形容詞",
+        "名詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "ただい",
+      "chineseExplanation": "巨大、極大、非常大、極大的"
+    },
+    {
+      "id": 172,
+      "term": "再三",
+      "language": "ja",
+      "partOfSpeech": [
+        "副詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "さいさん",
+      "chineseExplanation": "再三、屢次、三番兩次、多次"
+    },
+    {
+      "id": 176,
+      "term": "退屈",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞",
+        "な形容詞",
+        "サ変動詞"
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "たいくつ",
+      "chineseExplanation": "無聊、乏味、令人厭倦"
+    },
+    {
+      "id": 179,
+      "term": "欠点",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "けってん",
+      "chineseExplanation": "缺點、缺陷、不足之處"
+    },
+    {
+      "id": 183,
+      "term": "消去",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞",
+        "サ変動詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "しょうきょ",
+      "chineseExplanation": "消除、刪除、抹去"
+    },
+    {
+      "id": 186,
+      "term": "たやすい",
+      "language": "ja",
+      "partOfSpeech": [
+        "い形容詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "たやすい",
+      "chineseExplanation": "容易、輕而易舉、不費力"
+    },
+    {
+      "id": 189,
+      "term": "食い違う",
+      "language": "ja",
+      "partOfSpeech": [
+        "五段動詞",
+        "自動詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "くいちがう",
+      "chineseExplanation": "不一致、有出入、產生分歧、對不上、互相矛盾"
+    },
+    {
+      "id": 194,
+      "term": "冴える",
+      "language": "ja",
+      "partOfSpeech": [
+        "一段動詞",
+        "自動詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "さえる",
+      "chineseExplanation": "清晰、敏銳、頭腦清醒、精神好、色彩鮮明"
+    },
+    {
+      "id": 197,
+      "term": "うっかり",
+      "language": "ja",
+      "partOfSpeech": [
+        "副詞",
+        "サ変動詞"
+      ],
+      "frequencyRating": 10,
+      "pronunciation": "うっかり",
+      "chineseExplanation": "不小心、疏忽、無意間、粗心大意"
+    },
+    {
+      "id": 200,
+      "term": "アンコール",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞",
+        "サ変動詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "アンコール",
+      "chineseExplanation": "安可、返場、再次演出、再來一次"
+    },
+    {
+      "id": 204,
+      "term": "graph",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/ɡræf/",
+      "chineseExplanation": "圖表、圖形、曲線圖"
+    },
+    {
+      "id": 208,
+      "term": "scenery",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/ˈsiːnəri/",
+      "chineseExplanation": "風景、景色、自然景觀"
+    },
+    {
+      "id": 212,
+      "term": "advantage",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/ədˈvæntɪdʒ/",
+      "chineseExplanation": "優勢、好處、有利條件、利益"
+    },
+    {
+      "id": 216,
+      "term": "popularity",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/ˌpɑːpjəˈlerəti/",
+      "chineseExplanation": "受歡迎程度、人氣、普及程度"
+    },
+    {
+      "id": 220,
+      "term": "proof",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "/pruːf/",
+      "chineseExplanation": "證據、證明、證明材料；校樣"
+    },
+    {
+      "id": 224,
+      "term": "dare",
+      "language": "en",
+      "partOfSpeech": [
+        "v.",
+        "n."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/der/",
+      "chineseExplanation": "敢、敢於、膽敢、挑戰某人"
+    },
+    {
+      "id": 228,
+      "term": "enable",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ɪˈneɪbəl/",
+      "chineseExplanation": "使能夠、讓某人可以做某事、啟用"
+    },
+    {
+      "id": 232,
+      "term": "percentage",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/pərˈsentɪdʒ/",
+      "chineseExplanation": "百分比、百分率、比例"
+    },
+    {
+      "id": 236,
+      "term": "tendency",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ˈtendənsi/",
+      "chineseExplanation": "傾向、習慣、趨勢、容易出現的行為模式"
+    },
+    {
+      "id": 240,
+      "term": "budget",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v.",
+        "adj."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/ˈbʌdʒɪt/",
+      "chineseExplanation": "預算、經費、預算規劃、控制開銷、平價的"
+    },
+    {
+      "id": 243,
+      "term": "courageous",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/kəˈreɪdʒəs/",
+      "chineseExplanation": "勇敢的、有勇氣的、無畏的"
+    },
+    {
+      "id": 247,
+      "term": "understanding",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "adj."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/ˌʌndərˈstændɪŋ/",
+      "chineseExplanation": "理解、了解、體諒、共識"
+    },
+    {
+      "id": 251,
+      "term": "digital",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "/ˈdɪdʒɪtəl/",
+      "chineseExplanation": "數位的、數位化的、電子化的"
+    },
+    {
+      "id": 255,
+      "term": "idol",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/ˈaɪdəl/",
+      "chineseExplanation": "偶像、崇拜的對象、受崇拜的人或事物"
+    },
+    {
+      "id": 259,
+      "term": "parade",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/pəˈreɪd/",
+      "chineseExplanation": "遊行、隊伍行進、閱兵；炫耀、展示"
+    },
+    {
+      "id": 263,
+      "term": "prevent",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/prɪˈvent/",
+      "chineseExplanation": "預防、防止、阻止、避免某件事情發生"
+    },
+    {
+      "id": 267,
+      "term": "information",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 10,
+      "pronunciation": "/ˌɪnfərˈmeɪʃən/",
+      "chineseExplanation": "資訊、資料、消息、情報"
+    },
+    {
+      "id": 271,
+      "term": "confirm",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/kənˈfɜːrm/",
+      "chineseExplanation": "確認、證實、證明、確定"
+    },
+    {
+      "id": 275,
+      "term": "achievement",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/əˈtʃiːvmənt/",
+      "chineseExplanation": "成就、成果、達成的事"
+    },
+    {
+      "id": 279,
+      "term": "reflect",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/rɪˈflekt/",
+      "chineseExplanation": "反射、反映、反思、仔細思考"
+    },
+    {
+      "id": 282,
+      "term": "evident",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/ˈevɪdənt/",
+      "chineseExplanation": "明顯的、顯而易見的、清楚的"
+    },
+    {
+      "id": 286,
+      "term": "microwave",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/ˈmaɪkrəweɪv/",
+      "chineseExplanation": "微波爐、微波；用微波爐加熱"
+    },
+    {
+      "id": 290,
+      "term": "inflate",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/ɪnˈfleɪt/",
+      "chineseExplanation": "充氣、使膨脹、使價格上漲、誇大"
+    },
+    {
+      "id": 294,
+      "term": "Christian",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "adj."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/ˈkrɪstʃən/",
+      "chineseExplanation": "基督徒；基督教的；基督教徒的"
+    },
+    {
+      "id": 298,
+      "term": "soundtrack",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/ˈsaʊndtræk/",
+      "chineseExplanation": "電影原聲帶；電影配樂；影片音軌"
+    },
+    {
+      "id": 302,
+      "term": "container",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "/kənˈteɪnər/",
+      "chineseExplanation": "容器；收納盒；貨櫃"
+    },
+    {
+      "id": 306,
+      "term": "fossil",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "adj."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/ˈfɑːsəl/",
+      "chineseExplanation": "化石；老古董（口語比喻）"
+    },
+    {
+      "id": 310,
+      "term": "reception",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/rɪˈsepʃən/",
+      "chineseExplanation": "接待處；接待；招待會；接收訊號；反應"
+    },
+    {
+      "id": 314,
+      "term": "clumsy",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ˈklʌmzi/",
+      "chineseExplanation": "笨拙的；不靈巧的；粗心的；不得體的"
+    },
+    {
+      "id": 318,
+      "term": "pint",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/paɪnt/",
+      "chineseExplanation": "品脫（容量單位）；一品脫的飲料"
+    },
+    {
+      "id": 321,
+      "term": "accidental",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ˌæksɪˈdentəl/",
+      "chineseExplanation": "意外的；偶然的；非故意的"
+    },
+    {
+      "id": 325,
+      "term": "weave",
+      "language": "en",
+      "partOfSpeech": [
+        "v.",
+        "n."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/wiːv/",
+      "chineseExplanation": "編織；交織；穿梭；編造故事"
+    },
+    {
+      "id": 329,
+      "term": "feedback",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/ˈfiːdbæk/",
+      "chineseExplanation": "回饋；意見；反饋；意見回覆"
+    },
+    {
+      "id": 333,
+      "term": "lead",
+      "language": "en",
+      "partOfSpeech": [
+        "v.",
+        "n."
+      ],
+      "frequencyRating": 10,
+      "pronunciation": "/liːd/（動詞、名詞「領先」）；/led/（名詞「鉛」）",
+      "chineseExplanation": "帶領；領導；引導；導致；領先；鉛"
+    },
+    {
+      "id": 337,
+      "term": "greasy",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ˈɡriːsi/",
+      "chineseExplanation": "油膩的；油油的；沾滿油脂的"
+    },
+    {
+      "id": 341,
+      "term": "squid",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/skwɪd/",
+      "chineseExplanation": "魷魚；烏賊"
+    },
+    {
+      "id": 345,
+      "term": "jealous",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/ˈdʒeləs/",
+      "chineseExplanation": "嫉妒的；吃醋的；忌妒的"
+    },
+    {
+      "id": 349,
+      "term": "cradle",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/ˈkreɪdəl/",
+      "chineseExplanation": "搖籃；嬰兒床；發源地；輕輕抱著、托著"
+    },
+    {
+      "id": 353,
+      "term": "portion",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ˈpɔːr.ʃən/",
+      "chineseExplanation": "一份；一部分；份量；分配"
+    },
+    {
+      "id": 357,
+      "term": "hesitate",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ˈhez.ə.teɪt/",
+      "chineseExplanation": "猶豫；遲疑；躊躇"
+    },
+    {
+      "id": 360,
+      "term": "inform",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ɪnˈfɔːrm/",
+      "chineseExplanation": "通知；告知；告訴；使了解"
+    },
+    {
+      "id": 364,
+      "term": "injury",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "/ˈɪn.dʒɚ.i/",
+      "chineseExplanation": "受傷；傷害；損傷；傷勢"
+    },
+    {
+      "id": 368,
+      "term": "academic",
+      "language": "en",
+      "partOfSpeech": [
+        "adj.",
+        "n."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ˌæk.əˈdem.ɪk/",
+      "chineseExplanation": "學術的；學業的；學院的；學者"
+    },
+    {
+      "id": 372,
+      "term": "sketch",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/sketʃ/",
+      "chineseExplanation": "素描；草圖；概述；簡單描述"
+    },
+    {
+      "id": 376,
+      "term": "comedy",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "/ˈkɑː.mə.di/",
+      "chineseExplanation": "喜劇；喜劇作品；幽默；喜劇表演"
+    },
+    {
+      "id": 380,
+      "term": "vanish",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/ˈvæn.ɪʃ/",
+      "chineseExplanation": "消失；突然不見；逐漸消逝"
+    },
+    {
+      "id": 384,
+      "term": "nightmare",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ˈnaɪtˌmer/",
+      "chineseExplanation": "惡夢；令人頭痛的事、可怕的經歷"
+    },
+    {
+      "id": 388,
+      "term": "gifted",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/ˈɡɪf.tɪd/",
+      "chineseExplanation": "有天賦的、有才華的"
+    },
+    {
+      "id": 392,
+      "term": "invent",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/ɪnˈvent/",
+      "chineseExplanation": "發明、創造；編造（故事、藉口等）"
+    },
+    {
+      "id": 396,
+      "term": "accountant",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/əˈkaʊn.tənt/",
+      "chineseExplanation": "會計師，會計人員，會計"
+    },
+    {
+      "id": 399,
+      "term": "elect",
+      "language": "en",
+      "partOfSpeech": [
+        "v.",
+        "adj."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/ɪˈlekt/",
+      "chineseExplanation": "v. 選舉、推選、選出\nadj. 當選但尚未正式就任的"
+    },
+    {
+      "id": 403,
+      "term": "achieve",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/əˈtʃiːv/",
+      "chineseExplanation": "達成、實現、取得（目標或成果）"
+    },
+    {
+      "id": 407,
+      "term": "whereby",
+      "language": "en",
+      "partOfSpeech": [
+        "adv."
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "/werˈbaɪ/",
+      "chineseExplanation": "藉此、透過這種方式、憑藉某種方法、根據某種制度"
+    },
+    {
+      "id": 411,
+      "term": "contribute",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/kənˈtrɪbjuːt/",
+      "chineseExplanation": "貢獻、捐獻、提供、促成、導致"
+    },
+    {
+      "id": 415,
+      "term": "amaze",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/əˈmeɪz/",
+      "chineseExplanation": "使驚訝、使震驚、使讚嘆"
+    },
+    {
+      "id": 419,
+      "term": "believable",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/bɪˈliːvəbl/",
+      "chineseExplanation": "可信的、令人相信的、令人信服的"
+    },
+    {
+      "id": 423,
+      "term": "awkward",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/ˈɔːkwərd/",
+      "chineseExplanation": "尷尬的、不自在的、笨拙的、不方便的"
+    },
+    {
+      "id": 427,
+      "term": "puzzled",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/ˈpʌzəld/",
+      "chineseExplanation": "困惑的、疑惑的、不解的"
+    },
+    {
+      "id": 431,
+      "term": "goods",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/ɡʊdz/",
+      "chineseExplanation": "商品、貨物、物品"
+    },
+    {
+      "id": 435,
+      "term": "recall",
+      "language": "en",
+      "partOfSpeech": [
+        "v.",
+        "n."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/rɪˈkɔːl/",
+      "chineseExplanation": "回想起、記得、召回商品；記憶力、召回"
+    },
+    {
+      "id": 438,
+      "term": "gender",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/ˈdʒendər/",
+      "chineseExplanation": "性別、性別認同"
+    },
+    {
+      "id": 442,
+      "term": "operate",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ˈɑːpəreɪt/",
+      "chineseExplanation": "操作、運作、經營、動手術"
+    },
+    {
+      "id": 446,
+      "term": "mineral",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "adj."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/ˈmɪnərəl/",
+      "chineseExplanation": "礦物、礦物質"
+    },
+    {
+      "id": 450,
+      "term": "mob",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/mɑːb/",
+      "chineseExplanation": "暴民、失控的人群；圍攻、蜂擁而上"
+    },
+    {
+      "id": 454,
+      "term": "mist",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/mɪst/",
+      "chineseExplanation": "薄霧、水霧、霧氣；噴霧、蒙上霧氣"
+    },
+    {
+      "id": 458,
+      "term": "gamble",
+      "language": "en",
+      "partOfSpeech": [
+        "v.",
+        "n."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ˈɡæm.bəl/",
+      "chineseExplanation": "賭博、冒險、孤注一擲"
+    },
+    {
+      "id": 462,
+      "term": "lean",
+      "language": "en",
+      "partOfSpeech": [
+        "v.",
+        "adj."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/liːn/",
+      "chineseExplanation": "傾斜、倚靠；瘦的、精瘦的"
+    },
+    {
+      "id": 466,
+      "term": "tailor",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/ˈteɪ.lɚ/",
+      "chineseExplanation": "裁縫師、裁縫；量身訂製、根據需求調整"
+    },
+    {
+      "id": 470,
+      "term": "dynasty",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/ˈdaɪ.nə.sti/",
+      "chineseExplanation": "王朝、朝代、世襲統治的家族"
+    },
+    {
+      "id": 474,
+      "term": "leap",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/liːp/",
+      "chineseExplanation": "跳躍；飛躍、劇增"
+    },
+    {
+      "id": 477,
+      "term": "aquarium",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/əˈkweriəm/",
+      "chineseExplanation": "水族館；水族箱"
+    },
+    {
+      "id": 481,
+      "term": "fertile",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/ˈfɜːrtl/",
+      "chineseExplanation": "肥沃的、多產的、能繁殖的；富有創造力的"
+    },
+    {
+      "id": 485,
+      "term": "glorious",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/ˈɡlɔːriəs/",
+      "chineseExplanation": "壯麗的、輝煌的、燦爛的、極好的"
+    },
+    {
+      "id": 489,
+      "term": "experienced",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ɪkˈspɪriənst/",
+      "chineseExplanation": "有經驗的、經驗豐富的、老練的"
+    },
+    {
+      "id": 493,
+      "term": "united",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/juˈnaɪtɪd/",
+      "chineseExplanation": "團結的、聯合的、一致的"
+    },
+    {
+      "id": 497,
+      "term": "landscape",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "/ˈlændskeɪp/",
+      "chineseExplanation": "風景、景觀、地貌；整體局勢、環境"
+    },
+    {
+      "id": 501,
+      "term": "shallow",
+      "language": "en",
+      "partOfSpeech": [
+        "adj.",
+        "v."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ˈʃæl.oʊ/",
+      "chineseExplanation": "淺的、膚淺的、淺薄的"
+    },
+    {
+      "id": 505,
+      "term": "bracelet",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/ˈbreɪ.slət/",
+      "chineseExplanation": "手環、手鍊、手鐲"
+    },
+    {
+      "id": 509,
+      "term": "robe",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 3,
+      "pronunciation": "/roʊb/",
+      "chineseExplanation": "長袍、浴袍、法袍、禮袍"
+    },
+    {
+      "id": 513,
+      "term": "blueberry",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ˈbluːˌberi/",
+      "chineseExplanation": "藍莓"
+    },
+    {
+      "id": 516,
+      "term": "scholar",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/ˈskɑːlər/",
+      "chineseExplanation": "學者、學術研究者；獎學金獲得者（依語境）"
+    },
+    {
+      "id": 520,
+      "term": "stroke",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "/stroʊk/",
+      "chineseExplanation": "中風；一筆；划水動作；撫摸；擊打"
+    },
+    {
+      "id": 524,
+      "term": "stocking",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/ˈstɑː.kɪŋ/",
+      "chineseExplanation": "長筒襪；絲襪；聖誕襪"
+    },
+    {
+      "id": 528,
+      "term": "translation",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "/trænzˈleɪ.ʃən/",
+      "chineseExplanation": "翻譯；譯文；轉換"
+    },
+    {
+      "id": 532,
+      "term": "murderer",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/ˈmɝː.dɚ.ɚ/",
+      "chineseExplanation": "殺人犯；謀殺者"
+    },
+    {
+      "id": 536,
+      "term": "sound",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v.",
+        "adj."
+      ],
+      "frequencyRating": 10,
+      "pronunciation": "/saʊnd/",
+      "chineseExplanation": "聲音；聽起來；發出聲音；健全的；可靠的"
+    },
+    {
+      "id": 540,
+      "term": "rot",
+      "language": "en",
+      "partOfSpeech": [
+        "v.",
+        "n."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/rɑːt/",
+      "chineseExplanation": "腐爛；腐敗；腐朽；腐爛的過程"
+    },
+    {
+      "id": 544,
+      "term": "frighten",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ˈfraɪ.tən/",
+      "chineseExplanation": "使害怕；嚇唬；使驚恐"
+    },
+    {
+      "id": 548,
+      "term": "guardian",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/ˈɡɑːr.di.ən/",
+      "chineseExplanation": "監護人；守護者；保護者"
+    },
+    {
+      "id": 552,
+      "term": "economic",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/ˌiː.kəˈnɑː.mɪk/",
+      "chineseExplanation": "經濟的；經濟方面的；經濟學上的"
+    },
+    {
+      "id": 555,
+      "term": "poisonous",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/ˈpɔɪ.zən.əs/",
+      "chineseExplanation": "有毒的；含毒的；有害的"
+    },
+    {
+      "id": 559,
+      "term": "translator",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "/trænzˈleɪ.t̬ɚ/",
+      "chineseExplanation": "翻譯者；翻譯軟體；翻譯工具"
+    },
+    {
+      "id": 563,
+      "term": "enormous",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/ɪˈnɔːr.məs/",
+      "chineseExplanation": "巨大的；龐大的；極大的；非常多的"
+    },
+    {
+      "id": 567,
+      "term": "nevertheless",
+      "language": "en",
+      "partOfSpeech": [
+        "adv."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/ˌnev.ɚ.ðəˈles/",
+      "chineseExplanation": "然而；儘管如此；不過；仍然"
+    },
+    {
+      "id": 571,
+      "term": "hatch",
+      "language": "en",
+      "partOfSpeech": [
+        "v.",
+        "n."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/hætʃ/",
+      "chineseExplanation": "孵化；破殼而出；策劃；艙口；小門"
+    },
+    {
+      "id": 575,
+      "term": "slogan",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ˈsloʊ.ɡən/",
+      "chineseExplanation": "口號；標語；宣傳語"
+    },
+    {
+      "id": 579,
+      "term": "measurement",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "/ˈmeʒ.ɚ.mənt/",
+      "chineseExplanation": "測量；尺寸；測量結果；度量"
+    },
+    {
+      "id": 583,
+      "term": "bury",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/ˈber.i/",
+      "chineseExplanation": "埋葬；掩埋；埋藏；隱藏；埋頭於"
+    },
+    {
+      "id": 587,
+      "term": "portrait",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ˈpɔːr.trət/",
+      "chineseExplanation": "肖像；人像畫；人物照片；人物描寫"
+    },
+    {
+      "id": 591,
+      "term": "worldwide",
+      "language": "en",
+      "partOfSpeech": [
+        "adj.",
+        "adv."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/ˌwɝːldˈwaɪd/",
+      "chineseExplanation": "全世界的；遍及全球的；在世界各地"
+    },
+    {
+      "id": 594,
+      "term": "facial",
+      "language": "en",
+      "partOfSpeech": [
+        "adj.",
+        "n."
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "/ˈfeɪ.ʃəl/",
+      "chineseExplanation": "臉部的；面部的；臉部護理；臉部美容"
+    },
+    {
+      "id": 598,
+      "term": "varied",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "/ˈver.id/",
+      "chineseExplanation": "多樣的；各式各樣的；不同的；變化過的"
+    },
+    {
+      "id": 602,
+      "term": "encore",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/ˈɑːŋ.kɔːr/",
+      "chineseExplanation": "安可、再演一次、再來一次"
+    },
+    {
+      "id": 606,
+      "term": "immediately",
+      "language": "en",
+      "partOfSpeech": [
+        "adv."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/ɪˈmiː.di.ət.li/",
+      "chineseExplanation": "立即、馬上、立刻、即刻"
+    },
+    {
+      "id": 610,
+      "term": "fragile",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/ˈfrædʒ.aɪl/",
+      "chineseExplanation": "易碎的、脆弱的、容易損壞的、不堅固的"
+    },
+    {
+      "id": 614,
+      "term": "crop",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/krɑːp/",
+      "chineseExplanation": "農作物、莊稼、收成、一批產物"
+    },
+    {
+      "id": 618,
+      "term": "encourage",
+      "language": "en",
+      "partOfSpeech": [
+        "v."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/ɪnˈkɝː.ɪdʒ/",
+      "chineseExplanation": "鼓勵、激勵、支持、促使"
+    },
+    {
+      "id": 622,
+      "term": "disturbance",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/dɪˈstɝː.bəns/",
+      "chineseExplanation": "騷亂、騷動、干擾、擾亂、不安"
+    },
+    {
+      "id": 626,
+      "term": "turmoil",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/ˈtɜːrmɔɪl/",
+      "chineseExplanation": "混亂、動盪、內心紛亂、情緒激盪"
+    },
+    {
+      "id": 630,
+      "term": "corridor",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "/ˈkɔːrɪdɔːr/",
+      "chineseExplanation": "走廊、通道、狹長的通道"
+    },
+    {
+      "id": 633,
+      "term": "appearance",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/əˈpɪrəns/",
+      "chineseExplanation": "外表、外貌、外觀、出現"
+    },
+    {
+      "id": 637,
+      "term": "aftereffect",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "/ˈæftərɪˌfekt/",
+      "chineseExplanation": "後遺症、後續影響、後果"
+    },
+    {
+      "id": 641,
+      "term": "weight",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 10,
+      "pronunciation": "/weɪt/",
+      "chineseExplanation": "重量、體重、重量負擔"
+    },
+    {
+      "id": 645,
+      "term": "astringent",
+      "language": "en",
+      "partOfSpeech": [
+        "adj.",
+        "n."
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "/əˈstrɪndʒənt/",
+      "chineseExplanation": "澀的、收斂性的、具有收斂作用的"
+    },
+    {
+      "id": 649,
+      "term": "taboo",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "adj."
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "/təˈbuː/",
+      "chineseExplanation": "禁忌、禁忌事項、忌諱、禁止的事情"
+    },
+    {
+      "id": 653,
+      "term": "tension",
+      "language": "en",
+      "partOfSpeech": [
+        "n."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/ˈtenʃən/",
+      "chineseExplanation": "緊張、緊迫、張力、對立"
+    },
+    {
+      "id": 657,
+      "term": "remarkable",
+      "language": "en",
+      "partOfSpeech": [
+        "adj."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/rɪˈmɑːrkəbəl/",
+      "chineseExplanation": "顯著的、非凡的、值得注意的、令人驚豔的"
+    },
+    {
+      "id": 661,
+      "term": "export",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ˈekspɔːrt/",
+      "chineseExplanation": "出口、輸出、出口貨物"
+    },
+    {
+      "id": 665,
+      "term": "prospect",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "/ˈprɑː.spekt/",
+      "chineseExplanation": "前景、展望、可能性、機會、潛在客戶"
+    },
+    {
+      "id": 669,
+      "term": "学術的",
+      "language": "ja",
+      "partOfSpeech": [
+        "な形容詞"
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "がくじゅつてき",
+      "chineseExplanation": "學術性的、學術上的"
+    },
+    {
+      "id": 672,
+      "term": "偶然",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞",
+        "副詞",
+        "な形容詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "ぐうぜん",
+      "chineseExplanation": "偶然、碰巧、意外"
+    },
+    {
+      "id": 676,
+      "term": "達成",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "たっせい",
+      "chineseExplanation": "達成、實現、完成"
+    },
+    {
+      "id": 679,
+      "term": "宣伝する",
+      "language": "ja",
+      "partOfSpeech": [
+        "サ変動詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "せんでんする",
+      "chineseExplanation": "宣傳、推廣、廣告宣傳"
+    },
+    {
+      "id": 682,
+      "term": "手頃な",
+      "language": "ja",
+      "partOfSpeech": [
+        "な形容詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "てごろな",
+      "chineseExplanation": "價格適中的、合適的、容易入手的、恰到好處的"
+    },
+    {
+      "id": 686,
+      "term": "驚き",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "おどろき",
+      "chineseExplanation": "驚訝、吃驚、震驚"
+    },
+    {
+      "id": 689,
+      "term": "分析",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞",
+        "サ変動詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "ぶんせき",
+      "chineseExplanation": "分析、解析"
+    },
+    {
+      "id": 692,
+      "term": "感謝する",
+      "language": "ja",
+      "partOfSpeech": [
+        "サ変動詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "かんしゃする",
+      "chineseExplanation": "感謝、感激、感謝某人"
+    },
+    {
+      "id": 696,
+      "term": "芸術的",
+      "language": "ja",
+      "partOfSpeech": [
+        "な形容詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "げいじゅつてき",
+      "chineseExplanation": "藝術性的、有藝術氣息的、藝術的"
+    },
+    {
+      "id": 699,
+      "term": "権威",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 3,
+      "pronunciation": "けんい",
+      "chineseExplanation": "權威、威望、權威人士"
+    },
+    {
+      "id": 702,
+      "term": "サポート",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞",
+        "サ変動詞"
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "サポート",
+      "chineseExplanation": "支援、協助、幫助、支援服務"
+    },
+    {
+      "id": 706,
+      "term": "予算",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "よさん",
+      "chineseExplanation": "預算、經費"
+    },
+    {
+      "id": 709,
+      "term": "落ち着いた",
+      "language": "ja",
+      "partOfSpeech": [
+        "五段動詞"
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "おちついた",
+      "chineseExplanation": "冷靜的、沉穩的、平靜的、安定下來的"
+    },
+    {
+      "id": 713,
+      "term": "捕らえる",
+      "language": "ja",
+      "partOfSpeech": [
+        "一段動詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "とらえる",
+      "chineseExplanation": "捕捉、抓住、逮捕、掌握"
+    },
+    {
+      "id": 716,
+      "term": "部屋",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 10,
+      "pronunciation": "へや",
+      "chineseExplanation": "房間、室內空間"
+    },
+    {
+      "id": 719,
+      "term": "化学",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "かがく",
+      "chineseExplanation": "化學"
+    },
+    {
+      "id": 723,
+      "term": "コメディ",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "コメディ",
+      "chineseExplanation": "喜劇、喜劇類型、搞笑作品"
+    },
+    {
+      "id": 726,
+      "term": "出血する",
+      "language": "ja",
+      "partOfSpeech": [
+        "サ変動詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "しゅっけつする",
+      "chineseExplanation": "出血、流血"
+    },
+    {
+      "id": 729,
+      "term": "信じられる",
+      "language": "ja",
+      "partOfSpeech": [
+        "一段動詞"
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "しんじられる",
+      "chineseExplanation": "能相信、值得相信、令人難以置信（依上下文而定）"
+    },
+    {
+      "id": 733,
+      "term": "ブルーベリー",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "ブルーベリー",
+      "chineseExplanation": "藍莓"
+    },
+    {
+      "id": 736,
+      "term": "ブレスレット",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "ブレスレット",
+      "chineseExplanation": "手鍊、手環"
+    },
+    {
+      "id": 740,
+      "term": "残酷",
+      "language": "ja",
+      "partOfSpeech": [
+        "な形容詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "ざんこく",
+      "chineseExplanation": "殘酷、殘忍、冷酷無情"
+    },
+    {
+      "id": 743,
+      "term": "不器用",
+      "language": "ja",
+      "partOfSpeech": [
+        "な形容詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "ぶきよう",
+      "chineseExplanation": "笨拙、不靈巧、不擅長處理某些事情（也形容不善於表達感情）"
+    },
+    {
+      "id": 746,
+      "term": "心配している",
+      "language": "ja",
+      "partOfSpeech": [
+        "サ変動詞"
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "しんぱいしている",
+      "chineseExplanation": "正在擔心、感到不安、掛念"
+    },
+    {
+      "id": 750,
+      "term": "絶え間ない",
+      "language": "ja",
+      "partOfSpeech": [
+        "い形容詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "たえまない",
+      "chineseExplanation": "不間斷的、持續不斷的、接連不斷的"
+    },
+    {
+      "id": 753,
+      "term": "大陸",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "たいりく",
+      "chineseExplanation": "大陸、洲、廣大的陸地"
+    },
+    {
+      "id": 756,
+      "term": "便利さ",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "べんりさ",
+      "chineseExplanation": "便利性、方便程度、便利之處"
+    },
+    {
+      "id": 760,
+      "term": "勇敢",
+      "language": "ja",
+      "partOfSpeech": [
+        "な形容詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "ゆうかん",
+      "chineseExplanation": "勇敢、英勇、無所畏懼"
+    },
+    {
+      "id": 763,
+      "term": "ベビーベッド",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "ベビーベッド",
+      "chineseExplanation": "嬰兒床、嬰兒專用的小床"
+    },
+    {
+      "id": 767,
+      "term": "曲線",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "きょくせん",
+      "chineseExplanation": "曲線、彎曲的線條"
+    },
+    {
+      "id": 770,
+      "term": "あえてする",
+      "language": "ja",
+      "partOfSpeech": [
+        "サ変動詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "あえてする",
+      "chineseExplanation": "刻意去做、特意去做、明知困難仍然去做"
+    },
+    {
+      "id": 773,
+      "term": "日光",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "にっこう",
+      "chineseExplanation": "陽光、日光、太陽光線"
+    },
+    {
+      "id": 777,
+      "term": "民主的",
+      "language": "ja",
+      "partOfSpeech": [
+        "な形容詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "みんしゅてき",
+      "chineseExplanation": "民主的、民主主義的"
+    },
+    {
+      "id": 780,
+      "term": "装置",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "そうち",
+      "chineseExplanation": "裝置、設備、器具、機械設備"
+    },
+    {
+      "id": 783,
+      "term": "落胆",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞",
+        "サ変動詞"
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "らくたん",
+      "chineseExplanation": "失望、沮喪、灰心、氣餒"
+    },
+    {
+      "id": 787,
+      "term": "ドリル",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "ドリル",
+      "chineseExplanation": "鑽頭、電鑽、練習題、反覆練習"
+    },
+    {
+      "id": 790,
+      "term": "丈夫",
+      "language": "ja",
+      "partOfSpeech": [
+        "な形容詞",
+        "名詞"
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "じょうぶ",
+      "chineseExplanation": "堅固的、結實的、耐用的、強壯的、健康的"
+    },
+    {
+      "id": 793,
+      "term": "王朝",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "おうちょう",
+      "chineseExplanation": "王朝、朝代、世襲統治的王室政權"
+    },
+    {
+      "id": 797,
+      "term": "電気",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "でんき",
+      "chineseExplanation": "電、電力、電氣、電燈"
+    },
+    {
+      "id": 800,
+      "term": "初歩的",
+      "language": "ja",
+      "partOfSpeech": [
+        "な形容詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "しょほてき",
+      "chineseExplanation": "初步的、基礎的、入門的"
+    },
+    {
+      "id": 804,
+      "term": "婚約",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞",
+        "サ変動詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "こんやく",
+      "chineseExplanation": "訂婚、婚約"
+    },
+    {
+      "id": 807,
+      "term": "最終的",
+      "language": "ja",
+      "partOfSpeech": [
+        "な形容詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "さいしゅうてき",
+      "chineseExplanation": "最終的、最後的"
+    },
+    {
+      "id": 810,
+      "term": "除く",
+      "language": "ja",
+      "partOfSpeech": [
+        "五段動詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "のぞく",
+      "chineseExplanation": "排除、除去、剔除；除了、不包括"
+    },
+    {
+      "id": 814,
+      "term": "延長する",
+      "language": "ja",
+      "partOfSpeech": [
+        "サ変動詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "えんちょうする",
+      "chineseExplanation": "延長、延續"
+    },
+    {
+      "id": 817,
+      "term": "名声",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 3,
+      "pronunciation": "めいせい",
+      "chineseExplanation": "名聲、聲望"
+    },
+    {
+      "id": 820,
+      "term": "激しい",
+      "language": "ja",
+      "partOfSpeech": [
+        "い形容詞"
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "はげしい",
+      "chineseExplanation": "激烈的、劇烈的、猛烈的、強烈的"
+    },
+    {
+      "id": 824,
+      "term": "慌てる",
+      "language": "ja",
+      "partOfSpeech": [
+        "一段動詞"
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "あわてる",
+      "chineseExplanation": "慌張、慌亂、驚慌失措、手忙腳亂"
+    },
+    {
+      "id": 827,
+      "term": "前へ",
+      "language": "ja",
+      "partOfSpeech": [
+        "副詞"
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "まえへ",
+      "chineseExplanation": "往前、向前、朝前方"
+    },
+    {
+      "id": 831,
+      "term": "恐怖",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "きょうふ",
+      "chineseExplanation": "恐懼、害怕、恐怖"
+    },
+    {
+      "id": 834,
+      "term": "毛むくじゃら",
+      "language": "ja",
+      "partOfSpeech": [
+        "な形容詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "けむくじゃら",
+      "chineseExplanation": "毛茸茸的、滿身是毛的、毛很多的"
+    },
+    {
+      "id": 837,
+      "term": "生姜",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "しょうが",
+      "chineseExplanation": "薑"
+    },
+    {
+      "id": 841,
+      "term": "文法的",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞",
+        "な形容詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "ぶんぽうてき",
+      "chineseExplanation": "文法上的、語法上的、從文法角度來看"
+    },
+    {
+      "id": 844,
+      "term": "墓",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "はか",
+      "chineseExplanation": "墓、墳墓"
+    },
+    {
+      "id": 847,
+      "term": "不機嫌",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞",
+        "な形容詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "ふきげん",
+      "chineseExplanation": "心情不好、不高興、不悅、鬧脾氣"
+    },
+    {
+      "id": 851,
+      "term": "選出する",
+      "language": "ja",
+      "partOfSpeech": [
+        "サ変動詞"
+      ],
+      "frequencyRating": 2,
+      "pronunciation": "せんしゅつする",
+      "chineseExplanation": "選出、遴選、從候選者或群體中挑選出來"
+    },
+    {
+      "id": 854,
+      "term": "ギア",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "ギア",
+      "chineseExplanation": "齒輪、排檔檔位（也指裝備、器材）"
+    },
+    {
+      "id": 858,
+      "term": "孵化する",
+      "language": "ja",
+      "partOfSpeech": [
+        "サ変動詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "ふかする",
+      "chineseExplanation": "孵化、孵出（蛋孵出幼體）"
+    },
+    {
+      "id": 861,
+      "term": "ためらう",
+      "language": "ja",
+      "partOfSpeech": [
+        "五段動詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "ためらう",
+      "chineseExplanation": "猶豫、躊躇、遲疑、不敢做某事"
+    },
+    {
+      "id": 864,
+      "term": "人類",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "じんるい",
+      "chineseExplanation": "人類、人類整體"
+    },
+    {
+      "id": 868,
+      "term": "輸入する",
+      "language": "ja",
+      "partOfSpeech": [
+        "サ変動詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "ゆにゅうする",
+      "chineseExplanation": "進口、輸入（從國外引進商品或物品）"
+    },
+    {
+      "id": 871,
+      "term": "膨らませる",
+      "language": "ja",
+      "partOfSpeech": [
+        "一段動詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "ふくらませる",
+      "chineseExplanation": "使膨脹、吹大（也指擴大想像）"
+    },
+    {
+      "id": 874,
+      "term": "怪我",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞",
+        "サ変動詞"
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "けが",
+      "chineseExplanation": "受傷、傷害、外傷"
+    },
+    {
+      "id": 878,
+      "term": "検査官",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "けんさかん",
+      "chineseExplanation": "檢查官、檢查人員、檢驗員"
+    },
+    {
+      "id": 881,
+      "term": "調査",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞",
+        "サ変動詞"
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "ちょうさ",
+      "chineseExplanation": "調查、研究、查明"
+    },
+    {
+      "id": 884,
+      "term": "嫉妬深い",
+      "language": "ja",
+      "partOfSpeech": [
+        "い形容詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "しっとぶかい",
+      "chineseExplanation": "善妒的、嫉妒心強的、容易吃醋的"
+    },
+    {
+      "id": 888,
+      "term": "ひざまずく",
+      "language": "ja",
+      "partOfSpeech": [
+        "五段動詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "ひざまずく",
+      "chineseExplanation": "跪下、跪地、雙膝跪地"
+    },
+    {
+      "id": 891,
+      "term": "漏れる",
+      "language": "ja",
+      "partOfSpeech": [
+        "一段動詞"
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "もれる",
+      "chineseExplanation": "洩漏、漏出、外洩（也指遺漏、被排除在外）"
+    },
+    {
+      "id": 895,
+      "term": "司書",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "ししょ",
+      "chineseExplanation": "圖書館員、圖書管理員"
+    },
+    {
+      "id": 898,
+      "term": "文学",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "ぶんがく",
+      "chineseExplanation": "文學"
+    },
+    {
+      "id": 901,
+      "term": "ロッカー",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "ロッカー",
+      "chineseExplanation": "置物櫃、寄物櫃、儲物櫃"
+    },
+    {
+      "id": 902,
+      "term": "support",
+      "language": "en",
+      "partOfSpeech": [
+        "n.",
+        "v."
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "/səˈpɔːrt/",
+      "chineseExplanation": "支持、支援、協助、援助、供養、支撐"
+    },
+    {
+      "id": 906,
+      "term": "手当",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞",
+        "サ変動詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "てあて",
+      "chineseExplanation": "津貼、補助金、補貼（也指醫療處置、應急處理）"
+    },
+    {
+      "id": 910,
+      "term": "説明書",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "せつめいしょ",
+      "chineseExplanation": "說明書、使用手冊、操作指南"
+    },
+    {
+      "id": 913,
+      "term": "行進",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞",
+        "サ変動詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "こうしん",
+      "chineseExplanation": "行進、遊行、列隊前進"
+    },
+    {
+      "id": 917,
+      "term": "電子レンジ",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "でんしレンジ",
+      "chineseExplanation": "微波爐"
+    },
+    {
+      "id": 920,
+      "term": "鉱山",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "こうざん",
+      "chineseExplanation": "礦山、礦場"
+    },
+    {
+      "id": 924,
+      "term": "些細",
+      "language": "ja",
+      "partOfSpeech": [
+        "な形容詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "ささい",
+      "chineseExplanation": "微不足道的、瑣碎的、細小的"
+    },
+    {
+      "id": 927,
+      "term": "もや",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "もや",
+      "chineseExplanation": "薄霧、霧氣、朦朧的霧狀物"
+    },
+    {
+      "id": 930,
+      "term": "監視する",
+      "language": "ja",
+      "partOfSpeech": [
+        "サ変動詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "かんしする",
+      "chineseExplanation": "監視、監控、監察"
+    },
+    {
+      "id": 934,
+      "term": "殺人",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞",
+        "サ変動詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "さつじん",
+      "chineseExplanation": "殺人、殺害他人"
+    },
+    {
+      "id": 937,
+      "term": "海軍",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "かいぐん",
+      "chineseExplanation": "海軍"
+    },
+    {
+      "id": 940,
+      "term": "悪夢",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "あくむ",
+      "chineseExplanation": "惡夢、噩夢"
+    },
+    {
+      "id": 944,
+      "term": "観察する",
+      "language": "ja",
+      "partOfSpeech": [
+        "サ変動詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "かんさつする",
+      "chineseExplanation": "觀察、仔細觀察"
+    },
+    {
+      "id": 947,
+      "term": "操作する",
+      "language": "ja",
+      "partOfSpeech": [
+        "サ変動詞"
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "そうさする",
+      "chineseExplanation": "操作、操控、運作"
+    },
+    {
+      "id": 950,
+      "term": "整理する",
+      "language": "ja",
+      "partOfSpeech": [
+        "サ変動詞"
+      ],
+      "frequencyRating": 9,
+      "pronunciation": "せいりする",
+      "chineseExplanation": "整理、收拾、分類、梳理"
+    },
+    {
+      "id": 955,
+      "term": "小包",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "こづつみ",
+      "chineseExplanation": "小包裹、小包"
+    },
+    {
+      "id": 958,
+      "term": "割合",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞",
+        "副詞"
+      ],
+      "frequencyRating": 7,
+      "pronunciation": "わりあい",
+      "chineseExplanation": "比例、比率（作副詞時表示相對而言、還算）"
+    },
+    {
+      "id": 962,
+      "term": "投げる",
+      "language": "ja",
+      "partOfSpeech": [
+        "一段動詞"
+      ],
+      "frequencyRating": 8,
+      "pronunciation": "なげる",
+      "chineseExplanation": "丟、投、拋、扔"
+    },
+    {
+      "id": 965,
+      "term": "すもも",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 4,
+      "pronunciation": "すもも",
+      "chineseExplanation": "李子"
+    },
+    {
+      "id": 968,
+      "term": "世論調査",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "よろんちょうさ",
+      "chineseExplanation": "民意調查、輿論調查"
+    },
+    {
+      "id": 972,
+      "term": "肖像画",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "しょうぞうが",
+      "chineseExplanation": "肖像畫、人物肖像畫"
+    },
+    {
+      "id": 975,
+      "term": "貧困",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞",
+        "な形容詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "ひんこん",
+      "chineseExplanation": "貧困、貧窮、生活困苦"
+    },
+    {
+      "id": 978,
+      "term": "促進する",
+      "language": "ja",
+      "partOfSpeech": [
+        "サ変動詞"
+      ],
+      "frequencyRating": 6,
+      "pronunciation": "そくしんする",
+      "chineseExplanation": "促進、推動、加速"
+    },
+    {
+      "id": 982,
+      "term": "ポンプ",
+      "language": "ja",
+      "partOfSpeech": [
+        "名詞"
+      ],
+      "frequencyRating": 5,
+      "pronunciation": "ポンプ",
+      "chineseExplanation": "幫浦、泵浦、抽水機"
+    }
+  ]
+}

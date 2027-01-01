@@ -7,6 +7,7 @@
 //   node evaluation/run-eval.mjs --k 5 --limit 100
 //   node evaluation/run-eval.mjs --mode keyword,bm25,hybrid --alphas 0.3,0.5,0.7,0.9
 //   node evaluation/run-eval.mjs --mode hybrid --alpha 0.7
+//   node evaluation/run-eval.mjs --corpus corpus-v2.json --queries queries-v2.json --output-prefix vocab-v2
 
 import fs from "node:fs";
 import path from "node:path";
@@ -18,6 +19,12 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 
 const args = parseArgs(process.argv.slice(2));
 const base = (args.base ?? "http://localhost:8081").replace(/\/$/, "");
+const resolveInput = (value, fallback) => path.resolve(scriptDir, value ?? fallback);
+const corpusPath = resolveInput(args.corpus, "corpus.json");
+const queriesPath = resolveInput(args.queries, "queries.json");
+const outputPrefix = args["output-prefix"];
+const outputPath = (name) =>
+  path.join(scriptDir, outputPrefix ? `${outputPrefix}-${name}` : name);
 const requestedModes = (args.mode ?? "bm25,keyword")
   .split(",")
   .map((m) => m.trim())
@@ -67,12 +74,8 @@ function buildRuns() {
 const runs = buildRuns();
 const modeKeys = runs.map((run) => run.key);
 
-const corpus = JSON.parse(
-  fs.readFileSync(path.join(scriptDir, "corpus.json"), "utf8")
-);
-const querySet = JSON.parse(
-  fs.readFileSync(path.join(scriptDir, "queries.json"), "utf8")
-);
+const corpus = JSON.parse(fs.readFileSync(corpusPath, "utf8"));
+const querySet = JSON.parse(fs.readFileSync(queriesPath, "utf8"));
 
 const k = Number(args.k ?? querySet.k ?? 5);
 const corpusIds = new Set(corpus.entries.map((entry) => entry.id));
@@ -163,6 +166,8 @@ const report = {
   base,
   k,
   limit,
+  corpus: path.basename(corpusPath),
+  queries: path.basename(queriesPath),
   modes: modeKeys,
   runs: runs.map((run) => ({ key: run.key, mode: run.mode, alpha: run.alpha })),
   generatedAt: new Date().toISOString(),
@@ -287,7 +292,8 @@ const reviewRows = querySet.queries.map((query) => {
   return [...base, ...cells, ""];
 });
 
-writeCsv(path.join(scriptDir, "review.csv"), reviewHeader, reviewRows);
+const reviewPath = outputPath("review.csv");
+writeCsv(reviewPath, reviewHeader, reviewRows);
 
 const summaryHeader = ["mode", "type", "queries", `P@${k}`, `R@${k}`, `MRR@${k}`];
 const summaryRows = [];
@@ -302,10 +308,11 @@ for (const key of modeKeys) {
   }
 }
 
-writeCsv(path.join(scriptDir, "summary.csv"), summaryHeader, summaryRows);
+const summaryPath = outputPath("summary.csv");
+writeCsv(summaryPath, summaryHeader, summaryRows);
 
-const outPath = path.join(scriptDir, "results.json");
+const outPath = outputPath("results.json");
 fs.writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n", "utf8");
 console.log(`\n結果已寫入 ${outPath}`);
-console.log(`復核表：${path.join(scriptDir, "review.csv")}`);
-console.log(`彙總表：${path.join(scriptDir, "summary.csv")}`);
+console.log(`復核表：${reviewPath}`);
+console.log(`彙總表：${summaryPath}`);
