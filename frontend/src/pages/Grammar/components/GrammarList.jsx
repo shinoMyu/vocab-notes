@@ -116,7 +116,13 @@ function GrammarList({ notes }) {
           />
         </div>
 
-        {notes.length > 0 && <SortMenu {...sortMenuProps} />}
+        {notes.length > 0 && (
+          <span className="grammar-count">共 {notes.length} 篇筆記</span>
+        )}
+
+        <div className="grammar-toolbar-meta">
+          {notes.length > 0 && <SortMenu {...sortMenuProps} />}
+        </div>
 
         {visibleSections.length > 0 && (
           <div className="grammar-language-switch">

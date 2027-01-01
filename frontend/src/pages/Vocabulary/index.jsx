@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
+import LoadErrorState from "../../components/LoadErrorState";
 import VocabularyList from "./components/VocabularyList";
 import VocabularyDetail from "./components/VocabularyDetail";
 import VocabularyForm from "./components/VocabularyForm";
@@ -483,25 +484,11 @@ function VocabularyWorkspace({ language, initialEntryId, initialEntryTerm }) {
               </div>
             </section>
           ) : loadError ? (
-            <section className="vocabulary-empty">
-              <div className="vocabulary-empty-content">
-                <span className="vocabulary-empty-label">
-                  CONNECTION ERROR
-                </span>
-
-                <h2>無法載入單字</h2>
-
-                <p>{loadError}</p>
-
-                <button
-                  type="button"
-                  className="secondary-button vocabulary-retry"
-                  onClick={handleRetry}
-                >
-                  重新載入
-                </button>
-              </div>
-            </section>
+            <LoadErrorState
+              title="無法載入單字"
+              message={loadError}
+              onRetry={handleRetry}
+            />
           ) : entries.length === 0 ? (
             <section className="vocabulary-empty">
               <div className="vocabulary-empty-content">

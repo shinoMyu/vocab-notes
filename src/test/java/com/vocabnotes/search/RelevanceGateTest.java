@@ -166,4 +166,31 @@ class RelevanceGateTest {
                 Map.of(SearchField.NOTE_CONTENT, List.of("感到")),
                 context(index, Set.of("好奇"))));
     }
+
+    @Test
+    void vocabularyIgnoresStopCharacterBigramsForLongQuery() {
+
+        SearchDocument odd = SearchDocument.vocabulary(
+                10, "ja", "不思議に思う", "覺得不可思議、感到奇怪、對某事感到疑惑");
+        SearchDocument curious = SearchDocument.vocabulary(
+                11, "ja", "気になる", "在意、好奇、想知道、掛念、介意");
+        SearchDocument contribute = SearchDocument.vocabulary(
+                12, "ja", "貢獻する", "貢獻、做出貢獻、對某事有所助益");
+        InvertedIndex queryIndex = InvertedIndex.build(
+                List.of(odd, curious, contribute), tokenizer);
+        String queryText = "對某件事感到好奇想知道";
+        RelevanceGate.QueryContext queryContext =
+                RelevanceGate.QueryContext.from(
+                        queryIndex, queryText, tokenizer);
+        Map<SearchField, List<String>> queryTokens =
+                Map.of(SearchField.EXPLANATION,
+                        tokenizer.tokenizeChinese(queryText));
+
+        assertFalse(RelevanceGate.passes(
+                queryIndex, odd, queryTokens, queryContext));
+        assertTrue(RelevanceGate.passes(
+                queryIndex, curious, queryTokens, queryContext));
+        assertFalse(RelevanceGate.passes(
+                queryIndex, contribute, queryTokens, queryContext));
+    }
 }

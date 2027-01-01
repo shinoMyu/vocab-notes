@@ -60,7 +60,7 @@
       "alpha": 0.9
     }
   ],
-  "generatedAt": "2026-12-27T14:14:25.458Z",
+  "generatedAt": "2027-01-01T08:33:38.799Z",
   "keyword": {
     "overall": {
       "queries": 26,
@@ -1033,7 +1033,7 @@
       "queries": 26,
       "precision": 0.2923076923076924,
       "recall": 0.9487179487179488,
-      "mrr": 0.9807692307692307
+      "mrr": 1
     },
     "byType": {
       "en_term": {
@@ -1058,7 +1058,7 @@
         "queries": 6,
         "precision": 0.3,
         "recall": 0.8333333333333334,
-        "mrr": 0.9166666666666666
+        "mrr": 1
       }
     },
     "perQuery": [
@@ -2189,15 +2189,13 @@
         "relevant": 2,
         "precision": 0.4,
         "recall": 1,
-        "reciprocalRank": 0.5,
+        "reciprocalRank": 1,
         "hits": [
           158,
           6
         ],
         "topK": [
-          154,
           158,
-          10,
           6,
           14
         ],
@@ -2206,33 +2204,19 @@
             "id": 6,
             "term": "wonder",
             "grade": 2,
-            "rank": 4
+            "rank": 2
           },
           {
             "id": 158,
             "term": "気になる",
             "grade": 2,
-            "rank": 2
+            "rank": 1
           }
         ],
         "topKDetails": [
           {
-            "id": 154,
-            "score": 16.070944777390366,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
             "id": 158,
             "score": 9.821106940381831,
-            "bm25Score": null,
-            "cosineScore": null,
-            "hybridScore": null
-          },
-          {
-            "id": 10,
-            "score": 6.040293136831181,
             "bm25Score": null,
             "cosineScore": null,
             "hybridScore": null
@@ -2307,7 +2291,7 @@
       "queries": 26,
       "precision": 0.2923076923076924,
       "recall": 0.9487179487179488,
-      "mrr": 0.9807692307692307
+      "mrr": 1
     },
     "byType": {
       "en_term": {
@@ -2332,7 +2316,7 @@
         "queries": 6,
         "precision": 0.3,
         "recall": 0.8333333333333334,
-        "mrr": 0.9166666666666666
+        "mrr": 1
       }
     },
     "perQuery": [
@@ -3410,17 +3394,17 @@
         "topKDetails": [
           {
             "id": 4,
-            "score": 0.6721508547343158,
+            "score": 1,
             "bm25Score": 21.025218251962038,
             "cosineScore": 0.2642764140213609,
-            "hybridScore": 0.6721508547343158
+            "hybridScore": 1
           },
           {
             "id": 77,
-            "score": 0.38718728315570494,
+            "score": 0.46792783458364656,
             "bm25Score": 9.700770845250311,
             "cosineScore": 0.17666041449220948,
-            "hybridScore": 0.38718728315570494
+            "hybridScore": 0.46792783458364656
           }
         ]
       },
@@ -3449,10 +3433,10 @@
         "topKDetails": [
           {
             "id": 10,
-            "score": 0.6178156315793417,
+            "score": 0.3,
             "bm25Score": 26.326140841072792,
             "cosineScore": 0.1707870616320258,
-            "hybridScore": 0.6178156315793417
+            "hybridScore": 0.3
           }
         ]
       },
@@ -3463,16 +3447,14 @@
         "relevant": 2,
         "precision": 0.4,
         "recall": 1,
-        "reciprocalRank": 0.5,
+        "reciprocalRank": 1,
         "hits": [
           158,
           6
         ],
         "topK": [
-          154,
           158,
           6,
-          10,
           14
         ],
         "ranks": [
@@ -3480,50 +3462,36 @@
             "id": 6,
             "term": "wonder",
             "grade": 2,
-            "rank": 3
+            "rank": 2
           },
           {
             "id": 158,
             "term": "気になる",
             "grade": 2,
-            "rank": 2
+            "rank": 1
           }
         ],
         "topKDetails": [
           {
-            "id": 154,
-            "score": 1,
-            "bm25Score": 16.070944777390366,
-            "cosineScore": 0.2580547356217377,
-            "hybridScore": 1
-          },
-          {
             "id": 158,
-            "score": 0.7481569843144098,
+            "score": 0.8812302254630713,
             "bm25Score": 9.821106940381831,
             "cosineScore": 0.20822220438949865,
-            "hybridScore": 0.7481569843144098
+            "hybridScore": 0.8812302254630713
           },
           {
             "id": 6,
-            "score": 0.7472152102454436,
+            "score": 0.7667421912924633,
             "bm25Score": 3.5877716574514413,
             "cosineScore": 0.25077075603995697,
-            "hybridScore": 0.7472152102454436
-          },
-          {
-            "id": 10,
-            "score": 0.1127555328046871,
-            "bm25Score": 6.040293136831181,
-            "cosineScore": 0,
-            "hybridScore": 0.1127555328046871
+            "hybridScore": 0.7667421912924633
           },
           {
             "id": 14,
-            "score": 0.03367985885180163,
+            "score": 0,
             "bm25Score": 1.8042238390586869,
             "cosineScore": 0,
-            "hybridScore": 0.03367985885180163
+            "hybridScore": 0
           }
         ]
       },
@@ -3581,7 +3549,7 @@
       "queries": 26,
       "precision": 0.2923076923076924,
       "recall": 0.9487179487179488,
-      "mrr": 0.9807692307692307
+      "mrr": 1
     },
     "byType": {
       "en_term": {
@@ -3606,7 +3574,7 @@
         "queries": 6,
         "precision": 0.3,
         "recall": 0.8333333333333334,
-        "mrr": 0.9166666666666666
+        "mrr": 1
       }
     },
     "perQuery": [
@@ -4684,17 +4652,17 @@
         "topKDetails": [
           {
             "id": 4,
-            "score": 0.7189864469151279,
+            "score": 1,
             "bm25Score": 21.025218251962038,
             "cosineScore": 0.2642764140213609,
-            "hybridScore": 0.7189864469151279
+            "hybridScore": 1
           },
           {
             "id": 77,
-            "score": 0.3977873002659184,
+            "score": 0.40108100107169703,
             "bm25Score": 9.700770845250311,
             "cosineScore": 0.17666041449220948,
-            "hybridScore": 0.3977873002659184
+            "hybridScore": 0.40108100107169703
           }
         ]
       },
@@ -4723,10 +4691,10 @@
         "topKDetails": [
           {
             "id": 10,
-            "score": 0.6724133984965787,
+            "score": 0.4,
             "bm25Score": 26.326140841072792,
             "cosineScore": 0.1707870616320258,
-            "hybridScore": 0.6724133984965787
+            "hybridScore": 0.4
           }
         ]
       },
@@ -4737,16 +4705,14 @@
         "relevant": 2,
         "precision": 0.4,
         "recall": 1,
-        "reciprocalRank": 0.5,
+        "reciprocalRank": 1,
         "hits": [
           158,
           6
         ],
         "topK": [
-          154,
           158,
           6,
-          10,
           14
         ],
         "ranks": [
@@ -4754,50 +4720,36 @@
             "id": 6,
             "term": "wonder",
             "grade": 2,
-            "rank": 3
+            "rank": 2
           },
           {
             "id": 158,
             "term": "気になる",
             "grade": 2,
-            "rank": 2
+            "rank": 1
           }
         ],
         "topKDetails": [
           {
-            "id": 154,
-            "score": 1,
-            "bm25Score": 16.070944777390366,
-            "cosineScore": 0.2580547356217377,
-            "hybridScore": 1
-          },
-          {
             "id": 158,
-            "score": 0.7285787714956325,
+            "score": 0.898197336111204,
             "bm25Score": 9.821106940381831,
             "cosineScore": 0.20822220438949865,
-            "hybridScore": 0.7285787714956325
+            "hybridScore": 0.898197336111204
           },
           {
             "id": 6,
-            "score": 0.672362443876697,
+            "score": 0.6889895883899512,
             "bm25Score": 3.5877716574514413,
             "cosineScore": 0.25077075603995697,
-            "hybridScore": 0.672362443876697
-          },
-          {
-            "id": 10,
-            "score": 0.1503407104062495,
-            "bm25Score": 6.040293136831181,
-            "cosineScore": 0,
-            "hybridScore": 0.1503407104062495
+            "hybridScore": 0.6889895883899512
           },
           {
             "id": 14,
-            "score": 0.04490647846906884,
+            "score": 0,
             "bm25Score": 1.8042238390586869,
             "cosineScore": 0,
-            "hybridScore": 0.04490647846906884
+            "hybridScore": 0
           }
         ]
       },
@@ -4855,7 +4807,7 @@
       "queries": 26,
       "precision": 0.2923076923076924,
       "recall": 0.9487179487179488,
-      "mrr": 0.9807692307692307
+      "mrr": 1
     },
     "byType": {
       "en_term": {
@@ -4880,7 +4832,7 @@
         "queries": 6,
         "precision": 0.3,
         "recall": 0.8333333333333334,
-        "mrr": 0.9166666666666666
+        "mrr": 1
       }
     },
     "perQuery": [
@@ -5958,17 +5910,17 @@
         "topKDetails": [
           {
             "id": 4,
-            "score": 0.7658220390959399,
+            "score": 1,
             "bm25Score": 21.025218251962038,
             "cosineScore": 0.2642764140213609,
-            "hybridScore": 0.7658220390959399
+            "hybridScore": 1
           },
           {
             "id": 77,
-            "score": 0.4083873173761319,
+            "score": 0.33423416755974755,
             "bm25Score": 9.700770845250311,
             "cosineScore": 0.17666041449220948,
-            "hybridScore": 0.4083873173761319
+            "hybridScore": 0.33423416755974755
           }
         ]
       },
@@ -5997,10 +5949,10 @@
         "topKDetails": [
           {
             "id": 10,
-            "score": 0.7270111654138156,
+            "score": 0.5,
             "bm25Score": 26.326140841072792,
             "cosineScore": 0.1707870616320258,
-            "hybridScore": 0.7270111654138156
+            "hybridScore": 0.5
           }
         ]
       },
@@ -6011,16 +5963,14 @@
         "relevant": 2,
         "precision": 0.4,
         "recall": 1,
-        "reciprocalRank": 0.5,
+        "reciprocalRank": 1,
         "hits": [
           158,
           6
         ],
         "topK": [
-          154,
           158,
           6,
-          10,
           14
         ],
         "ranks": [
@@ -6028,50 +5978,36 @@
             "id": 6,
             "term": "wonder",
             "grade": 2,
-            "rank": 3
+            "rank": 2
           },
           {
             "id": 158,
             "term": "気になる",
             "grade": 2,
-            "rank": 2
+            "rank": 1
           }
         ],
         "topKDetails": [
           {
-            "id": 154,
-            "score": 1,
-            "bm25Score": 16.070944777390366,
-            "cosineScore": 0.2580547356217377,
-            "hybridScore": 1
-          },
-          {
             "id": 158,
-            "score": 0.7090005586768553,
+            "score": 0.9151644467593367,
             "bm25Score": 9.821106940381831,
             "cosineScore": 0.20822220438949865,
-            "hybridScore": 0.7090005586768553
+            "hybridScore": 0.9151644467593367
           },
           {
             "id": 6,
-            "score": 0.5975096775079503,
+            "score": 0.611236985487439,
             "bm25Score": 3.5877716574514413,
             "cosineScore": 0.25077075603995697,
-            "hybridScore": 0.5975096775079503
-          },
-          {
-            "id": 10,
-            "score": 0.18792588800781185,
-            "bm25Score": 6.040293136831181,
-            "cosineScore": 0,
-            "hybridScore": 0.18792588800781185
+            "hybridScore": 0.611236985487439
           },
           {
             "id": 14,
-            "score": 0.05613309808633605,
+            "score": 0,
             "bm25Score": 1.8042238390586869,
             "cosineScore": 0,
-            "hybridScore": 0.05613309808633605
+            "hybridScore": 0
           }
         ]
       },
@@ -6129,7 +6065,7 @@
       "queries": 26,
       "precision": 0.2923076923076924,
       "recall": 0.9487179487179488,
-      "mrr": 0.9807692307692307
+      "mrr": 1
     },
     "byType": {
       "en_term": {
@@ -6154,7 +6090,7 @@
         "queries": 6,
         "precision": 0.3,
         "recall": 0.8333333333333334,
-        "mrr": 0.9166666666666666
+        "mrr": 1
       }
     },
     "perQuery": [
@@ -7232,17 +7168,17 @@
         "topKDetails": [
           {
             "id": 4,
-            "score": 0.812657631276752,
+            "score": 1,
             "bm25Score": 21.025218251962038,
             "cosineScore": 0.2642764140213609,
-            "hybridScore": 0.812657631276752
+            "hybridScore": 1
           },
           {
             "id": 77,
-            "score": 0.41898733448634534,
+            "score": 0.2673873340477981,
             "bm25Score": 9.700770845250311,
             "cosineScore": 0.17666041449220948,
-            "hybridScore": 0.41898733448634534
+            "hybridScore": 0.2673873340477981
           }
         ]
       },
@@ -7271,10 +7207,10 @@
         "topKDetails": [
           {
             "id": 10,
-            "score": 0.7816089323310524,
+            "score": 0.6,
             "bm25Score": 26.326140841072792,
             "cosineScore": 0.1707870616320258,
-            "hybridScore": 0.7816089323310524
+            "hybridScore": 0.6
           }
         ]
       },
@@ -7285,16 +7221,14 @@
         "relevant": 2,
         "precision": 0.4,
         "recall": 1,
-        "reciprocalRank": 0.5,
+        "reciprocalRank": 1,
         "hits": [
           158,
           6
         ],
         "topK": [
-          154,
           158,
           6,
-          10,
           14
         ],
         "ranks": [
@@ -7302,50 +7236,36 @@
             "id": 6,
             "term": "wonder",
             "grade": 2,
-            "rank": 3
+            "rank": 2
           },
           {
             "id": 158,
             "term": "気になる",
             "grade": 2,
-            "rank": 2
+            "rank": 1
           }
         ],
         "topKDetails": [
           {
-            "id": 154,
-            "score": 1,
-            "bm25Score": 16.070944777390366,
-            "cosineScore": 0.2580547356217377,
-            "hybridScore": 1
-          },
-          {
             "id": 158,
-            "score": 0.689422345858078,
+            "score": 0.9321315574074693,
             "bm25Score": 9.821106940381831,
             "cosineScore": 0.20822220438949865,
-            "hybridScore": 0.689422345858078
+            "hybridScore": 0.9321315574074693
           },
           {
             "id": 6,
-            "score": 0.5226569111392035,
+            "score": 0.5334843825849267,
             "bm25Score": 3.5877716574514413,
             "cosineScore": 0.25077075603995697,
-            "hybridScore": 0.5226569111392035
-          },
-          {
-            "id": 10,
-            "score": 0.2255110656093742,
-            "bm25Score": 6.040293136831181,
-            "cosineScore": 0,
-            "hybridScore": 0.2255110656093742
+            "hybridScore": 0.5334843825849267
           },
           {
             "id": 14,
-            "score": 0.06735971770360326,
+            "score": 0,
             "bm25Score": 1.8042238390586869,
             "cosineScore": 0,
-            "hybridScore": 0.06735971770360326
+            "hybridScore": 0
           }
         ]
       },
@@ -7403,7 +7323,7 @@
       "queries": 26,
       "precision": 0.2923076923076924,
       "recall": 0.9487179487179488,
-      "mrr": 0.9807692307692307
+      "mrr": 1
     },
     "byType": {
       "en_term": {
@@ -7428,7 +7348,7 @@
         "queries": 6,
         "precision": 0.3,
         "recall": 0.8333333333333334,
-        "mrr": 0.9166666666666666
+        "mrr": 1
       }
     },
     "perQuery": [
@@ -8506,17 +8426,17 @@
         "topKDetails": [
           {
             "id": 4,
-            "score": 0.859493223457564,
+            "score": 1,
             "bm25Score": 21.025218251962038,
             "cosineScore": 0.2642764140213609,
-            "hybridScore": 0.859493223457564
+            "hybridScore": 1
           },
           {
             "id": 77,
-            "score": 0.4295873515965588,
+            "score": 0.20054050053584857,
             "bm25Score": 9.700770845250311,
             "cosineScore": 0.17666041449220948,
-            "hybridScore": 0.4295873515965588
+            "hybridScore": 0.20054050053584857
           }
         ]
       },
@@ -8545,10 +8465,10 @@
         "topKDetails": [
           {
             "id": 10,
-            "score": 0.8362066992482893,
+            "score": 0.7,
             "bm25Score": 26.326140841072792,
             "cosineScore": 0.1707870616320258,
-            "hybridScore": 0.8362066992482893
+            "hybridScore": 0.7
           }
         ]
       },
@@ -8559,16 +8479,14 @@
         "relevant": 2,
         "precision": 0.4,
         "recall": 1,
-        "reciprocalRank": 0.5,
+        "reciprocalRank": 1,
         "hits": [
           158,
           6
         ],
         "topK": [
-          154,
           158,
           6,
-          10,
           14
         ],
         "ranks": [
@@ -8576,50 +8494,36 @@
             "id": 6,
             "term": "wonder",
             "grade": 2,
-            "rank": 3
+            "rank": 2
           },
           {
             "id": 158,
             "term": "気になる",
             "grade": 2,
-            "rank": 2
+            "rank": 1
           }
         ],
         "topKDetails": [
           {
-            "id": 154,
-            "score": 1,
-            "bm25Score": 16.070944777390366,
-            "cosineScore": 0.2580547356217377,
-            "hybridScore": 1
-          },
-          {
             "id": 158,
-            "score": 0.6698441330393008,
+            "score": 0.949098668055602,
             "bm25Score": 9.821106940381831,
             "cosineScore": 0.20822220438949865,
-            "hybridScore": 0.6698441330393008
+            "hybridScore": 0.949098668055602
           },
           {
             "id": 6,
-            "score": 0.44780414477045694,
+            "score": 0.4557317796824146,
             "bm25Score": 3.5877716574514413,
             "cosineScore": 0.25077075603995697,
-            "hybridScore": 0.44780414477045694
-          },
-          {
-            "id": 10,
-            "score": 0.26309624321093655,
-            "bm25Score": 6.040293136831181,
-            "cosineScore": 0,
-            "hybridScore": 0.26309624321093655
+            "hybridScore": 0.4557317796824146
           },
           {
             "id": 14,
-            "score": 0.07858633732087046,
+            "score": 0,
             "bm25Score": 1.8042238390586869,
             "cosineScore": 0,
-            "hybridScore": 0.07858633732087046
+            "hybridScore": 0
           }
         ]
       },
@@ -8677,7 +8581,7 @@
       "queries": 26,
       "precision": 0.2923076923076924,
       "recall": 0.9487179487179488,
-      "mrr": 0.9807692307692307
+      "mrr": 1
     },
     "byType": {
       "en_term": {
@@ -8702,7 +8606,7 @@
         "queries": 6,
         "precision": 0.3,
         "recall": 0.8333333333333334,
-        "mrr": 0.9166666666666666
+        "mrr": 1
       }
     },
     "perQuery": [
@@ -9780,17 +9684,17 @@
         "topKDetails": [
           {
             "id": 4,
-            "score": 0.906328815638376,
+            "score": 1,
             "bm25Score": 21.025218251962038,
             "cosineScore": 0.2642764140213609,
-            "hybridScore": 0.906328815638376
+            "hybridScore": 1
           },
           {
             "id": 77,
-            "score": 0.4401873687067722,
+            "score": 0.13369366702389898,
             "bm25Score": 9.700770845250311,
             "cosineScore": 0.17666041449220948,
-            "hybridScore": 0.4401873687067722
+            "hybridScore": 0.13369366702389898
           }
         ]
       },
@@ -9819,10 +9723,10 @@
         "topKDetails": [
           {
             "id": 10,
-            "score": 0.8908044661655262,
+            "score": 0.8,
             "bm25Score": 26.326140841072792,
             "cosineScore": 0.1707870616320258,
-            "hybridScore": 0.8908044661655262
+            "hybridScore": 0.8
           }
         ]
       },
@@ -9833,16 +9737,14 @@
         "relevant": 2,
         "precision": 0.4,
         "recall": 1,
-        "reciprocalRank": 0.5,
+        "reciprocalRank": 1,
         "hits": [
           158,
           6
         ],
         "topK": [
-          154,
           158,
           6,
-          10,
           14
         ],
         "ranks": [
@@ -9850,50 +9752,36 @@
             "id": 6,
             "term": "wonder",
             "grade": 2,
-            "rank": 3
+            "rank": 2
           },
           {
             "id": 158,
             "term": "気になる",
             "grade": 2,
-            "rank": 2
+            "rank": 1
           }
         ],
         "topKDetails": [
           {
-            "id": 154,
-            "score": 1,
-            "bm25Score": 16.070944777390366,
-            "cosineScore": 0.2580547356217377,
-            "hybridScore": 1
-          },
-          {
             "id": 158,
-            "score": 0.6502659202205234,
+            "score": 0.9660657787037347,
             "bm25Score": 9.821106940381831,
             "cosineScore": 0.20822220438949865,
-            "hybridScore": 0.6502659202205234
+            "hybridScore": 0.9660657787037347
           },
           {
             "id": 6,
-            "score": 0.37295137840171017,
+            "score": 0.3779791767799023,
             "bm25Score": 3.5877716574514413,
             "cosineScore": 0.25077075603995697,
-            "hybridScore": 0.37295137840171017
-          },
-          {
-            "id": 10,
-            "score": 0.300681420812499,
-            "bm25Score": 6.040293136831181,
-            "cosineScore": 0,
-            "hybridScore": 0.300681420812499
+            "hybridScore": 0.3779791767799023
           },
           {
             "id": 14,
-            "score": 0.08981295693813768,
+            "score": 0,
             "bm25Score": 1.8042238390586869,
             "cosineScore": 0,
-            "hybridScore": 0.08981295693813768
+            "hybridScore": 0
           }
         ]
       },
@@ -9951,7 +9839,7 @@
       "queries": 26,
       "precision": 0.2923076923076924,
       "recall": 0.9487179487179488,
-      "mrr": 0.9807692307692307
+      "mrr": 1
     },
     "byType": {
       "en_term": {
@@ -9976,7 +9864,7 @@
         "queries": 6,
         "precision": 0.3,
         "recall": 0.8333333333333334,
-        "mrr": 0.9166666666666666
+        "mrr": 1
       }
     },
     "perQuery": [
@@ -11054,17 +10942,17 @@
         "topKDetails": [
           {
             "id": 4,
-            "score": 0.953164407819188,
+            "score": 1,
             "bm25Score": 21.025218251962038,
             "cosineScore": 0.2642764140213609,
-            "hybridScore": 0.953164407819188
+            "hybridScore": 1
           },
           {
             "id": 77,
-            "score": 0.4507873858169857,
+            "score": 0.06684683351194949,
             "bm25Score": 9.700770845250311,
             "cosineScore": 0.17666041449220948,
-            "hybridScore": 0.4507873858169857
+            "hybridScore": 0.06684683351194949
           }
         ]
       },
@@ -11093,10 +10981,10 @@
         "topKDetails": [
           {
             "id": 10,
-            "score": 0.9454022330827632,
+            "score": 0.9,
             "bm25Score": 26.326140841072792,
             "cosineScore": 0.1707870616320258,
-            "hybridScore": 0.9454022330827632
+            "hybridScore": 0.9
           }
         ]
       },
@@ -11107,15 +10995,13 @@
         "relevant": 2,
         "precision": 0.4,
         "recall": 1,
-        "reciprocalRank": 0.5,
+        "reciprocalRank": 1,
         "hits": [
           158,
           6
         ],
         "topK": [
-          154,
           158,
-          10,
           6,
           14
         ],
@@ -11124,50 +11010,36 @@
             "id": 6,
             "term": "wonder",
             "grade": 2,
-            "rank": 4
+            "rank": 2
           },
           {
             "id": 158,
             "term": "気になる",
             "grade": 2,
-            "rank": 2
+            "rank": 1
           }
         ],
         "topKDetails": [
           {
-            "id": 154,
-            "score": 1,
-            "bm25Score": 16.070944777390366,
-            "cosineScore": 0.2580547356217377,
-            "hybridScore": 1
-          },
-          {
             "id": 158,
-            "score": 0.6306877074017462,
+            "score": 0.9830328893518674,
             "bm25Score": 9.821106940381831,
             "cosineScore": 0.20822220438949865,
-            "hybridScore": 0.6306877074017462
-          },
-          {
-            "id": 10,
-            "score": 0.3382665984140613,
-            "bm25Score": 6.040293136831181,
-            "cosineScore": 0,
-            "hybridScore": 0.3382665984140613
+            "hybridScore": 0.9830328893518674
           },
           {
             "id": 6,
-            "score": 0.2980986120329635,
+            "score": 0.30022657387739005,
             "bm25Score": 3.5877716574514413,
             "cosineScore": 0.25077075603995697,
-            "hybridScore": 0.2980986120329635
+            "hybridScore": 0.30022657387739005
           },
           {
             "id": 14,
-            "score": 0.1010395765554049,
+            "score": 0,
             "bm25Score": 1.8042238390586869,
             "cosineScore": 0,
-            "hybridScore": 0.1010395765554049
+            "hybridScore": 0
           }
         ]
       },

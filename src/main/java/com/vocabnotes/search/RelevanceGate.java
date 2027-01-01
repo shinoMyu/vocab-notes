@@ -14,7 +14,9 @@ import java.util.stream.Collectors;
  * 只命中這些詞的文件多半與查詢無關。因此當查詢含漢字 bigram 時：
  * 詞條需共享足夠的查詢漢字 bigram（長查詢至少 2 個、短查詢至少 1 個），
  * 或與查詢共享至少 3 個相異實字（供改寫查詢仍能找回語意相近的詞條，如
- * 「回到原本的狀態」對應「恢復原狀」）；筆記篇幅長、偶發重疊多，
+ * 「回到原本的狀態」對應「恢復原狀」）；含停用字／句型骨架字的 bigram
+ * （如「對某事感到…」的對、某、事）不計入詞條共享數，避免只重疊句型
+ * 而非內容。筆記篇幅長、偶發重疊多，
  * 除共享 bigram 覆蓋查詢至少三分之一外，長查詢另要求 IDF 加權覆蓋率
  * 至少三分之一，且至少命中一個稀有 bigram（文件頻率不超過筆記總數的
  * 十二分之一），避免筆記僅因「東西」「回到」「狀態」等常見詞重疊而入選，
@@ -29,12 +31,13 @@ public final class RelevanceGate {
     private static final int NOTE_RARE_DF_DIVISOR = 12;
     private static final int MIN_SHARED_HAN_CHARS = 3;
     private static final String STOP_CHARS =
-            "的了在是有和與或一不個這那其之也就都很會能可要把將被讓上下中時後前裡外到";
+            "的了在是有和與或一不個這那其之也就都很會能可要把將被讓上下中時後前裡外到對某事";
     private static final Set<Integer> STOP_CODE_POINTS =
             STOP_CHARS.codePoints().boxed().collect(Collectors.toSet());
 
     public record QueryContext(
             Set<String> bigrams,
+            Set<String> contentBigrams,
             Set<Integer> hanCharacters,
             int noteCount,
             Map<String, Integer> noteBigramDf) {
@@ -46,12 +49,18 @@ public final class RelevanceGate {
 
             Set<String> bigrams = new HashSet<>(
                     tokenizer.tokenizeChineseBigrams(query));
+            Set<String> contentBigrams = new HashSet<>();
             Set<Integer> hanCharacters = new HashSet<>();
             Map<String, Integer> noteBigramDf = new HashMap<>();
             int noteCount = 0;
 
             for (String bigram : bigrams) {
                 bigram.codePoints().forEach(hanCharacters::add);
+
+                if (!containsStopCharacter(bigram)) {
+                    contentBigrams.add(bigram);
+                }
+
                 noteBigramDf.put(bigram, 0);
             }
 
@@ -76,6 +85,7 @@ public final class RelevanceGate {
 
             return new QueryContext(
                     Set.copyOf(bigrams),
+                    Set.copyOf(contentBigrams),
                     Set.copyOf(hanCharacters),
                     noteCount,
                     Map.copyOf(noteBigramDf));
@@ -96,6 +106,10 @@ public final class RelevanceGate {
         }
 
         Set<String> queryBigrams = query.bigrams();
+        Set<String> matchBigrams = !document.isNote()
+                && !query.contentBigrams().isEmpty()
+                ? query.contentBigrams()
+                : queryBigrams;
         int bigramCount = queryBigrams.size();
         int required = bigramCount >= LONG_QUERY_BIGRAMS ? 2 : 1;
 
@@ -103,7 +117,7 @@ public final class RelevanceGate {
                 index.documentTerms(document.key());
 
         int shared = 0;
-        for (String bigram : queryBigrams) {
+        for (String bigram : matchBigrams) {
             if (documentTerms.chineseBigrams().contains(bigram)) {
                 shared++;
             }
@@ -205,6 +219,11 @@ public final class RelevanceGate {
             case TERM_EN, TERM_JA, EXPLANATION -> document.isVocabulary();
             case NOTE_TITLE, NOTE_CONTENT -> document.isNote();
         };
+    }
+
+    private static boolean containsStopCharacter(String bigram) {
+        return bigram.codePoints().anyMatch(
+                codePoint -> STOP_CODE_POINTS.contains(codePoint));
     }
 
     private static boolean containsHan(String term) {

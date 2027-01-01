@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 
+import LoadErrorState from "../LoadErrorState";
+
 function NotePageStatus({
   status,
   errorMessage,
@@ -24,27 +26,17 @@ function NotePageStatus({
   if (status === "error") {
     return (
       <div className="note-page">
-        <div className="note-missing" role="alert">
-          <span className="note-eyebrow">CONNECTION ERROR</span>
-
-          <h1>無法載入這篇筆記</h1>
-
-          <p>{errorMessage}</p>
-
-          <div className="note-missing-actions">
-            <button
-              type="button"
-              className="note-button-primary"
-              onClick={onReload}
-            >
-              重新載入
-            </button>
-
+        <LoadErrorState
+          titleAs="h1"
+          title="無法載入這篇筆記"
+          message={errorMessage}
+          onRetry={onReload}
+          action={
             <Link to={backTo} className="note-button-secondary">
               {backLabel}
             </Link>
-          </div>
-        </div>
+          }
+        />
       </div>
     );
   }

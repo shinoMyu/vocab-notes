@@ -8,6 +8,7 @@ import {
   getNotes,
   updateNote as updateNoteRequest,
 } from "../../api/notes";
+import LoadErrorState from "../../components/LoadErrorState";
 import SearchBar from "../../components/SearchBar";
 import SortMenu from "../../components/SortMenu";
 import useNoteSort from "../../hooks/useNoteSort";
@@ -320,12 +321,6 @@ function GeneralNotes() {
           <p className="general-notes-eyebrow">GENERAL NOTES</p>
 
           <h1>一般筆記</h1>
-
-          {!isLoading && !loadError && notes.length > 0 && (
-            <span className="general-notes-count">
-              共 {notes.length} 篇筆記
-            </span>
-          )}
         </div>
 
         <button
@@ -350,14 +345,22 @@ function GeneralNotes() {
           />
         </div>
 
-        {notes.length > 0 && <SortMenu {...sortMenuProps} />}
+        {!isLoading && !loadError && notes.length > 0 && (
+          <span className="general-notes-count">
+            共 {notes.length} 篇筆記
+          </span>
+        )}
 
-        <span
-          className={`general-notes-autosave ${saveError ? "is-error" : ""}`}
-          role={saveError ? "alert" : undefined}
-        >
-          {saveState}
-        </span>
+        <div className="general-notes-toolbar-meta">
+          {notes.length > 0 && <SortMenu {...sortMenuProps} />}
+
+          <span
+            className={`general-notes-autosave ${saveError ? "is-error" : ""}`}
+            role={saveError ? "alert" : undefined}
+          >
+            {saveState}
+          </span>
+        </div>
       </div>
 
       {isLoading ? (
@@ -365,13 +368,11 @@ function GeneralNotes() {
           <p>正在載入一般筆記…</p>
         </div>
       ) : loadError ? (
-        <div className="general-notes-empty" role="alert">
-          <p>無法載入一般筆記：{loadError}</p>
-
-          <button type="button" onClick={handleReload}>
-            重新載入
-          </button>
-        </div>
+        <LoadErrorState
+          title="無法載入一般筆記"
+          message={loadError}
+          onRetry={handleReload}
+        />
       ) : notes.length === 0 ? (
         <div className="general-notes-empty">
           <p>還沒有任何筆記。記錄一個想法或待辦吧。</p>

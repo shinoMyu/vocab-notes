@@ -38,13 +38,13 @@
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  margin-top: 10px;
   padding: 4px 9px;
   border-radius: 999px;
   background: var(--color-bg-hover);
   color: var(--color-text-secondary);
   font-size: var(--font-size-xs);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* ===== 搜尋列 ===== */
@@ -52,8 +52,17 @@
 .general-notes-toolbar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--spacing-3);
   margin-bottom: var(--spacing-4);
+}
+
+.general-notes-toolbar-meta {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--spacing-3);
+  margin-left: auto;
 }
 
 .general-notes-search {
@@ -66,7 +75,6 @@
 }
 
 .general-notes-autosave {
-  margin-left: auto;
   color: var(--color-text-muted);
   font-size: 11px;
   white-space: nowrap;
@@ -307,7 +315,6 @@
   }
 
   .general-notes-count {
-    margin-top: 12px;
     padding: 5px 11px;
     font-size: 13px;
   }

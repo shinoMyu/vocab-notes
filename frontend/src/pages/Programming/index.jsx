@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Plus } from "lucide-react";
 
+import LoadErrorState from "../../components/LoadErrorState";
 import SearchBar from "../../components/SearchBar";
 import NoteIndexList from "../../components/NoteIndexList";
 import SortMenu from "../../components/SortMenu";
@@ -171,12 +172,6 @@ function Programming() {
           <h1>
             {overviewNote ? "程式與技術筆記（SE）" : "程式與技術筆記"}
           </h1>
-
-          {!isLoading && !loadError && regularNotes.length > 0 && (
-            <span className="note-index-count">
-              共 {regularNotes.length} 篇筆記
-            </span>
-          )}
         </div>
 
         <Link to="/programming/new" className="note-button-primary">
@@ -196,7 +191,15 @@ function Programming() {
           />
         </div>
 
-        {notes.length > 0 && <SortMenu {...sortMenuProps} />}
+        {!isLoading && !loadError && regularNotes.length > 0 && (
+          <span className="note-index-count">
+            共 {regularNotes.length} 篇筆記
+          </span>
+        )}
+
+        <div className="note-index-toolbar-meta">
+          {notes.length > 0 && <SortMenu {...sortMenuProps} />}
+        </div>
       </div>
 
       {isLoading ? (
@@ -204,13 +207,11 @@ function Programming() {
           <p>正在載入程式筆記…</p>
         </div>
       ) : loadError ? (
-        <div className="note-index-empty" role="alert">
-          <p>無法載入程式筆記：{loadError}</p>
-
-          <button type="button" onClick={handleReload}>
-            重新載入
-          </button>
-        </div>
+        <LoadErrorState
+          title="無法載入程式筆記"
+          message={loadError}
+          onRetry={handleReload}
+        />
       ) : regularNotes.length === 0 && !overviewNote ? (
         <div className="note-index-empty">
           <p>還沒有任何筆記。先把一個技術主題記下來吧。</p>

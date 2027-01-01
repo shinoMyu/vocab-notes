@@ -437,6 +437,62 @@
   }
 }
 
+@media (max-width: 560px) {
+  .home-intro h1 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+
+  .home-description {
+    font-size: var(--font-size-xs);
+    line-height: 1.6;
+  }
+
+  .home-page > .search-bar {
+    min-height: 44px;
+    gap: 8px;
+    padding: 0 10px;
+  }
+
+  .home-page > .search-bar input {
+    font-size: 13px;
+  }
+
+  .home-page > .search-bar .search-bar-submit {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .home-filter-groups {
+    gap: var(--spacing-3);
+  }
+
+  .home-scope,
+  .home-mode {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .home-scope button,
+  .home-mode button {
+    padding: 5px 8px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .home-result {
+    padding: var(--spacing-3) var(--spacing-4);
+  }
+
+  .home-result-term {
+    font-size: 15px;
+  }
+
+  .home-result-explanation {
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 480px) {
   .home-page {
     gap: var(--spacing-6);

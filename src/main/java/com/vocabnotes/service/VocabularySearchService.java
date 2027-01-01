@@ -295,12 +295,7 @@ public class VocabularySearchService {
                 .toList();
     }
 
-    private List<Bm25Scorer.ScoredDocument> scoreBm25(
-            InvertedIndex index,
-            String query,
-            String language,
-            String source,
-            String noteType) {
+    private Map<SearchField, List<String>> buildQueryTokens(String query) {
 
         List<String> chineseQueryTokens = tokenizer.tokenizeChinese(query);
         List<String> japaneseQueryTokens = tokenizer.tokenizeJapanese(query);
@@ -316,6 +311,18 @@ public class VocabularySearchService {
         queryTokens.put(SearchField.EXPLANATION, chineseQueryTokens);
         queryTokens.put(SearchField.NOTE_TITLE, noteQueryTokens);
         queryTokens.put(SearchField.NOTE_CONTENT, noteQueryTokens);
+        return queryTokens;
+    }
+
+    private List<Bm25Scorer.ScoredDocument> scoreBm25(
+            InvertedIndex index,
+            String query,
+            String language,
+            String source,
+            String noteType) {
+
+        Map<SearchField, List<String>> queryTokens =
+                buildQueryTokens(query);
 
         RelevanceGate.QueryContext relevanceQuery =
                 RelevanceGate.QueryContext.from(index, query, tokenizer);
@@ -370,6 +377,10 @@ public class VocabularySearchService {
         Map<Long, Double> cosineScores = new LinkedHashMap<>();
         Map<Long, Double> allCosineScores = TfidfCosineScorer.score(
                 index, tokenizer.tokenizeChineseBigrams(query));
+        Map<SearchField, List<String>> queryTokens =
+                buildQueryTokens(query);
+        RelevanceGate.QueryContext relevanceQuery =
+                RelevanceGate.QueryContext.from(index, query, tokenizer);
 
         for (Map.Entry<Long, Double> entry : allCosineScores.entrySet()) {
             if (entry.getValue() < HYBRID_COSINE_MIN_SCORE) {
@@ -383,6 +394,11 @@ public class VocabularySearchService {
             }
 
             if (!matchesFilters(document, language, source, noteType)) {
+                continue;
+            }
+
+            if (!RelevanceGate.passes(
+                    index, document, queryTokens, relevanceQuery)) {
                 continue;
             }
 

@@ -257,10 +257,6 @@
   line-height: 2;
 }
 
-.vocabulary-retry {
-  margin-top: var(--spacing-4);
-}
-
 /* ===== 錯誤提示 ===== */
 
 .vocabulary-error {
